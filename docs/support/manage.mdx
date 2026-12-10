@@ -16,85 +16,84 @@ View conversations and manage your support tickets.
 
 **Header:**
 
-- Ticket number and subject
-- Status and category
-- Linked entity (with link)
-- Mute toggle
-- Actions menu
+- Ticket number, status, and category
+- Subject, creator, and creation date
+- Linked organization, team, or match, or the tool and problem type for Tools tickets
+- Assigned staff member, once someone is assigned
+- Bell icon to mute or unmute notifications for the ticket
+- **Mark as Resolved** button (ticket creator only)
 
 **Conversation:**
 
-- Messages from you and staff
-- System messages for status changes
+- Your original description, as the first message
+- Messages from you, other members, and staff (staff replies carry a **Staff** badge)
+- System messages for changes such as status updates, member changes, and closing
 - Image attachments (click to expand)
-- Timestamps
+- Timestamps, grouped by date
 
 **Reply Composer:**
 
-- Text input
-- Image upload (drag & drop or click)
-- Send button
+- Text input (up to 2000 characters)
+- **Attach image** button or drag & drop
+- **Send** button, or Ctrl+Enter
 
 ## Replying to Tickets
 
 <Steps>
 	<Step title="Open the Ticket">Click on a ticket to view details</Step>
 	<Step title="Read the Response">See what staff has said</Step>
-	<Step title="Type Your Reply">Use the composer at the bottom</Step>
-	<Step title="Add Images (Optional)">Drag and drop or click to attach</Step>
-	<Step title="Send">Your reply is sent to staff</Step>
+	<Step title="Type Your Reply">Use the composer below the conversation</Step>
+	<Step title="Add Images (Optional)">Drag and drop or click **Attach image**</Step>
+	<Step title="Send">Your reply is added to the conversation</Step>
 </Steps>
 
-## Adding Members
+You can send images without any text. Images count toward the ticket's limit of 10, shared by everyone in the conversation. Once images are attached, the composer shows how many you have left.
 
-Share ticket access with others:
+Replying changes the status in two cases: a reply to an **Awaiting Response** ticket moves it to **In Progress**, and a reply to a **Resolved** ticket reopens it as **Open**.
 
-<Steps>
-	<Step title="Open Members Panel">On the ticket detail page</Step>
-	<Step title="Click Add Member">Opens the search dialog</Step>
-	<Step title="Search and Select">Find the user</Step>
-	<Step title="Choose Access Type">
-		- **Participant** - Can view and reply - **View Only** - Can only view
-	</Step>
-</Steps>
+## Ticket Members
 
-**Limits:**
+The **Members** panel lists everyone with access to the ticket. Each person shows as **Creator**, **Can reply**, or **View only**.
 
-- Maximum 10 members (including creator)
-- Cannot remove yourself (creator)
-- Only creator can add/remove members
+Some people are added automatically when the ticket is created, with reply access:
+
+- **Organization** tickets - the organization's owners and admins
+- **Team** tickets - the team's captains and co-captains, plus the owners and admins of its organization
+- **Match** tickets - depends on the access option you chose (see [Match Dispute Tickets](/support/create#match-dispute-tickets))
+
+Up to 9 people besides you are added this way.
+
+As the creator, you can remove a member with the remove (X) icon on their row. You cannot remove yourself. Adding members from the ticket page is not available yet.
 
 ## Muting Notifications
 
-Toggle notifications for individual tickets:
-
-1. Go to ticket detail page
-2. Click the bell icon
-3. When muted, you won't get notifications for new replies
+Click the bell icon at the top of the ticket page to mute notifications for that ticket. Click it again to unmute.
 
 ## Marking Resolved
 
 When your issue is addressed:
 
 1. Go to ticket detail page
-2. Click **Mark Resolved** in actions menu
-3. Status changes to "Resolved"
+2. Click **Mark as Resolved** at the top of the page
+3. Status changes to **Resolved**
 
-<Note>Staff may close resolved tickets after inactivity.</Note>
+Only the ticket creator sees this button. If the issue comes back, reply to the ticket to reopen it.
+
+<Note>Only staff can close a ticket: TeamBattles staff, or the league's staff on a league ticket. A closed ticket is read-only and is scheduled for permanent deletion, with its messages and images, 48 hours later.</Note>
 
 ## Troubleshooting
 
 **"I can't create a ticket"**
 
-- You may have 5 open tickets
-- Close or resolve existing tickets
+- You may have reached your plan's [open ticket limit](/support/create#limits)
+- Resolved tickets still count until staff close them
 
 **"I can't see a ticket"**
 
-- You may have been removed
-- Contact the creator
+- You may have been removed by the ticket creator
+- The ticket may have been closed and deleted
 
-**"I can't add more members"**
+**"I can't reply to a ticket"**
 
-- Maximum 10 per ticket
-- Remove inactive members
+- You may have **View only** access
+- The ticket may be closed

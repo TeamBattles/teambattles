@@ -10,7 +10,7 @@ This endpoint requires `tickets.write:write` on your API key, plus the `writes` 
 
 ## Access / Membership Rules
 
-Tickets are owner-scoped (`binding: "none"`). You may reply only on a ticket you own. The gate is re-enforced inside Convex: a non-existent ticket returns `404 TICKET_NOT_FOUND`, a ticket you cannot write returns `403 TICKET_ACCESS_DENIED`, and a closed ticket returns `400`. Image and length limits are re-checked server-side.
+Tickets are owner-scoped (`binding: "none"`). You may reply only on a ticket you own. The gate is re-enforced inside Convex: a non-existent ticket returns `404 TICKET_NOT_FOUND`, a ticket you cannot write returns `403 TICKET_ACCESS_DENIED`, and a closed ticket returns `400`. A reply needs text, at least one image, or both; an empty reply returns `400`. Image and length limits are re-checked server-side.
 
 The route supports the `Idempotency-Key` header. Supplying one makes a retried reply safe - the same key and request body returns the original result rather than posting a duplicate message.
 

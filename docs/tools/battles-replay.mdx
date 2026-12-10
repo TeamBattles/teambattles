@@ -21,6 +21,8 @@ Everything happens on your own computer. Nothing you save is uploaded anywhere.
   exactly; longer ones are cut without re-encoding, so they may start or end slightly off your markers
 - **Find unlisted broadcasts** a streamer has not published yet, from the TeamBattles stream index,
   which has recorded streams since November 17, 2026 _(Twitch only)_
+- **Watch subscriber-only videos** - they carry a **Subscribers only** badge, and play with your Kick
+  login once you turn off **Anonymous** _(Kick only)_
 - **Choose a file type** - MP4, MKV, TS, or MP3 for audio on its own
 - **Choose a quality** - Source, 1080p, 720p, 480p, 360p, or audio only
 - **Queue several at once** and watch them progress
@@ -41,7 +43,8 @@ Everything happens on your own computer. Nothing you save is uploaded anywhere.
 - **Quality that adjusts itself** to your connection, with the current choice shown in the player
 - **Pick a quality yourself** from the gear icon in the player controls
 - **Light on memory**, so a long recording does not slow your computer down
-- **Chat from before you arrived** - up to 100 recent messages load when you open it
+- **Chat from before you arrived** - up to 100 recent messages on Twitch, or the latest 25 on Kick,
+  load when you open it
 
 ### Proxies
 
@@ -52,8 +55,9 @@ Everything happens on your own computer. Nothing you save is uploaded anywhere.
   proxy and the channel, and it is not guaranteed
 - **Two modes** - **Ad** sends only the requests that decide ads through the proxy. **All** sends
   every stream request through it. The video itself always downloads directly
-- **Anonymous** - on by default, so live streams are requested as if you were logged out. Turn it
-  off to use your Twitch login on twitch.tv, so subscriber and Turbo benefits apply
+- **Anonymous** - on by default, so you watch as if you were logged out. Turn it off to use your
+  Twitch login on twitch.tv, so subscriber and Turbo benefits apply, and your Kick login for Kick
+  videos only subscribers can watch
 - **Never stops a stream** - if the proxy fails, the stream plays without it, and the shield button
   shows Inactive with the reason and a **Retry** button
 - **Explained in the app** - the **?** button covers each setting and the downsides of using a
@@ -341,16 +345,16 @@ Chat replay plays the chat back in time with the video.
 
 Open the gear icon in the chat header to change how it looks:
 
-| Setting          | What it does                                 | Default |
-| ---------------- | -------------------------------------------- | ------- |
-| Timestamps       | Show how far into the video each message was | Off     |
-| Badges           | Show subscriber and moderator badges         | On      |
-| Fade when idle   | Hide the controls until you hover            | Off     |
-| Background color | The chat window's background                 | Theme   |
-| Text color       | The message text                             | Theme   |
-| Opacity          | How see-through the window is                | 100%    |
-| Font size        | Message text size                            | 14px    |
-| Max messages     | How many messages to keep on screen          | 200     |
+| Setting          | What it does                                                                     | Default |
+| ---------------- | -------------------------------------------------------------------------------- | ------- |
+| Timestamps       | Show how far into the video each message was, or in live chat when it was sent  | Off     |
+| Badges           | Show subscriber and moderator badges                                             | On      |
+| Fade when idle   | Hide the controls until you hover                                                | Off     |
+| Background color | The chat window's background                                                     | Theme   |
+| Text color       | The message text                                                                 | Theme   |
+| Opacity          | How see-through the window is                                                    | 100%    |
+| Font size        | Message text size                                                                | 14px    |
+| Max messages     | How many messages to keep on screen                                              | 200     |
 
 ### What chat replay cannot do
 
@@ -369,7 +373,7 @@ Open the gear icon in the chat header to change how it looks:
 | Use recorded source     | Play Twitch live streams from Twitch's own recording                              | On            |
 | Use proxy               | Send live Twitch stream requests through a proxy you added                        | Off           |
 | Proxy mode              | Ad sends only the requests that decide ads through the proxy, All sends them all  | Ad            |
-| Anonymous               | Request live streams as if you were logged out                                    | On            |
+| Anonymous               | Watch as if logged out. Off uses your Twitch login for live streams and your Kick login for subscriber-only Kick videos | On |
 | Player button           | Add the chat button to Twitch's own player                                        | On            |
 | Twitch connection       | Connect Twitch for live chat                                                      | Not connected |
 | Kick connection         | Connect Kick for live chat                                                        | Not connected |
@@ -378,6 +382,21 @@ Open the gear icon in the chat header to change how it looks:
 | Keyboard shortcuts      | Change, add, or turn off shortcuts                                                | Enabled       |
 | Live notifications      | Tell me when a followed channel goes live                                         | Off           |
 | Index streamers I watch | Send channels you watch, follow or favorite to the stream index (3.0.0 and later) | On            |
+| Don't show What's New   | Skip the update notes after each update. **View latest changes** opens them any time | Off       |
+
+## If a video will not play
+
+When a live stream or video fails to load, the error screen offers **Retry playback**, and under it
+**Discord** and **Support** to ask for help, plus **Copy details**. **Support** opens a new support
+request with Battles Replay already picked. Copy details puts a short
+plain-text summary on your clipboard to paste into your message: the extension version, the error,
+the platform, the channel and video, the title, the site you were on (not the full page address),
+your browser, and the time. Nothing is sent anywhere until you paste it yourself.
+
+A Kick video only subscribers can watch says so and offers **Turn off Anonymous** instead. With
+Anonymous off, it plays if you are signed in to kick.com in another tab with an account that can
+watch it. Otherwise the player tells you which of those is missing. Turn Anonymous back on any time
+with the shield button at the top, or in Settings > **Proxy**.
 
 ## Privacy
 
@@ -402,6 +421,43 @@ connecting to Twitch.
 - For a long video as one file, the [Battles Record](/tools/battles-record) desktop app
 
 ## Changelog
+
+<Accordion title="v3.3.2 - December 9, 2026">
+### Added
+
+- **Kick Subscriber Videos** - Kick videos that only subscribers can watch show a **Subscribers only** badge in the corner of the thumbnail. They used to stop with "VOD playback not available". With **Anonymous** on, the default, opening one says it is for the channel's subscribers and offers **Turn off Anonymous**. With Anonymous off, a subscriber signed in to kick.com in another tab can watch it here with their Kick login. If there is no kick.com tab, you are signed out, or your account cannot watch it, the player says which
+- **Turn Off What's New** - A **Don't show What's New after updates** switch sits on the first slide of the update notes and in a new **Settings > Updates** card. A new user's welcome tour still shows. **View latest changes** in Settings > Updates opens the notes any time, listing every release since the last notes you saw
+
+### Changed
+
+- **Support From the Error Screen** - **Support** on the playback error screen opens a new support request with Battles Replay already picked, instead of your list of tickets. Signed-out visitors still sign in first
+- **Themed Filters** - The Game and date filters on a channel's past broadcasts match your theme instead of using the browser's own pickers. Pick a date range on one calendar, or type the dates. A start or end date on its own still works. Long game lists scroll, and typing the first letters of a game jumps to it
+- **Clear Filters** - Sits at the end of the filter row, and the row of filter chips above the fields is gone, so the page no longer jumps when you set a filter. In a narrow window it shrinks to an icon
+
+### Fixed
+
+- **Unpublished Streams With Muted Music** - Unpublished Twitch streams where Twitch muted music now play and download all the way through, with those parts silent, as on Twitch. They used to stop with "Failed to load video (fragLoadError)" at the first muted part. Sending one to Battles Record is not covered by this fix yet
+</Accordion>
+
+<Accordion title="v3.3.1 - December 7, 2026">
+### Added
+
+- **Report a Problem** - When a live stream or video will not load, the error screen in the player and the mini player has **Discord** and **Support** buttons under **Retry playback**, plus **Copy details**. Copy details puts a plain-text summary on your clipboard to paste into your report: the extension version, the error, the platform, the channel and video, the title, the site you were on (not the full page address), your browser and the time. Nothing is sent anywhere. In the smallest mini player the buttons show just their icons
+
+### Changed
+
+- **Tidier Settings** - Live Streams, Proxy and Following start folded up in Settings, like Appearance and Keyboard Shortcuts, each with a one-line summary of what it holds. Click the arrow, or the section's name in the row at the top, to open one. Settings opens with them folded each time. The Proxy popover in the window header is unchanged
+- **Kick Channels and Live Status** - Load the way kick.com's own pages load them, so they keep working as Kick updates its site. If a live Kick channel's viewer count fails to load, it shows 0 and the channel stays live
+
+### Fixed
+
+- **Live Chat Timestamps** - With Timestamps turned on, live chat shows the time each message was sent, in hours and minutes, the way Twitch's own chat does. It used to show 0:00 on every message. Messages that were already in the chat when you opened it show the time you opened it. Chat replay still shows how far into the video each message was
+- **Repeated Chat Messages** - Live chat no longer shows recent messages a second time after it reconnects, for example when you come back to the player from Settings or switch between the mini player and the full player
+- **Kick Live Chat** - Opens with the latest 25 messages again, each showing when it was sent, instead of starting empty
+- **Kick Videos** - Past Kick streams play again, with their chat replay. They had stopped with "Kick request failed (HTTP 405)" after Kick changed how it serves videos. Opening a Kick video by link and the Kick videos in Following work again too, and archive cards show each recording's own thumbnail. Kick videos you already opened from New VODs may show as new one more time
+- **Kick Chat Button** - The chat button in the Kick player stays put after you use it. It used to disappear for good once the player controls hid
+- **Kick Chat Panel** - Opening chat from the Kick player folds Kick's own chat away with Kick's collapse button and brings it back when you close the chat, instead of leaving an empty space where Kick's chat was
+</Accordion>
 
 <Accordion title="v3.3.0 - November 24, 2026">
 ### Added

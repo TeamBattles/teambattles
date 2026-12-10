@@ -25,3 +25,5 @@ The `{ticketId}` path parameter is the league ticket to update.
 Use this endpoint to update one or more ticket workflow fields: `status`, `priority`, or `assignedTo`. Status must be one of `open`, `in_progress`, `awaiting_response`, `resolved`, or `closed`. Priority must be one of `low`, `medium`, `high`, or `urgent`.
 
 Send `assignedTo` as a user ID to assign the ticket, or `null` to clear the assignment.
+
+Each status change adds a system message to the ticket. Setting `status` to `closed` also schedules the ticket for permanent deletion, with its messages and images, 48 hours later. A closed ticket cannot be updated: any further request returns `400`.
