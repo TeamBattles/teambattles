@@ -3,7 +3,10 @@
 ## Endpoints (deployed with the app)
 - `GET /api/health` - liveness (static, always 200 if the Worker serves).
 - `GET /api/health/deep` - per-component readiness JSON (200, or 503 only when a
-  CRITICAL component - app/api_v1/auth/convex - is down). CORS `*`.
+  CRITICAL component - app/api_v1/auth/convex - is down). CORS `*`. Soft
+  components (payments, gamerank, stream_index) only ever degrade the rollup;
+  `stream_index` carries the stream index recorder's own levels from its keyless
+  `/healthz` (`detail: { twitch, kick? }`, no reasons).
 - `GET /metrics` - Prometheus exposition; requires `Authorization: Bearer
   $METRICS_AUTH_TOKEN`.
 - `https://<deployment>.convex.site/health` - Worker-independent DB signal.
@@ -11,7 +14,12 @@
 ## Secrets to set before/at deploy
 - Worker: `METRICS_AUTH_TOKEN` (Bearer for `/metrics`). Set via the deploy
   pipeline's secret store (same mechanism as other Worker secrets).
-- No new Convex secrets (the probe reads public provider status pages).
+- Convex: no secrets, but the probe needs `STREAM_INDEX_URL`
+  (`https://indexer.teambattles.gg`) set on each Convex deployment with
+  `npx convex env set`. It is a separate copy of the Worker's variable of the same
+  name; unset, `stream_index` reads down and the cron logs say why. If the recorder's
+  hostname is ever put behind Cloudflare Access, `/healthz` needs a Bypass policy:
+  this probe sends no Access service token, and neither do the Better Stack monitors.
 - Better Stack: only the Uptime API token used to apply the Terraform. The public
   API v1 monitor matches the `api_v1:ok` keyword on `/api/health/deep`, so it needs
   NO TeamBattles API key (nothing to recreate on a DB reset). See
