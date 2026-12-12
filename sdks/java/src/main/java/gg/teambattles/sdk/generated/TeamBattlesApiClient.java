@@ -15,6 +15,7 @@ import com.microsoft.kiota.serialization.TextSerializationWriterFactory;
 import gg.teambattles.sdk.generated.chat.ChatRequestBuilder;
 import gg.teambattles.sdk.generated.game.GameRequestBuilder;
 import gg.teambattles.sdk.generated.games.GamesRequestBuilder;
+import gg.teambattles.sdk.generated.kick.KickRequestBuilder;
 import gg.teambattles.sdk.generated.leaderboards.LeaderboardsRequestBuilder;
 import gg.teambattles.sdk.generated.leagues.LeaguesRequestBuilder;
 import gg.teambattles.sdk.generated.matches.MatchesRequestBuilder;
@@ -59,6 +60,14 @@ public class TeamBattlesApiClient extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public GamesRequestBuilder games() {
         return new GamesRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The kick property
+     * @return a {@link KickRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public KickRequestBuilder kick() {
+        return new KickRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * The leaderboards property

@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from .chat.chat_request_builder import ChatRequestBuilder
     from .game.game_request_builder import GameRequestBuilder
     from .games.games_request_builder import GamesRequestBuilder
+    from .kick.kick_request_builder import KickRequestBuilder
     from .leaderboards.leaderboards_request_builder import LeaderboardsRequestBuilder
     from .leagues.leagues_request_builder import LeaguesRequestBuilder
     from .matches.matches_request_builder import MatchesRequestBuilder
@@ -83,6 +84,15 @@ class TeamBattlesApiClient(BaseRequestBuilder):
         from .games.games_request_builder import GamesRequestBuilder
 
         return GamesRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def kick(self) -> KickRequestBuilder:
+        """
+        The kick property
+        """
+        from .kick.kick_request_builder import KickRequestBuilder
+
+        return KickRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def leaderboards(self) -> LeaderboardsRequestBuilder:

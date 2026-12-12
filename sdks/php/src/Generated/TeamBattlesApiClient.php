@@ -15,6 +15,7 @@ use Microsoft\Kiota\Serialization\Text\TextSerializationWriterFactory;
 use TeamBattles\Sdk\Generated\Chat\ChatRequestBuilder;
 use TeamBattles\Sdk\Generated\Game\GameRequestBuilder;
 use TeamBattles\Sdk\Generated\Games\GamesRequestBuilder;
+use TeamBattles\Sdk\Generated\Kick\KickRequestBuilder;
 use TeamBattles\Sdk\Generated\Leaderboards\LeaderboardsRequestBuilder;
 use TeamBattles\Sdk\Generated\Leagues\LeaguesRequestBuilder;
 use TeamBattles\Sdk\Generated\Matches\MatchesRequestBuilder;
@@ -54,6 +55,13 @@ class TeamBattlesApiClient extends BaseRequestBuilder
     */
     public function games(): GamesRequestBuilder {
         return new GamesRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The kick property
+    */
+    public function kick(): KickRequestBuilder {
+        return new KickRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

@@ -27,6 +27,11 @@ class TwitchStreamHistory implements Parsable
     private ?string $indexed_since = null;
     
     /**
+     * @var string|null $platform Always twitch.
+    */
+    private ?string $platform = null;
+    
+    /**
      * @var array<TwitchRecordedStream>|null $streams Recorded streams, newest first.
     */
     private ?array $streams = null;
@@ -76,6 +81,7 @@ class TwitchStreamHistory implements Parsable
             'broadcaster_id' => fn(ParseNode $n) => $o->setBroadcasterId($n->getStringValue()),
             'broadcaster_login' => fn(ParseNode $n) => $o->setBroadcasterLogin($n->getStringValue()),
             'indexed_since' => fn(ParseNode $n) => $o->setIndexedSince($n->getStringValue()),
+            'platform' => fn(ParseNode $n) => $o->setPlatform($n->getStringValue()),
             'streams' => fn(ParseNode $n) => $o->setStreams($n->getCollectionOfObjectValues([TwitchRecordedStream::class, 'createFromDiscriminatorValue'])),
             'timestamp' => fn(ParseNode $n) => $o->setTimestamp($n->getStringValue()),
             'warnings' => fn(ParseNode $n) => $o->setWarnings($n->getCollectionOfObjectValues([StreamIndexWarning::class, 'createFromDiscriminatorValue'])),
@@ -88,6 +94,14 @@ class TwitchStreamHistory implements Parsable
     */
     public function getIndexedSince(): ?string {
         return $this->indexed_since;
+    }
+
+    /**
+     * Gets the platform property value. Always twitch.
+     * @return string|null
+    */
+    public function getPlatform(): ?string {
+        return $this->platform;
     }
 
     /**
@@ -122,6 +136,7 @@ class TwitchStreamHistory implements Parsable
         $writer->writeStringValue('broadcaster_id', $this->getBroadcasterId());
         $writer->writeStringValue('broadcaster_login', $this->getBroadcasterLogin());
         $writer->writeStringValue('indexed_since', $this->getIndexedSince());
+        $writer->writeStringValue('platform', $this->getPlatform());
         $writer->writeCollectionOfObjectValues('streams', $this->getStreams());
         $writer->writeStringValue('timestamp', $this->getTimestamp());
         $writer->writeCollectionOfObjectValues('warnings', $this->getWarnings());
@@ -149,6 +164,14 @@ class TwitchStreamHistory implements Parsable
     */
     public function setIndexedSince(?string $value): void {
         $this->indexed_since = $value;
+    }
+
+    /**
+     * Sets the platform property value. Always twitch.
+     * @param string|null $value Value to set for the platform property.
+    */
+    public function setPlatform(?string $value): void {
+        $this->platform = $value;
     }
 
     /**

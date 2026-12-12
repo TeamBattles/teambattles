@@ -7,6 +7,7 @@ import 'package:microsoft_kiota_serialization_text/microsoft_kiota_serialization
 import './chat/chat_request_builder.dart';
 import './game/game_request_builder.dart';
 import './games/games_request_builder.dart';
+import './kick/kick_request_builder.dart';
 import './leaderboards/leaderboards_request_builder.dart';
 import './leagues/leagues_request_builder.dart';
 import './matches/matches_request_builder.dart';
@@ -36,6 +37,10 @@ class TeamBattlesApiClient extends BaseRequestBuilder<TeamBattlesApiClient> {
     ///  The games property
     GamesRequestBuilder get games {
         return GamesRequestBuilder(pathParameters, requestAdapter);
+    }
+    ///  The kick property
+    KickRequestBuilder get kick {
+        return KickRequestBuilder(pathParameters, requestAdapter);
     }
     ///  The leaderboards property
     LeaderboardsRequestBuilder get leaderboards {

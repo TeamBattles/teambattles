@@ -19,6 +19,8 @@ class TwitchStreamHistory(Parsable):
     broadcaster_login: Optional[str] = None
     # When the index started recording this channel (ISO 8601).
     indexed_since: Optional[str] = None
+    # Always twitch.
+    platform: Optional[str] = None
     # Recorded streams, newest first.
     streams: Optional[list[TwitchRecordedStream]] = None
     # Response generation time (ISO 8601).
@@ -52,6 +54,7 @@ class TwitchStreamHistory(Parsable):
             "broadcaster_id": lambda n : setattr(self, 'broadcaster_id', n.get_str_value()),
             "broadcaster_login": lambda n : setattr(self, 'broadcaster_login', n.get_str_value()),
             "indexed_since": lambda n : setattr(self, 'indexed_since', n.get_str_value()),
+            "platform": lambda n : setattr(self, 'platform', n.get_str_value()),
             "streams": lambda n : setattr(self, 'streams', n.get_collection_of_object_values(TwitchRecordedStream)),
             "timestamp": lambda n : setattr(self, 'timestamp', n.get_str_value()),
             "warnings": lambda n : setattr(self, 'warnings', n.get_collection_of_object_values(StreamIndexWarning)),
@@ -69,6 +72,7 @@ class TwitchStreamHistory(Parsable):
         writer.write_str_value("broadcaster_id", self.broadcaster_id)
         writer.write_str_value("broadcaster_login", self.broadcaster_login)
         writer.write_str_value("indexed_since", self.indexed_since)
+        writer.write_str_value("platform", self.platform)
         writer.write_collection_of_object_values("streams", self.streams)
         writer.write_str_value("timestamp", self.timestamp)
         writer.write_collection_of_object_values("warnings", self.warnings)

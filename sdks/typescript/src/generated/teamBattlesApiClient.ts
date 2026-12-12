@@ -8,6 +8,8 @@ import { GameRequestBuilderNavigationMetadata, type GameRequestBuilder } from '.
 // @ts-ignore
 import { GamesRequestBuilderNavigationMetadata, GamesRequestBuilderRequestsMetadata, type GamesRequestBuilder } from './games/index.js';
 // @ts-ignore
+import { KickRequestBuilderNavigationMetadata, type KickRequestBuilder } from './kick/index.js';
+// @ts-ignore
 import { LeaderboardsRequestBuilderNavigationMetadata, type LeaderboardsRequestBuilder } from './leaderboards/index.js';
 // @ts-ignore
 import { LeaguesRequestBuilderNavigationMetadata, LeaguesRequestBuilderRequestsMetadata, type LeaguesRequestBuilder } from './leagues/index.js';
@@ -97,6 +99,10 @@ export interface TeamBattlesApiClient extends BaseRequestBuilder<TeamBattlesApiC
      */
     get games(): GamesRequestBuilder;
     /**
+     * The kick property
+     */
+    get kick(): KickRequestBuilder;
+    /**
      * The leaderboards property
      */
     get leaderboards(): LeaderboardsRequestBuilder;
@@ -170,6 +176,9 @@ export const TeamBattlesApiClientNavigationMetadata: Record<Exclude<keyof TeamBa
     games: {
         requestsMetadata: GamesRequestBuilderRequestsMetadata,
         navigationMetadata: GamesRequestBuilderNavigationMetadata,
+    },
+    kick: {
+        navigationMetadata: KickRequestBuilderNavigationMetadata,
     },
     leaderboards: {
         navigationMetadata: LeaderboardsRequestBuilderNavigationMetadata,

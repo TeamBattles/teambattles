@@ -3,6 +3,7 @@ require 'microsoft_kiota_serialization_json'
 require_relative './chat/chat_request_builder'
 require_relative './game/game_request_builder'
 require_relative './games/games_request_builder'
+require_relative './kick/kick_request_builder'
 require_relative './leaderboards/leaderboards_request_builder'
 require_relative './leagues/leagues_request_builder'
 require_relative './matches/matches_request_builder'
@@ -39,6 +40,11 @@ module TeamBattlesSdk
             # The games property
             def games()
                 return TeamBattlesSdk::Generated::Games::GamesRequestBuilder.new(@path_parameters, @request_adapter)
+            end
+            ## 
+            # The kick property
+            def kick()
+                return TeamBattlesSdk::Generated::Kick::KickRequestBuilder.new(@path_parameters, @request_adapter)
             end
             ## 
             # The leaderboards property

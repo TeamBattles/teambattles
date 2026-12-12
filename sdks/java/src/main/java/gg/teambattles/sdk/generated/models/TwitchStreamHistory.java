@@ -24,6 +24,10 @@ public class TwitchStreamHistory implements Parsable {
      */
     private String indexedSince;
     /**
+     * Always twitch.
+     */
+    private String platform;
+    /**
      * Recorded streams, newest first.
      */
     private java.util.List<TwitchRecordedStream> streams;
@@ -67,10 +71,11 @@ public class TwitchStreamHistory implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
         deserializerMap.put("broadcaster_id", (n) -> { this.setBroadcasterId(n.getStringValue()); });
         deserializerMap.put("broadcaster_login", (n) -> { this.setBroadcasterLogin(n.getStringValue()); });
         deserializerMap.put("indexed_since", (n) -> { this.setIndexedSince(n.getStringValue()); });
+        deserializerMap.put("platform", (n) -> { this.setPlatform(n.getStringValue()); });
         deserializerMap.put("streams", (n) -> { this.setStreams(n.getCollectionOfObjectValues(TwitchRecordedStream::createFromDiscriminatorValue)); });
         deserializerMap.put("timestamp", (n) -> { this.setTimestamp(n.getStringValue()); });
         deserializerMap.put("warnings", (n) -> { this.setWarnings(n.getCollectionOfObjectValues(StreamIndexWarning::createFromDiscriminatorValue)); });
@@ -83,6 +88,14 @@ public class TwitchStreamHistory implements Parsable {
     @jakarta.annotation.Nullable
     public String getIndexedSince() {
         return this.indexedSince;
+    }
+    /**
+     * Gets the platform property value. Always twitch.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getPlatform() {
+        return this.platform;
     }
     /**
      * Gets the streams property value. Recorded streams, newest first.
@@ -117,6 +130,7 @@ public class TwitchStreamHistory implements Parsable {
         writer.writeStringValue("broadcaster_id", this.getBroadcasterId());
         writer.writeStringValue("broadcaster_login", this.getBroadcasterLogin());
         writer.writeStringValue("indexed_since", this.getIndexedSince());
+        writer.writeStringValue("platform", this.getPlatform());
         writer.writeCollectionOfObjectValues("streams", this.getStreams());
         writer.writeStringValue("timestamp", this.getTimestamp());
         writer.writeCollectionOfObjectValues("warnings", this.getWarnings());
@@ -141,6 +155,13 @@ public class TwitchStreamHistory implements Parsable {
      */
     public void setIndexedSince(@jakarta.annotation.Nullable final String value) {
         this.indexedSince = value;
+    }
+    /**
+     * Sets the platform property value. Always twitch.
+     * @param value Value to set for the platform property.
+     */
+    public void setPlatform(@jakarta.annotation.Nullable final String value) {
+        this.platform = value;
     }
     /**
      * Sets the streams property value. Recorded streams, newest first.

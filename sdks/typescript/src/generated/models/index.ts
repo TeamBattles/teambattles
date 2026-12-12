@@ -3354,6 +3354,60 @@ export function createIssueCooldownResponseFromDiscriminatorValue(parseNode: Par
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {KickRecordedStream}
+ */
+// @ts-ignore
+export function createKickRecordedStreamFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoKickRecordedStream;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {KickStreamHistory}
+ */
+// @ts-ignore
+export function createKickStreamHistoryFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoKickStreamHistory;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {KickStreamSignalsBody_channels}
+ */
+// @ts-ignore
+export function createKickStreamSignalsBody_channelsFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoKickStreamSignalsBody_channels;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {KickStreamSignalsBody}
+ */
+// @ts-ignore
+export function createKickStreamSignalsBodyFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoKickStreamSignalsBody;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {KickStreamSignalsResult_rejected}
+ */
+// @ts-ignore
+export function createKickStreamSignalsResult_rejectedFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoKickStreamSignalsResult_rejected;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {KickStreamSignalsResult}
+ */
+// @ts-ignore
+export function createKickStreamSignalsResultFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoKickStreamSignalsResult;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {number | LeaderboardRankResponse_rankMember1}
  */
 // @ts-ignore
@@ -8624,6 +8678,93 @@ export function deserializeIntoIssueCooldownResponse(issueCooldownResponse: Part
 }
 /**
  * The deserialization information for the current model
+ * @param KickRecordedStream The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoKickRecordedStream(kickRecordedStream: Partial<KickRecordedStream> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "duration_seconds": n => { kickRecordedStream.durationSeconds = n.getNumberValue(); },
+        "ended_at": n => { kickRecordedStream.endedAt = n.getStringValue(); },
+        "game": n => { kickRecordedStream.game = n.getStringValue(); },
+        "host": n => { kickRecordedStream.host = n.getObjectValue<UntypedNode>(createUntypedNodeFromDiscriminatorValue); },
+        "login": n => { kickRecordedStream.login = n.getStringValue(); },
+        "path_timestamp": n => { kickRecordedStream.pathTimestamp = n.getObjectValue<UntypedNode>(createUntypedNodeFromDiscriminatorValue); },
+        "recording": n => { kickRecordedStream.recording = n.getEnumValue<KickRecordedStream_recording>(KickRecordedStream_recordingObject); },
+        "recording_url": n => { kickRecordedStream.recordingUrl = n.getStringValue(); },
+        "removed_at": n => { kickRecordedStream.removedAt = n.getStringValue(); },
+        "started_at": n => { kickRecordedStream.startedAt = n.getStringValue(); },
+        "stream_id": n => { kickRecordedStream.streamId = n.getStringValue(); },
+        "title": n => { kickRecordedStream.title = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param KickStreamHistory The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoKickStreamHistory(kickStreamHistory: Partial<KickStreamHistory> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "broadcaster_id": n => { kickStreamHistory.broadcasterId = n.getStringValue(); },
+        "broadcaster_login": n => { kickStreamHistory.broadcasterLogin = n.getStringValue(); },
+        "indexed_since": n => { kickStreamHistory.indexedSince = n.getStringValue(); },
+        "platform": n => { kickStreamHistory.platform = n.getStringValue(); },
+        "streams": n => { kickStreamHistory.streams = n.getCollectionOfObjectValues<KickRecordedStream>(createKickRecordedStreamFromDiscriminatorValue); },
+        "timestamp": n => { kickStreamHistory.timestamp = n.getStringValue(); },
+        "warnings": n => { kickStreamHistory.warnings = n.getCollectionOfObjectValues<StreamIndexWarning>(createStreamIndexWarningFromDiscriminatorValue); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param KickStreamSignalsBody The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoKickStreamSignalsBody(kickStreamSignalsBody: Partial<KickStreamSignalsBody> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "channels": n => { kickStreamSignalsBody.channels = n.getCollectionOfObjectValues<KickStreamSignalsBody_channels>(createKickStreamSignalsBody_channelsFromDiscriminatorValue); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param KickStreamSignalsBody_channels The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoKickStreamSignalsBody_channels(kickStreamSignalsBody_channels: Partial<KickStreamSignalsBody_channels> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "id": n => { kickStreamSignalsBody_channels.id = n.getStringValue(); },
+        "kind": n => { kickStreamSignalsBody_channels.kind = n.getEnumValue<KickStreamSignalsBody_channels_kind>(KickStreamSignalsBody_channels_kindObject); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param KickStreamSignalsResult The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoKickStreamSignalsResult(kickStreamSignalsResult: Partial<KickStreamSignalsResult> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "accepted": n => { kickStreamSignalsResult.accepted = n.getNumberValue(); },
+        "added": n => { kickStreamSignalsResult.added = n.getNumberValue(); },
+        "rejected": n => { kickStreamSignalsResult.rejected = n.getCollectionOfObjectValues<KickStreamSignalsResult_rejected>(createKickStreamSignalsResult_rejectedFromDiscriminatorValue); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param KickStreamSignalsResult_rejected The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoKickStreamSignalsResult_rejected(kickStreamSignalsResult_rejected: Partial<KickStreamSignalsResult_rejected> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "code": n => { kickStreamSignalsResult_rejected.code = n.getStringValue(); },
+        "id": n => { kickStreamSignalsResult_rejected.id = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
  * @param LeaderboardRankResponse The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
@@ -11556,6 +11697,7 @@ export function deserializeIntoTwitchStreamHistory(twitchStreamHistory: Partial<
         "broadcaster_id": n => { twitchStreamHistory.broadcasterId = n.getStringValue(); },
         "broadcaster_login": n => { twitchStreamHistory.broadcasterLogin = n.getStringValue(); },
         "indexed_since": n => { twitchStreamHistory.indexedSince = n.getStringValue(); },
+        "platform": n => { twitchStreamHistory.platform = n.getStringValue(); },
         "streams": n => { twitchStreamHistory.streams = n.getCollectionOfObjectValues<TwitchRecordedStream>(createTwitchRecordedStreamFromDiscriminatorValue); },
         "timestamp": n => { twitchStreamHistory.timestamp = n.getStringValue(); },
         "warnings": n => { twitchStreamHistory.warnings = n.getCollectionOfObjectValues<StreamIndexWarning>(createStreamIndexWarningFromDiscriminatorValue); },
@@ -13063,6 +13205,140 @@ export interface IssueCooldownResponse extends Parsable {
      * Response generation time (ISO 8601).
      */
     timestamp?: string | null;
+}
+/**
+ * One recorded Kick stream.
+ */
+export interface KickRecordedStream extends Parsable {
+    /**
+     * Seconds from the start to the end, or to when it was last seen live.
+     */
+    durationSeconds?: number | null;
+    /**
+     * Stream end (ISO 8601); null while it was still live at the last pass.
+     */
+    endedAt?: string | null;
+    /**
+     * Category name, when Kick reported one.
+     */
+    game?: string | null;
+    /**
+     * Always null on Kick; recording_url locates it.
+     */
+    host?: UntypedNode | null;
+    /**
+     * Channel slug when the stream ran.
+     */
+    login?: string | null;
+    /**
+     * Always null on Kick; recording_url locates it.
+     */
+    pathTimestamp?: UntypedNode | null;
+    /**
+     * available: found on Kick's video CDN. unverified: not checked yet, or not found. removed: Kick deleted it (only sent when the index keeps removed recordings).
+     */
+    recording?: KickRecordedStream_recording | null;
+    /**
+     * The recording's playlist URL. Present only while recording is available, even when the index holds a URL for an unverified or removed stream.
+     */
+    recordingUrl?: string | null;
+    /**
+     * When the recording was found removed (ISO 8601), else null.
+     */
+    removedAt?: string | null;
+    /**
+     * Stream start (ISO 8601).
+     */
+    startedAt?: string | null;
+    /**
+     * Kick livestream id (a UUID).
+     */
+    streamId?: string | null;
+    /**
+     * Stream title from Kick's live list; empty when Kick gave none, and on streams that ended before the index stored Kick titles (2026-12-12).
+     */
+    title?: string | null;
+}
+export type KickRecordedStream_recording = (typeof KickRecordedStream_recordingObject)[keyof typeof KickRecordedStream_recordingObject];
+/**
+ * A Kick channel's recorded stream history from the Battles Replay Indexer.
+ */
+export interface KickStreamHistory extends Parsable {
+    /**
+     * Kick user id of the broadcaster, the key the index uses.
+     */
+    broadcasterId?: string | null;
+    /**
+     * Channel slug, lower case, as the index last saw it.
+     */
+    broadcasterLogin?: string | null;
+    /**
+     * When the index started recording this channel (ISO 8601).
+     */
+    indexedSince?: string | null;
+    /**
+     * Always kick.
+     */
+    platform?: string | null;
+    /**
+     * Recorded streams, newest first.
+     */
+    streams?: KickRecordedStream[] | null;
+    /**
+     * Response generation time (ISO 8601).
+     */
+    timestamp?: string | null;
+    /**
+     * Coverage warnings, each a code with its values. warning_index_outage and warning_history_starts_at_index_start never appear on Kick.
+     */
+    warnings?: StreamIndexWarning[] | null;
+}
+/**
+ * Kick channels to keep recording, each with why it matters to a user.
+ */
+export interface KickStreamSignalsBody extends AdditionalDataHolder, Parsable {
+    /**
+     * 1 to 100 channels.
+     */
+    channels?: KickStreamSignalsBody_channels[] | null;
+}
+export interface KickStreamSignalsBody_channels extends AdditionalDataHolder, Parsable {
+    /**
+     * Kick user id of the broadcaster.
+     */
+    id?: string | null;
+    /**
+     * favorite: a user starred the channel. follow: a user follows it on Kick. watch: a user watched it live.
+     */
+    kind?: KickStreamSignalsBody_channels_kind | null;
+}
+export type KickStreamSignalsBody_channels_kind = (typeof KickStreamSignalsBody_channels_kindObject)[keyof typeof KickStreamSignalsBody_channels_kindObject];
+/**
+ * What the stream index did with the Kick channels it was sent.
+ */
+export interface KickStreamSignalsResult extends Parsable {
+    /**
+     * Channels now being recorded: ones already indexed (renewed) plus ones this call added.
+     */
+    accepted?: number | null;
+    /**
+     * Channels this call added to the index.
+     */
+    added?: number | null;
+    /**
+     * Channels that were not taken, each with its code.
+     */
+    rejected?: KickStreamSignalsResult_rejected[] | null;
+}
+export interface KickStreamSignalsResult_rejected extends Parsable {
+    /**
+     * Why: error_kick_channel_not_found or error_stream_index_add_limit.
+     */
+    code?: string | null;
+    /**
+     * Kick user id that was not taken.
+     */
+    id?: string | null;
 }
 /**
  * Leaderboard rank lookup response.
@@ -17232,6 +17508,95 @@ export function serializeIssueCooldownResponse(writer: SerializationWriter, issu
 /**
  * Serializes information the current object
  * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param KickRecordedStream The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeKickRecordedStream(writer: SerializationWriter, kickRecordedStream: Partial<KickRecordedStream> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!kickRecordedStream || isSerializingDerivedType) { return; }
+    writer.writeNumberValue("duration_seconds", kickRecordedStream.durationSeconds);
+    writer.writeStringValue("ended_at", kickRecordedStream.endedAt);
+    writer.writeStringValue("game", kickRecordedStream.game);
+    writer.writeObjectValue("host", kickRecordedStream.host);
+    writer.writeStringValue("login", kickRecordedStream.login);
+    writer.writeObjectValue("path_timestamp", kickRecordedStream.pathTimestamp);
+    writer.writeEnumValue<KickRecordedStream_recording>("recording", kickRecordedStream.recording);
+    writer.writeStringValue("recording_url", kickRecordedStream.recordingUrl);
+    writer.writeStringValue("removed_at", kickRecordedStream.removedAt);
+    writer.writeStringValue("started_at", kickRecordedStream.startedAt);
+    writer.writeStringValue("stream_id", kickRecordedStream.streamId);
+    writer.writeStringValue("title", kickRecordedStream.title);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param KickStreamHistory The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeKickStreamHistory(writer: SerializationWriter, kickStreamHistory: Partial<KickStreamHistory> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!kickStreamHistory || isSerializingDerivedType) { return; }
+    writer.writeStringValue("broadcaster_id", kickStreamHistory.broadcasterId);
+    writer.writeStringValue("broadcaster_login", kickStreamHistory.broadcasterLogin);
+    writer.writeStringValue("indexed_since", kickStreamHistory.indexedSince);
+    writer.writeStringValue("platform", kickStreamHistory.platform);
+    writer.writeCollectionOfObjectValues<KickRecordedStream>("streams", kickStreamHistory.streams, serializeKickRecordedStream);
+    writer.writeStringValue("timestamp", kickStreamHistory.timestamp);
+    writer.writeCollectionOfObjectValues<StreamIndexWarning>("warnings", kickStreamHistory.warnings, serializeStreamIndexWarning);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param KickStreamSignalsBody The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeKickStreamSignalsBody(writer: SerializationWriter, kickStreamSignalsBody: Partial<KickStreamSignalsBody> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!kickStreamSignalsBody || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfObjectValues<KickStreamSignalsBody_channels>("channels", kickStreamSignalsBody.channels, serializeKickStreamSignalsBody_channels);
+    writer.writeAdditionalData(kickStreamSignalsBody.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param KickStreamSignalsBody_channels The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeKickStreamSignalsBody_channels(writer: SerializationWriter, kickStreamSignalsBody_channels: Partial<KickStreamSignalsBody_channels> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!kickStreamSignalsBody_channels || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", kickStreamSignalsBody_channels.id);
+    writer.writeEnumValue<KickStreamSignalsBody_channels_kind>("kind", kickStreamSignalsBody_channels.kind);
+    writer.writeAdditionalData(kickStreamSignalsBody_channels.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param KickStreamSignalsResult The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeKickStreamSignalsResult(writer: SerializationWriter, kickStreamSignalsResult: Partial<KickStreamSignalsResult> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!kickStreamSignalsResult || isSerializingDerivedType) { return; }
+    writer.writeNumberValue("accepted", kickStreamSignalsResult.accepted);
+    writer.writeNumberValue("added", kickStreamSignalsResult.added);
+    writer.writeCollectionOfObjectValues<KickStreamSignalsResult_rejected>("rejected", kickStreamSignalsResult.rejected, serializeKickStreamSignalsResult_rejected);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param KickStreamSignalsResult_rejected The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeKickStreamSignalsResult_rejected(writer: SerializationWriter, kickStreamSignalsResult_rejected: Partial<KickStreamSignalsResult_rejected> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!kickStreamSignalsResult_rejected || isSerializingDerivedType) { return; }
+    writer.writeStringValue("code", kickStreamSignalsResult_rejected.code);
+    writer.writeStringValue("id", kickStreamSignalsResult_rejected.id);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param LeaderboardRankResponse The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
@@ -20295,6 +20660,7 @@ export function serializeTwitchStreamHistory(writer: SerializationWriter, twitch
     writer.writeStringValue("broadcaster_id", twitchStreamHistory.broadcasterId);
     writer.writeStringValue("broadcaster_login", twitchStreamHistory.broadcasterLogin);
     writer.writeStringValue("indexed_since", twitchStreamHistory.indexedSince);
+    writer.writeStringValue("platform", twitchStreamHistory.platform);
     writer.writeCollectionOfObjectValues<TwitchRecordedStream>("streams", twitchStreamHistory.streams, serializeTwitchRecordedStream);
     writer.writeStringValue("timestamp", twitchStreamHistory.timestamp);
     writer.writeCollectionOfObjectValues<StreamIndexWarning>("warnings", twitchStreamHistory.warnings, serializeStreamIndexWarning);
@@ -23122,6 +23488,10 @@ export interface TwitchStreamHistory extends Parsable {
      */
     indexedSince?: string | null;
     /**
+     * Always twitch.
+     */
+    platform?: string | null;
+    /**
      * Recorded streams, newest first.
      */
     streams?: TwitchRecordedStream[] | null;
@@ -24177,6 +24547,22 @@ export const GameRankUpsertBody_gameIdObject = {
     Valorant: "valorant",
     League_of_legends: "league_of_legends",
     Counter_strike_2: "counter_strike_2",
+} as const;
+/**
+ * available: found on Kick's video CDN. unverified: not checked yet, or not found. removed: Kick deleted it (only sent when the index keeps removed recordings).
+ */
+export const KickRecordedStream_recordingObject = {
+    Available: "available",
+    Unverified: "unverified",
+    Removed: "removed",
+} as const;
+/**
+ * favorite: a user starred the channel. follow: a user follows it on Kick. watch: a user watched it live.
+ */
+export const KickStreamSignalsBody_channels_kindObject = {
+    Favorite: "favorite",
+    Follow: "follow",
+    Watch: "watch",
 } as const;
 /**
  * Supported leaderboard sort field.

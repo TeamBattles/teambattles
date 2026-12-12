@@ -19,6 +19,9 @@ module TeamBattlesSdk
                 # When the index started recording this channel (ISO 8601).
                 @indexed_since
                 ## 
+                # Always twitch.
+                @platform
+                ## 
                 # Recorded streams, newest first.
                 @streams
                 ## 
@@ -75,6 +78,7 @@ module TeamBattlesSdk
                         "broadcaster_id" => lambda {|n| @broadcaster_id = n.get_string_value() },
                         "broadcaster_login" => lambda {|n| @broadcaster_login = n.get_string_value() },
                         "indexed_since" => lambda {|n| @indexed_since = n.get_string_value() },
+                        "platform" => lambda {|n| @platform = n.get_string_value() },
                         "streams" => lambda {|n| @streams = n.get_collection_of_object_values(lambda {|pn| TeamBattlesSdk::Generated::Models::TwitchRecordedStream.create_from_discriminator_value(pn) }) },
                         "timestamp" => lambda {|n| @timestamp = n.get_string_value() },
                         "warnings" => lambda {|n| @warnings = n.get_collection_of_object_values(lambda {|pn| TeamBattlesSdk::Generated::Models::StreamIndexWarning.create_from_discriminator_value(pn) }) },
@@ -96,6 +100,21 @@ module TeamBattlesSdk
                     @indexed_since = value
                 end
                 ## 
+                ## Gets the platform property value. Always twitch.
+                ## @return a string
+                ## 
+                def platform
+                    return @platform
+                end
+                ## 
+                ## Sets the platform property value. Always twitch.
+                ## @param value Value to set for the platform property.
+                ## @return a void
+                ## 
+                def platform=(value)
+                    @platform = value
+                end
+                ## 
                 ## Serializes information the current object
                 ## @param writer Serialization writer to use to serialize this model
                 ## @return a void
@@ -105,6 +124,7 @@ module TeamBattlesSdk
                     writer.write_string_value("broadcaster_id", @broadcaster_id)
                     writer.write_string_value("broadcaster_login", @broadcaster_login)
                     writer.write_string_value("indexed_since", @indexed_since)
+                    writer.write_string_value("platform", @platform)
                     writer.write_collection_of_object_values("streams", @streams)
                     writer.write_string_value("timestamp", @timestamp)
                     writer.write_collection_of_object_values("warnings", @warnings)

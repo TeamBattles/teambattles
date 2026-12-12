@@ -1,0 +1,124 @@
+---
+title: "Get Stream History"
+description: "Look up the streams recorded for a Kick channel, with the playlist URL of every recording found."
+openapi: "GET /kick/streams/history"
+---
+
+<RequestExample>
+
+```bash cURL (by slug)
+curl "https://teambattles.gg/api/v1/kick/streams/history?slug=example-channel"
+```
+
+```bash cURL (by ID)
+curl "https://teambattles.gg/api/v1/kick/streams/history?id=12345678"
+```
+
+```javascript JavaScript
+const response = await fetch(
+	"https://teambattles.gg/api/v1/kick/streams/history?slug=example-channel"
+);
+
+const { streams, warnings } = await response.json();
+```
+
+</RequestExample>
+
+## Prerequisites
+
+None. This endpoint is public and needs no API key. Each address can make 60 requests a minute (an IPv6 /64 counts as one address); past that you get `429 error_ip_rate_limited`. Kick lookups are counted separately from [Twitch lookups](/api-reference/twitch/stream-history).
+
+## Channel Identification
+
+You must provide exactly **one** of these parameters:
+
+| Parameter | Description                                                         | Example           |
+| --------- | ------------------------------------------------------------------- | ----------------- |
+| `slug`    | Channel slug, the name in the channel's kick.com URL. Any case.     | `example-channel` |
+| `id`      | The broadcaster's Kick user ID                                      | `12345678`        |
+
+A channel is indexed under its broadcaster's user ID, so a channel that renames keeps its history. A slug lookup answers for whoever holds that slug now.
+
+## How History Is Recorded
+
+Streams are recorded while they are live. The index covers Kick channels seen live with 20 or more viewers, plus any channel someone looks up here or sends through [Send Stream Signals](/api-reference/kick/stream-signals). A channel's history starts when it joins the index; earlier streams cannot be recovered.
+
+When you ask for a channel that is not indexed yet, it is added, and you get an empty `streams` list with the `warning_index_just_added` warning. Its streams appear from then on.
+
+## Recordings
+
+Each stream's `recording` field says whether its video was found on Kick's video CDN:
+
+| Value        | Meaning                                                                      |
+| ------------ | ---------------------------------------------------------------------------- |
+| `available`  | Found. `recording_url` is the recording's playlist URL.                      |
+| `unverified` | Not checked yet, or not found.                                               |
+| `removed`    | Kick deleted it. Only sent when the index is set to keep removed streams.    |
+
+## How Kick Answers Differ From Twitch
+
+The answer has the same shape as a [Twitch history answer](/api-reference/twitch/stream-history), with these differences:
+
+- `platform` is `kick`. `broadcaster_id` is the Kick user ID and `broadcaster_login` is the slug, in lower case.
+- A recording is located by `recording_url`, which is present only while `recording` is `available`. `host` and `path_timestamp` are always `null`.
+- `title` is never `null`, but it can be an empty string: when Kick gave no title, and on streams that ended before the index started storing Kick titles on December 12, 2026.
+- The `warning_index_outage` and `warning_history_starts_at_index_start` warnings never appear.
+
+## Warnings
+
+Answers carry codes and values, never sentences, so you can word them for your users. Each entry in `warnings` is a `code` plus the values its wording needs:
+
+| Code                                      | Values                  | Meaning                                                   |
+| ----------------------------------------- | ----------------------- | --------------------------------------------------------- |
+| `warning_index_just_added`                | `viewer_floor`          | The channel was not indexed; this lookup added it         |
+| `warning_history_starts_at_viewer_floor`  | `since`, `viewer_floor` | Recorded only since it was first seen at the viewer floor |
+| `warning_history_starts_at_search`        | `since`                 | Recorded only since someone first looked it up            |
+| `warning_history_starts_at_favorite`      | `since`                 | Recorded only since someone first favorited it            |
+| `warning_history_starts_at_follow`        | `since`                 | Recorded only since a follower first used the add-on      |
+| `warning_history_starts_at_watch`         | `since`                 | Recorded only since someone first watched it              |
+| `warning_history_truncated`               | `limit`                 | More streams exist than were returned                     |
+
+Treat a code you do not recognize as "history may be incomplete".
+
+## Errors
+
+| HTTP | Code                             | When                                                      |
+| ---- | -------------------------------- | --------------------------------------------------------- |
+| 400  | `error_invalid_request`          | `slug` or `id` is missing, doubled or malformed           |
+| 404  | `error_kick_channel_not_found`   | Kick has no channel with that slug or ID                  |
+| 429  | `error_ip_rate_limited`          | Too many requests from your address                       |
+| 503  | `error_stream_index_add_limit`   | The channel is not indexed and cannot be added right now  |
+| 503  | `error_stream_index_unavailable` | The index or Kick could not be reached                    |
+
+## Caching
+
+Successful answers carry `Cache-Control: public, max-age=300`. Errors are never cached.
+
+## Example Response
+
+```json
+{
+	"platform": "kick",
+	"broadcaster_id": "12345678",
+	"broadcaster_login": "example-channel",
+	"indexed_since": "2026-12-01T09:14:00Z",
+	"streams": [
+		{
+			"stream_id": "0193b2c4-7e1a-7d3e-9a4f-2b6c8d0e1f23",
+			"login": "example-channel",
+			"started_at": "2026-12-10T22:41:41Z",
+			"ended_at": "2026-12-11T02:15:00Z",
+			"duration_seconds": 12799,
+			"title": "Late night ranked",
+			"game": "Just Chatting",
+			"recording": "available",
+			"host": null,
+			"path_timestamp": null,
+			"recording_url": "https://stream.kick.com/example/master.m3u8",
+			"removed_at": null
+		}
+	],
+	"warnings": [{ "code": "warning_history_starts_at_search", "since": "2026-12-01T09:14:00Z" }],
+	"timestamp": "2026-12-12T05:30:00Z"
+}
+```

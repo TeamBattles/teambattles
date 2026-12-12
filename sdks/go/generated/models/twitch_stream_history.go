@@ -15,6 +15,8 @@ type TwitchStreamHistory struct {
     broadcaster_login *string
     // When the index started recording this channel (ISO 8601).
     indexed_since *string
+    // Always twitch.
+    platform *string
     // Recorded streams, newest first.
     streams []TwitchRecordedStreamable
     // Response generation time (ISO 8601).
@@ -77,6 +79,16 @@ func (m *TwitchStreamHistory) GetFieldDeserializers()(map[string]func(i878a80d23
         }
         return nil
     }
+    res["platform"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetPlatform(val)
+        }
+        return nil
+    }
     res["streams"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetCollectionOfObjectValues(CreateTwitchRecordedStreamFromDiscriminatorValue)
         if err != nil {
@@ -126,6 +138,11 @@ func (m *TwitchStreamHistory) GetFieldDeserializers()(map[string]func(i878a80d23
 func (m *TwitchStreamHistory) GetIndexedSince()(*string) {
     return m.indexed_since
 }
+// GetPlatform gets the platform property value. Always twitch.
+// returns a *string when successful
+func (m *TwitchStreamHistory) GetPlatform()(*string) {
+    return m.platform
+}
 // GetStreams gets the streams property value. Recorded streams, newest first.
 // returns a []TwitchRecordedStreamable when successful
 func (m *TwitchStreamHistory) GetStreams()([]TwitchRecordedStreamable) {
@@ -157,6 +174,12 @@ func (m *TwitchStreamHistory) Serialize(writer i878a80d2330e89d26896388a3f487eef
     }
     {
         err := writer.WriteStringValue("indexed_since", m.GetIndexedSince())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("platform", m.GetPlatform())
         if err != nil {
             return err
         }
@@ -205,6 +228,10 @@ func (m *TwitchStreamHistory) SetBroadcasterLogin(value *string)() {
 func (m *TwitchStreamHistory) SetIndexedSince(value *string)() {
     m.indexed_since = value
 }
+// SetPlatform sets the platform property value. Always twitch.
+func (m *TwitchStreamHistory) SetPlatform(value *string)() {
+    m.platform = value
+}
 // SetStreams sets the streams property value. Recorded streams, newest first.
 func (m *TwitchStreamHistory) SetStreams(value []TwitchRecordedStreamable)() {
     m.streams = value
@@ -222,12 +249,14 @@ type TwitchStreamHistoryable interface {
     GetBroadcasterId()(*string)
     GetBroadcasterLogin()(*string)
     GetIndexedSince()(*string)
+    GetPlatform()(*string)
     GetStreams()([]TwitchRecordedStreamable)
     GetTimestamp()(*string)
     GetWarnings()([]StreamIndexWarningable)
     SetBroadcasterId(value *string)()
     SetBroadcasterLogin(value *string)()
     SetIndexedSince(value *string)()
+    SetPlatform(value *string)()
     SetStreams(value []TwitchRecordedStreamable)()
     SetTimestamp(value *string)()
     SetWarnings(value []StreamIndexWarningable)()

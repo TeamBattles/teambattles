@@ -189,7 +189,12 @@
     },
     {
       "name": "Twitch",
-      "description": "Twitch chat badge proxies.",
+      "description": "Twitch chat badge proxies and recorded stream history.",
+      "x-group": "Platform Tools"
+    },
+    {
+      "name": "Kick",
+      "description": "Kick recorded stream history.",
       "x-group": "Platform Tools"
     },
     {
@@ -278,6 +283,7 @@
         "Strategies",
         "Streaming",
         "Twitch",
+        "Kick",
         "Uploads",
         "Support"
       ]
@@ -1512,6 +1518,149 @@
           },
           "500": {
             "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/kick/streams/history": {
+      "get": {
+        "operationId": "getKickStreamHistory",
+        "tags": [
+          "Kick"
+        ],
+        "summary": "Get a Kick channel's recorded stream history",
+        "description": "Returns the streams the Battles Replay Indexer recorded for a Kick channel, with the playlist URL of every recording it found. Provide exactly one of the slug or id query parameters. Public: no API key. A channel that is not indexed yet is added by the lookup and answers with an empty list and the warning_index_just_added warning. Unlike Twitch answers, a recording is located by recording_url (host and path_timestamp are null), title is a string that can be empty rather than null, and the warning_index_outage and warning_history_starts_at_index_start warnings never appear. Answers carry codes and values, never sentences. Successful answers are cached for five minutes.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "slug",
+            "schema": {
+              "description": "Channel slug, the name in the channel's kick.com URL; any case. Provide exactly one of slug or id.",
+              "type": "string"
+            },
+            "description": "Channel slug, the name in the channel's kick.com URL; any case. Provide exactly one of slug or id."
+          },
+          {
+            "in": "query",
+            "name": "id",
+            "schema": {
+              "description": "Kick user id of the broadcaster. Provide exactly one of slug or id.",
+              "type": "string"
+            },
+            "description": "Kick user id of the broadcaster. Provide exactly one of slug or id."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The channel's recorded streams and any coverage warnings.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KickStreamHistory"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request (invalid body, cursor, limit, or date).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/kick/streams/signals": {
+      "post": {
+        "operationId": "postKickStreamSignals",
+        "tags": [
+          "Kick"
+        ],
+        "summary": "Tell the stream index which Kick channels to keep recording",
+        "description": "Adds Kick channels to the Battles Replay Indexer, or renews them, so their streams are recorded from then on. Send 1 to 100 channels as Kick broadcaster user ids, each with the reason: favorite, follow or watch. Send it as JSON with Content-Type: application/json. Public: no API key, and no account or user id is sent or stored. Channels Kick does not have come back in rejected, each with its code.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KickStreamSignalsBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "How many channels were accepted and added.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KickStreamSignalsResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request (invalid body, cursor, limit, or date).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable.",
             "content": {
               "application/json": {
                 "schema": {
@@ -25706,6 +25855,44 @@
         ],
         "description": "Request body for creating a two-sided game-originated match. The match is created ACCEPTED + PUBLISHED for the key's bound game. Supports an optional Idempotency-Key header for safe retries."
       },
+      "KickStreamSignalsBody": {
+        "type": "object",
+        "properties": {
+          "channels": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^\\d{1,20}$",
+                  "description": "Kick user id of the broadcaster."
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "favorite",
+                    "follow",
+                    "watch"
+                  ],
+                  "description": "favorite: a user starred the channel. follow: a user follows it on Kick. watch: a user watched it live."
+                }
+              },
+              "required": [
+                "id",
+                "kind"
+              ]
+            },
+            "description": "1 to 100 channels."
+          }
+        },
+        "required": [
+          "channels"
+        ],
+        "description": "Kick channels to keep recording, each with why it matters to a user."
+      },
       "LeaderboardSortBy": {
         "type": "string",
         "enum": [
@@ -32679,6 +32866,201 @@
         "additionalProperties": false,
         "description": "Game-scoped playlist response."
       },
+      "KickStreamHistory": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "const": "kick",
+            "description": "Always kick."
+          },
+          "broadcaster_id": {
+            "type": "string",
+            "description": "Kick user id of the broadcaster, the key the index uses."
+          },
+          "broadcaster_login": {
+            "type": "string",
+            "description": "Channel slug, lower case, as the index last saw it."
+          },
+          "indexed_since": {
+            "type": "string",
+            "description": "When the index started recording this channel (ISO 8601)."
+          },
+          "streams": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KickRecordedStream"
+            },
+            "description": "Recorded streams, newest first."
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StreamIndexWarning"
+            },
+            "description": "Coverage warnings, each a code with its values. warning_index_outage and warning_history_starts_at_index_start never appear on Kick."
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Response generation time (ISO 8601)."
+          }
+        },
+        "required": [
+          "platform",
+          "broadcaster_id",
+          "broadcaster_login",
+          "indexed_since",
+          "streams",
+          "warnings",
+          "timestamp"
+        ],
+        "additionalProperties": false,
+        "description": "A Kick channel's recorded stream history from the Battles Replay Indexer."
+      },
+      "KickRecordedStream": {
+        "type": "object",
+        "properties": {
+          "stream_id": {
+            "type": "string",
+            "description": "Kick livestream id (a UUID)."
+          },
+          "login": {
+            "type": "string",
+            "description": "Channel slug when the stream ran."
+          },
+          "started_at": {
+            "type": "string",
+            "description": "Stream start (ISO 8601)."
+          },
+          "ended_at": {
+            "description": "Stream end (ISO 8601); null while it was still live at the last pass.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "duration_seconds": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Seconds from the start to the end, or to when it was last seen live."
+          },
+          "title": {
+            "type": "string",
+            "description": "Stream title from Kick's live list; empty when Kick gave none, and on streams that ended before the index stored Kick titles (2026-12-12)."
+          },
+          "game": {
+            "description": "Category name, when Kick reported one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "recording": {
+            "type": "string",
+            "enum": [
+              "available",
+              "unverified",
+              "removed"
+            ],
+            "description": "available: found on Kick's video CDN. unverified: not checked yet, or not found. removed: Kick deleted it (only sent when the index keeps removed recordings)."
+          },
+          "recording_url": {
+            "description": "The recording's playlist URL. Present only while recording is available, even when the index holds a URL for an unverified or removed stream.",
+            "type": "string"
+          },
+          "host": {
+            "type": "null",
+            "description": "Always null on Kick; recording_url locates it."
+          },
+          "path_timestamp": {
+            "type": "null",
+            "description": "Always null on Kick; recording_url locates it."
+          },
+          "removed_at": {
+            "description": "When the recording was found removed (ISO 8601), else null.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "stream_id",
+          "login",
+          "started_at",
+          "ended_at",
+          "duration_seconds",
+          "title",
+          "game",
+          "recording",
+          "host",
+          "path_timestamp",
+          "removed_at"
+        ],
+        "additionalProperties": false,
+        "description": "One recorded Kick stream."
+      },
+      "StreamIndexWarning": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "A warning_* code, e.g. warning_index_just_added."
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": {},
+        "description": "A coverage warning: a code plus the values its wording needs (since, viewer_floor, from, to or limit)."
+      },
+      "KickStreamSignalsResult": {
+        "type": "object",
+        "properties": {
+          "accepted": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Channels now being recorded: ones already indexed (renewed) plus ones this call added."
+          },
+          "added": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Channels this call added to the index."
+          },
+          "rejected": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Kick user id that was not taken."
+                },
+                "code": {
+                  "type": "string",
+                  "description": "Why: error_kick_channel_not_found or error_stream_index_add_limit."
+                }
+              },
+              "required": [
+                "id",
+                "code"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Channels that were not taken, each with its code."
+          }
+        },
+        "required": [
+          "accepted",
+          "added",
+          "rejected"
+        ],
+        "additionalProperties": false,
+        "description": "What the stream index did with the Kick channels it was sent."
+      },
       "OrganizationLeaderboardResponse": {
         "type": "object",
         "properties": {
@@ -38469,6 +38851,11 @@
       "TwitchStreamHistory": {
         "type": "object",
         "properties": {
+          "platform": {
+            "type": "string",
+            "const": "twitch",
+            "description": "Always twitch."
+          },
           "broadcaster_id": {
             "type": "string",
             "description": "Twitch user id of the channel."
@@ -38501,6 +38888,7 @@
           }
         },
         "required": [
+          "platform",
           "broadcaster_id",
           "broadcaster_login",
           "indexed_since",
@@ -38605,20 +38993,6 @@
         ],
         "additionalProperties": false,
         "description": "One recorded Twitch stream."
-      },
-      "StreamIndexWarning": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "string",
-            "description": "A warning_* code, e.g. warning_index_just_added."
-          }
-        },
-        "required": [
-          "code"
-        ],
-        "additionalProperties": {},
-        "description": "A coverage warning: a code plus the values its wording needs (since, viewer_floor, from, to or limit)."
       },
       "TwitchStreamSignalsResult": {
         "type": "object",
@@ -39944,6 +40318,7 @@
           "error_map_selection_not_supported",
           "error_validation_failed",
           "error_twitch_channel_not_found",
+          "error_kick_channel_not_found",
           "error_stream_index_add_limit",
           "error_stream_index_unavailable"
         ],

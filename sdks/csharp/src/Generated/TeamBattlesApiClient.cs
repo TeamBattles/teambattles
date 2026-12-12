@@ -13,6 +13,7 @@ using System;
 using TeamBattles.Sdk.Chat;
 using TeamBattles.Sdk.Game;
 using TeamBattles.Sdk.Games;
+using TeamBattles.Sdk.Kick;
 using TeamBattles.Sdk.Leaderboards;
 using TeamBattles.Sdk.Leagues;
 using TeamBattles.Sdk.Matches;
@@ -49,6 +50,11 @@ namespace TeamBattles.Sdk
         public global::TeamBattles.Sdk.Games.GamesRequestBuilder Games
         {
             get => new global::TeamBattles.Sdk.Games.GamesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The kick property</summary>
+        public global::TeamBattles.Sdk.Kick.KickRequestBuilder Kick
+        {
+            get => new global::TeamBattles.Sdk.Kick.KickRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The leaderboards property</summary>
         public global::TeamBattles.Sdk.Leaderboards.LeaderboardsRequestBuilder Leaderboards

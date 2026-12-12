@@ -12,6 +12,8 @@ class TwitchStreamHistory implements Parsable {
     String? broadcasterLogin;
     ///  When the index started recording this channel (ISO 8601).
     String? indexedSince;
+    ///  Always twitch.
+    String? platform;
     ///  Recorded streams, newest first.
     Iterable<TwitchRecordedStream>? streams;
     ///  Response generation time (ISO 8601).
@@ -30,6 +32,7 @@ class TwitchStreamHistory implements Parsable {
         deserializerMap['broadcaster_id'] = (node) => broadcasterId = node.getStringValue();
         deserializerMap['broadcaster_login'] = (node) => broadcasterLogin = node.getStringValue();
         deserializerMap['indexed_since'] = (node) => indexedSince = node.getStringValue();
+        deserializerMap['platform'] = (node) => platform = node.getStringValue();
         deserializerMap['streams'] = (node) => streams = node.getCollectionOfObjectValues<TwitchRecordedStream>(TwitchRecordedStream.createFromDiscriminatorValue);
         deserializerMap['timestamp'] = (node) => timestamp = node.getStringValue();
         deserializerMap['warnings'] = (node) => warnings = node.getCollectionOfObjectValues<StreamIndexWarning>(StreamIndexWarning.createFromDiscriminatorValue);
@@ -42,6 +45,7 @@ class TwitchStreamHistory implements Parsable {
         writer.writeStringValue('broadcaster_id', broadcasterId);
         writer.writeStringValue('broadcaster_login', broadcasterLogin);
         writer.writeStringValue('indexed_since', indexedSince);
+        writer.writeStringValue('platform', platform);
         writer.writeCollectionOfObjectValues<TwitchRecordedStream>('streams', streams);
         writer.writeStringValue('timestamp', timestamp);
         writer.writeCollectionOfObjectValues<StreamIndexWarning>('warnings', warnings);

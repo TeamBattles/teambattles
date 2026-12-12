@@ -21,6 +21,7 @@ import (
     i98555757576cf1b7095f016bd021b4fba4d5206a91084743d082447b01b675d6 "github.com/teambattles/sdk-go/generated/strategies"
     i985ee11de583fc87279c94fc8159dfdb3d4626af31e96fc7fd9fb1026881e6bd "github.com/teambattles/sdk-go/generated/users"
     ia78ecf2996e6cf0b627424f920649a826328a636ec016fdda66d1a45b1ebc090 "github.com/teambattles/sdk-go/generated/leagues"
+    iaaafb3b647d1acc7f17adc650013b6170be444c718b740d65dbd0ed7fd5c2429 "github.com/teambattles/sdk-go/generated/kick"
     icb592ff871ab1abb4ede920553338dc88daac1f0be98d75e93b5cfa1881fff9c "github.com/teambattles/sdk-go/generated/chat"
     idc5a563f8ad12fb65f1c2db1f852393af84475e12c401a7c871d25958fd4b763 "github.com/teambattles/sdk-go/generated/webhooks"
     ie085e5d2a66693c05b5a52014f662d14fd433c1882972161bc285337891de635 "github.com/teambattles/sdk-go/generated/matches"
@@ -65,6 +66,11 @@ func (m *TeamBattlesApiClient) Game()(*i812e850f1362bb2dc7f514439efc35ce75239853
 // returns a *GamesRequestBuilder when successful
 func (m *TeamBattlesApiClient) Games()(*ie542bfca10251bf6f879671b375b59c2a0e1ec5e5754fa41a4d75bb6f6ba2d1f.GamesRequestBuilder) {
     return ie542bfca10251bf6f879671b375b59c2a0e1ec5e5754fa41a4d75bb6f6ba2d1f.NewGamesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+// Kick the kick property
+// returns a *KickRequestBuilder when successful
+func (m *TeamBattlesApiClient) Kick()(*iaaafb3b647d1acc7f17adc650013b6170be444c718b740d65dbd0ed7fd5c2429.KickRequestBuilder) {
+    return iaaafb3b647d1acc7f17adc650013b6170be444c718b740d65dbd0ed7fd5c2429.NewKickRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 // Leaderboards the leaderboards property
 // returns a *LeaderboardsRequestBuilder when successful

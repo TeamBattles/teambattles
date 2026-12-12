@@ -687,6 +687,13 @@
 								]
 							},
 							{
+								"group": "Kick",
+								"pages": [
+									"api-reference/kick/stream-history",
+									"api-reference/kick/stream-signals"
+								]
+							},
+							{
 								"group": "Uploads",
 								"pages": [
 									"api-reference/uploads/upload-bound-image",

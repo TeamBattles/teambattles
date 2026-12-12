@@ -37,6 +37,14 @@ namespace TeamBattles.Sdk.Models
 #else
         public string IndexedSince { get; set; }
 #endif
+        /// <summary>Always twitch.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Platform { get; set; }
+#nullable restore
+#else
+        public string Platform { get; set; }
+#endif
         /// <summary>Recorded streams, newest first.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -82,6 +90,7 @@ namespace TeamBattles.Sdk.Models
                 { "broadcaster_id", n => { BroadcasterId = n.GetStringValue(); } },
                 { "broadcaster_login", n => { BroadcasterLogin = n.GetStringValue(); } },
                 { "indexed_since", n => { IndexedSince = n.GetStringValue(); } },
+                { "platform", n => { Platform = n.GetStringValue(); } },
                 { "streams", n => { Streams = n.GetCollectionOfObjectValues<global::TeamBattles.Sdk.Models.TwitchRecordedStream>(global::TeamBattles.Sdk.Models.TwitchRecordedStream.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "timestamp", n => { Timestamp = n.GetStringValue(); } },
                 { "warnings", n => { Warnings = n.GetCollectionOfObjectValues<global::TeamBattles.Sdk.Models.StreamIndexWarning>(global::TeamBattles.Sdk.Models.StreamIndexWarning.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -97,6 +106,7 @@ namespace TeamBattles.Sdk.Models
             writer.WriteStringValue("broadcaster_id", BroadcasterId);
             writer.WriteStringValue("broadcaster_login", BroadcasterLogin);
             writer.WriteStringValue("indexed_since", IndexedSince);
+            writer.WriteStringValue("platform", Platform);
             writer.WriteCollectionOfObjectValues<global::TeamBattles.Sdk.Models.TwitchRecordedStream>("streams", Streams);
             writer.WriteStringValue("timestamp", Timestamp);
             writer.WriteCollectionOfObjectValues<global::TeamBattles.Sdk.Models.StreamIndexWarning>("warnings", Warnings);
