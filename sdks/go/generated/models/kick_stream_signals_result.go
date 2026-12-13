@@ -9,7 +9,7 @@ import (
 
 // KickStreamSignalsResult what the stream index did with the Kick channels it was sent.
 type KickStreamSignalsResult struct {
-    // Channels now being recorded: ones already indexed (renewed) plus ones this call added.
+    // Items taken: channels renewed or added; the same channel named once by id and once by slug counts twice.
     accepted *int32
     // Channels this call added to the index.
     added *int32
@@ -27,7 +27,7 @@ func NewKickStreamSignalsResult()(*KickStreamSignalsResult) {
 func CreateKickStreamSignalsResultFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
     return NewKickStreamSignalsResult(), nil
 }
-// GetAccepted gets the accepted property value. Channels now being recorded: ones already indexed (renewed) plus ones this call added.
+// GetAccepted gets the accepted property value. Items taken: channels renewed or added; the same channel named once by id and once by slug counts twice.
 // returns a *int32 when successful
 func (m *KickStreamSignalsResult) GetAccepted()(*int32) {
     return m.accepted
@@ -112,7 +112,7 @@ func (m *KickStreamSignalsResult) Serialize(writer i878a80d2330e89d26896388a3f48
     }
     return nil
 }
-// SetAccepted sets the accepted property value. Channels now being recorded: ones already indexed (renewed) plus ones this call added.
+// SetAccepted sets the accepted property value. Items taken: channels renewed or added; the same channel named once by id and once by slug counts twice.
 func (m *KickStreamSignalsResult) SetAccepted(value *int32)() {
     m.accepted = value
 }

@@ -37,7 +37,7 @@ public class SignalsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/kick/streams/signals", rawUrl);
     }
     /**
-     * Adds Kick channels to the Battles Replay Indexer, or renews them, so their streams are recorded from then on. Send 1 to 100 channels as Kick broadcaster user ids, each with the reason: favorite, follow or watch. Send it as JSON with Content-Type: application/json. Public: no API key, and no account or user id is sent or stored. Channels Kick does not have come back in rejected, each with its code.
+     * Adds Kick channels to the Battles Replay Indexer, or renews them, so their streams are recorded from then on. Send 1 to 100 channels, each named by exactly one of id (the broadcaster&apos;s Kick user id) or slug (the name in its kick.com URL, any case, lower-cased and resolved to whoever holds it now), with the reason: favorite, follow or watch. Send it as JSON with Content-Type: application/json. Public: no API key, and no account or user id is sent or stored. Channels Kick does not have come back in rejected, each named by the id or slug as sent, with its code.
      * @param body Kick channels to keep recording, each with why it matters to a user.
      * @return a {@link KickStreamSignalsResult}
      * @throws Error When receiving a 400 status code
@@ -49,7 +49,7 @@ public class SignalsRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Adds Kick channels to the Battles Replay Indexer, or renews them, so their streams are recorded from then on. Send 1 to 100 channels as Kick broadcaster user ids, each with the reason: favorite, follow or watch. Send it as JSON with Content-Type: application/json. Public: no API key, and no account or user id is sent or stored. Channels Kick does not have come back in rejected, each with its code.
+     * Adds Kick channels to the Battles Replay Indexer, or renews them, so their streams are recorded from then on. Send 1 to 100 channels, each named by exactly one of id (the broadcaster&apos;s Kick user id) or slug (the name in its kick.com URL, any case, lower-cased and resolved to whoever holds it now), with the reason: favorite, follow or watch. Send it as JSON with Content-Type: application/json. Public: no API key, and no account or user id is sent or stored. Channels Kick does not have come back in rejected, each named by the id or slug as sent, with its code.
      * @param body Kick channels to keep recording, each with why it matters to a user.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link KickStreamSignalsResult}
@@ -68,7 +68,7 @@ public class SignalsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, KickStreamSignalsResult::createFromDiscriminatorValue);
     }
     /**
-     * Adds Kick channels to the Battles Replay Indexer, or renews them, so their streams are recorded from then on. Send 1 to 100 channels as Kick broadcaster user ids, each with the reason: favorite, follow or watch. Send it as JSON with Content-Type: application/json. Public: no API key, and no account or user id is sent or stored. Channels Kick does not have come back in rejected, each with its code.
+     * Adds Kick channels to the Battles Replay Indexer, or renews them, so their streams are recorded from then on. Send 1 to 100 channels, each named by exactly one of id (the broadcaster&apos;s Kick user id) or slug (the name in its kick.com URL, any case, lower-cased and resolved to whoever holds it now), with the reason: favorite, follow or watch. Send it as JSON with Content-Type: application/json. Public: no API key, and no account or user id is sent or stored. Channels Kick does not have come back in rejected, each named by the id or slug as sent, with its code.
      * @param body Kick channels to keep recording, each with why it matters to a user.
      * @return a {@link RequestInformation}
      */
@@ -77,7 +77,7 @@ public class SignalsRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Adds Kick channels to the Battles Replay Indexer, or renews them, so their streams are recorded from then on. Send 1 to 100 channels as Kick broadcaster user ids, each with the reason: favorite, follow or watch. Send it as JSON with Content-Type: application/json. Public: no API key, and no account or user id is sent or stored. Channels Kick does not have come back in rejected, each with its code.
+     * Adds Kick channels to the Battles Replay Indexer, or renews them, so their streams are recorded from then on. Send 1 to 100 channels, each named by exactly one of id (the broadcaster&apos;s Kick user id) or slug (the name in its kick.com URL, any case, lower-cased and resolved to whoever holds it now), with the reason: favorite, follow or watch. Send it as JSON with Content-Type: application/json. Public: no API key, and no account or user id is sent or stored. Channels Kick does not have come back in rejected, each named by the id or slug as sent, with its code.
      * @param body Kick channels to keep recording, each with why it matters to a user.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

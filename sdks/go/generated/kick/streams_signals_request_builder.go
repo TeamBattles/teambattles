@@ -33,7 +33,7 @@ func NewStreamsSignalsRequestBuilder(rawUrl string, requestAdapter i2ae4187f7dae
     urlParams["request-raw-url"] = rawUrl
     return NewStreamsSignalsRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Post adds Kick channels to the Battles Replay Indexer, or renews them, so their streams are recorded from then on. Send 1 to 100 channels as Kick broadcaster user ids, each with the reason: favorite, follow or watch. Send it as JSON with Content-Type: application/json. Public: no API key, and no account or user id is sent or stored. Channels Kick does not have come back in rejected, each with its code.
+// Post adds Kick channels to the Battles Replay Indexer, or renews them, so their streams are recorded from then on. Send 1 to 100 channels, each named by exactly one of id (the broadcaster's Kick user id) or slug (the name in its kick.com URL, any case, lower-cased and resolved to whoever holds it now), with the reason: favorite, follow or watch. Send it as JSON with Content-Type: application/json. Public: no API key, and no account or user id is sent or stored. Channels Kick does not have come back in rejected, each named by the id or slug as sent, with its code.
 // returns a KickStreamSignalsResultable when successful
 // returns a ErrorEscaped error when the service returns a 400 status code
 // returns a ErrorEscaped error when the service returns a 429 status code
@@ -57,7 +57,7 @@ func (m *StreamsSignalsRequestBuilder) Post(ctx context.Context, body i2d9c680fd
     }
     return res.(i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.KickStreamSignalsResultable), nil
 }
-// ToPostRequestInformation adds Kick channels to the Battles Replay Indexer, or renews them, so their streams are recorded from then on. Send 1 to 100 channels as Kick broadcaster user ids, each with the reason: favorite, follow or watch. Send it as JSON with Content-Type: application/json. Public: no API key, and no account or user id is sent or stored. Channels Kick does not have come back in rejected, each with its code.
+// ToPostRequestInformation adds Kick channels to the Battles Replay Indexer, or renews them, so their streams are recorded from then on. Send 1 to 100 channels, each named by exactly one of id (the broadcaster's Kick user id) or slug (the name in its kick.com URL, any case, lower-cased and resolved to whoever holds it now), with the reason: favorite, follow or watch. Send it as JSON with Content-Type: application/json. Public: no API key, and no account or user id is sent or stored. Channels Kick does not have come back in rejected, each named by the id or slug as sent, with its code.
 // returns a *RequestInformation when successful
 func (m *StreamsSignalsRequestBuilder) ToPostRequestInformation(ctx context.Context, body i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.KickStreamSignalsBodyable, requestConfiguration *StreamsSignalsRequestBuilderPostRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

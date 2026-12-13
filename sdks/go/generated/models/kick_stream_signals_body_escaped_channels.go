@@ -10,10 +10,12 @@ import (
 type KickStreamSignalsBody_channels struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // Kick user id of the broadcaster.
+    // Kick user id of the broadcaster. Send exactly one of id or slug.
     id *string
     // favorite: a user starred the channel. follow: a user follows it on Kick. watch: a user watched it live.
     kind *KickStreamSignalsBody_channels_kind
+    // The name in the channel's kick.com URL, in any case: the route lower-cases it before testing the pattern, and the index resolves it to whoever holds it now. Send exactly one of id or slug.
+    slug *string
 }
 // NewKickStreamSignalsBody_channels instantiates a new KickStreamSignalsBody_channels and sets the default values.
 func NewKickStreamSignalsBody_channels()(*KickStreamSignalsBody_channels) {
@@ -56,9 +58,19 @@ func (m *KickStreamSignalsBody_channels) GetFieldDeserializers()(map[string]func
         }
         return nil
     }
+    res["slug"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetSlug(val)
+        }
+        return nil
+    }
     return res
 }
-// GetId gets the id property value. Kick user id of the broadcaster.
+// GetId gets the id property value. Kick user id of the broadcaster. Send exactly one of id or slug.
 // returns a *string when successful
 func (m *KickStreamSignalsBody_channels) GetId()(*string) {
     return m.id
@@ -67,6 +79,11 @@ func (m *KickStreamSignalsBody_channels) GetId()(*string) {
 // returns a *KickStreamSignalsBody_channels_kind when successful
 func (m *KickStreamSignalsBody_channels) GetKind()(*KickStreamSignalsBody_channels_kind) {
     return m.kind
+}
+// GetSlug gets the slug property value. The name in the channel's kick.com URL, in any case: the route lower-cases it before testing the pattern, and the index resolves it to whoever holds it now. Send exactly one of id or slug.
+// returns a *string when successful
+func (m *KickStreamSignalsBody_channels) GetSlug()(*string) {
+    return m.slug
 }
 // Serialize serializes information the current object
 func (m *KickStreamSignalsBody_channels) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
@@ -84,6 +101,12 @@ func (m *KickStreamSignalsBody_channels) Serialize(writer i878a80d2330e89d268963
         }
     }
     {
+        err := writer.WriteStringValue("slug", m.GetSlug())
+        if err != nil {
+            return err
+        }
+    }
+    {
         err := writer.WriteAdditionalData(m.GetAdditionalData())
         if err != nil {
             return err
@@ -95,7 +118,7 @@ func (m *KickStreamSignalsBody_channels) Serialize(writer i878a80d2330e89d268963
 func (m *KickStreamSignalsBody_channels) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetId sets the id property value. Kick user id of the broadcaster.
+// SetId sets the id property value. Kick user id of the broadcaster. Send exactly one of id or slug.
 func (m *KickStreamSignalsBody_channels) SetId(value *string)() {
     m.id = value
 }
@@ -103,11 +126,17 @@ func (m *KickStreamSignalsBody_channels) SetId(value *string)() {
 func (m *KickStreamSignalsBody_channels) SetKind(value *KickStreamSignalsBody_channels_kind)() {
     m.kind = value
 }
+// SetSlug sets the slug property value. The name in the channel's kick.com URL, in any case: the route lower-cases it before testing the pattern, and the index resolves it to whoever holds it now. Send exactly one of id or slug.
+func (m *KickStreamSignalsBody_channels) SetSlug(value *string)() {
+    m.slug = value
+}
 type KickStreamSignalsBody_channelsable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetId()(*string)
     GetKind()(*KickStreamSignalsBody_channels_kind)
+    GetSlug()(*string)
     SetId(value *string)()
     SetKind(value *KickStreamSignalsBody_channels_kind)()
+    SetSlug(value *string)()
 }

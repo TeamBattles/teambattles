@@ -34,7 +34,7 @@ namespace TeamBattles.Sdk.Kick.Streams.Signals
         {
         }
         /// <summary>
-        /// Adds Kick channels to the Battles Replay Indexer, or renews them, so their streams are recorded from then on. Send 1 to 100 channels as Kick broadcaster user ids, each with the reason: favorite, follow or watch. Send it as JSON with Content-Type: application/json. Public: no API key, and no account or user id is sent or stored. Channels Kick does not have come back in rejected, each with its code.
+        /// Adds Kick channels to the Battles Replay Indexer, or renews them, so their streams are recorded from then on. Send 1 to 100 channels, each named by exactly one of id (the broadcaster&apos;s Kick user id) or slug (the name in its kick.com URL, any case, lower-cased and resolved to whoever holds it now), with the reason: favorite, follow or watch. Send it as JSON with Content-Type: application/json. Public: no API key, and no account or user id is sent or stored. Channels Kick does not have come back in rejected, each named by the id or slug as sent, with its code.
         /// </summary>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Models.KickStreamSignalsResult"/></returns>
         /// <param name="body">Kick channels to keep recording, each with why it matters to a user.</param>
@@ -63,7 +63,7 @@ namespace TeamBattles.Sdk.Kick.Streams.Signals
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.KickStreamSignalsResult>(requestInfo, global::TeamBattles.Sdk.Models.KickStreamSignalsResult.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Adds Kick channels to the Battles Replay Indexer, or renews them, so their streams are recorded from then on. Send 1 to 100 channels as Kick broadcaster user ids, each with the reason: favorite, follow or watch. Send it as JSON with Content-Type: application/json. Public: no API key, and no account or user id is sent or stored. Channels Kick does not have come back in rejected, each with its code.
+        /// Adds Kick channels to the Battles Replay Indexer, or renews them, so their streams are recorded from then on. Send 1 to 100 channels, each named by exactly one of id (the broadcaster&apos;s Kick user id) or slug (the name in its kick.com URL, any case, lower-cased and resolved to whoever holds it now), with the reason: favorite, follow or watch. Send it as JSON with Content-Type: application/json. Public: no API key, and no account or user id is sent or stored. Channels Kick does not have come back in rejected, each named by the id or slug as sent, with its code.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Kick channels to keep recording, each with why it matters to a user.</param>

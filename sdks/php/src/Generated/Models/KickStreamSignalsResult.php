@@ -12,7 +12,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class KickStreamSignalsResult implements Parsable 
 {
     /**
-     * @var int|null $accepted Channels now being recorded: ones already indexed (renewed) plus ones this call added.
+     * @var int|null $accepted Items taken: channels renewed or added; the same channel named once by id and once by slug counts twice.
     */
     private ?int $accepted = null;
     
@@ -36,7 +36,7 @@ class KickStreamSignalsResult implements Parsable
     }
 
     /**
-     * Gets the accepted property value. Channels now being recorded: ones already indexed (renewed) plus ones this call added.
+     * Gets the accepted property value. Items taken: channels renewed or added; the same channel named once by id and once by slug counts twice.
      * @return int|null
     */
     public function getAccepted(): ?int {
@@ -83,7 +83,7 @@ class KickStreamSignalsResult implements Parsable
     }
 
     /**
-     * Sets the accepted property value. Channels now being recorded: ones already indexed (renewed) plus ones this call added.
+     * Sets the accepted property value. Items taken: channels renewed or added; the same channel named once by id and once by slug counts twice.
      * @param int|null $value Value to set for the accepted property.
     */
     public function setAccepted(?int $value): void {

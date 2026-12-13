@@ -14,13 +14,17 @@ public class KickStreamSignalsBodyChannels implements AdditionalDataHolder, Pars
      */
     private Map<String, Object> additionalData;
     /**
-     * Kick user id of the broadcaster.
+     * Kick user id of the broadcaster. Send exactly one of id or slug.
      */
     private String id;
     /**
      * favorite: a user starred the channel. follow: a user follows it on Kick. watch: a user watched it live.
      */
     private KickStreamSignalsBodyChannelsKind kind;
+    /**
+     * The name in the channel&apos;s kick.com URL, in any case: the route lower-cases it before testing the pattern, and the index resolves it to whoever holds it now. Send exactly one of id or slug.
+     */
+    private String slug;
     /**
      * Instantiates a new {@link KickStreamSignalsBodyChannels} and sets the default values.
      */
@@ -51,13 +55,14 @@ public class KickStreamSignalsBodyChannels implements AdditionalDataHolder, Pars
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("kind", (n) -> { this.setKind(n.getEnumValue(KickStreamSignalsBodyChannelsKind::forValue)); });
+        deserializerMap.put("slug", (n) -> { this.setSlug(n.getStringValue()); });
         return deserializerMap;
     }
     /**
-     * Gets the id property value. Kick user id of the broadcaster.
+     * Gets the id property value. Kick user id of the broadcaster. Send exactly one of id or slug.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -73,6 +78,14 @@ public class KickStreamSignalsBodyChannels implements AdditionalDataHolder, Pars
         return this.kind;
     }
     /**
+     * Gets the slug property value. The name in the channel&apos;s kick.com URL, in any case: the route lower-cases it before testing the pattern, and the index resolves it to whoever holds it now. Send exactly one of id or slug.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getSlug() {
+        return this.slug;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -80,6 +93,7 @@ public class KickStreamSignalsBodyChannels implements AdditionalDataHolder, Pars
         Objects.requireNonNull(writer);
         writer.writeStringValue("id", this.getId());
         writer.writeEnumValue("kind", this.getKind());
+        writer.writeStringValue("slug", this.getSlug());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -90,7 +104,7 @@ public class KickStreamSignalsBodyChannels implements AdditionalDataHolder, Pars
         this.additionalData = value;
     }
     /**
-     * Sets the id property value. Kick user id of the broadcaster.
+     * Sets the id property value. Kick user id of the broadcaster. Send exactly one of id or slug.
      * @param value Value to set for the id property.
      */
     public void setId(@jakarta.annotation.Nullable final String value) {
@@ -102,5 +116,12 @@ public class KickStreamSignalsBodyChannels implements AdditionalDataHolder, Pars
      */
     public void setKind(@jakarta.annotation.Nullable final KickStreamSignalsBodyChannelsKind value) {
         this.kind = value;
+    }
+    /**
+     * Sets the slug property value. The name in the channel&apos;s kick.com URL, in any case: the route lower-cases it before testing the pattern, and the index resolves it to whoever holds it now. Send exactly one of id or slug.
+     * @param value Value to set for the slug property.
+     */
+    public void setSlug(@jakarta.annotation.Nullable final String value) {
+        this.slug = value;
     }
 }

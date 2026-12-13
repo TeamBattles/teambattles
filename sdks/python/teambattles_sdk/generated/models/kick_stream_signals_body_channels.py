@@ -12,10 +12,12 @@ class KickStreamSignalsBody_channels(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Kick user id of the broadcaster.
+    # Kick user id of the broadcaster. Send exactly one of id or slug.
     id: Optional[str] = None
     # favorite: a user starred the channel. follow: a user follows it on Kick. watch: a user watched it live.
     kind: Optional[KickStreamSignalsBody_channels_kind] = None
+    # The name in the channel's kick.com URL, in any case: the route lower-cases it before testing the pattern, and the index resolves it to whoever holds it now. Send exactly one of id or slug.
+    slug: Optional[str] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> KickStreamSignalsBody_channels:
@@ -40,6 +42,7 @@ class KickStreamSignalsBody_channels(AdditionalDataHolder, Parsable):
         fields: dict[str, Callable[[Any], None]] = {
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "kind": lambda n : setattr(self, 'kind', n.get_enum_value(KickStreamSignalsBody_channels_kind)),
+            "slug": lambda n : setattr(self, 'slug', n.get_str_value()),
         }
         return fields
     
@@ -53,6 +56,7 @@ class KickStreamSignalsBody_channels(AdditionalDataHolder, Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_str_value("id", self.id)
         writer.write_enum_value("kind", self.kind)
+        writer.write_str_value("slug", self.slug)
         writer.write_additional_data_value(self.additional_data)
     
 

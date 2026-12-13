@@ -19,10 +19,12 @@ Everything happens on your own computer. Nothing you save is uploaded anywhere.
 - **Save a whole VOD** in one click
 - **Save just a section** by setting a start and end time. Sections of 30 seconds or less are cut
   exactly; longer ones are cut without re-encoding, so they may start or end slightly off your markers
-- **Find unlisted broadcasts** a streamer has not published yet, from the TeamBattles stream index,
-  which has recorded streams since November 17, 2026 _(Twitch only)_
-- **Watch subscriber-only videos** - they carry a **Subscribers only** badge, and play with your Kick
-  login once you turn off **Anonymous** _(Kick only)_
+- **Find unlisted broadcasts** a streamer has not published yet, from the TeamBattles stream index.
+  Twitch history runs from November 17, 2026. Kick videos Kick no longer lists show from the last
+  30 days, starting with streams from December 12, 2026
+- **Watch subscriber-only videos** - they carry a **Subscribers only** badge. Some play without a
+  Kick account: ones the stream index saved while the stream was live, for about 30 days after the
+  stream. The others need a Kick account that can watch them, with **Anonymous** off _(Kick only)_
 - **Choose a file type** - MP4, MKV, TS, or MP3 for audio on its own
 - **Choose a quality** - Source, 1080p, 720p, 480p, 360p, or audio only
 - **Queue several at once** and watch them progress
@@ -209,8 +211,8 @@ You need Chrome 121 or later, or Firefox 140 or later (Firefox for Android 142 o
 		turned on **Floating trigger**
 	</Step>
 	<Step title="Find the broadcast">
-		Search, or browse the channel's past broadcasts. Finding unlisted ones is Twitch only. To look up
-		a Kick video by its id, search `vod:channel/video-id`
+		Search, or browse the channel's past broadcasts. Unlisted Kick videos appear in the channel's
+		list too, marked **Unlisted**. To look up a Kick video by its id, search `vod:channel/video-id`
 	</Step>
 	<Step title="Choose your options">
 		Pick a quality and file type, and set a time range if you only want part of it
@@ -358,7 +360,8 @@ Open the gear icon in the chat header to change how it looks:
 
 ### What chat replay cannot do
 
-- It only works for **published broadcasts**. Twitch does not keep chat for deleted or unlisted ones.
+- It only works for **published broadcasts**. Twitch does not keep chat for deleted or unlisted ones,
+  and Kick videos Kick no longer lists have no chat replay either.
 - You can only **send** messages in a live stream. Chat replay is read-only.
 
 ## Settings
@@ -373,7 +376,7 @@ Open the gear icon in the chat header to change how it looks:
 | Use recorded source     | Play Twitch live streams from Twitch's own recording                              | On            |
 | Use proxy               | Send live Twitch stream requests through a proxy you added                        | Off           |
 | Proxy mode              | Ad sends only the requests that decide ads through the proxy, All sends them all  | Ad            |
-| Anonymous               | Watch as if logged out. Off uses your Twitch login for live streams and your Kick login for subscriber-only Kick videos | On |
+| Anonymous               | Watch as if logged out. Off uses your Twitch login for live streams and your Kick login for subscriber-only Kick videos Battles Replay can't play from a saved copy | On |
 | Player button           | Add the chat button to Twitch's own player                                        | On            |
 | Twitch connection       | Connect Twitch for live chat                                                      | Not connected |
 | Kick connection         | Connect Kick for live chat                                                        | Not connected |
@@ -381,7 +384,7 @@ Open the gear icon in the chat header to change how it looks:
 | Download filter         | Which downloads to show                                                           | All           |
 | Keyboard shortcuts      | Change, add, or turn off shortcuts                                                | Enabled       |
 | Live notifications      | Tell me when a followed channel goes live                                         | Off           |
-| Index streamers I watch | Send channels you watch, follow or favorite to the stream index (3.0.0 and later) | On            |
+| Index streamers I watch | Send channels you watch, follow or favorite to the stream index (Twitch from 3.0.0, Kick from 3.4.0) | On |
 | Don't show What's New   | Skip the update notes after each update. **View latest changes** opens them any time | Off       |
 
 ## If a video will not play
@@ -393,17 +396,26 @@ plain-text summary on your clipboard to paste into your message: the extension v
 the platform, the channel and video, the title, the site you were on (not the full page address),
 your browser, and the time. Nothing is sent anywhere until you paste it yourself.
 
-A Kick video only subscribers can watch says so and offers **Turn off Anonymous** instead. With
-Anonymous off, it plays if you are signed in to kick.com in another tab with an account that can
-watch it. Otherwise the player tells you which of those is missing. Turn Anonymous back on any time
-with the shield button at the top, or in Settings > **Proxy**.
+A Kick video only subscribers can watch first plays from the copy the stream index saved while the
+stream was live, if there is one, with no login and even with **Anonymous** on. When Battles Replay
+can't find one, the player says so and offers **Turn off Anonymous** instead. With Anonymous off, it
+plays if you are signed in to kick.com in another tab with an account that can watch it. Otherwise
+the player tells you which of those is missing. Turn Anonymous back on any time with the shield
+button at the top, or in Settings > **Proxy**.
+
+A Kick video that Kick no longer has also plays from a saved copy if the stream index has one. When
+there is no saved copy, the player says so, and if the stream index could not be reached to look for
+one, **Retry playback** tries again.
 
 ## Privacy
 
 Video is processed on your own computer and saved straight to your device. From version 3.0.0, the
 extension asks teambattles.gg for the history of channels you open in it and, while **Index streamers
-I watch** is on, sends it the Twitch ids of channels you watch, follow or favorite. It never sends
-your account or cookies.
+I watch** is on, sends it the Twitch ids of channels you watch, follow or favorite. From version
+3.4.0 it also asks about Kick channels, by channel name, when you open one or play a Kick video that
+Kick won't play. While **Index streamers I watch** is on, it sends the names of Kick channels you
+watch, follow or favorite too, but only once you have seen the 3.4.0 update notes (or, on a new
+install, the welcome screen). It never sends your account or cookies.
 
 Proxies you add stay in the extension on your computer and are used only to connect to that proxy.
 Nothing about them is sent to TeamBattles. The proxy's owner can see your address and that you are
@@ -421,6 +433,22 @@ connecting to Twitch.
 - For a long video as one file, the [Battles Record](/tools/battles-record) desktop app
 
 ## Changelog
+
+<Accordion title="v3.4.0 - December 12, 2026">
+### Added
+
+- **Kick Stream History** - Kick videos that Kick no longer lists can appear in a channel's videos, from the last 30 days (Kick deletes older recordings), starting with streams from December 12, 2026. Opening a Kick channel, or a Kick video that Kick won't play, asks the stream index about that channel and adds the channel if it is new, even with Index streamers I watch off
+
+### Changed
+
+- **Index Streamers I Watch** - It now also tells the stream index which Kick channels you follow, favorite, or watch live for a minute, in Battles Replay or on kick.com, by channel name. No Kick follows, favorites or watches were sent before you saw this. You can turn it off in Settings
+- **Kick Subscriber Videos** - Some subscriber-only Kick videos now play and download in your browser without a Kick account, if the stream index saved them while the stream was live. They stay available for about 30 days after the stream. For the others you still need a subscribed Kick account: press Turn off Anonymous and stay logged in on kick.com
+
+### Fixed
+
+- **New VODs** - Cards show their thumbnail, length and category
+- **Kick Downloads** - Downloading a Kick video no longer fails when you start it a while after the video began playing
+</Accordion>
 
 <Accordion title="v3.3.2 - December 9, 2026">
 ### Added

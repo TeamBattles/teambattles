@@ -10,8 +10,10 @@ import (
 type KickStreamSignalsResult_rejected struct {
     // Why: error_kick_channel_not_found or error_stream_index_add_limit.
     code *string
-    // Kick user id that was not taken.
+    // Kick user id as sent; exactly one of id and slug is present.
     id *string
+    // Channel slug as sent, in lower case; exactly one of id and slug is present.
+    slug *string
 }
 // NewKickStreamSignalsResult_rejected instantiates a new KickStreamSignalsResult_rejected and sets the default values.
 func NewKickStreamSignalsResult_rejected()(*KickStreamSignalsResult_rejected) {
@@ -53,12 +55,27 @@ func (m *KickStreamSignalsResult_rejected) GetFieldDeserializers()(map[string]fu
         }
         return nil
     }
+    res["slug"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetSlug(val)
+        }
+        return nil
+    }
     return res
 }
-// GetId gets the id property value. Kick user id that was not taken.
+// GetId gets the id property value. Kick user id as sent; exactly one of id and slug is present.
 // returns a *string when successful
 func (m *KickStreamSignalsResult_rejected) GetId()(*string) {
     return m.id
+}
+// GetSlug gets the slug property value. Channel slug as sent, in lower case; exactly one of id and slug is present.
+// returns a *string when successful
+func (m *KickStreamSignalsResult_rejected) GetSlug()(*string) {
+    return m.slug
 }
 // Serialize serializes information the current object
 func (m *KickStreamSignalsResult_rejected) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
@@ -74,20 +91,32 @@ func (m *KickStreamSignalsResult_rejected) Serialize(writer i878a80d2330e89d2689
             return err
         }
     }
+    {
+        err := writer.WriteStringValue("slug", m.GetSlug())
+        if err != nil {
+            return err
+        }
+    }
     return nil
 }
 // SetCode sets the code property value. Why: error_kick_channel_not_found or error_stream_index_add_limit.
 func (m *KickStreamSignalsResult_rejected) SetCode(value *string)() {
     m.code = value
 }
-// SetId sets the id property value. Kick user id that was not taken.
+// SetId sets the id property value. Kick user id as sent; exactly one of id and slug is present.
 func (m *KickStreamSignalsResult_rejected) SetId(value *string)() {
     m.id = value
+}
+// SetSlug sets the slug property value. Channel slug as sent, in lower case; exactly one of id and slug is present.
+func (m *KickStreamSignalsResult_rejected) SetSlug(value *string)() {
+    m.slug = value
 }
 type KickStreamSignalsResult_rejectedable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetCode()(*string)
     GetId()(*string)
+    GetSlug()(*string)
     SetCode(value *string)()
     SetId(value *string)()
+    SetSlug(value *string)()
 }

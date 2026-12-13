@@ -8736,6 +8736,7 @@ export function deserializeIntoKickStreamSignalsBody_channels(kickStreamSignalsB
     return {
         "id": n => { kickStreamSignalsBody_channels.id = n.getStringValue(); },
         "kind": n => { kickStreamSignalsBody_channels.kind = n.getEnumValue<KickStreamSignalsBody_channels_kind>(KickStreamSignalsBody_channels_kindObject); },
+        "slug": n => { kickStreamSignalsBody_channels.slug = n.getStringValue(); },
     }
 }
 /**
@@ -8761,6 +8762,7 @@ export function deserializeIntoKickStreamSignalsResult_rejected(kickStreamSignal
     return {
         "code": n => { kickStreamSignalsResult_rejected.code = n.getStringValue(); },
         "id": n => { kickStreamSignalsResult_rejected.id = n.getStringValue(); },
+        "slug": n => { kickStreamSignalsResult_rejected.slug = n.getStringValue(); },
     }
 }
 /**
@@ -13304,13 +13306,17 @@ export interface KickStreamSignalsBody extends AdditionalDataHolder, Parsable {
 }
 export interface KickStreamSignalsBody_channels extends AdditionalDataHolder, Parsable {
     /**
-     * Kick user id of the broadcaster.
+     * Kick user id of the broadcaster. Send exactly one of id or slug.
      */
     id?: string | null;
     /**
      * favorite: a user starred the channel. follow: a user follows it on Kick. watch: a user watched it live.
      */
     kind?: KickStreamSignalsBody_channels_kind | null;
+    /**
+     * The name in the channel's kick.com URL, in any case: the route lower-cases it before testing the pattern, and the index resolves it to whoever holds it now. Send exactly one of id or slug.
+     */
+    slug?: string | null;
 }
 export type KickStreamSignalsBody_channels_kind = (typeof KickStreamSignalsBody_channels_kindObject)[keyof typeof KickStreamSignalsBody_channels_kindObject];
 /**
@@ -13318,7 +13324,7 @@ export type KickStreamSignalsBody_channels_kind = (typeof KickStreamSignalsBody_
  */
 export interface KickStreamSignalsResult extends Parsable {
     /**
-     * Channels now being recorded: ones already indexed (renewed) plus ones this call added.
+     * Items taken: channels renewed or added; the same channel named once by id and once by slug counts twice.
      */
     accepted?: number | null;
     /**
@@ -13336,9 +13342,13 @@ export interface KickStreamSignalsResult_rejected extends Parsable {
      */
     code?: string | null;
     /**
-     * Kick user id that was not taken.
+     * Kick user id as sent; exactly one of id and slug is present.
      */
     id?: string | null;
+    /**
+     * Channel slug as sent, in lower case; exactly one of id and slug is present.
+     */
+    slug?: string | null;
 }
 /**
  * Leaderboard rank lookup response.
@@ -17567,6 +17577,7 @@ export function serializeKickStreamSignalsBody_channels(writer: SerializationWri
     if (!kickStreamSignalsBody_channels || isSerializingDerivedType) { return; }
     writer.writeStringValue("id", kickStreamSignalsBody_channels.id);
     writer.writeEnumValue<KickStreamSignalsBody_channels_kind>("kind", kickStreamSignalsBody_channels.kind);
+    writer.writeStringValue("slug", kickStreamSignalsBody_channels.slug);
     writer.writeAdditionalData(kickStreamSignalsBody_channels.additionalData);
 }
 /**
@@ -17593,6 +17604,7 @@ export function serializeKickStreamSignalsResult_rejected(writer: SerializationW
     if (!kickStreamSignalsResult_rejected || isSerializingDerivedType) { return; }
     writer.writeStringValue("code", kickStreamSignalsResult_rejected.code);
     writer.writeStringValue("id", kickStreamSignalsResult_rejected.id);
+    writer.writeStringValue("slug", kickStreamSignalsResult_rejected.slug);
 }
 /**
  * Serializes information the current object

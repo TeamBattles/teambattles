@@ -11,8 +11,11 @@ module TeamBattlesSdk
                 # Why: error_kick_channel_not_found or error_stream_index_add_limit.
                 @code
                 ## 
-                # Kick user id that was not taken.
+                # Kick user id as sent; exactly one of id and slug is present.
                 @id
+                ## 
+                # Channel slug as sent, in lower case; exactly one of id and slug is present.
+                @slug
                 ## 
                 ## Gets the code property value. Why: error_kick_channel_not_found or error_stream_index_add_limit.
                 ## @return a string
@@ -45,17 +48,18 @@ module TeamBattlesSdk
                     return {
                         "code" => lambda {|n| @code = n.get_string_value() },
                         "id" => lambda {|n| @id = n.get_string_value() },
+                        "slug" => lambda {|n| @slug = n.get_string_value() },
                     }
                 end
                 ## 
-                ## Gets the id property value. Kick user id that was not taken.
+                ## Gets the id property value. Kick user id as sent; exactly one of id and slug is present.
                 ## @return a string
                 ## 
                 def id
                     return @id
                 end
                 ## 
-                ## Sets the id property value. Kick user id that was not taken.
+                ## Sets the id property value. Kick user id as sent; exactly one of id and slug is present.
                 ## @param value Value to set for the id property.
                 ## @return a void
                 ## 
@@ -71,6 +75,22 @@ module TeamBattlesSdk
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_string_value("code", @code)
                     writer.write_string_value("id", @id)
+                    writer.write_string_value("slug", @slug)
+                end
+                ## 
+                ## Gets the slug property value. Channel slug as sent, in lower case; exactly one of id and slug is present.
+                ## @return a string
+                ## 
+                def slug
+                    return @slug
+                end
+                ## 
+                ## Sets the slug property value. Channel slug as sent, in lower case; exactly one of id and slug is present.
+                ## @param value Value to set for the slug property.
+                ## @return a void
+                ## 
+                def slug=(value)
+                    @slug = value
                 end
             end
         end

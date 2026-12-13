@@ -7,10 +7,12 @@ class KickStreamSignalsBodyChannels implements AdditionalDataHolder, Parsable {
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
     Map<String, Object?> additionalData;
-    ///  Kick user id of the broadcaster.
+    ///  Kick user id of the broadcaster. Send exactly one of id or slug.
     String? id;
     ///  favorite: a user starred the channel. follow: a user follows it on Kick. watch: a user watched it live.
     KickStreamSignalsBodyChannelsKind? kind;
+    ///  The name in the channel's kick.com URL, in any case: the route lower-cases it before testing the pattern, and the index resolves it to whoever holds it now. Send exactly one of id or slug.
+    String? slug;
     /// Instantiates a new [KickStreamSignalsBodyChannels] and sets the default values.
     KickStreamSignalsBodyChannels() :  
         additionalData = {};
@@ -25,6 +27,7 @@ class KickStreamSignalsBodyChannels implements AdditionalDataHolder, Parsable {
         var deserializerMap = <String, void Function(ParseNode)>{};
         deserializerMap['id'] = (node) => id = node.getStringValue();
         deserializerMap['kind'] = (node) => kind = node.getEnumValue<KickStreamSignalsBodyChannelsKind>((stringValue) => KickStreamSignalsBodyChannelsKind.values.where((enumVal) => enumVal.value == stringValue).firstOrNull);
+        deserializerMap['slug'] = (node) => slug = node.getStringValue();
         return deserializerMap;
     }
     /// Serializes information the current object
@@ -33,6 +36,7 @@ class KickStreamSignalsBodyChannels implements AdditionalDataHolder, Parsable {
     void serialize(SerializationWriter writer) {
         writer.writeStringValue('id', id);
         writer.writeEnumValue<KickStreamSignalsBodyChannelsKind>('kind', kind, (e) => e?.value);
+        writer.writeStringValue('slug', slug);
         writer.writeAdditionalData(additionalData);
     }
 }

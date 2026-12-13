@@ -14,7 +14,7 @@ namespace TeamBattles.Sdk.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Kick user id of the broadcaster.</summary>
+        /// <summary>Kick user id of the broadcaster. Send exactly one of id or slug.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -24,6 +24,14 @@ namespace TeamBattles.Sdk.Models
 #endif
         /// <summary>favorite: a user starred the channel. follow: a user follows it on Kick. watch: a user watched it live.</summary>
         public global::TeamBattles.Sdk.Models.KickStreamSignalsBody_channels_kind? Kind { get; set; }
+        /// <summary>The name in the channel&apos;s kick.com URL, in any case: the route lower-cases it before testing the pattern, and the index resolves it to whoever holds it now. Send exactly one of id or slug.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Slug { get; set; }
+#nullable restore
+#else
+        public string Slug { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::TeamBattles.Sdk.Models.KickStreamSignalsBody_channels"/> and sets the default values.
         /// </summary>
@@ -51,6 +59,7 @@ namespace TeamBattles.Sdk.Models
             {
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "kind", n => { Kind = n.GetEnumValue<global::TeamBattles.Sdk.Models.KickStreamSignalsBody_channels_kind>(); } },
+                { "slug", n => { Slug = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -62,6 +71,7 @@ namespace TeamBattles.Sdk.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("id", Id);
             writer.WriteEnumValue<global::TeamBattles.Sdk.Models.KickStreamSignalsBody_channels_kind>("kind", Kind);
+            writer.WriteStringValue("slug", Slug);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

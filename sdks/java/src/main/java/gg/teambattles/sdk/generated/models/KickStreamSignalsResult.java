@@ -12,7 +12,7 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class KickStreamSignalsResult implements Parsable {
     /**
-     * Channels now being recorded: ones already indexed (renewed) plus ones this call added.
+     * Items taken: channels renewed or added; the same channel named once by id and once by slug counts twice.
      */
     private Integer accepted;
     /**
@@ -34,7 +34,7 @@ public class KickStreamSignalsResult implements Parsable {
         return new KickStreamSignalsResult();
     }
     /**
-     * Gets the accepted property value. Channels now being recorded: ones already indexed (renewed) plus ones this call added.
+     * Gets the accepted property value. Items taken: channels renewed or added; the same channel named once by id and once by slug counts twice.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -80,7 +80,7 @@ public class KickStreamSignalsResult implements Parsable {
         writer.writeCollectionOfObjectValues("rejected", this.getRejected());
     }
     /**
-     * Sets the accepted property value. Channels now being recorded: ones already indexed (renewed) plus ones this call added.
+     * Sets the accepted property value. Items taken: channels renewed or added; the same channel named once by id and once by slug counts twice.
      * @param value Value to set for the accepted property.
      */
     public void setAccepted(@jakarta.annotation.Nullable final Integer value) {

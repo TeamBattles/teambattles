@@ -10,7 +10,7 @@ module TeamBattlesSdk
             class KickStreamSignalsResult
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # Channels now being recorded: ones already indexed (renewed) plus ones this call added.
+                # Items taken: channels renewed or added; the same channel named once by id and once by slug counts twice.
                 @accepted
                 ## 
                 # Channels this call added to the index.
@@ -19,14 +19,14 @@ module TeamBattlesSdk
                 # Channels that were not taken, each with its code.
                 @rejected
                 ## 
-                ## Gets the accepted property value. Channels now being recorded: ones already indexed (renewed) plus ones this call added.
+                ## Gets the accepted property value. Items taken: channels renewed or added; the same channel named once by id and once by slug counts twice.
                 ## @return a integer
                 ## 
                 def accepted
                     return @accepted
                 end
                 ## 
-                ## Sets the accepted property value. Channels now being recorded: ones already indexed (renewed) plus ones this call added.
+                ## Sets the accepted property value. Items taken: channels renewed or added; the same channel named once by id and once by slug counts twice.
                 ## @param value Value to set for the accepted property.
                 ## @return a void
                 ## 

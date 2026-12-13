@@ -11,11 +11,14 @@ module TeamBattlesSdk
                 # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
                 @additional_data
                 ## 
-                # Kick user id of the broadcaster.
+                # Kick user id of the broadcaster. Send exactly one of id or slug.
                 @id
                 ## 
                 # favorite: a user starred the channel. follow: a user follows it on Kick. watch: a user watched it live.
                 @kind
+                ## 
+                # The name in the channel's kick.com URL, in any case: the route lower-cases it before testing the pattern, and the index resolves it to whoever holds it now. Send exactly one of id or slug.
+                @slug
                 ## 
                 ## Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
                 ## @return a i_dictionary
@@ -55,17 +58,18 @@ module TeamBattlesSdk
                     return {
                         "id" => lambda {|n| @id = n.get_string_value() },
                         "kind" => lambda {|n| @kind = n.get_enum_value(TeamBattlesSdk::Generated::Models::KickStreamSignalsBodyChannelsKind) },
+                        "slug" => lambda {|n| @slug = n.get_string_value() },
                     }
                 end
                 ## 
-                ## Gets the id property value. Kick user id of the broadcaster.
+                ## Gets the id property value. Kick user id of the broadcaster. Send exactly one of id or slug.
                 ## @return a string
                 ## 
                 def id
                     return @id
                 end
                 ## 
-                ## Sets the id property value. Kick user id of the broadcaster.
+                ## Sets the id property value. Kick user id of the broadcaster. Send exactly one of id or slug.
                 ## @param value Value to set for the id property.
                 ## @return a void
                 ## 
@@ -96,7 +100,23 @@ module TeamBattlesSdk
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_string_value("id", @id)
                     writer.write_enum_value("kind", @kind)
+                    writer.write_string_value("slug", @slug)
                     writer.write_additional_data(@additional_data)
+                end
+                ## 
+                ## Gets the slug property value. The name in the channel's kick.com URL, in any case: the route lower-cases it before testing the pattern, and the index resolves it to whoever holds it now. Send exactly one of id or slug.
+                ## @return a string
+                ## 
+                def slug
+                    return @slug
+                end
+                ## 
+                ## Sets the slug property value. The name in the channel's kick.com URL, in any case: the route lower-cases it before testing the pattern, and the index resolves it to whoever holds it now. Send exactly one of id or slug.
+                ## @param value Value to set for the slug property.
+                ## @return a void
+                ## 
+                def slug=(value)
+                    @slug = value
                 end
             end
         end

@@ -1618,7 +1618,7 @@
           "Kick"
         ],
         "summary": "Tell the stream index which Kick channels to keep recording",
-        "description": "Adds Kick channels to the Battles Replay Indexer, or renews them, so their streams are recorded from then on. Send 1 to 100 channels as Kick broadcaster user ids, each with the reason: favorite, follow or watch. Send it as JSON with Content-Type: application/json. Public: no API key, and no account or user id is sent or stored. Channels Kick does not have come back in rejected, each with its code.",
+        "description": "Adds Kick channels to the Battles Replay Indexer, or renews them, so their streams are recorded from then on. Send 1 to 100 channels, each named by exactly one of id (the broadcaster's Kick user id) or slug (the name in its kick.com URL, any case, lower-cased and resolved to whoever holds it now), with the reason: favorite, follow or watch. Send it as JSON with Content-Type: application/json. Public: no API key, and no account or user id is sent or stored. Channels Kick does not have come back in rejected, each named by the id or slug as sent, with its code.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -25866,9 +25866,14 @@
               "type": "object",
               "properties": {
                 "id": {
+                  "description": "Kick user id of the broadcaster. Send exactly one of id or slug.",
                   "type": "string",
-                  "pattern": "^\\d{1,20}$",
-                  "description": "Kick user id of the broadcaster."
+                  "pattern": "^\\d{1,20}$"
+                },
+                "slug": {
+                  "description": "The name in the channel's kick.com URL, in any case: the route lower-cases it before testing the pattern, and the index resolves it to whoever holds it now. Send exactly one of id or slug.",
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,24}$"
                 },
                 "kind": {
                   "type": "string",
@@ -25881,7 +25886,6 @@
                 }
               },
               "required": [
-                "id",
                 "kind"
               ]
             },
@@ -33022,7 +33026,7 @@
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "description": "Channels now being recorded: ones already indexed (renewed) plus ones this call added."
+            "description": "Items taken: channels renewed or added; the same channel named once by id and once by slug counts twice."
           },
           "added": {
             "type": "integer",
@@ -33036,8 +33040,12 @@
               "type": "object",
               "properties": {
                 "id": {
-                  "type": "string",
-                  "description": "Kick user id that was not taken."
+                  "description": "Kick user id as sent; exactly one of id and slug is present.",
+                  "type": "string"
+                },
+                "slug": {
+                  "description": "Channel slug as sent, in lower case; exactly one of id and slug is present.",
+                  "type": "string"
                 },
                 "code": {
                   "type": "string",
@@ -33045,7 +33053,6 @@
                 }
               },
               "required": [
-                "id",
                 "code"
               ],
               "additionalProperties": false

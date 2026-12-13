@@ -13,7 +13,7 @@ namespace TeamBattles.Sdk.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class KickStreamSignalsResult : IParsable
     {
-        /// <summary>Channels now being recorded: ones already indexed (renewed) plus ones this call added.</summary>
+        /// <summary>Items taken: channels renewed or added; the same channel named once by id and once by slug counts twice.</summary>
         public int? Accepted { get; set; }
         /// <summary>Channels this call added to the index.</summary>
         public int? Added { get; set; }

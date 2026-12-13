@@ -20,13 +20,21 @@ namespace TeamBattles.Sdk.Models
 #else
         public string Code { get; set; }
 #endif
-        /// <summary>Kick user id that was not taken.</summary>
+        /// <summary>Kick user id as sent; exactly one of id and slug is present.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
 #nullable restore
 #else
         public string Id { get; set; }
+#endif
+        /// <summary>Channel slug as sent, in lower case; exactly one of id and slug is present.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Slug { get; set; }
+#nullable restore
+#else
+        public string Slug { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -48,6 +56,7 @@ namespace TeamBattles.Sdk.Models
             {
                 { "code", n => { Code = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "slug", n => { Slug = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -59,6 +68,7 @@ namespace TeamBattles.Sdk.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("code", Code);
             writer.WriteStringValue("id", Id);
+            writer.WriteStringValue("slug", Slug);
         }
     }
 }

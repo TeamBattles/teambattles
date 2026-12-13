@@ -8,8 +8,10 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 class KickStreamSignalsResult_rejected(Parsable):
     # Why: error_kick_channel_not_found or error_stream_index_add_limit.
     code: Optional[str] = None
-    # Kick user id that was not taken.
+    # Kick user id as sent; exactly one of id and slug is present.
     id: Optional[str] = None
+    # Channel slug as sent, in lower case; exactly one of id and slug is present.
+    slug: Optional[str] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> KickStreamSignalsResult_rejected:
@@ -30,6 +32,7 @@ class KickStreamSignalsResult_rejected(Parsable):
         fields: dict[str, Callable[[Any], None]] = {
             "code": lambda n : setattr(self, 'code', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
+            "slug": lambda n : setattr(self, 'slug', n.get_str_value()),
         }
         return fields
     
@@ -43,5 +46,6 @@ class KickStreamSignalsResult_rejected(Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_str_value("code", self.code)
         writer.write_str_value("id", self.id)
+        writer.write_str_value("slug", self.slug)
     
 

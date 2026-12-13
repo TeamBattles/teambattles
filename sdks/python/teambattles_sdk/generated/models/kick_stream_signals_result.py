@@ -12,7 +12,7 @@ class KickStreamSignalsResult(Parsable):
     """
     What the stream index did with the Kick channels it was sent.
     """
-    # Channels now being recorded: ones already indexed (renewed) plus ones this call added.
+    # Items taken: channels renewed or added; the same channel named once by id and once by slug counts twice.
     accepted: Optional[int] = None
     # Channels this call added to the index.
     added: Optional[int] = None
