@@ -4,7 +4,8 @@ description: "Save VODs, record live streams, and watch chat alongside them, fro
 ---
 
 Battles Replay is a browser extension for Twitch and Kick. Save a past broadcast, record a live one
-as it happens, and read the chat back in sync with the video. Connect it to the
+as it happens, and read the chat back in sync with the video, or watch up to six streams and
+videos side by side with Multi. Connect it to the
 [Battles Record](/tools/battles-record) desktop app and you can also save from YouTube, Instagram,
 TikTok, and over a thousand other sites.
 
@@ -27,7 +28,8 @@ Everything happens on your own computer. Nothing you save is uploaded anywhere.
   stream. The others need a Kick account that can watch them, with **Anonymous** off _(Kick only)_
 - **Choose a file type** - MP4, MKV, TS, or MP3 for audio on its own
 - **Choose a quality** - Source, 1080p, 720p, 480p, 360p, or audio only
-- **Queue several at once** and watch them progress
+- **Queue several at once** and watch them progress from the **Downloads** button at the top of
+  the window, which shows once you have a download
 - **Control each one** - pause, resume, cancel, retry, or push one to the front of the queue
 - **Control all of them** - pause, resume, or cancel every download in the filter you are viewing,
   and clear finished ones, covering both your own downloads and any running through Battles Record
@@ -101,6 +103,37 @@ Everything happens on your own computer. Nothing you save is uploaded anywhere.
 - **It stays put** as you move around the site
 - **Audio visualizer** when you are listening rather than watching
 
+### Multi
+
+- **Watch up to six at once** - live streams or videos from Twitch or Kick, side by side in their
+  own browser tab, each with its own chat
+- **Four layouts** - chat beside each video, chat under each video, a video grid with tabbed chat,
+  or Spotlight with one big video. Drag the edges to resize, and drag a video by its name onto
+  another to swap them
+- **See who is on** - each video shows the channel, the title, and whether they are live or
+  offline. **Switch** changes it to another stream or video. An offline channel is checked again
+  every minute and starts playing when it goes live
+- **Chat for each video** - docked in the layout, floating over the video, or off. A video with no
+  chat replay starts with its chat off
+- **Type in chat** - Twitch chat uses the Twitch account you connected. Kick chat works only while a
+  kick.com tab is open, because the message is sent through that tab with the Kick account you are
+  logged in to there
+- **Sync** - line up videos of the same game, such as two streamers' views of one match, to the
+  same moment, with one timeline for play, pause, scrubbing and speed. Unlink a video, nudge it by
+  1 or 10 seconds, or type an exact offset. Live streams are not part of Sync, and Kick videos may
+  need a nudge
+- **Multi settings** - mute, pause, or lower the quality of the videos you are not using, and pause
+  their chat. A small label shows when Multi did it
+- **Fullscreen all** fills your screen with every video
+- **Picks up where you left off** - Multi remembers your videos, layout and sizes, and they wait for
+  you to press **Start** when you come back
+
+<Note>
+	Multi plays Twitch streams without your Twitch login, so subscriber-only Twitch streams do not
+	play there. In Firefox, allow Battles Replay's site access in the extension settings so Multi can
+	load video.
+</Note>
+
 ### Make it yours
 
 Find these under Settings > **Appearance**. New users also see them in the welcome tour.
@@ -135,7 +168,8 @@ of the player opens the full set, with a preview as you hover each one.
 - **Over 50 shortcuts** across the main window, the browse view, the players, and the mini player
 - **The bindings you already know** - `Space` or `K` to play and pause, `J` and `L` to skip, `M` to
   mute, `F` for fullscreen
-- **Get around** with `1`, `2`, `3` for tabs and `/` to jump to search
+- **Get around** with `1`, `2`, `3` for Browse, Multi, and Settings, `D` for Downloads, and `/` to
+  jump to search
 - **Press `?`** to see every shortcut available where you are
 - **Change any of them** in Settings, add extras, or turn shortcuts off entirely
 - **Playback speed** from 0.25x to 2x with `Shift+,` and `Shift+.`, remembered next time
@@ -232,6 +266,26 @@ You need Chrome 121 or later, or Firefox 140 or later (Firefox for Android 142 o
 	<Step title="Clip or save">Clip a specific moment, or save everything it has kept</Step>
 </Steps>
 
+### Watch several at once
+
+<Steps>
+	<Step title="Open the Multi tab">
+		In Battles Replay, select **Multi** or press `2`, then **Open Multi**. It opens in its own
+		browser tab
+	</Step>
+	<Step title="Add a session">
+		Select **Add session** and find a channel or video on Twitch or Kick, the same way as in Browse.
+		Repeat for up to six
+	</Step>
+	<Step title="Arrange them">
+		Pick a layout from **Layout**, drag the edges to resize, and drag a video by its name onto
+		another to swap them
+	</Step>
+	<Step title="Line them up">
+		Watching videos of the same game? Turn on **Sync** to play them from the same moment
+	</Step>
+</Steps>
+
 ### Save from other sites
 
 <Steps>
@@ -249,7 +303,8 @@ You need Chrome 121 or later, or Firefox 140 or later (Firefox for Android 142 o
 	</Step>
 	<Step title="Pick a format">Choose a resolution, a file size, or audio only</Step>
 	<Step title="Save it">
-		Battles Record handles it on your desktop. Track it in the Downloads tab.
+		Battles Record handles it on your desktop. Track it from the **Downloads** button at the top of
+		the window
 	</Step>
 </Steps>
 
@@ -384,6 +439,7 @@ Open the gear icon in the chat header to change how it looks:
 | Download filter         | Which downloads to show                                                           | All           |
 | Keyboard shortcuts      | Change, add, or turn off shortcuts                                                | Enabled       |
 | Live notifications      | Tell me when a followed channel goes live                                         | Off           |
+| Multi                   | Mute, pause, or lower the quality of the Multi videos you are not using, and pause their chat | Mute others in fullscreen only |
 | Index streamers I watch | Send channels you watch, follow or favorite to the stream index (Twitch from 3.0.0, Kick from 3.4.0) | On |
 | Don't show What's New   | Skip the update notes after each update. **View latest changes** opens them any time | Off       |
 
@@ -415,7 +471,8 @@ I watch** is on, sends it the Twitch ids of channels you watch, follow or favori
 3.4.0 it also asks about Kick channels, by channel name, when you open one or play a Kick video that
 Kick won't play. While **Index streamers I watch** is on, it sends the names of Kick channels you
 watch, follow or favorite too, but only once you have seen the 3.4.0 update notes (or, on a new
-install, the welcome screen). It never sends your account or cookies.
+install, the welcome screen). Live streams you watch in Multi count the same way, with nothing new
+sent. It never sends your account or cookies.
 
 Proxies you add stay in the extension on your computer and are used only to connect to that proxy.
 Nothing about them is sent to TeamBattles. The proxy's owner can see your address and that you are
@@ -434,6 +491,25 @@ connecting to Twitch.
 
 ## Changelog
 
+<Accordion title="v3.5.0 - December 13, 2026">
+### Added
+
+- **Multi** - Watch up to 6 Twitch or Kick live streams or videos side by side in their own browser tab, each with its own chat. Open it from the new **Multi** tab (press `2`). Pick one of four layouts, drag the edges to resize, drag a video by its name onto another to swap them, and use **Fullscreen all** to fill your screen. Each video shows whose it is, its title, and whether they are live or offline, and **Switch** changes it to another stream or video. An offline channel is checked again every minute and starts playing when it goes live. Multi remembers your videos, and they wait for you to press **Start** when you come back. Multi plays Twitch streams without your Twitch login, so subscriber-only Twitch streams do not play there. In Firefox, Multi needs Battles Replay's site access allowed in the extension settings to load video
+- **Sync** - Line up videos of the same game, such as two streamers' views of one match, to the same moment. One timeline has play, pause, a scrubber and speed, and pausing or skipping in any synced video moves them all. Each video can be unlinked, nudged by 1 or 10 seconds, or given an exact offset. Live streams are not part of Sync. Kick start times are less certain, so Kick videos may need a nudge
+- **Multi Settings** - Mute, pause or lower the quality of the videos you are not using, or pause their chat. Muting the others while one video is fullscreen is on by default; the rest are off. Find them on the Multi page, in the Multi tab and in Settings. A small label shows when Multi muted or paused a video
+- **Chat in Multi** - Each video's chat can be docked in the layout, float over the video, or be turned off, and a video with no chat replay starts with its chat off. Twitch chat uses the Twitch account you connected to Battles Replay. Kick chat works only while a kick.com tab is open, because the message is sent through that tab with the Kick account you are logged in to there
+
+### Changed
+
+- **Downloads Button** - Downloads is no longer a tab. Its button sits at the top of the window, next to the Proxy button, and shows up once you have a download. Press `D` to open it. The number keys are now `1` for Browse, `2` for Multi and `3` for Settings. Shortcuts you changed yourself stay as you set them
+- **Faster Search** - Looking up a channel or video no longer waits behind live streams that are still starting up, so results show sooner when several are loading, such as right after opening Multi
+- **Index Streamers I Watch** - Live streams you watch in Multi count too, just like ones you watch in Battles Replay. The same switch in Settings turns it off, and no new information is sent
+
+### Fixed
+
+- **Quality Menu in a Small Player** - When the quality menu fits neither above nor below its button, as in a very small mini player, it no longer runs off the edge. It opens on the side with more room and scrolls
+</Accordion>
+
 <Accordion title="v3.4.0 - December 12, 2026">
 ### Added
 
@@ -448,6 +524,7 @@ connecting to Twitch.
 
 - **New VODs** - Cards show their thumbnail, length and category
 - **Kick Downloads** - Downloading a Kick video no longer fails when you start it a while after the video began playing
+- **Floating Trigger** - The floating Battles Replay button no longer covers a fullscreen video. It hides while a video is fullscreen and comes back when you leave fullscreen
 </Accordion>
 
 <Accordion title="v3.3.2 - December 9, 2026">
