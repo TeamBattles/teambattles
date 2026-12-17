@@ -13,7 +13,7 @@ module TeamBattlesSdk
                 # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
                 @additional_data
                 ## 
-                # Optional list of available map IDs for the match.
+                # Deprecated and ignored. The server draws the match's maps from the game's map pools.
                 @available_maps
                 ## 
                 # Optional message sent to the accepting team.
@@ -34,14 +34,14 @@ module TeamBattlesSdk
                     @additional_data = value
                 end
                 ## 
-                ## Gets the availableMaps property value. Optional list of available map IDs for the match.
+                ## Gets the availableMaps property value. Deprecated and ignored. The server draws the match's maps from the game's map pools.
                 ## @return a string
                 ## 
                 def available_maps
                     return @available_maps
                 end
                 ## 
-                ## Sets the availableMaps property value. Optional list of available map IDs for the match.
+                ## Sets the availableMaps property value. Deprecated and ignored. The server draws the match's maps from the game's map pools.
                 ## @param value Value to set for the availableMaps property.
                 ## @return a void
                 ## 

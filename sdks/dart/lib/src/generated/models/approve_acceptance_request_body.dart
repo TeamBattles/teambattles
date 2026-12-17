@@ -7,7 +7,8 @@ class ApproveAcceptanceRequestBody implements AdditionalDataHolder, Parsable {
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
     Map<String, Object?> additionalData;
-    ///  Optional list of available map IDs for the match.
+    ///  Deprecated and ignored. The server draws the match's maps from the game's map pools.
+    @Deprecated("")
     Iterable<String>? availableMaps;
     ///  Optional message sent to the accepting team.
     String? responseMessage;

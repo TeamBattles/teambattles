@@ -15,7 +15,8 @@ namespace TeamBattles.Sdk.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Optional list of available map IDs for the match.</summary>
+        /// <summary>Deprecated and ignored. The server draws the match&apos;s maps from the game&apos;s map pools.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? AvailableMaps { get; set; }

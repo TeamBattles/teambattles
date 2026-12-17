@@ -19,7 +19,7 @@ class ApproveAcceptanceRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var array<string>|null $availableMaps Optional list of available map IDs for the match.
+     * @var array<string>|null $availableMaps Deprecated and ignored. The server draws the match's maps from the game's map pools.
     */
     private ?array $availableMaps = null;
     
@@ -53,7 +53,7 @@ class ApproveAcceptanceRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the availableMaps property value. Optional list of available map IDs for the match.
+     * Gets the availableMaps property value. Deprecated and ignored. The server draws the match's maps from the game's map pools.
      * @return array<string>|null
     */
     public function getAvailableMaps(): ?array {
@@ -106,7 +106,7 @@ class ApproveAcceptanceRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the availableMaps property value. Optional list of available map IDs for the match.
+     * Sets the availableMaps property value. Deprecated and ignored. The server draws the match's maps from the game's map pools.
      * @param array<string>|null $value Value to set for the availableMaps property.
     */
     public function setAvailableMaps(?array $value): void {

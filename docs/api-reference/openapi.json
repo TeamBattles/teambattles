@@ -27033,7 +27033,8 @@
             "type": "string"
           },
           "availableMaps": {
-            "description": "Optional list of available map IDs for the match.",
+            "deprecated": true,
+            "description": "Deprecated and ignored. The server draws the match's maps from the game's map pools.",
             "type": "array",
             "items": {
               "type": "string"

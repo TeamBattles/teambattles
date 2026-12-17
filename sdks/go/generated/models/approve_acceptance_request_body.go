@@ -11,7 +11,8 @@ import (
 type ApproveAcceptanceRequestBody struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // Optional list of available map IDs for the match.
+    // Deprecated and ignored. The server draws the match's maps from the game's map pools.
+    // Deprecated: 
     availableMaps []string
     // Optional message sent to the accepting team.
     responseMessage *string
@@ -33,7 +34,8 @@ func CreateApproveAcceptanceRequestBodyFromDiscriminatorValue(parseNode i878a80d
 func (m *ApproveAcceptanceRequestBody) GetAdditionalData()(map[string]any) {
     return m.additionalData
 }
-// GetAvailableMaps gets the availableMaps property value. Optional list of available map IDs for the match.
+// GetAvailableMaps gets the availableMaps property value. Deprecated and ignored. The server draws the match's maps from the game's map pools.
+// Deprecated: 
 // returns a []string when successful
 func (m *ApproveAcceptanceRequestBody) GetAvailableMaps()([]string) {
     return m.availableMaps
@@ -101,7 +103,8 @@ func (m *ApproveAcceptanceRequestBody) Serialize(writer i878a80d2330e89d26896388
 func (m *ApproveAcceptanceRequestBody) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetAvailableMaps sets the availableMaps property value. Optional list of available map IDs for the match.
+// SetAvailableMaps sets the availableMaps property value. Deprecated and ignored. The server draws the match's maps from the game's map pools.
+// Deprecated: 
 func (m *ApproveAcceptanceRequestBody) SetAvailableMaps(value []string)() {
     m.availableMaps = value
 }

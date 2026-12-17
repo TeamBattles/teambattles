@@ -1581,7 +1581,8 @@ export interface ApplyRuleTemplateResponse extends Parsable {
  */
 export interface ApproveAcceptanceRequestBody extends AdditionalDataHolder, Parsable {
     /**
-     * Optional list of available map IDs for the match.
+     * Deprecated and ignored. The server draws the match's maps from the game's map pools.
+     * @deprecated 
      */
     availableMaps?: string[] | null;
     /**

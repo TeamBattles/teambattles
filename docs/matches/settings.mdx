@@ -45,12 +45,15 @@ _/}
 
 ### How Map Pools Are Calculated
 
-When both teams have preferences:
+The maps are picked when the match is accepted, or when a tournament creates the match:
 
-1. System analyzes both teams' selections
-2. Weighted random selection determines final maps
-3. Maps preferred by both teams are more likely
-4. Final pool fairly represents both teams
+1. Maps come from the match's pool: the game mode's competitive maps for Competitive, or every released map for Flex. League matches only use the maps the league allows
+2. With **Manual**, the match creator's (or tournament organizer's) maps are played in the order they were picked
+3. With **Veto** or **Preferred**, maps are drawn at random, weighted by both teams' picks:
+   - A map either team prefers is more likely to be drawn
+   - A vetoed map is left out. If the other team prefers it, it can still be drawn, but less often than other maps
+   - Maps preferred by both teams are the most likely
+4. If the pool has fewer maps than the series needs, maps repeat in the order they were drawn, so every map is played once before any map is played again
 
 ## Hosting
 

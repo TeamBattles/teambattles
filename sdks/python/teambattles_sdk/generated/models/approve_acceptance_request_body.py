@@ -3,6 +3,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
+from warnings import warn
 
 @dataclass
 class ApproveAcceptanceRequestBody(AdditionalDataHolder, Parsable):
@@ -12,7 +13,7 @@ class ApproveAcceptanceRequestBody(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Optional list of available map IDs for the match.
+    # Deprecated and ignored. The server draws the match's maps from the game's map pools.
     available_maps: Optional[list[str]] = None
     # Optional message sent to the accepting team.
     response_message: Optional[str] = None

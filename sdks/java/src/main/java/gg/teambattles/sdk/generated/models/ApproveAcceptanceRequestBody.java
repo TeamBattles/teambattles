@@ -17,8 +17,11 @@ public class ApproveAcceptanceRequestBody implements AdditionalDataHolder, Parsa
      */
     private Map<String, Object> additionalData;
     /**
-     * Optional list of available map IDs for the match.
+     * Deprecated and ignored. The server draws the match&apos;s maps from the game&apos;s map pools.
+     * @deprecated
+     * 
      */
+    @Deprecated
     private java.util.List<String> availableMaps;
     /**
      * Optional message sent to the accepting team.
@@ -49,10 +52,13 @@ public class ApproveAcceptanceRequestBody implements AdditionalDataHolder, Parsa
         return this.additionalData;
     }
     /**
-     * Gets the availableMaps property value. Optional list of available map IDs for the match.
+     * Gets the availableMaps property value. Deprecated and ignored. The server draws the match&apos;s maps from the game&apos;s map pools.
      * @return a {@link java.util.List<String>}
+     * @deprecated
+     * 
      */
     @jakarta.annotation.Nullable
+    @Deprecated
     public java.util.List<String> getAvailableMaps() {
         return this.availableMaps;
     }
@@ -93,9 +99,12 @@ public class ApproveAcceptanceRequestBody implements AdditionalDataHolder, Parsa
         this.additionalData = value;
     }
     /**
-     * Sets the availableMaps property value. Optional list of available map IDs for the match.
+     * Sets the availableMaps property value. Deprecated and ignored. The server draws the match&apos;s maps from the game&apos;s map pools.
      * @param value Value to set for the availableMaps property.
+     * @deprecated
+     * 
      */
+    @Deprecated
     public void setAvailableMaps(@jakarta.annotation.Nullable final java.util.List<String> value) {
         this.availableMaps = value;
     }
