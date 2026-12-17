@@ -1,0 +1,23 @@
+---
+title: "Get The API Key Owner's Billing"
+description: "Read the API key owner's tier, developer plan, active subscriptions and entitlements."
+openapi: "GET /user/billing"
+---
+
+## Permission Required
+
+This endpoint requires `billing:read` on a **personal** API key. Developer-app keys are refused with `error_api_key_permission_denied` even when they carry the scope, because an app key acts for an application rather than as its owner. The user is always the API key owner, derived from the key itself - it is never accepted as a parameter, so a key can only read its own billing.
+
+## Access / Membership Rules
+
+This is a self-read route with no membership gating. It does not require a paid plan: any personal key with `billing:read` can read its owner's billing state.
+
+## What's Returned
+
+- `tier` - the owner's effective consumer tier (`default`, `basic`, `standard` or `premium`), including any active referral trial.
+- `developerPlan` - the owner's API plan (`api_free`, `api_pro` or `api_business`).
+- `subscriptions` - the owner's active, trialing and non-renewing subscriptions across both billing axes, each with its `category`, `tier`, `interval`, `status`, billing-period dates and the organization its tier is assigned to, if any. Expired subscriptions are omitted.
+- `entitlements.features` - account feature keys the owner's tier unlocks for them personally. Organization and league features follow that entity's own tier, so they are not listed here.
+- `entitlements.apiFeatures` - API feature keys the developer plan unlocks, such as `webhooks` and `writes`.
+
+Mintlify renders the full schema from the spec below.

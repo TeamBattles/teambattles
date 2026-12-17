@@ -1621,6 +1621,158 @@ export interface BansRequestBody extends AdditionalDataHolder, Parsable {
 }
 export type BansRequestBody_status = (typeof BansRequestBody_statusObject)[keyof typeof BansRequestBody_statusObject];
 /**
+ * An organization a subscription is assigned to.
+ */
+export interface BillingAssignedOrg extends Parsable {
+    /**
+     * The id property
+     */
+    id?: string | null;
+    /**
+     * The name property
+     */
+    name?: string | null;
+    /**
+     * The slug property
+     */
+    slug?: string | null;
+}
+/**
+ * Feature keys the owner is entitled to.
+ */
+export interface BillingEntitlements extends Parsable {
+    /**
+     * API features the owner's developer plan unlocks (for example webhooks, writes).
+     */
+    apiFeatures?: string[] | null;
+    /**
+     * Account features the owner's consumer tier unlocks for them personally (for example gifExport). Organization and league features follow that entity's tier and are not listed.
+     */
+    features?: string[] | null;
+}
+/**
+ * One payment made by the API key owner.
+ */
+export interface BillingPayment extends Parsable {
+    /**
+     * Total amount as a decimal string.
+     */
+    amount?: string | null;
+    /**
+     * ISO 8601 timestamp.
+     */
+    createdAt?: string | null;
+    /**
+     * ISO 4217 currency code.
+     */
+    currency?: string | null;
+    /**
+     * Payment ID.
+     */
+    id?: string | null;
+    /**
+     * True when the owner bought this for another user. The recipient is not disclosed.
+     */
+    isGift?: boolean | null;
+    /**
+     * The items property
+     */
+    items?: BillingPayment_items[] | null;
+    /**
+     * The paymentMethod property
+     */
+    paymentMethod?: string | null;
+    /**
+     * The status property
+     */
+    status?: BillingPayment_status | null;
+}
+export interface BillingPayment_items extends Parsable {
+    /**
+     * Line amount as a decimal string.
+     */
+    amount?: string | null;
+    /**
+     * The quantity property
+     */
+    quantity?: number | null;
+    /**
+     * Purchased item key.
+     */
+    sku?: string | null;
+}
+export type BillingPayment_status = (typeof BillingPayment_statusObject)[keyof typeof BillingPayment_statusObject];
+/**
+ * One of the API key owner's active subscriptions.
+ */
+export interface BillingSubscription extends Parsable {
+    /**
+     * Organization this subscription's tier is assigned to, if any.
+     */
+    assignedOrg?: BillingAssignedOrg | null;
+    /**
+     * Billing axis: consumer (account tier) or developer (API plan for developer-app keys, webhooks and writes).
+     */
+    category?: BillingSubscription_category | null;
+    /**
+     * End of the current billing period (ISO 8601): the next renewal, or the end date when non_renewing.
+     */
+    currentPeriodEnd?: string | null;
+    /**
+     * When the subscription ends (ISO 8601). Null while it renews automatically.
+     */
+    endsAt?: string | null;
+    /**
+     * Subscription ID at the payment provider.
+     */
+    id?: string | null;
+    /**
+     * Billing interval: month or year. Null when the plan has none (for example Enterprise).
+     */
+    interval?: string | null;
+    /**
+     * ISO 8601 timestamp.
+     */
+    startedAt?: string | null;
+    /**
+     * active renews automatically, trialing is in a free trial, and non_renewing is cancelled but still active until endsAt.
+     */
+    status?: BillingSubscription_status | null;
+    /**
+     * Plan tier: basic, standard or premium for consumer subscriptions; pro, studio or enterprise for developer subscriptions. Null when the product is not in the catalog.
+     */
+    tier?: string | null;
+}
+export type BillingSubscription_category = (typeof BillingSubscription_categoryObject)[keyof typeof BillingSubscription_categoryObject];
+export type BillingSubscription_status = (typeof BillingSubscription_statusObject)[keyof typeof BillingSubscription_statusObject];
+/**
+ * The API key owner's billing state.
+ */
+export interface BillingSummary extends Parsable {
+    /**
+     * The owner's API plan. api_free means no developer subscription.
+     */
+    developerPlan?: BillingSummary_developerPlan | null;
+    /**
+     * Feature keys the owner is entitled to.
+     */
+    entitlements?: BillingEntitlements | null;
+    /**
+     * Active, trialing and non-renewing subscriptions. Expired subscriptions are omitted.
+     */
+    subscriptions?: BillingSubscription[] | null;
+    /**
+     * The owner's effective consumer tier, including any active referral trial. default means no paid tier.
+     */
+    tier?: BillingSummary_tier | null;
+    /**
+     * ISO 8601 timestamp.
+     */
+    timestamp?: string | null;
+}
+export type BillingSummary_developerPlan = (typeof BillingSummary_developerPlanObject)[keyof typeof BillingSummary_developerPlanObject];
+export type BillingSummary_tier = (typeof BillingSummary_tierObject)[keyof typeof BillingSummary_tierObject];
+/**
  * A stored, NSFW-scanned image bound to the API key owner.
  */
 export interface BoundImageUploadResponse extends Parsable {
@@ -2568,6 +2720,60 @@ export interface CreateBanResponse extends Parsable {
 // @ts-ignore
 export function createBansRequestBodyFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoBansRequestBody;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {BillingAssignedOrg}
+ */
+// @ts-ignore
+export function createBillingAssignedOrgFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoBillingAssignedOrg;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {BillingEntitlements}
+ */
+// @ts-ignore
+export function createBillingEntitlementsFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoBillingEntitlements;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {BillingPayment_items}
+ */
+// @ts-ignore
+export function createBillingPayment_itemsFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoBillingPayment_items;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {BillingPayment}
+ */
+// @ts-ignore
+export function createBillingPaymentFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoBillingPayment;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {BillingSubscription}
+ */
+// @ts-ignore
+export function createBillingSubscriptionFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoBillingSubscription;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {BillingSummary}
+ */
+// @ts-ignore
+export function createBillingSummaryFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoBillingSummary;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -7514,6 +7720,96 @@ export function deserializeIntoApproveLeagueTeamResponse(approveLeagueTeamRespon
 export function deserializeIntoBansRequestBody(bansRequestBody: Partial<BansRequestBody> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "status": n => { bansRequestBody.status = n.getEnumValue<BansRequestBody_status>(BansRequestBody_statusObject); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param BillingAssignedOrg The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoBillingAssignedOrg(billingAssignedOrg: Partial<BillingAssignedOrg> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "id": n => { billingAssignedOrg.id = n.getStringValue(); },
+        "name": n => { billingAssignedOrg.name = n.getStringValue(); },
+        "slug": n => { billingAssignedOrg.slug = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param BillingEntitlements The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoBillingEntitlements(billingEntitlements: Partial<BillingEntitlements> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "apiFeatures": n => { billingEntitlements.apiFeatures = n.getCollectionOfPrimitiveValues<string>(); },
+        "features": n => { billingEntitlements.features = n.getCollectionOfPrimitiveValues<string>(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param BillingPayment The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoBillingPayment(billingPayment: Partial<BillingPayment> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "amount": n => { billingPayment.amount = n.getStringValue(); },
+        "createdAt": n => { billingPayment.createdAt = n.getStringValue(); },
+        "currency": n => { billingPayment.currency = n.getStringValue(); },
+        "id": n => { billingPayment.id = n.getStringValue(); },
+        "isGift": n => { billingPayment.isGift = n.getBooleanValue(); },
+        "items": n => { billingPayment.items = n.getCollectionOfObjectValues<BillingPayment_items>(createBillingPayment_itemsFromDiscriminatorValue); },
+        "paymentMethod": n => { billingPayment.paymentMethod = n.getStringValue(); },
+        "status": n => { billingPayment.status = n.getEnumValue<BillingPayment_status>(BillingPayment_statusObject); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param BillingPayment_items The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoBillingPayment_items(billingPayment_items: Partial<BillingPayment_items> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "amount": n => { billingPayment_items.amount = n.getStringValue(); },
+        "quantity": n => { billingPayment_items.quantity = n.getNumberValue(); },
+        "sku": n => { billingPayment_items.sku = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param BillingSubscription The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoBillingSubscription(billingSubscription: Partial<BillingSubscription> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "assignedOrg": n => { billingSubscription.assignedOrg = n.getObjectValue<BillingAssignedOrg>(createBillingAssignedOrgFromDiscriminatorValue); },
+        "category": n => { billingSubscription.category = n.getEnumValue<BillingSubscription_category>(BillingSubscription_categoryObject); },
+        "currentPeriodEnd": n => { billingSubscription.currentPeriodEnd = n.getStringValue(); },
+        "endsAt": n => { billingSubscription.endsAt = n.getStringValue(); },
+        "id": n => { billingSubscription.id = n.getStringValue(); },
+        "interval": n => { billingSubscription.interval = n.getStringValue(); },
+        "startedAt": n => { billingSubscription.startedAt = n.getStringValue(); },
+        "status": n => { billingSubscription.status = n.getEnumValue<BillingSubscription_status>(BillingSubscription_statusObject); },
+        "tier": n => { billingSubscription.tier = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param BillingSummary The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoBillingSummary(billingSummary: Partial<BillingSummary> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "developerPlan": n => { billingSummary.developerPlan = n.getEnumValue<BillingSummary_developerPlan>(BillingSummary_developerPlanObject); },
+        "entitlements": n => { billingSummary.entitlements = n.getObjectValue<BillingEntitlements>(createBillingEntitlementsFromDiscriminatorValue); },
+        "subscriptions": n => { billingSummary.subscriptions = n.getCollectionOfObjectValues<BillingSubscription>(createBillingSubscriptionFromDiscriminatorValue); },
+        "tier": n => { billingSummary.tier = n.getEnumValue<BillingSummary_tier>(BillingSummary_tierObject); },
+        "timestamp": n => { billingSummary.timestamp = n.getStringValue(); },
     }
 }
 /**
@@ -16307,6 +16603,96 @@ export function serializeBansRequestBody(writer: SerializationWriter, bansReques
 }
 /**
  * Serializes information the current object
+ * @param BillingAssignedOrg The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeBillingAssignedOrg(writer: SerializationWriter, billingAssignedOrg: Partial<BillingAssignedOrg> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!billingAssignedOrg || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", billingAssignedOrg.id);
+    writer.writeStringValue("name", billingAssignedOrg.name);
+    writer.writeStringValue("slug", billingAssignedOrg.slug);
+}
+/**
+ * Serializes information the current object
+ * @param BillingEntitlements The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeBillingEntitlements(writer: SerializationWriter, billingEntitlements: Partial<BillingEntitlements> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!billingEntitlements || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfPrimitiveValues<string>("apiFeatures", billingEntitlements.apiFeatures);
+    writer.writeCollectionOfPrimitiveValues<string>("features", billingEntitlements.features);
+}
+/**
+ * Serializes information the current object
+ * @param BillingPayment The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeBillingPayment(writer: SerializationWriter, billingPayment: Partial<BillingPayment> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!billingPayment || isSerializingDerivedType) { return; }
+    writer.writeStringValue("amount", billingPayment.amount);
+    writer.writeStringValue("createdAt", billingPayment.createdAt);
+    writer.writeStringValue("currency", billingPayment.currency);
+    writer.writeStringValue("id", billingPayment.id);
+    writer.writeBooleanValue("isGift", billingPayment.isGift);
+    writer.writeCollectionOfObjectValues<BillingPayment_items>("items", billingPayment.items, serializeBillingPayment_items);
+    writer.writeStringValue("paymentMethod", billingPayment.paymentMethod);
+    writer.writeEnumValue<BillingPayment_status>("status", billingPayment.status);
+}
+/**
+ * Serializes information the current object
+ * @param BillingPayment_items The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeBillingPayment_items(writer: SerializationWriter, billingPayment_items: Partial<BillingPayment_items> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!billingPayment_items || isSerializingDerivedType) { return; }
+    writer.writeStringValue("amount", billingPayment_items.amount);
+    writer.writeNumberValue("quantity", billingPayment_items.quantity);
+    writer.writeStringValue("sku", billingPayment_items.sku);
+}
+/**
+ * Serializes information the current object
+ * @param BillingSubscription The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeBillingSubscription(writer: SerializationWriter, billingSubscription: Partial<BillingSubscription> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!billingSubscription || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<BillingAssignedOrg>("assignedOrg", billingSubscription.assignedOrg, serializeBillingAssignedOrg);
+    writer.writeEnumValue<BillingSubscription_category>("category", billingSubscription.category);
+    writer.writeStringValue("currentPeriodEnd", billingSubscription.currentPeriodEnd);
+    writer.writeStringValue("endsAt", billingSubscription.endsAt);
+    writer.writeStringValue("id", billingSubscription.id);
+    writer.writeStringValue("interval", billingSubscription.interval);
+    writer.writeStringValue("startedAt", billingSubscription.startedAt);
+    writer.writeEnumValue<BillingSubscription_status>("status", billingSubscription.status);
+    writer.writeStringValue("tier", billingSubscription.tier);
+}
+/**
+ * Serializes information the current object
+ * @param BillingSummary The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeBillingSummary(writer: SerializationWriter, billingSummary: Partial<BillingSummary> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!billingSummary || isSerializingDerivedType) { return; }
+    writer.writeEnumValue<BillingSummary_developerPlan>("developerPlan", billingSummary.developerPlan);
+    writer.writeObjectValue<BillingEntitlements>("entitlements", billingSummary.entitlements, serializeBillingEntitlements);
+    writer.writeCollectionOfObjectValues<BillingSubscription>("subscriptions", billingSummary.subscriptions, serializeBillingSubscription);
+    writer.writeEnumValue<BillingSummary_tier>("tier", billingSummary.tier);
+    writer.writeStringValue("timestamp", billingSummary.timestamp);
+}
+/**
+ * Serializes information the current object
  * @param BoundImageUploadResponse The instance to serialize from.
  * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
@@ -24418,6 +24804,43 @@ export const BansRequestBody_statusObject = {
     Expired: "expired",
     Revoked: "revoked",
     All: "all",
+} as const;
+export const BillingPayment_statusObject = {
+    Pending: "pending",
+    Completed: "completed",
+    Refunded: "refunded",
+} as const;
+/**
+ * Billing axis: consumer (account tier) or developer (API plan for developer-app keys, webhooks and writes).
+ */
+export const BillingSubscription_categoryObject = {
+    Consumer: "consumer",
+    Developer: "developer",
+} as const;
+/**
+ * active renews automatically, trialing is in a free trial, and non_renewing is cancelled but still active until endsAt.
+ */
+export const BillingSubscription_statusObject = {
+    Active: "active",
+    Trialing: "trialing",
+    Non_renewing: "non_renewing",
+} as const;
+/**
+ * The owner's API plan. api_free means no developer subscription.
+ */
+export const BillingSummary_developerPlanObject = {
+    Api_free: "api_free",
+    Api_pro: "api_pro",
+    Api_business: "api_business",
+} as const;
+/**
+ * The owner's effective consumer tier, including any active referral trial. default means no paid tier.
+ */
+export const BillingSummary_tierObject = {
+    DefaultEscaped: "default",
+    Basic: "basic",
+    Standard: "standard",
+    Premium: "premium",
 } as const;
 export const CreateLeagueTicketRequestBody_priorityObject = {
     Low: "low",

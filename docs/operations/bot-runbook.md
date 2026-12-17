@@ -86,7 +86,7 @@ exist as env vars - see *Delivery behavior* below.
 | `SITE_URL` | Card-render base host for `/og/bot/*`. Defaults to `https://teambattles.gg` if unset (so requests still go *somewhere* - the wrong host in a dev/preview deploy) |
 | `BOT_RENDER_SECRET` | Shared secret sent as `x-bot-render-secret` on every `/og/bot/*` render call |
 
-### SvelteKit Cloudflare Worker (`$env`)
+### SvelteKit Cloudflare Worker (`$app/env`, declared in `src/env.ts`)
 | Var | Purpose |
 | --- | --- |
 | `BOT_RENDER_SECRET` | Validates the `x-bot-render-secret` header on `/og/bot/*` (must match the Convex value, or every card 401s to a text fallback) |

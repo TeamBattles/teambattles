@@ -1,5 +1,6 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
+import './billing/billing_request_builder.dart';
 import './connections/connections_request_builder.dart';
 import './gameRanks/game_ranks_request_builder.dart';
 import './matches/matches_request_builder.dart';
@@ -9,6 +10,10 @@ import './tournaments/tournaments_request_builder.dart';
 /// auto generated
 /// Builds and executes requests for operations under \user
 class UserRequestBuilder extends BaseRequestBuilder<UserRequestBuilder> {
+    ///  The billing property
+    BillingRequestBuilder get billing {
+        return BillingRequestBuilder(pathParameters, requestAdapter);
+    }
     ///  The connections property
     ConnectionsRequestBuilder get connections {
         return ConnectionsRequestBuilder(pathParameters, requestAdapter);

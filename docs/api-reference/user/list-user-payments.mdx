@@ -1,0 +1,21 @@
+---
+title: "List The API Key Owner's Payments"
+description: "Read the API key owner's payment history, newest first."
+openapi: "GET /user/billing/payments"
+---
+
+## Permission Required
+
+This endpoint requires `billing:read` on a **personal** API key. Developer-app keys are refused with `error_api_key_permission_denied`. The user is always the API key owner, derived from the key itself - it is never accepted as a parameter, so a key can only read its own payments.
+
+## Access / Membership Rules
+
+This is a self-read route with no membership gating and no paid-plan requirement.
+
+## Pagination
+
+Pass `limit` (1-100, default 25) and, for later pages, the `cursor` from the previous response's `nextCursor`. The response is `{ data, nextCursor, hasMore, timestamp }`; `nextCursor` is `null` once `hasMore` is `false`. An unreadable cursor returns `error_invalid_cursor`.
+
+## What's Returned
+
+Each payment carries its `id`, `createdAt`, total `amount` and `currency`, `status` (`pending`, `completed` or `refunded`), `paymentMethod` and the purchased `items`. Payment-provider order, invoice and transaction ids are not exposed. A purchase made for another user is flagged with `isGift: true`; the recipient is not disclosed. Mintlify renders the full schema from the spec below.

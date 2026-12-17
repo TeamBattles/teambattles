@@ -1,0 +1,1 @@
+require_relative 'payments_get_response'

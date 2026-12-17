@@ -77,3 +77,16 @@ The Support tab provides a ticket queue for handling team inquiries and disputes
 - View and respond to support tickets
 - Assign tickets to specific staff members
 - Track ticket status and resolution
+- Escalate a ticket to TeamBattles staff, with a reason, when it needs platform help
+
+League tickets reach the TeamBattles support queue only once they are escalated; until then your league staff own them. TeamBattles staff can still open any league ticket for oversight.
+
+## API
+
+The API tab shows traffic against your league's [League Operator API](/developers/league-operator-api) routes: total requests, error rate, rate-limited (`429`) requests, and an hourly chart split into OK, 4xx, 429, and 5xx, over the last 24 hours or 7 days. It refreshes about once a minute.
+
+- **Who can see it** - league Owners and Admins (Managers do not get the tab).
+- **What it counts** - every request to this league's API routes once the league resolved, from any key, including requests that were rate-limited or denied by the league admin check. It never shows which key, member, or route made a request; for per-key detail, each key's creator uses their own [metrics page](/developers/metrics).
+- **History** - raw request history is kept for 7 days, so the panel never reaches further back. Requests made before the panel was added are not counted, so a new panel fills in over its first week.
+
+<Note>On a very busy window the panel counts only the most recent requests and says so; the oldest hours shown are then incomplete.</Note>

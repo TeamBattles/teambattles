@@ -113,15 +113,21 @@ names in the same `events` list.
 
 ### Team
 
-| Event                      | Description                 |
-| -------------------------- | --------------------------- |
-| `team.banned`              | A team was banned           |
-| `team.created`             | A team was created          |
-| `team.disbanded`           | A team was disbanded        |
-| `team.joined`              | A team joined a match       |
-| `team.left`                | A team left a match         |
-| `team.member_role_changed` | A team member role changed  |
-| `team.updated`             | Team details were updated   |
+| Event                      | Description                                                   |
+| -------------------------- | ------------------------------------------------------------- |
+| `team.banned`              | A team was banned from a league. Carries `leagueId`, `reason` |
+| `team.created`             | A team was created                                            |
+| `team.disbanded`           | A team was disbanded                                          |
+| `team.joined`              | A team joined a match                                         |
+| `team.left`                | A team left a match                                           |
+| `team.member_role_changed` | A team member role changed                                    |
+| `team.updated`             | Team details were updated                                     |
+
+<Note>
+	A league ban sends `team.banned` to the banned team's own endpoints (and its organization's),
+	while `league.team_banned` goes to the league's endpoints. Removing a player from a team does
+	not send `team.banned`.
+</Note>
 
 ### Organization
 
@@ -166,7 +172,7 @@ names in the same `events` list.
 | `league.staff_invited`           | League staff was invited                |
 | `league.staff_removed`           | League staff was removed                |
 | `league.staff_role_changed`      | A league staff role changed             |
-| `league.standings_updated`       | League standings changed                |
+| `league.standings_updated`       | Reserved - not sent yet                 |
 | `league.suspended`               | A league was suspended                  |
 | `league.team_approved`           | A league team application was approved  |
 | `league.team_banned`             | A league team was banned                |
@@ -176,6 +182,13 @@ names in the same `events` list.
 | `league.unsuspended`             | A league was unsuspended                |
 | `league.verified`                | A league was verified                   |
 | `league.announcement`            | A league announcement was published     |
+
+<Note>
+	League activity events (the ones whose `data` carries an `action`, such as `league.team_approved`
+	or `league.penalty_issued`) include `actedAsStaff: true` when a TeamBattles platform staff member
+	performed the action through [staff elevation](/developers/authentication#platform-staff-elevation).
+	The field is absent otherwise, never `false`, and `actorId` still identifies the staff account.
+</Note>
 
 ### Tournament
 
@@ -213,9 +226,14 @@ names in the same `events` list.
 | `subscription.cancelled` | A subscription was cancelled |
 | `subscription.created`   | A subscription was created   |
 | `subscription.updated`   | A subscription changed       |
-| `payment.failed`         | A payment failed             |
+| `payment.failed`         | Reserved - not sent yet      |
 | `payment.refunded`       | A payment was refunded       |
 | `payment.succeeded`      | A payment succeeded          |
+
+<Note>
+	Reserved events (`payment.failed`, `league.standings_updated`) are part of the catalog, so you
+	can subscribe to them now, but TeamBattles does not send them yet.
+</Note>
 
 ### Ticket / Moderation
 
@@ -229,12 +247,12 @@ names in the same `events` list.
 
 ### Assets / Rewards
 
-| Event                      | Description                    |
-| -------------------------- | ------------------------------ |
-| `custommap.scan_completed` | A custom map scan completed    |
-| `achievement.unlocked`     | A user unlocked an achievement |
-| `referral.milestone`       | A referral milestone was reached |
-| `trophy.awarded`           | A trophy was awarded           |
+| Event                      | Description                                                            |
+| -------------------------- | ---------------------------------------------------------------------- |
+| `custommap.scan_completed` | A custom map scan completed                                            |
+| `achievement.unlocked`     | A user unlocked an achievement                                         |
+| `referral.milestone`       | A referral milestone was reached                                       |
+| `trophy.awarded`           | A trophy was awarded, such as a tournament win. Carries `tournamentId` |
 
 ## Payload Format
 
@@ -342,8 +360,9 @@ Deliveries use **at-least-once** semantics with automatic retries. Every attempt
 
 The [metrics page](https://teambattles.gg/settings/developer/metrics) shows each
 endpoint's dead-letter runway (how many more consecutive dead-lettered deliveries remain
-before auto-disable), recent delivery outcomes, and the last delivery's HTTP status and
-age - see [Monitoring Your API Usage](/developers/metrics#webhook-health).
+before auto-disable), recent delivery outcomes, the last delivery's HTTP status and age,
+and a chart of delivery outcomes over time - see
+[Monitoring Your API Usage](/developers/metrics#webhook-health).
 
 ## Testing
 

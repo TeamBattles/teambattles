@@ -10,7 +10,9 @@ shows, per key and in aggregate, how your integration consumes your plan's allow
 request volume, error rates, 429 pressure, latency, per-route attribution, live rate
 headroom, webhook delivery health, and plan-cap utilization. Both key types appear -
 personal and developer-app. League Admin API traffic is attributed to the personal or
-developer key that made the request, shown to that key's creator.
+developer key that made the request, shown to that key's creator. League Owners and
+Admins also see their league's API traffic, as anonymous hourly counts with no key or
+member details, on the [league admin panel's API tab](/leagues/admin#api).
 
 You need at least one [API key](/developers/authentication) with recorded traffic; a key
 that has never made a request shows a first-run state with a copy-paste `curl` snippet.
@@ -35,18 +37,24 @@ Retention:
 | Raw request events            | 7 days     |
 | Hourly rollups                | 90 days    |
 | Daily rollups                 | Indefinite |
+| Webhook delivery history      | 90 days    |
 
 ## Freshness
 
 Charts read background rollups and can lag your live traffic by ~10-15 minutes. Two
 surfaces are near-live instead: the recent-requests inspector and the burst-budget gauge
-refresh on a short poll, so a request you just made shows up there within seconds.
+refresh on a short poll, so a request you just made shows up there within seconds. The
+webhook delivery chart deliberately lags further, by 2-3 hours, so that retries can finish
+before a delivery is counted (see [Webhook health](#webhook-health)).
 
 ## Reading the page
 
 - **KPI strip** - total requests (with delta vs the prior window), error rate, 429
   count, p95 latency (a histogram estimate, labeled as such), busiest-hour utilization
-  against your plan ceiling, and recent webhook delivery success.
+  against your plan ceiling, and recent webhook delivery success. Platform staff keys
+  also get an **Elevated requests** tile once they have made a granted
+  [staff elevation](/developers/authentication#platform-staff-elevation) in the window;
+  it counts only elevations that passed every check, from the 90-day key audit log.
 - **Key cards** - one card per key with its type, plan, 24h sparkline, and live token
   headroom. Click a card to filter every section to that key. Paused and expired keys
   render labeled; revoked keys are deleted along with their history.
@@ -61,9 +69,11 @@ refresh on a short poll, so a request you just made shows up there within second
   `429`s) are metered like any other throttle, so they show up here rather than as
   unmetered `5xx` errors.
 - **Attribution** - share of requests by key, plus a per-route table with volume share,
-  p50/p95 latency, error rate, 429s, and last-called time.
-- **Errors** - a breakdown by route, error code, and denied phase, and a live
-  recent-requests inspector with an errors-only toggle.
+  p50/p95 latency, error rate, 429s, and last-called time. Set **Client timeout** to your
+  HTTP client's timeout to draw it on the latency bars and flag routes whose p95 is over
+  it or may exceed it (see [Client timeout](#client-timeout)).
+- **Errors** - a breakdown by route, error code, and denied phase, a retry-storm
+  ledger, and a live recent-requests inspector with an errors-only toggle.
 
 <Note>
 	Batch endpoints charge a separate fixed batch bucket that does not scale with your
@@ -71,6 +81,37 @@ refresh on a short poll, so a request you just made shows up there within second
 	what-if, and are footnoted separately - reduce batch size or frequency instead of
 	upgrading.
 </Note>
+
+### Retry storms
+
+The errors section scans your failed requests in the selected range (raw events are kept
+7 days, and the newest 2,000 failures are scanned) for repeated identical failures: the
+same key, route, method, status, and error code, each within 5 seconds of the one before,
+at least 3 times in a row. That pattern is usually a client retrying a call that keeps
+failing, though calls to different resources under one route template also count.
+
+Each storm shows how many failures it contained, how long it lasted, and the plan tokens
+its repeats spent (the first attempt is not counted). Only failures that got past the
+rate-limit check spend a token: handler errors, plan-gate denials, and permission or game
+binding denials. Auth, scope, rate-limit, and contention denials, and a league or
+tournament that does not exist, are rejected before a token is spent, so a storm of
+rate-limit `429`s spends nothing. A `429` from the fixed batch bucket did spend a plan
+token, but the per-item batch charge itself is not recorded and is not included, so treat
+the number as a floor. **Inspect** opens the recent-requests
+inspector on that storm's key and time window.
+
+### Client timeout
+
+The **Client timeout** picker on the attribution panel (Off, 0.5s, 1s, 2s, 5s, 10s, or
+30s) draws a tick at your timeout on each route's latency bars and flags routes whose p95
+is over the timeout, or may exceed it because the timeout falls inside the p95's latency
+bucket. The choice is saved in your browser only.
+
+Latency is measured inside the TeamBattles API and excludes network time, so a route
+under your timeout can still time out on your side; treat the comparison as a best case.
+Latency is recorded in buckets up to 1 second, so a p95 past 1s reads `1000ms+`. With a
+timeout longer than 1s, the tick is pinned to the end of the scale and slower routes are
+flagged as beyond the measured range rather than as under or over.
 
 ## Exporting raw events
 
@@ -86,10 +127,69 @@ disabled (the counter resets on any successful delivery), recent delivery outcom
 the last delivery's HTTP status and age. See [Webhooks](/developers/webhooks#delivery)
 for the delivery and retry model.
 
+### Deliveries over time
+
+Above the health cards, a stacked chart (with a table view) shows your webhook deliveries
+per hour or per day across all of your endpoints. It follows the page's time range but
+not the key filter, because deliveries belong to endpoints, not API keys.
+
+A delivery can change state for a while after it is sent: it is retried on failure, and
+the retry schedule runs for roughly ten minutes. So the chart only counts an hour once it
+has been over for **2 hours**, and counts each delivery **once**, in the hour it was
+sent, with the state it has at that moment. The newest 2-3 hours are therefore not drawn
+yet; a caption under the chart says how far the data is settled.
+
+| Outcome       | Meaning                                                                                                                  |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Delivered     | Your endpoint accepted the delivery (any `2xx`), including after retries.                                                |
+| Dead-lettered | Every retry failed, or the failure was permanent (a `4xx` other than `429`).                                             |
+| Unsettled     | Still retrying when it was counted - for example held back by the per-endpoint delivery rate limit during a large burst. |
+| Skipped       | Stopped without a successful send because the endpoint was disabled (manually or automatically) while it was pending.    |
+
+A delivery is never moved or counted twice. If you replay a dead-lettered delivery after
+its hour has been counted, it stays in the chart as dead-lettered, and an unsettled
+delivery that later succeeds stays unsettled; the health cards and the deliveries API
+show the live state. Test pings are not counted. Deleting an endpoint removes its
+deliveries from the chart.
+
+## Alerts
+
+You are also notified when one of the page's thresholds trips. Alerts are in-app
+notifications that link back to this page, plus a bot DM on Discord or Telegram if you
+have turned bot DMs on. They use the same numbers as the page, so an alert always matches
+what the page shows.
+
+| Alert                         | Trips when                                                                                                                                                                           |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| API key near its rate ceiling | A key spends 3 or more of the last 48 hours at 80% or more of its sustained rate ceiling. This is the **saturated** classification from the rate pressure section.                 |
+| Unusual API traffic           | A key makes at least 50 requests in an hour and at least 10x its median for that hour over the previous 7 days, or a key with no traffic in the previous 7 days makes requests again. |
+| Webhook close to disabled     | An endpoint reaches 40 consecutive dead-lettered deliveries, 80% of the 50 that disable it automatically.                                                                            |
+
+- **Once per incident.** An alert fires when its condition starts and stays quiet while
+  the condition holds, so a key that runs saturated all weekend notifies once, not every
+  hour. Once it has fired, the same alert for the same key or endpoint stays quiet for
+  **24 hours**, even if the condition clears and comes back.
+- **Timing.** Key alerts are checked once an hour, for the previous full hour, and only
+  for keys that had traffic in it, so they arrive up to about 2 hours after the traffic.
+  The webhook alert is sent as soon as the dead-letter that crosses the threshold
+  happens, and resets when a delivery succeeds.
+- **What is not alerted.** Keys younger than 7 days are not checked for unusual traffic,
+  because they have no history to compare against. Plan-cap usage (keys and webhook
+  endpoints used against your cap) is not alerted, because it only changes when you
+  add or remove keys and endpoints; staying near the rate ceiling is covered by the
+  saturated alert. Like the page, the saturated alert compares league-route traffic
+  against your own plan's ceiling, although league routes are throttled against the
+  league owner's.
+
+To turn an alert off, go to [Settings > Notifications](/settings/notifications) and open
+the **Developer** category. It is available to anyone with an API key or webhook
+endpoint, even without an approved developer account.
+
 ## Plan capacity
 
 Capacity meters show API keys used vs your cap (personal keys scale with your consumer
 subscription; developer-app keys and webhook endpoints scale with your
 [developer plan](/developers/authentication#plans-and-feature-gates)). Meters above 80%
 get a warning treatment with a contextual upgrade prompt - prompts appear only under
-documented thresholds, never as ambient ads.
+documented thresholds, never as ambient ads. Cap usage does not send
+[alerts](#alerts).

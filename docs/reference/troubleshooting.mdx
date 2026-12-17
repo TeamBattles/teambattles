@@ -120,6 +120,11 @@ description: "Solutions to common problems"
 - Activision is required for Call of Duty
 - Go to Settings > Connections to link
 
+**"You picked a different account from the one you sign in with"** (connecting YouTube, Discord, Twitch, GitHub or Battle.net)
+
+- You already sign in to TeamBattles with an account from that provider, and you chose a different one when connecting
+- Connect again and choose the account you sign in with. For YouTube this means the Google account you use to sign in, so a channel owned by a second Google account cannot be connected while you sign in with Google
+
 ## Achievement Issues
 
 **"My achievement didn't unlock"**
@@ -251,10 +256,12 @@ description: "Solutions to common problems"
   bracket inside it is damaged.
 - A file an older version accepted can be refused now. That is deliberate: opening a bracket that
   fails a check would leave you with something that could never be saved.
-- A project file keeps the logos that were still only in your browser when you saved it. Logos already
-  uploaded to your account are not in the file, so a bracket downloaded after it was saved comes back
-  with plain names. Every logo is checked the same way as one you upload by hand, and any that fails
-  is left out with a note telling you how many.
+- A project file holds every logo the bracket showed when you exported it, including ones saved to
+  your account and borrowed team logos (which come back without the team link). If some could not be
+  downloaded at export time you were told how many, and those entrants come back with plain names.
+  A project file exported from a saved bracket by an older version of the tool has no logos at all;
+  export it again to include them. Every logo is checked the same way as one you upload by hand, and
+  any that fails is left out with a note telling you how many.
 
 **"That file is too large"**
 
@@ -268,8 +275,17 @@ description: "Solutions to common problems"
 
 - The file is fine. It is refused because the bracket inside it is bigger than one you could ever
   save to your account, so opening it would leave you stuck.
+- The editor stops a bracket before it grows this large, so this usually means the file came from an
+  older version of the editor or was edited by hand.
 - Open the bracket where you made it, **Undo** a few times to shorten its history, and download it
   again. See "Saving to your account has paused" below for what makes a bracket grow.
+
+**"This bracket has reached its size limit"**
+
+- The change you just made was not applied, because it would have made the bracket bigger than one
+  you can save to your account or open again from a downloaded file.
+- **Undo** a few earlier steps to make room, then carry on. See "Saving to your account has paused"
+  below for what makes a bracket grow.
 
 **"An entrant image could not be verified"**
 
@@ -302,13 +318,17 @@ description: "Solutions to common problems"
   bracket grow, because every shuffle is recorded so it can be undone, and each one stores the whole
   draw. A run of shuffles with nothing in between counts as one, so shuffling a fresh bracket is
   free - but **once the bracket has a result in it, every shuffle counts separately**, and a few
-  hundred on a large bracket reach the limit. **Undo** back under it and saving resumes.
+  hundred on a large bracket reach the limit. The editor refuses a change that would cross it, so
+  this banner means the bracket was already over it, from an older version of the editor or because
+  linked team names and logos add to what the account copy stores. **Undo** back under it and
+  saving resumes.
 - **Saving keeps failing.** After several failed attempts it stops retrying every minute. Making any
   change starts it again. If it keeps failing, download the bracket so you have a copy that does not
   depend on your account.
 - **Logos have not uploaded.** The bracket is up to date; one or more logos are still only in this
   browser and are still being retried. Until one gets through, those entrants appear without a logo
-  to anyone opening your share link.
+  to anyone opening your share link. If the message says **Slow down**, your account has uploaded
+  300 logos in the last 10 minutes, which is the limit; wait a few minutes and save again.
 
 **"This bracket changed in two places"**
 
@@ -335,6 +355,11 @@ description: "Solutions to common problems"
   or the tab ran out of memory. Nothing is downloaded and your selection is left as it was.
 - Lower the size first - that helps most - then pick a smaller area. Closing other heavy tabs helps
   on a computer that is short on memory.
+- Safari cannot save WebP images, so picking **WebP** there shows this message rather than
+  downloading a file that will not open. Pick PNG or JPEG instead.
+- An export still running after two minutes is given up on, so the window can be closed again.
+  **Export** stays off while that export finishes in the background; close the window and open it
+  again to start a new one.
 
 **"Saving a large bracket says 'Invalid input provided'"**
 
@@ -421,7 +446,7 @@ For everything else about the overlay, see
   copy a fresh link. A custom profile link shows the notice straight away
 - Last Match needs at least one ranked or unranked standard match. Private-lobby matches do not count
 - Deadlock stats come from deadlock-api.com. If you asked them to delete your data, there is no data
-  to show: Ranked and Last Match keep the notice, and Session shows `0W - 0L`
+  to show, so all three widgets show the notice. A widget that was already showing numbers keeps them
 
 **"My Deadlock widgets show the wrong player, Unranked, or nothing"**
 

@@ -59,7 +59,7 @@ Each API key carries granular permission scopes, and each scope uses one of four
 | **Users**       | `profile`                                  | none, read             | Read user profile data                 |
 | **Teams**       | `profile`, `roster`                        | none, read, read-write | Read or manage team profile and roster |
 | **Orgs**        | `profile`, `roster`                        | none, read, read-write | Read profile/members or manage organization roster |
-| **Billing**     | `read`                                     | none, read             | Read your billing and subscription     |
+| **Billing**     | `read`                                     | none, read             | Read your tier, subscriptions, entitlements, and payments (personal keys only) |
 | **Tickets**     | `read`                                     | none, read             | Read your support tickets              |
 | **Tickets**     | `write`                                    | none, write            | Create or update support tickets       |
 | **Strategies**  | `read`                                     | none, read             | Read your saved strategies             |
@@ -116,7 +116,9 @@ curl -X PATCH \
 	The elevation verdict is computed server-side and is never read from the request body. Elevation grants **authority**, not billing - the owner-plan feature gate (`leagueOperatorApi` / `tournamentOrganizerApi`) still applies, so an elevated write to an entity whose owner lacks the write feature still returns `error_api_feature_required`. A `platform.staff` key that sends the header on a **read** is still denied by the resource's authority floor (for example `error_league_admin_required`).
 </Note>
 
-Every elevated write is audited: the activity or moderation log row is stamped as staff-acted and rendered as a distinct **"Platform Staff"** actor (the actor's username is suppressed, the actor id retained), and a forensic `apiKeyAuditLog` row records `elevated: true`. In the web console, staff perform the same elevated writes through a per-action **"Act as Platform Staff"** confirmation prompt rather than the header.
+Every elevated write is audited: the activity or moderation log row is stamped as staff-acted and rendered as a distinct **"Platform Staff"** actor (the actor's username is suppressed, the actor id retained), and a forensic `apiKeyAuditLog` row records `elevated: true`. Elevated league writes also carry `actedAsStaff: true` in their [league webhook](/developers/webhooks#league) payloads. In the web console, staff perform the same elevated writes through a per-action **"Act as Platform Staff"** confirmation prompt rather than the header.
+
+TeamBattles management can suspend API elevation platform-wide without a deploy. While it is suspended the header is ignored on every key: the request runs with the key owner's ordinary authority, so a call that needed elevation gets the resource's normal denial (for example `error_league_admin_required`). The web console's "Act as Platform Staff" prompt is not affected.
 
 ### Key presets
 

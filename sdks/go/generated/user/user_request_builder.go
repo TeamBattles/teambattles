@@ -11,6 +11,11 @@ import (
 type UserRequestBuilder struct {
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
+// Billing the billing property
+// returns a *BillingRequestBuilder when successful
+func (m *UserRequestBuilder) Billing()(*BillingRequestBuilder) {
+    return NewBillingRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
 // Connections the connections property
 // returns a *ConnectionsRequestBuilder when successful
 func (m *UserRequestBuilder) Connections()(*ConnectionsRequestBuilder) {

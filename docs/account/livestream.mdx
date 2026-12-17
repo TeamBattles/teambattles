@@ -61,7 +61,7 @@ Disconnecting the streaming account also removes the indicator immediately.
 For those who want the technical context:
 
 - **Twitch** uses an app access token (Client Credentials grant) and the Helix `streams` endpoint. The cron batches up to 100 usernames per API call.
-- **YouTube** uses each user's own OAuth refresh token (via Google login with the `youtube.readonly` scope) and the YouTube Data API v3. Checks are per-user because there is no app-level read token for this API.
+- **YouTube** uses each user's own OAuth refresh token and the YouTube Data API v3. The token comes from connecting YouTube in **Settings > Connections**, which grants the `youtube.readonly` scope; signing in with Google asks only for your basic profile and does not connect YouTube. Checks are per-user because there is no app-level read token for this API.
 - **Kick** uses the public v2 channel endpoint - no auth, no per-user token. Cloudflare 403/429/503 responses are treated as "not live" so a transient block never raises an error to the user.
 
 ## Related

@@ -41,6 +41,14 @@ Game Stats lets you track your competitive rank for supported games and display 
 	data is returned. After 15 minutes, a fresh fetch is performed.
 </Note>
 
+Once you have synced, a running overlay keeps your Valorant and League of Legends rank up to date
+on its own: while it is open it re-fetches your rank about every 15 minutes, so a ranked game shows
+up without coming back here. A change it picks up sends the same `rank.updated`
+[webhook](/developers/webhooks) as a sync from this page. The overlay only refreshes ranks that
+came from a Riot sync: a rank you set another way, from `/profile` in the
+[bot](/tools/bot/commands) or through the [API](/api-reference/user/upsert-user-game-rank), stays
+as you set it. Only a sync from this page replaces it.
+
 ## Deadlock (Steam)
 
 <Steps>

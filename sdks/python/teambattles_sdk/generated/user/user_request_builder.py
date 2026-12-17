@@ -6,6 +6,7 @@ from kiota_abstractions.request_adapter import RequestAdapter
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
+    from .billing.billing_request_builder import BillingRequestBuilder
     from .connections.connections_request_builder import ConnectionsRequestBuilder
     from .game_ranks.game_ranks_request_builder import GameRanksRequestBuilder
     from .matches.matches_request_builder import MatchesRequestBuilder
@@ -24,6 +25,15 @@ class UserRequestBuilder(BaseRequestBuilder):
         Returns: None
         """
         super().__init__(request_adapter, "{+baseurl}/user", path_parameters)
+    
+    @property
+    def billing(self) -> BillingRequestBuilder:
+        """
+        The billing property
+        """
+        from .billing.billing_request_builder import BillingRequestBuilder
+
+        return BillingRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def connections(self) -> ConnectionsRequestBuilder:

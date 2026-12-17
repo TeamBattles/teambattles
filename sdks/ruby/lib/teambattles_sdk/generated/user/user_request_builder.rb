@@ -1,5 +1,6 @@
 require 'microsoft_kiota_abstractions'
 require_relative '../team_battles_sdk::_generated'
+require_relative './billing/billing_request_builder'
 require_relative './connections/connections_request_builder'
 require_relative './game_ranks/game_ranks_request_builder'
 require_relative './matches/matches_request_builder'
@@ -14,6 +15,11 @@ module TeamBattlesSdk
             # Builds and executes requests for operations under #user
             class UserRequestBuilder < MicrosoftKiotaAbstractions::BaseRequestBuilder
                 
+                ## 
+                # The billing property
+                def billing()
+                    return TeamBattlesSdk::Generated::User::Billing::BillingRequestBuilder.new(@path_parameters, @request_adapter)
+                end
                 ## 
                 # The connections property
                 def connections()

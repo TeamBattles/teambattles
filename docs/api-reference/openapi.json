@@ -54,7 +54,7 @@
     },
     {
       "name": "My Account",
-      "description": "The API key owner's own connections and game ranks.",
+      "description": "The API key owner's own connections, game ranks, and billing.",
       "x-group": "Personal API"
     },
     {
@@ -18993,6 +18993,199 @@
         }
       }
     },
+    "/user/billing": {
+      "get": {
+        "operationId": "getUserBilling",
+        "tags": [
+          "My Account"
+        ],
+        "summary": "Get the API key owner's billing state",
+        "description": "Returns the API key owner's consumer tier, developer API plan, active subscriptions and the feature keys they are entitled to. The user is always derived from the API key, so a key can only read its own billing. Requires billing:read on a personal key; developer-app keys are refused.",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The API key owner's billing state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingSummary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key lacks the required permission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/billing/payments": {
+      "get": {
+        "operationId": "listUserPayments",
+        "tags": [
+          "My Account"
+        ],
+        "summary": "List the API key owner's payments",
+        "description": "Returns the API key owner's payment history, newest first, with cursor pagination. Provider order and invoice ids are not exposed, and a gift purchase is flagged with isGift without naming the recipient. The user is always derived from the API key. Requires billing:read on a personal key; developer-app keys are refused.",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "description": "Page size, 1-100. Defaults to 25.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "description": "Page size, 1-100. Defaults to 25."
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "description": "Opaque continuation cursor from a prior page's nextCursor.",
+              "type": "string"
+            },
+            "description": "Opaque continuation cursor from a prior page's nextCursor."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Program cursor-paginated result. nextCursor is null when hasMore is false.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/BillingPayment"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "hasMore": {
+                      "type": "boolean"
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "nextCursor",
+                    "hasMore",
+                    "timestamp"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request (invalid body, cursor, limit, or date).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "API key lacks the required permission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/user/connections": {
       "get": {
         "operationId": "listUserOwnConnections",
@@ -26243,17 +26436,21 @@
             "type": "object",
             "properties": {
               "sections": {
+                "maxItems": 50,
                 "type": "array",
                 "items": {
                   "type": "object",
                   "properties": {
                     "heading": {
-                      "type": "string"
+                      "type": "string",
+                      "maxLength": 200
                     },
                     "items": {
+                      "maxItems": 50,
                       "type": "array",
                       "items": {
-                        "type": "string"
+                        "type": "string",
+                        "maxLength": 1000
                       }
                     }
                   },
@@ -29102,6 +29299,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29116,6 +29317,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           },
           "title": {
             "type": "string"
@@ -29140,6 +29345,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29154,6 +29363,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29168,6 +29381,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29182,6 +29399,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29196,6 +29417,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29210,6 +29435,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29224,6 +29453,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29238,6 +29471,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29252,6 +29489,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29266,6 +29507,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29280,6 +29525,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29294,6 +29543,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29308,6 +29561,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29322,6 +29579,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29336,6 +29597,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29350,6 +29615,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29364,6 +29633,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29378,6 +29651,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29392,6 +29669,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29406,6 +29687,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29420,6 +29705,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29434,6 +29723,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29448,6 +29741,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29462,6 +29759,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29476,6 +29777,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29490,6 +29795,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29504,6 +29813,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29518,6 +29831,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29532,6 +29849,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29546,6 +29867,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29560,6 +29885,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29574,6 +29903,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29588,6 +29921,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29602,6 +29939,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29616,6 +29957,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29630,6 +29975,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29644,6 +29993,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29658,6 +30011,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29672,6 +30029,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29686,6 +30047,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29700,6 +30065,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29714,6 +30083,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29728,6 +30101,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29742,6 +30119,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29756,6 +30137,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29770,6 +30155,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29784,6 +30173,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29798,6 +30191,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           },
           "teamId": {
             "type": "string",
@@ -29820,6 +30217,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29834,6 +30235,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29848,6 +30253,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29862,6 +30271,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29876,6 +30289,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29890,6 +30307,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29904,6 +30325,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29918,6 +30343,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29932,6 +30361,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29946,6 +30379,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29960,6 +30397,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -29974,6 +30415,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -29988,6 +30433,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -30002,6 +30451,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -30016,6 +30469,10 @@
             "type": "string",
             "description": "TeamBattles document id."
           },
+          "action": {
+            "description": "League activity-log action that produced this event (for example team_approved). Present on league activity events.",
+            "type": "string"
+          },
           "actorId": {
             "type": "string",
             "description": "TeamBattles document id."
@@ -30030,6 +30487,10 @@
             "type": "object",
             "properties": {},
             "additionalProperties": {}
+          },
+          "actedAsStaff": {
+            "description": "Present and true on a league activity event when a TeamBattles platform staff member performed the action through audited staff elevation (the web 'Act as Platform Staff' confirm or the API X-TB-Elevate header). Absent otherwise, never false. actorId still identifies the staff account. Only league activity events (the ones that also carry action) can include it; league lifecycle and platform events such as league.created, league.featured or league.suspended never do.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -39080,6 +39541,259 @@
         ],
         "additionalProperties": false,
         "description": "A stored, NSFW-scanned image bound to the API key owner."
+      },
+      "BillingSummary": {
+        "type": "object",
+        "properties": {
+          "tier": {
+            "type": "string",
+            "enum": [
+              "default",
+              "basic",
+              "standard",
+              "premium"
+            ],
+            "description": "The owner's effective consumer tier, including any active referral trial. default means no paid tier."
+          },
+          "developerPlan": {
+            "type": "string",
+            "enum": [
+              "api_free",
+              "api_pro",
+              "api_business"
+            ],
+            "description": "The owner's API plan. api_free means no developer subscription."
+          },
+          "subscriptions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BillingSubscription"
+            },
+            "description": "Active, trialing and non-renewing subscriptions. Expired subscriptions are omitted."
+          },
+          "entitlements": {
+            "$ref": "#/components/schemas/BillingEntitlements"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "ISO 8601 timestamp."
+          }
+        },
+        "required": [
+          "tier",
+          "developerPlan",
+          "subscriptions",
+          "entitlements",
+          "timestamp"
+        ],
+        "additionalProperties": false,
+        "description": "The API key owner's billing state."
+      },
+      "BillingSubscription": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Subscription ID at the payment provider."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "consumer",
+              "developer"
+            ],
+            "description": "Billing axis: consumer (account tier) or developer (API plan for developer-app keys, webhooks and writes)."
+          },
+          "tier": {
+            "description": "Plan tier: basic, standard or premium for consumer subscriptions; pro, studio or enterprise for developer subscriptions. Null when the product is not in the catalog.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "interval": {
+            "description": "Billing interval: month or year. Null when the plan has none (for example Enterprise).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "trialing",
+              "non_renewing"
+            ],
+            "description": "active renews automatically, trialing is in a free trial, and non_renewing is cancelled but still active until endsAt."
+          },
+          "startedAt": {
+            "type": "string",
+            "description": "ISO 8601 timestamp."
+          },
+          "currentPeriodEnd": {
+            "description": "End of the current billing period (ISO 8601): the next renewal, or the end date when non_renewing.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "endsAt": {
+            "description": "When the subscription ends (ISO 8601). Null while it renews automatically.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "assignedOrg": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BillingAssignedOrg"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Organization this subscription's tier is assigned to, if any."
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "tier",
+          "interval",
+          "status",
+          "startedAt",
+          "currentPeriodEnd",
+          "endsAt",
+          "assignedOrg"
+        ],
+        "additionalProperties": false,
+        "description": "One of the API key owner's active subscriptions."
+      },
+      "BillingAssignedOrg": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "slug"
+        ],
+        "additionalProperties": false,
+        "description": "An organization a subscription is assigned to."
+      },
+      "BillingEntitlements": {
+        "type": "object",
+        "properties": {
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Account features the owner's consumer tier unlocks for them personally (for example gifExport). Organization and league features follow that entity's tier and are not listed."
+          },
+          "apiFeatures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "API features the owner's developer plan unlocks (for example webhooks, writes)."
+          }
+        },
+        "required": [
+          "features",
+          "apiFeatures"
+        ],
+        "additionalProperties": false,
+        "description": "Feature keys the owner is entitled to."
+      },
+      "BillingPayment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Payment ID."
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "ISO 8601 timestamp."
+          },
+          "amount": {
+            "type": "string",
+            "description": "Total amount as a decimal string."
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 currency code."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "completed",
+              "refunded"
+            ]
+          },
+          "paymentMethod": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sku": {
+                  "type": "string",
+                  "description": "Purchased item key."
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "amount": {
+                  "type": "string",
+                  "description": "Line amount as a decimal string."
+                }
+              },
+              "required": [
+                "sku",
+                "quantity",
+                "amount"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "isGift": {
+            "type": "boolean",
+            "description": "True when the owner bought this for another user. The recipient is not disclosed."
+          }
+        },
+        "required": [
+          "id",
+          "createdAt",
+          "amount",
+          "currency",
+          "status",
+          "paymentMethod",
+          "items",
+          "isGift"
+        ],
+        "additionalProperties": false,
+        "description": "One payment made by the API key owner."
       },
       "ApiOwnConnection": {
         "type": "object",

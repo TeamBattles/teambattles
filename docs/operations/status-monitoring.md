@@ -4,9 +4,14 @@
 - `GET /api/health` - liveness (static, always 200 if the Worker serves).
 - `GET /api/health/deep` - per-component readiness JSON (200, or 503 only when a
   CRITICAL component - app/api_v1/auth/convex - is down). CORS `*`. Soft
-  components (payments, gamerank, stream_index) only ever degrade the rollup;
-  `stream_index` carries the stream index recorder's own levels from its keyless
-  `/healthz` (`detail: { twitch, kick? }`, no reasons).
+  components (payments, gamerank, stream_index, deadlock) only ever degrade the
+  rollup; `stream_index` carries the stream index recorder's own levels from its
+  keyless `/healthz` (`detail: { twitch, kick? }`, no reasons). `deadlock` reads
+  deadlock-api.com's keyless `/v1/info/health` (the third-party API behind the
+  Deadlock overlay widgets): ok when every service it lists is up, degraded when
+  one is down, it answers 429 or its body has an unknown shape, and down when it
+  is unreachable or answers any other non-2xx. Each non-ok probe logs its cause.
+  It is not a row on the public status page.
 - `GET /metrics` - Prometheus exposition; requires `Authorization: Bearer
   $METRICS_AUTH_TOKEN`.
 - `https://<deployment>.convex.site/health` - Worker-independent DB signal.

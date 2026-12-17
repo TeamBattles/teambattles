@@ -16,7 +16,7 @@ The `{identifier}` path parameter is the league **slug** - the URL-friendly leag
 
 ## What's Returned
 
-Creates or updates an informational display rule for one of the league's games. On success the response is `{ "success": true, "displayRuleId": "<id>", "timestamp": "<ISO 8601>" }`.
+Creates or updates an informational display rule category for one of the league's games. Categories are matched by name: when the category already exists, its settings and `content` are **replaced** by the request body, so send every section you want to keep. On success the response is `{ "success": true, "displayRuleId": "<id>", "timestamp": "<ISO 8601>" }`.
 
 ## Request Body
 
@@ -27,7 +27,7 @@ Creates or updates an informational display rule for one of the league's games. 
 | `categoryOrder`    | number  | Yes      | Sort position of the category among the game's display rules.                    |
 | `isCustomCategory` | boolean | Yes      | Whether this is a custom (admin-defined) category rather than a built-in one. |
 | `isOverride`       | boolean | Yes      | Whether this rule overrides a default category's content.                        |
-| `content`          | object  | Yes      | Rule content: `{ sections: [{ heading?, items: string[] }] }`.                   |
+| `content`          | object  | Yes      | Rule content: `{ sections: [{ heading?, items: string[] }] }`. Up to 50 sections and 200 items in total; each section holds up to 50 items, headings up to 200 characters, items up to 1000 characters. |
 | `scope`            | object  | No       | Optional scoping: `{ modes?: string[], playlists?: string[] }`.                  |
 | `categoryIcon`     | string  | No       | Optional icon identifier for the category.                                       |
 

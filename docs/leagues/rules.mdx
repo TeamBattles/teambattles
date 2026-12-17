@@ -33,12 +33,15 @@ When a team creates a match within a league context, the system checks:
 
 - Is the selected playlist allowed?
 - Is the selected map allowed?
+- Is the team size within the league's range?
 - Does the team meet roster size requirements?
 - Is the match scheduled on an allowed day and within the time window?
 - Are challenge limits respected?
 - Are wager amounts within bounds?
 
 If any rule is violated, the match cannot be created and the team sees an error explaining which rule was not met.
+
+When you pick a league in the match creation wizard, its options follow the league's rules up front: only allowed playlists and maps are offered, the series length follows the league's match format, the map pool stays competitive when the league requires it, and the team size control offers only the sizes the league allows.
 
 ### At Match Acceptance
 
@@ -50,7 +53,9 @@ When the opposing team accepts a match, the system re-validates rules to ensure 
 
 In addition to enforced rules, leagues can publish **display rules** - guidelines and expectations shown on the league's rules page. These are informational and not enforced by the system.
 
-Display rules are organized into categories with icons and can cover topics like:
+To add one, open **Competition > Rules** in the league admin, pick the game, and choose **Add Rule**. Each rule has a category, a title, and an optional description. Rules that share a category name are grouped under that category on the league's rules page, and a new rule is added after the ones already there - the category field suggests the league's existing categories so you can match a name exactly. Deleting a rule removes only that rule; a category disappears once its last rule is deleted. Drag categories to change the order they appear in.
+
+Display rules are organized into categories and can cover topics like:
 
 - Communication expectations
 - Sportsmanship guidelines

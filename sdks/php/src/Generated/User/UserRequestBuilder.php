@@ -4,6 +4,7 @@ namespace TeamBattles\Sdk\Generated\User;
 
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
+use TeamBattles\Sdk\Generated\User\Billing\BillingRequestBuilder;
 use TeamBattles\Sdk\Generated\User\Connections\ConnectionsRequestBuilder;
 use TeamBattles\Sdk\Generated\User\GameRanks\GameRanksRequestBuilder;
 use TeamBattles\Sdk\Generated\User\Matches\MatchesRequestBuilder;
@@ -15,6 +16,13 @@ use TeamBattles\Sdk\Generated\User\Tournaments\TournamentsRequestBuilder;
 */
 class UserRequestBuilder extends BaseRequestBuilder 
 {
+    /**
+     * The billing property
+    */
+    public function billing(): BillingRequestBuilder {
+        return new BillingRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
     /**
      * The connections property
     */

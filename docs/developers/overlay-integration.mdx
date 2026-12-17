@@ -56,7 +56,8 @@ part of a Steam name.
 - `steam` is a 17-digit SteamID64, a 32-bit account id, `[U:1:N]`, or a
   `steamcommunity.com/profiles/<SteamID64>` link. Anything else answers `400`.
 - `since` is the Unix time, in seconds, of the viewer's local midnight. It must be a multiple of 900,
-  not in the future, and no more than 26 hours ago, or the endpoint answers `400`.
+  no more than 15 minutes in the future (to allow for a fast clock), and no more than 26 hours ago,
+  or the endpoint answers `400`.
 
 The rank, session, and last-match endpoints answer `200` with `{ data, reason }`. `data` is the
 widget's data, or `null` when there is nothing to show:
@@ -132,10 +133,12 @@ string, so it can be constructed without calling anything first.
 | `platform`    | No       | Player platform (API-backed games)     | `pc`                      |
 
 Manual games (currently Black Ops 7) read `sr` and `winstreak` straight from the URL and never
-refresh. API-backed games (Valorant, League of Legends) resolve rank from the Riot Games API and
-poll every 300 seconds. Deadlock (`game=dl`, `mode` of `ranked`, `session`, or `last_match`) puts
-the Steam account id in `username`, reads the `simple/deadlock` endpoints above, and polls every 120
-seconds.
+refresh. API-backed games (Valorant, League of Legends) resolve rank from the Riot Games API through
+`simple/[gameId]` and poll every 300 seconds. That endpoint's rank answers carry
+`Cache-Control: public, max-age=300`; a failed lookup answers `200` with `rankData: null` and
+`Cache-Control: no-store`, so the next poll tries again. Deadlock (`game=dl`, `mode` of `ranked`,
+`session`, or `last_match`) puts the Steam account id in `username`, reads the `simple/deadlock`
+endpoints above, and polls every 120 seconds.
 
 ## OBS Dock device authorization
 

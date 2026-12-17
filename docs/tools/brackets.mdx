@@ -71,11 +71,14 @@ existing one back to your device to free a slot, or upgrade.
 Every entrant starts as plain text. You can also:
 
 - **Rename** one at any time. It changes the label only and never touches results already scored.
+  A name can be up to 100 characters, and a longer line in your starting list is cut to fit.
 - **Borrow a real team's name and logo.** Choose a game in the **Team lookup** box above the list
   first, then search for the team. This is cosmetic - the team is not involved and is not notified.
-- **Upload your own logo.** It has to be an image under 1 MB, and you are told straight away if it is
-  not. Logos are shown square and cropped from the middle, the same as team profile pictures, so a
-  wide image loses its edges. Logos stay in your browser until you save the bracket to your account.
+- **Upload your own logo.** It has to be a PNG, JPEG, GIF, WebP or AVIF image under 1 MB, and you
+  are told straight away if it is not. The file's contents are checked, not its name, so an SVG is
+  refused even when it is renamed to `.png`. Logos are shown square and cropped from the middle, the
+  same as team profile pictures, so a wide image loses its edges. Logos stay in your browser until
+  you save the bracket to your account.
 - **Clear a logo** to go back to plain text.
 
 ## Score it
@@ -99,6 +102,11 @@ You can also:
   ends the run.
 - **Undo** one action at a time, exactly.
 
+A bracket has a size limit, so it can always be saved to your account and opened again from a
+downloaded file. If a change would take it past the limit, the change is not made and a banner says
+so. **Undo** a few earlier steps to make room. Shuffling after a result is in is what usually gets a
+bracket there, because each of those shuffles is kept as its own step.
+
 <Note>
 	Changing the shape of the bracket clears the results, because the matches themselves change.
 	That means adding or removing entrants, or switching a format option such as the grand-final
@@ -111,9 +119,10 @@ You can also:
 	<Step title="Download a copy">
 		**Download** has three options. **Export image** saves a picture of the bracket (see
 		[Save it as an image](#save-it-as-an-image)). **Export project** saves a `.tbbrac` file with the
-		whole bracket and any logos still only in this browser, so it travels complete to another
-		computer. **Export animation** is coming soon. All of this works signed out and nothing leaves
-		your device.
+		whole bracket and every entrant logo, so it travels complete to another computer. Logos already
+		saved to your account and borrowed team logos are downloaded into the file first; if any cannot
+		be downloaded, the file is still saved and you are told how many are missing. **Export
+		animation** is coming soon. All of this works signed out and nothing leaves your device.
 	</Step>
 	<Step title="Save it to your account">
 		**Save** asks for a **name** (up to 120 characters), an optional **description** for anyone you
@@ -185,7 +194,8 @@ the bracket lives, and each one says exactly what it affects:
 
 If you have the same bracket open in another tab, that tab keeps up: a rename updates its title, and
 a delete or **Move to device** tells it the bracket has gone and offers to take you back to your
-list. Another computer needs a reload.
+list. Another computer needs a reload, and then shows the new name unless its own title was changed
+there and not saved yet.
 
 **Import from file** opens a bracket you downloaded earlier and adds it to this browser. It takes
 both kinds of file the tool makes - a `.tbbrac` project file, and the older bracket file. This works
@@ -193,10 +203,9 @@ signed out. If a file cannot be opened, you are told why.
 
 What comes back depends on the file:
 
-- **A `.tbbrac` project file** brings back the logos that were still only in your browser when you
-  saved it. Logos already uploaded to your account are not in the file, so a bracket saved to your
-  account and then downloaded comes back with plain names. Each logo is checked the same way as one
-  you upload by hand, and any that fails is left out, with a note telling you how many.
+- **A `.tbbrac` project file** brings back every logo it holds. A borrowed team logo comes back as
+  an ordinary logo, without the team link. Each logo is checked the same way as one you upload by
+  hand, and any that fails is left out, with a note telling you how many.
 - **An older bracket file** has no logos or team links at all, so entrants come back as plain names.
 
 Neither file identifies you, and neither reconnects to your account - an imported bracket always
@@ -218,14 +227,17 @@ Only one side having changed is not a conflict and is never raised.
 
 A banner appears when your bracket has stopped reaching your account:
 
-- **The bracket is too large.** There is a size limit for a saved bracket, and one that grows past it
-  stops saving. The banner shows the size and the limit. **Undo** is the way back under it, and your
-  work stays in this browser meanwhile.
+- **The bracket is too large.** The editor stops changes at the size limit, but a bracket can still
+  end up over it from an older version of the editor, or because linked team names and logos add to
+  what the account copy stores. The banner shows the size and the limit. **Undo** is the way back
+  under it, and your work stays in this browser meanwhile.
 - **Saving keeps failing.** After several failures it stops retrying every minute. Your next change
   starts it again.
 - **Logos have not uploaded.** The bracket itself is up to date, but one or more logos are still only
   in this browser. They keep trying, and they will not show on your share link until they get
-  through.
+  through. Each account can upload up to 300 logos every 10 minutes, which covers saving even the
+  largest bracket twice over; past that, uploads are refused with **Slow down** until the 10
+  minutes are up.
 
 ### This browser is out of space
 

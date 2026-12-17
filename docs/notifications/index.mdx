@@ -3,12 +3,12 @@ title: "Notifications"
 description: "Stay updated on your teams, matches, leagues, and account"
 ---
 
-{/_
+{/*
 IMAGE NEEDED: Notification panel
 Type: screenshot
 Shows: Notification dropdown with various notification types
 Notes: Show unread indicator
-_/}
+*/}
 
 Stay updated on everything happening with your organizations, teams, matches, leagues, and account.
 
@@ -18,7 +18,7 @@ Click the **bell icon** in the navigation to view notifications.
 
 ## Notification Categories
 
-Notifications are grouped into eight categories with 80 individual notification types in total.
+Notifications are grouped into eight categories with 83 individual notification types in total.
 
 | Category     | Types | What it covers                                                          |
 | ------------ | ----- | ----------------------------------------------------------------------- |
@@ -28,7 +28,7 @@ Notifications are grouped into eight categories with 80 individual notification 
 | Ticket       | 7     | Support ticket activity and status changes                              |
 | Payment      | 2     | Payment receipts and subscription activations                           |
 | League       | 23    | Applications, season events, bans, penalties, cooldowns, staff changes  |
-| Developer    | 5     | API application status, webhook auto-disable, account suspensions       |
+| Developer    | 8     | API application status, API metrics alerts, webhook health, suspensions |
 | Other        | 4     | Trophies, announcements, referral signups and milestones                |
 
 ### Match Notifications
@@ -89,6 +89,9 @@ Notifications are grouped into eight categories with 80 individual notification 
 - API application submitted / approved / denied
 - Developer account suspended
 - Webhook auto-disabled
+- Webhook close to disabled
+- API key near its rate ceiling
+- Unusual API traffic (a volume spike, or an idle key in use again)
 
 ### Other Notifications
 

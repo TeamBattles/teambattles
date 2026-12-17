@@ -11,22 +11,23 @@ appears empty on stream, check [Visibility and Privacy](/tools/battles-overlay/v
 
 ## At a glance
 
-| Widget              | Shows                             | Size on screen |
-| ------------------- | --------------------------------- | -------------- |
-| User Stats          | Your own record                   | 300 x 120      |
-| Team Stats          | A team you are on                 | 300 x 120      |
-| Organization Stats  | An organization you belong to     | 280 x 100      |
-| Active Match        | Your live match and its score     | 400 x 150      |
-| Leaderboard Rank    | Where you sit on the leaderboard  | 200 x 80       |
-| Top 3 Players       | The current top three             | 250 x 180      |
-| Referral Code       | Your referral code and total      | 200 x 80       |
-| Game Rank           | Your rank in a specific game      | 320 x 100      |
-| Deadlock Session    | Your record today and this season | 480 x 200      |
-| Deadlock Last Match | Your most recent Deadlock match   | 480 x 200      |
+| Widget              | Shows                             | Source size |
+| ------------------- | --------------------------------- | ----------- |
+| User Stats          | Your own record                   | 350 x 140   |
+| Team Stats          | A team you are on                 | 350 x 140   |
+| Organization Stats  | An organization you belong to     | 320 x 120   |
+| Active Match        | Your live match and its score     | 450 x 170   |
+| Leaderboard Rank    | Where you sit on the leaderboard  | 250 x 100   |
+| Top 3 Players       | The current top three             | 300 x 220   |
+| Referral Code       | Your referral code and total      | 250 x 100   |
+| Game Rank           | Your rank in a specific game      | 480 x 200   |
+| Deadlock Session    | Your record today and this season | 480 x 200   |
+| Deadlock Last Match | Your most recent Deadlock match   | 480 x 200   |
 
-Sizes are approximate, and the **Size** slider in the editor scales all of them together. You only
-need them if you add each widget to your stream as its own source rather than using the full
-overlay link.
+The source size is the OBS browser-source size each widget gets when it is added to your stream as
+its own source, which is what the [OBS dock](/tools/battles-overlay/dock) does. The **Size** slider
+in the editor scales these sizes. You only need them if you add widgets as separate sources rather
+than using the full overlay link.
 
 ## User Stats
 
@@ -114,7 +115,8 @@ separately and they appear as separate widgets.
 <Note>
 	For Black Ops 7, enter your SR in
 	[Settings > Game Stats](https://teambattles.gg/settings/game-stats). For Valorant and League of
-	Legends, link your Riot account in Settings > Connections, then sync your rank from Game Stats.
+	Legends, link your Riot account in Settings > Connections, then sync your rank from Game Stats
+	once; after that the overlay refreshes it by itself about every 15 minutes while it is open.
 	For Deadlock, add your Steam ID in
 	[Settings > Connections](https://teambattles.gg/settings/connections) - there is nothing to sync.
 </Note>
@@ -133,9 +135,9 @@ Deadlock has three widgets, found under **Deadlock** in the editor's **Game widg
 [deadlock-api.com](https://deadlock-api.com), a third-party Deadlock stats service. TeamBattles
 keeps each answer for about two minutes, so the widgets refresh at most that often.
 
-Turn on more than one and they start in the same spot, so drag them apart in the editor's Arrange
-step. Only the Ranked widget uses the Orientation option above; Session and Last Match have one
-layout. Animation has no effect on any Deadlock widget, because Deadlock has no winstreak flame.
+Each one you turn on starts in its own spot beside the others, and you can drag them anywhere in
+the editor's Arrange step. Only the Ranked widget uses the Orientation option above; Session and
+Last Match have one layout, and Animation only drives the Ranked widget's winstreak flame.
 
 ### Deadlock Ranked
 
@@ -147,6 +149,8 @@ Your rank card.
 - Your name
 - Your progress through the current subrank, such as `250 / 1,000`. Unranked, Eternus, and any rank
   whose progress is not available show none
+- A winstreak flame once you win three ranked matches in a row. Only ranked matches count:
+  unranked matches and private lobbies neither add to the streak nor end it
 
 Players without a rank yet, including anyone still in their placement matches, show as **Unranked**.
 Only ranked matches change your rank.

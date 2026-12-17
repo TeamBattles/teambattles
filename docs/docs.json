@@ -360,8 +360,10 @@
 								"group": "My Account",
 								"pages": [
 									"api-reference/user/delete-user-game-rank",
+									"api-reference/user/get-user-billing",
 									"api-reference/user/list-user-own-connections",
 									"api-reference/user/list-user-game-ranks",
+									"api-reference/user/list-user-payments",
 									"api-reference/user/upsert-user-game-rank"
 								]
 							},
