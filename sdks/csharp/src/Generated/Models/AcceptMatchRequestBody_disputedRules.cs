@@ -8,7 +8,7 @@ using System;
 namespace TeamBattles.Sdk.Models
 {
     /// <summary>
-    /// Optional proposed rule changes.
+    /// Optional proposed rule changes, keyed by rule: series (1, 3, 5 or 7), platform, input (ALL, CONTROLLER or KB_M), scheduledAt (ISO 8601), objectives (objective IDs) and mapSelectionType (COMPETITIVE or FLEX). A value equal to the match&apos;s own is ignored. Changing a rule the match creator locked, or sending a value that cannot apply, is rejected with error_invalid_input.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AcceptMatchRequestBody_disputedRules : IAdditionalDataHolder, IParsable

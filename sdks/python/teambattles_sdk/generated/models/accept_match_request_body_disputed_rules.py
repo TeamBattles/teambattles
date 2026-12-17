@@ -7,7 +7,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 @dataclass
 class AcceptMatchRequestBody_disputedRules(AdditionalDataHolder, Parsable):
     """
-    Optional proposed rule changes.
+    Optional proposed rule changes, keyed by rule: series (1, 3, 5 or 7), platform, input (ALL, CONTROLLER or KB_M), scheduledAt (ISO 8601), objectives (objective IDs) and mapSelectionType (COMPETITIVE or FLEX). A value equal to the match's own is ignored. Changing a rule the match creator locked, or sending a value that cannot apply, is rejected with error_invalid_input.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)

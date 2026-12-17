@@ -15,7 +15,7 @@ type AcceptMatchRequestBody struct {
     additionalData map[string]any
     // Optional bench roster users.
     benchRoster []AcceptMatchRequestBody_benchRosterable
-    // Optional proposed rule changes.
+    // Optional proposed rule changes, keyed by rule: series (1, 3, 5 or 7), platform, input (ALL, CONTROLLER or KB_M), scheduledAt (ISO 8601), objectives (objective IDs) and mapSelectionType (COMPETITIVE or FLEX). A value equal to the match's own is ignored. Changing a rule the match creator locked, or sending a value that cannot apply, is rejected with error_invalid_input.
     disputedRules AcceptMatchRequestBody_disputedRulesable
     // Optional map preference mode for selected maps.
     mapPreferenceMode *AcceptMatchRequestBody_mapPreferenceMode
@@ -53,7 +53,7 @@ func (m *AcceptMatchRequestBody) GetAdditionalData()(map[string]any) {
 func (m *AcceptMatchRequestBody) GetBenchRoster()([]AcceptMatchRequestBody_benchRosterable) {
     return m.benchRoster
 }
-// GetDisputedRules gets the disputedRules property value. Optional proposed rule changes.
+// GetDisputedRules gets the disputedRules property value. Optional proposed rule changes, keyed by rule: series (1, 3, 5 or 7), platform, input (ALL, CONTROLLER or KB_M), scheduledAt (ISO 8601), objectives (objective IDs) and mapSelectionType (COMPETITIVE or FLEX). A value equal to the match's own is ignored. Changing a rule the match creator locked, or sending a value that cannot apply, is rejected with error_invalid_input.
 // returns a AcceptMatchRequestBody_disputedRulesable when successful
 func (m *AcceptMatchRequestBody) GetDisputedRules()(AcceptMatchRequestBody_disputedRulesable) {
     return m.disputedRules
@@ -243,7 +243,7 @@ func (m *AcceptMatchRequestBody) SetAdditionalData(value map[string]any)() {
 func (m *AcceptMatchRequestBody) SetBenchRoster(value []AcceptMatchRequestBody_benchRosterable)() {
     m.benchRoster = value
 }
-// SetDisputedRules sets the disputedRules property value. Optional proposed rule changes.
+// SetDisputedRules sets the disputedRules property value. Optional proposed rule changes, keyed by rule: series (1, 3, 5 or 7), platform, input (ALL, CONTROLLER or KB_M), scheduledAt (ISO 8601), objectives (objective IDs) and mapSelectionType (COMPETITIVE or FLEX). A value equal to the match's own is ignored. Changing a rule the match creator locked, or sending a value that cannot apply, is rejected with error_invalid_input.
 func (m *AcceptMatchRequestBody) SetDisputedRules(value AcceptMatchRequestBody_disputedRulesable)() {
     m.disputedRules = value
 }

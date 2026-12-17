@@ -19,7 +19,7 @@ module TeamBattlesSdk
                 # Optional bench roster users.
                 @bench_roster
                 ## 
-                # Optional proposed rule changes.
+                # Optional proposed rule changes, keyed by rule: series (1, 3, 5 or 7), platform, input (ALL, CONTROLLER or KB_M), scheduledAt (ISO 8601), objectives (objective IDs) and mapSelectionType (COMPETITIVE or FLEX). A value equal to the match's own is ignored. Changing a rule the match creator locked, or sending a value that cannot apply, is rejected with error_invalid_input.
                 @disputed_rules
                 ## 
                 # Optional map preference mode for selected maps.
@@ -95,14 +95,14 @@ module TeamBattlesSdk
                     return AcceptMatchRequestBody.new
                 end
                 ## 
-                ## Gets the disputedRules property value. Optional proposed rule changes.
+                ## Gets the disputedRules property value. Optional proposed rule changes, keyed by rule: series (1, 3, 5 or 7), platform, input (ALL, CONTROLLER or KB_M), scheduledAt (ISO 8601), objectives (objective IDs) and mapSelectionType (COMPETITIVE or FLEX). A value equal to the match's own is ignored. Changing a rule the match creator locked, or sending a value that cannot apply, is rejected with error_invalid_input.
                 ## @return a accept_match_request_body_disputed_rules
                 ## 
                 def disputed_rules
                     return @disputed_rules
                 end
                 ## 
-                ## Sets the disputedRules property value. Optional proposed rule changes.
+                ## Sets the disputedRules property value. Optional proposed rule changes, keyed by rule: series (1, 3, 5 or 7), platform, input (ALL, CONTROLLER or KB_M), scheduledAt (ISO 8601), objectives (objective IDs) and mapSelectionType (COMPETITIVE or FLEX). A value equal to the match's own is ignored. Changing a rule the match creator locked, or sending a value that cannot apply, is rejected with error_invalid_input.
                 ## @param value Value to set for the disputedRules property.
                 ## @return a void
                 ## 

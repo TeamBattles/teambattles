@@ -29,7 +29,7 @@ class AcceptMatchRequestBody implements AdditionalDataHolder, Parsable
     private ?array $benchRoster = null;
     
     /**
-     * @var AcceptMatchRequestBody_disputedRules|null $disputedRules Optional proposed rule changes.
+     * @var AcceptMatchRequestBody_disputedRules|null $disputedRules Optional proposed rule changes, keyed by rule: series (1, 3, 5 or 7), platform, input (ALL, CONTROLLER or KB_M), scheduledAt (ISO 8601), objectives (objective IDs) and mapSelectionType (COMPETITIVE or FLEX). A value equal to the match's own is ignored. Changing a rule the match creator locked, or sending a value that cannot apply, is rejected with error_invalid_input.
     */
     private ?AcceptMatchRequestBody_disputedRules $disputedRules = null;
     
@@ -94,7 +94,7 @@ class AcceptMatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the disputedRules property value. Optional proposed rule changes.
+     * Gets the disputedRules property value. Optional proposed rule changes, keyed by rule: series (1, 3, 5 or 7), platform, input (ALL, CONTROLLER or KB_M), scheduledAt (ISO 8601), objectives (objective IDs) and mapSelectionType (COMPETITIVE or FLEX). A value equal to the match's own is ignored. Changing a rule the match creator locked, or sending a value that cannot apply, is rejected with error_invalid_input.
      * @return AcceptMatchRequestBody_disputedRules|null
     */
     public function getDisputedRules(): ?AcceptMatchRequestBody_disputedRules {
@@ -204,7 +204,7 @@ class AcceptMatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the disputedRules property value. Optional proposed rule changes.
+     * Sets the disputedRules property value. Optional proposed rule changes, keyed by rule: series (1, 3, 5 or 7), platform, input (ALL, CONTROLLER or KB_M), scheduledAt (ISO 8601), objectives (objective IDs) and mapSelectionType (COMPETITIVE or FLEX). A value equal to the match's own is ignored. Changing a rule the match creator locked, or sending a value that cannot apply, is rejected with error_invalid_input.
      * @param AcceptMatchRequestBody_disputedRules|null $value Value to set for the disputedRules property.
     */
     public function setDisputedRules(?AcceptMatchRequestBody_disputedRules $value): void {

@@ -25,7 +25,7 @@ public class AcceptMatchRequestBody implements AdditionalDataHolder, Parsable {
      */
     private java.util.List<AcceptMatchRequestBodyBenchRoster> benchRoster;
     /**
-     * Optional proposed rule changes.
+     * Optional proposed rule changes, keyed by rule: series (1, 3, 5 or 7), platform, input (ALL, CONTROLLER or KB_M), scheduledAt (ISO 8601), objectives (objective IDs) and mapSelectionType (COMPETITIVE or FLEX). A value equal to the match&apos;s own is ignored. Changing a rule the match creator locked, or sending a value that cannot apply, is rejected with error_invalid_input.
      */
     private AcceptMatchRequestBodyDisputedRules disputedRules;
     /**
@@ -85,7 +85,7 @@ public class AcceptMatchRequestBody implements AdditionalDataHolder, Parsable {
         return this.benchRoster;
     }
     /**
-     * Gets the disputedRules property value. Optional proposed rule changes.
+     * Gets the disputedRules property value. Optional proposed rule changes, keyed by rule: series (1, 3, 5 or 7), platform, input (ALL, CONTROLLER or KB_M), scheduledAt (ISO 8601), objectives (objective IDs) and mapSelectionType (COMPETITIVE or FLEX). A value equal to the match&apos;s own is ignored. Changing a rule the match creator locked, or sending a value that cannot apply, is rejected with error_invalid_input.
      * @return a {@link AcceptMatchRequestBodyDisputedRules}
      */
     @jakarta.annotation.Nullable
@@ -177,7 +177,7 @@ public class AcceptMatchRequestBody implements AdditionalDataHolder, Parsable {
         this.benchRoster = value;
     }
     /**
-     * Sets the disputedRules property value. Optional proposed rule changes.
+     * Sets the disputedRules property value. Optional proposed rule changes, keyed by rule: series (1, 3, 5 or 7), platform, input (ALL, CONTROLLER or KB_M), scheduledAt (ISO 8601), objectives (objective IDs) and mapSelectionType (COMPETITIVE or FLEX). A value equal to the match&apos;s own is ignored. Changing a rule the match creator locked, or sending a value that cannot apply, is rejected with error_invalid_input.
      * @param value Value to set for the disputedRules property.
      */
     public void setDisputedRules(@jakarta.annotation.Nullable final AcceptMatchRequestBodyDisputedRules value) {
