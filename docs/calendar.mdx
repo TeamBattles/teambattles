@@ -1,9 +1,9 @@
 ---
 title: "Calendar"
-description: "Track scheduled matches and subscription events in one visual calendar"
+description: "Track scheduled matches, tournament dates, and subscription events in one visual calendar"
 ---
 
-The Calendar gives you a single visual view of your scheduled matches and your subscription renewal or expiration events. Events refresh automatically as data changes, so you do not need to reload to see updates.
+The Calendar gives you a single visual view of your scheduled matches, the key dates of tournaments your teams are entered in, and your subscription renewal or expiration events. Events refresh automatically as data changes, so you do not need to reload to see updates.
 
 ## Accessing the Calendar
 
@@ -16,7 +16,7 @@ The Calendar is a top-level entry in the main navigation. Open it from the **Cal
 
 ## Views
 
-Use the view toggle in the Calendar header to switch between three layouts:
+Use the view toggle in the Calendar header, next to the previous, **Today**, and next buttons, to switch between three layouts:
 
 - **Month** - Overview of the full month with event indicators on each day.
 - **Week** - A week at a glance, showing events across time slots.
@@ -24,11 +24,23 @@ Use the view toggle in the Calendar header to switch between three layouts:
 
 ## Event Types
 
-The Calendar shows two kinds of events.
+The Calendar shows three kinds of events.
 
 ### Match Events
 
 Every match with a scheduled start time that you or your teams are involved in appears on the Calendar. Each event shows the matchup, status, and a link to the match page.
+
+### Tournament Events
+
+For each tournament one of your teams is entered in (registration pending or approved), the Calendar shows up to three milestones. Cancelled tournaments are left out.
+
+| Event               | When it appears                                                  | Color   | Click target        |
+| ------------------- | ---------------------------------------------------------------- | ------- | ------------------- |
+| Registration closes | The tournament has a registration deadline                       | Amber   | The tournament page |
+| Check-in opens      | The tournament requires check-in and has a start time            | Green   | The tournament page |
+| Tournament starts   | The tournament has a start time                                  | Primary | The tournament page |
+
+Scheduled tournament matches appear as match events.
 
 ### Subscription Events
 
@@ -46,14 +58,15 @@ Your active subscription can produce up to two events on the Calendar so that yo
 
 ## Filtering Events
 
-Use the filter sidebar to narrow what the Calendar displays. You can filter by:
+Use the **Event Types** button in the Calendar header, next to the view toggle, to choose which kinds of events the Calendar displays. The button shows your current selection as pills: **All** when every type is shown, the selected types otherwise, and **None** when you have hidden them all.
 
-- Organization
-- Team
-- League
-- Match type
+Click the button to open the filter, then click a pill to show or hide that type:
 
-Filters apply to the current view in real time. On smaller screens, open the filter sidebar from the **Filters** button in the Calendar header.
+- **Matches**
+- **Tournaments**
+- **Subscriptions**
+
+A highlighted pill with a check mark is shown; a plain pill is hidden. On small screens the button shows each selected type as an icon only. Filters apply to the current view straight away and stay in place while you switch views or move between dates. They reset when you leave the Calendar.
 
 ## Real-Time Updates
 
