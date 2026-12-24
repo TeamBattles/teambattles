@@ -17,11 +17,11 @@ public class UpdateTeamBody implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The description property
+     * New description (up to 500 characters).
      */
     private String description;
     /**
-     * The name property
+     * New name (up to 50 characters).
      */
     private String name;
     /**
@@ -37,7 +37,7 @@ public class UpdateTeamBody implements AdditionalDataHolder, Parsable {
      */
     private UpdateTeamBodyRegion region;
     /**
-     * The tag property
+     * New tag (up to 10 characters).
      */
     private String tag;
     /**
@@ -65,7 +65,7 @@ public class UpdateTeamBody implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the description property value. The description property
+     * Gets the description property value. New description (up to 500 characters).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -88,7 +88,7 @@ public class UpdateTeamBody implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the name property value. The name property
+     * Gets the name property value. New name (up to 50 characters).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -120,7 +120,7 @@ public class UpdateTeamBody implements AdditionalDataHolder, Parsable {
         return this.region;
     }
     /**
-     * Gets the tag property value. The tag property
+     * Gets the tag property value. New tag (up to 10 characters).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -149,14 +149,14 @@ public class UpdateTeamBody implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the description property value. The description property
+     * Sets the description property value. New description (up to 500 characters).
      * @param value Value to set for the description property.
      */
     public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
     }
     /**
-     * Sets the name property value. The name property
+     * Sets the name property value. New name (up to 50 characters).
      * @param value Value to set for the name property.
      */
     public void setName(@jakarta.annotation.Nullable final String value) {
@@ -184,7 +184,7 @@ public class UpdateTeamBody implements AdditionalDataHolder, Parsable {
         this.region = value;
     }
     /**
-     * Sets the tag property value. The tag property
+     * Sets the tag property value. New tag (up to 10 characters).
      * @param value Value to set for the tag property.
      */
     public void setTag(@jakarta.annotation.Nullable final String value) {

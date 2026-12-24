@@ -3,7 +3,7 @@ title: "League Rules"
 description: "Game rules and match enforcement in leagues"
 ---
 
-Leagues define rules for each supported game. These rules are enforced automatically when matches are created and accepted, ensuring all competition follows the league's standards.
+Leagues define rules for each supported game. These rules are enforced automatically when matches are created and accepted and when a team's roster changes, ensuring all competition follows the league's standards.
 
 ## What Rules Can Be Set
 
@@ -25,7 +25,7 @@ League admins configure rules per game. The following rule categories are availa
 
 ## How Rules Are Enforced
 
-Rules are validated at two key moments:
+Rules are validated at three key moments:
 
 ### At Match Creation
 
@@ -34,20 +34,33 @@ When a team creates a match within a league context, the system checks:
 - Is the selected playlist allowed?
 - Is the selected map allowed?
 - Is the team size within the league's range?
-- Does the team meet roster size requirements?
 - Is the match scheduled on an allowed day and within the time window?
 - Are challenge limits respected?
 - Are wager amounts within bounds?
 
 If any rule is violated, the match cannot be created and the team sees an error explaining which rule was not met.
 
+Day and time rules look at when the match is planned, not at when you create it. You can book a Saturday match on a Wednesday even if the league only plays on weekends. A match without a scheduled time, or with one that has passed, counts as played right away.
+
 When you pick a league in the match creation wizard, its options follow the league's rules up front: only allowed playlists and maps are offered, the series length follows the league's match format, the map pool stays competitive when the league requires it, and the team size control offers only the sizes the league allows.
 
 ### At Match Acceptance
 
-When the opposing team accepts a match, the system re-validates rules to ensure nothing has changed (e.g., roster changes between creation and acceptance).
+When a captain approves the opponent for their match, or a team accepts a challenge, the system checks the playlist, maps, match format, team size, competitive mode, day, and time again. The league may have changed its rules since the match was created, and a match without a scheduled time counts as played right away. A challenge that no longer fits can be [changed or ended without a penalty](/challenges#when-a-league-changes-its-rules).
 
 <Tip>If you are getting errors when creating matches, check the league's rules page to see what restrictions are in place.</Tip>
+
+### When a Roster Changes
+
+When a player joins, leaves, or is removed from a team in the league, the system checks the roster rules for the game that team plays:
+
+- Does the team stay within the minimum and maximum roster size?
+- Is a league match in progress? If so, the roster is locked until it ends.
+- Is the change inside the league's roster change window?
+- Has the team used up its roster changes for the week?
+- Does the player who joins still have to wait after leaving another team in the league? See [Cooldowns After Leaving](/leagues/joining#cooldowns-after-leaving).
+
+If a rule is violated, the change is refused with an error explaining why. Rules for the league's other games do not affect your team.
 
 ## Display Rules
 

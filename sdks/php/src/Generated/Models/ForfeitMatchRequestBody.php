@@ -18,7 +18,7 @@ class ForfeitMatchRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $reason Optional forfeit reason.
+     * @var string|null $reason Optional forfeit reason (up to 500 characters).
     */
     private ?string $reason = null;
     
@@ -58,7 +58,7 @@ class ForfeitMatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the reason property value. Optional forfeit reason.
+     * Gets the reason property value. Optional forfeit reason (up to 500 characters).
      * @return string|null
     */
     public function getReason(): ?string {
@@ -83,7 +83,7 @@ class ForfeitMatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the reason property value. Optional forfeit reason.
+     * Sets the reason property value. Optional forfeit reason (up to 500 characters).
      * @param string|null $value Value to set for the reason property.
     */
     public function setReason(?string $value): void {

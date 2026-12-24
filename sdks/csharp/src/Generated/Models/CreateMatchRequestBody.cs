@@ -91,7 +91,7 @@ namespace TeamBattles.Sdk.Models
         public global::TeamBattles.Sdk.Models.CreateMatchRequestBody_mapSelectionType? MapSelectionType { get; set; }
         /// <summary>Match type.</summary>
         public global::TeamBattles.Sdk.Models.CreateMatchRequestBody_matchType? MatchType { get; set; }
-        /// <summary>Optional match notes.</summary>
+        /// <summary>Optional match notes (up to 500 characters).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Notes { get; set; }

@@ -17,7 +17,7 @@ public class ForfeitMatchRequestBody implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * Optional forfeit reason.
+     * Optional forfeit reason (up to 500 characters).
      */
     private String reason;
     /**
@@ -55,7 +55,7 @@ public class ForfeitMatchRequestBody implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the reason property value. Optional forfeit reason.
+     * Gets the reason property value. Optional forfeit reason (up to 500 characters).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -79,7 +79,7 @@ public class ForfeitMatchRequestBody implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the reason property value. Optional forfeit reason.
+     * Sets the reason property value. Optional forfeit reason (up to 500 characters).
      * @param value Value to set for the reason property.
      */
     public void setReason(@jakarta.annotation.Nullable final String value) {

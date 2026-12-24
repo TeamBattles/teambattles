@@ -8574,7 +8574,7 @@
           "My Matches"
         ],
         "summary": "Approve a match acceptance",
-        "description": "Approves a pending match acceptance as the personal API key owner. The owner must be a captain, co-captain, or org owner of the creator team, and the acceptance must still be pending. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.",
+        "description": "Approves a pending match acceptance as the personal API key owner. The owner must be a captain, co-captain, or org owner of the creator team, and both the match and the acceptance must still be pending. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.",
         "security": [
           {
             "ApiKeyAuth": []
@@ -8948,7 +8948,7 @@
           "My Matches"
         ],
         "summary": "Cancel a match",
-        "description": "Cancels a match as the personal API key owner. For a regular match the owner must be able to manage it (be a captain, co-captain, or org owner of a participating team, or an admin); past the league grace period an accepted league match is treated as a forfeit. For a PENDING challenge the owner must lead the creator team (captain, co-captain, or org owner of the challenging team), and past the challenge grace window (default 24h, league-overridable) cancelling any pending challenge - league or not - is recorded as a forfeit with the creator team taking the loss. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.",
+        "description": "Cancels a match as the personal API key owner. For a regular match the owner must be able to manage it (be a captain, co-captain, or org owner of a participating team, or an admin); past the league grace period, cancelling an accepted league match counts as a forfeit by the team that cancels it, while an admin who belongs to neither team cancels it without a forfeit. For a PENDING challenge the owner must lead the creator team (captain, co-captain, or org owner of the challenging team), and past the challenge grace window (default 24h, league-overridable) cancelling any pending challenge - league or not - is recorded as a forfeit with the creator team taking the loss, unless the league has changed its rules so that the challenge can no longer be accepted. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.",
         "security": [
           {
             "ApiKeyAuth": []
@@ -9184,7 +9184,7 @@
           "My Matches"
         ],
         "summary": "Refuse a match challenge",
-        "description": "Refuses a pending challenge as the personal API key owner. The owner must be a captain, co-captain, or org owner of the challenged team. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.",
+        "description": "Refuses a pending challenge as the personal API key owner. The owner must be a captain, co-captain, or org owner of the challenged team. Refusing a league challenge counts as a forfeit by the challenged team and adds the league's refuse penalty, unless the league has changed its rules so that the challenge can no longer be accepted. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.",
         "security": [
           {
             "ApiKeyAuth": []
@@ -12696,7 +12696,7 @@
           "My Teams"
         ],
         "summary": "Transfer team captaincy",
-        "description": "Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. Requires teams.roster:read-write.",
+        "description": "Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. While the team has no captain, because they were banned or removed from the organization, the owner of the team's organization can name one instead. Requires teams.roster:read-write.",
         "security": [
           {
             "ApiKeyAuth": []
@@ -13025,7 +13025,7 @@
           "My Teams"
         ],
         "summary": "Remove a team member",
-        "description": "Removes a member from a team, or removes yourself to leave it. To remove another member, the caller (key owner) must be the team captain or co-captain; any member may remove themselves. The team captain cannot be removed this way - disband the team or transfer captaincy first. Requires teams.roster:read-write.",
+        "description": "Removes a member from a team, or removes yourself to leave it. To remove another member, the caller (key owner) must be the team captain, a co-captain, or the owner of the team's organization; any member may remove themselves. The team captain cannot be removed this way - disband the team or transfer captaincy first. When the team plays in a league, the league's roster rules apply: the call is refused with 400 below the minimum roster size, 403 while the roster is locked, and 429 when the team has used up its roster changes for the week. A league can also make players wait after they leave or are removed: until then they cannot join another of its teams. Requires teams.roster:read-write.",
         "security": [
           {
             "ApiKeyAuth": []
@@ -13060,6 +13060,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RemoveTeamMemberResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request (invalid body, cursor, limit, or date).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -25687,8 +25697,9 @@
             "description": "ID of the team that forfeits. Must be a participant of the match."
           },
           "reason": {
-            "description": "Optional human-readable forfeit reason, recorded on the match.",
-            "type": "string"
+            "description": "Optional human-readable forfeit reason (up to 500 characters), recorded on the match.",
+            "type": "string",
+            "maxLength": 500
           }
         },
         "required": [
@@ -27226,8 +27237,9 @@
         "type": "object",
         "properties": {
           "responseMessage": {
-            "description": "Optional message sent to the accepting team.",
-            "type": "string"
+            "description": "Optional message sent to the accepting team (up to 1000 characters).",
+            "type": "string",
+            "maxLength": 1000
           },
           "availableMaps": {
             "deprecated": true,
@@ -27244,8 +27256,9 @@
         "type": "object",
         "properties": {
           "responseMessage": {
-            "description": "Optional message sent to the declined team.",
-            "type": "string"
+            "description": "Optional message sent to the declined team (up to 1000 characters).",
+            "type": "string",
+            "maxLength": 1000
           }
         },
         "description": "Declines a pending match acceptance as the API key owner."
@@ -27272,8 +27285,9 @@
         "type": "object",
         "properties": {
           "reason": {
-            "description": "Optional cancellation reason.",
-            "type": "string"
+            "description": "Optional cancellation reason (up to 500 characters).",
+            "type": "string",
+            "maxLength": 500
           }
         },
         "description": "Cancels the match as the API key owner."
@@ -27347,8 +27361,9 @@
         "type": "object",
         "properties": {
           "reason": {
-            "description": "Optional forfeit reason.",
-            "type": "string"
+            "description": "Optional forfeit reason (up to 500 characters).",
+            "type": "string",
+            "maxLength": 500
           }
         },
         "description": "Forfeits the match as the API key owner."
@@ -27584,8 +27599,9 @@
             }
           },
           "notes": {
-            "description": "Optional match notes.",
-            "type": "string"
+            "description": "Optional match notes (up to 500 characters).",
+            "type": "string",
+            "maxLength": 500
           },
           "publishStatus": {
             "description": "Publish status (defaults to DRAFT).",
@@ -27728,16 +27744,19 @@
           "name": {
             "type": "string",
             "minLength": 1,
-            "description": "Organization name."
+            "maxLength": 50,
+            "description": "Organization name (1-50 characters)."
           },
           "tag": {
             "type": "string",
             "minLength": 1,
-            "description": "Organization tag (short identifier)."
+            "maxLength": 10,
+            "description": "Organization tag, a short identifier (1-10 characters)."
           },
           "description": {
-            "description": "Optional organization description.",
-            "type": "string"
+            "description": "Optional organization description (up to 500 characters).",
+            "type": "string",
+            "maxLength": 500
           }
         },
         "required": [
@@ -27750,14 +27769,17 @@
         "type": "object",
         "properties": {
           "name": {
+            "description": "New name (up to 50 characters).",
             "type": "string",
             "minLength": 1
           },
           "tag": {
+            "description": "New tag (up to 10 characters).",
             "type": "string",
             "minLength": 1
           },
           "description": {
+            "description": "New description (up to 500 characters).",
             "type": "string"
           },
           "isPublic": {
@@ -27911,12 +27933,14 @@
           "name": {
             "type": "string",
             "minLength": 1,
-            "description": "Team name."
+            "maxLength": 50,
+            "description": "Team name (1-50 characters)."
           },
           "tag": {
             "type": "string",
             "minLength": 1,
-            "description": "Team tag (short identifier)."
+            "maxLength": 10,
+            "description": "Team tag, a short identifier (1-10 characters)."
           },
           "gameId": {
             "type": "string",
@@ -27934,8 +27958,9 @@
             "description": "Owning organization ID. The owner must manage it."
           },
           "description": {
-            "description": "Optional team description.",
-            "type": "string"
+            "description": "Optional team description (up to 500 characters).",
+            "type": "string",
+            "maxLength": 500
           },
           "platform": {
             "description": "Optional platform.",
@@ -27959,14 +27984,17 @@
         "type": "object",
         "properties": {
           "name": {
+            "description": "New name (up to 50 characters).",
             "type": "string",
             "minLength": 1
           },
           "tag": {
+            "description": "New tag (up to 10 characters).",
             "type": "string",
             "minLength": 1
           },
           "description": {
+            "description": "New description (up to 500 characters).",
             "type": "string"
           },
           "platform": {
@@ -40974,7 +41002,6 @@
           "error_team_not_active",
           "error_team_game_mismatch",
           "error_team_not_in_match",
-          "error_only_team_leaders_can_add_members",
           "error_only_team_leaders_can_remove_members",
           "error_cannot_remove_captain",
           "error_captain_must_transfer_before_leave",
@@ -41001,11 +41028,34 @@
           "error_only_org_owner_can_enable",
           "error_not_org_member",
           "error_already_org_member",
+          "error_user_banned_from_org",
           "error_must_leave_teams_first",
           "error_org_already_disabled",
           "error_org_not_disabled",
+          "error_league_roster_min_size",
+          "error_league_roster_locked",
+          "error_league_roster_locked_match_active",
+          "error_league_roster_change_limit",
+          "error_league_playlist_not_allowed",
+          "error_league_map_not_allowed",
+          "error_league_match_format_mismatch",
+          "error_league_team_size_out_of_range",
+          "error_league_competitive_required",
+          "error_league_scheduling_day_not_allowed",
+          "error_league_scheduling_day_blocked",
+          "error_league_scheduling_time_not_allowed",
+          "error_league_challenges_disabled",
+          "error_league_challenge_cooldown",
+          "error_league_challenge_limit_opponent",
+          "error_league_challenge_limit_total",
+          "error_league_challenge_limit_season",
+          "error_league_match_pair_limit_24h",
+          "error_league_wager_not_allowed",
+          "error_league_wager_below_minimum",
+          "error_league_wager_above_maximum",
           "error_match_already_published",
           "error_match_not_published",
+          "error_match_not_pending",
           "error_match_already_accepted",
           "error_match_already_started",
           "error_match_not_accepted",

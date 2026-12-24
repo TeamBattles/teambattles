@@ -14,7 +14,7 @@ class GameForfeitBody(AdditionalDataHolder, Parsable):
 
     # ID of the team that forfeits. Must be a participant of the match.
     forfeiting_team_id: Optional[str] = None
-    # Optional human-readable forfeit reason, recorded on the match.
+    # Optional human-readable forfeit reason (up to 500 characters), recorded on the match.
     reason: Optional[str] = None
     
     @staticmethod

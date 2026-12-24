@@ -24,7 +24,7 @@ public class ApproveAcceptanceRequestBody implements AdditionalDataHolder, Parsa
     @Deprecated
     private java.util.List<String> availableMaps;
     /**
-     * Optional message sent to the accepting team.
+     * Optional message sent to the accepting team (up to 1000 characters).
      */
     private String responseMessage;
     /**
@@ -74,7 +74,7 @@ public class ApproveAcceptanceRequestBody implements AdditionalDataHolder, Parsa
         return deserializerMap;
     }
     /**
-     * Gets the responseMessage property value. Optional message sent to the accepting team.
+     * Gets the responseMessage property value. Optional message sent to the accepting team (up to 1000 characters).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -109,7 +109,7 @@ public class ApproveAcceptanceRequestBody implements AdditionalDataHolder, Parsa
         this.availableMaps = value;
     }
     /**
-     * Sets the responseMessage property value. Optional message sent to the accepting team.
+     * Sets the responseMessage property value. Optional message sent to the accepting team (up to 1000 characters).
      * @param value Value to set for the responseMessage property.
      */
     public void setResponseMessage(@jakarta.annotation.Nullable final String value) {

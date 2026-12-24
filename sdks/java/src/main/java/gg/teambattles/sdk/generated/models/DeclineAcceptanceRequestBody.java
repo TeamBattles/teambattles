@@ -17,7 +17,7 @@ public class DeclineAcceptanceRequestBody implements AdditionalDataHolder, Parsa
      */
     private Map<String, Object> additionalData;
     /**
-     * Optional message sent to the declined team.
+     * Optional message sent to the declined team (up to 1000 characters).
      */
     private String responseMessage;
     /**
@@ -55,7 +55,7 @@ public class DeclineAcceptanceRequestBody implements AdditionalDataHolder, Parsa
         return deserializerMap;
     }
     /**
-     * Gets the responseMessage property value. Optional message sent to the declined team.
+     * Gets the responseMessage property value. Optional message sent to the declined team (up to 1000 characters).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -79,7 +79,7 @@ public class DeclineAcceptanceRequestBody implements AdditionalDataHolder, Parsa
         this.additionalData = value;
     }
     /**
-     * Sets the responseMessage property value. Optional message sent to the declined team.
+     * Sets the responseMessage property value. Optional message sent to the declined team (up to 1000 characters).
      * @param value Value to set for the responseMessage property.
      */
     public void setResponseMessage(@jakarta.annotation.Nullable final String value) {

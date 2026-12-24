@@ -20,7 +20,7 @@ class TransferRequestBuilder extends BaseRequestBuilder<TransferRequestBuilder> 
     ///  [rawUrl] The raw URL to use for the request builder.
     ///  [requestAdapter] The request adapter to use to execute the requests.
     TransferRequestBuilder.withUrl(String rawUrl, RequestAdapter requestAdapter) : super(requestAdapter, "{+baseurl}/teams/{identifier}/captaincy/transfer", {RequestInformation.rawUrlKey : rawUrl}) ;
-    /// Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. Requires teams.roster:read-write.
+    /// Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. While the team has no captain, because they were banned or removed from the organization, the owner of the team's organization can name one instead. Requires teams.roster:read-write.
     ///  [body] Transfer team captaincy to another member.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     Future<TransferTeamCaptaincyResponse?> postAsync(TransferTeamCaptaincyBody body, [void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) async {
@@ -35,7 +35,7 @@ class TransferRequestBuilder extends BaseRequestBuilder<TransferRequestBuilder> 
         };
         return await requestAdapter.send<TransferTeamCaptaincyResponse>(requestInfo, TransferTeamCaptaincyResponse.createFromDiscriminatorValue, errorMapping);
     }
-    /// Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. Requires teams.roster:read-write.
+    /// Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. While the team has no captain, because they were banned or removed from the organization, the owner of the team's organization can name one instead. Requires teams.roster:read-write.
     ///  [body] Transfer team captaincy to another member.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     RequestInformation toPostRequestInformation(TransferTeamCaptaincyBody body, [void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) {

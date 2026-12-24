@@ -15,7 +15,7 @@ namespace TeamBattles.Sdk.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The description property</summary>
+        /// <summary>New description (up to 500 characters).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -25,7 +25,7 @@ namespace TeamBattles.Sdk.Models
 #endif
         /// <summary>The isPublic property</summary>
         public bool? IsPublic { get; set; }
-        /// <summary>The name property</summary>
+        /// <summary>New name (up to 50 characters).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -35,7 +35,7 @@ namespace TeamBattles.Sdk.Models
 #endif
         /// <summary>The profileVisibility property</summary>
         public global::TeamBattles.Sdk.Models.UpdateOrgBody_profileVisibility? ProfileVisibility { get; set; }
-        /// <summary>The tag property</summary>
+        /// <summary>New tag (up to 10 characters).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Tag { get; set; }

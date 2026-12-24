@@ -21,7 +21,7 @@ public class GameForfeitBody implements AdditionalDataHolder, Parsable {
      */
     private String forfeitingTeamId;
     /**
-     * Optional human-readable forfeit reason, recorded on the match.
+     * Optional human-readable forfeit reason (up to 500 characters), recorded on the match.
      */
     private String reason;
     /**
@@ -68,7 +68,7 @@ public class GameForfeitBody implements AdditionalDataHolder, Parsable {
         return this.forfeitingTeamId;
     }
     /**
-     * Gets the reason property value. Optional human-readable forfeit reason, recorded on the match.
+     * Gets the reason property value. Optional human-readable forfeit reason (up to 500 characters), recorded on the match.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -100,7 +100,7 @@ public class GameForfeitBody implements AdditionalDataHolder, Parsable {
         this.forfeitingTeamId = value;
     }
     /**
-     * Sets the reason property value. Optional human-readable forfeit reason, recorded on the match.
+     * Sets the reason property value. Optional human-readable forfeit reason (up to 500 characters), recorded on the match.
      * @param value Value to set for the reason property.
      */
     public void setReason(@jakarta.annotation.Nullable final String value) {

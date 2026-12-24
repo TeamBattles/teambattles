@@ -36,12 +36,12 @@ This route accepts an optional `Idempotency-Key` header so retries are safe.
 | `selectedObjectives`  | array   | No       | Selected objective IDs.                                            |
 | `gameSpecificOptions` | object  | No       | Game-specific options.                                            |
 | `lockedRules`         | object  | No       | Locked rule flags.                                                |
-| `notes`               | string  | No       | Optional match notes.                                             |
+| `notes`               | string  | No       | Optional match notes (up to 500 characters).                      |
 | `publishStatus`       | string  | No       | Publish status: `DRAFT`, `PUBLISHED`, `ARCHIVED` (defaults to `DRAFT`). |
 | `benchRoster`         | array   | No       | Optional bench roster (objects with `id` and `priority`).         |
 | `isChallenge`         | boolean | No       | Create as a direct challenge to another team.                     |
 | `challengedTeamId`    | string  | No       | Challenged team ID (required when `isChallenge` is true).         |
-| `leagueId`            | string  | No       | League ID for a league match.                                     |
+| `leagueId`            | string  | No       | League ID for a league match. The team must be an approved member of the league (`403 error_league_team_not_in_league`), and be in it for this `gameId` (`400 error_team_game_mismatch`). |
 
 ## What's Returned
 

@@ -96,11 +96,33 @@ data for this Steam ID" instead.
    See [Visibility and Privacy](/tools/battles-overlay/visibility).
 3. **Check you have played.** Last Match has nothing to show until you have a ranked or unranked
    standard match. Private-lobby matches do not count.
-4. **Wait for the next refresh.** If deadlock-api.com could not be reached when the overlay first
-   loaded, the widget fills in once it can.
-5. **Remember where the stats come from.** Deadlock stats come from deadlock-api.com. If you asked
+4. **Remember where the stats come from.** Deadlock stats come from deadlock-api.com. If you asked
    them to delete your data, there is no data to show, so all three widgets show this notice. A
    widget that was already showing numbers keeps them.
+
+## A widget says stats are unavailable right now
+
+The notice names the game, such as "Deadlock stats are unavailable right now". The service your stats
+come from could not be reached, so nothing is wrong with your Steam ID or Riot ID. Leave the source as
+it is: it keeps trying and fills in on its own. The full overlay tries again at its next refresh, the
+Simple Overlay every two minutes for Deadlock and every five for Valorant and League of Legends.
+
+## The Simple Overlay says there is no rank for this Riot ID
+
+The notice names your game and region, such as "No Valorant rank for this Riot ID in region NA".
+
+1. **Check the region.** Ranks are kept per region, so a player from Europe has none in North America.
+   Pick the region you play in and copy a fresh link. For League of Legends, Europe means the EU West
+   server, Latin America means LAN, and Asia Pacific means Oceania. Ranks on other servers, such as
+   EU Nordic & East, cannot be looked up.
+2. **Check your Riot ID.** It is your name and tag together, such as `Name#TAG`, spelled the way your
+   Riot account shows it.
+3. **Check PC or Console.** For Valorant, pick the one you play on.
+4. **Check that you have a rank.** Until your placement matches are done there is nothing to show.
+
+If the notice says "Check the Riot ID, region and platform in this link" instead, one of the three
+cannot be read. Make a new link with the [form](https://teambattles.gg/overlay/simple) or the OBS Dock
+and paste it over the old one.
 
 ## The Deadlock rank card shows Unranked
 
@@ -134,8 +156,7 @@ two minutes does not make Deadlock numbers move faster.
 
 If deadlock-api.com stops answering, the widgets keep showing the last numbers they received instead
 of an error or a blank space, and update again on their own once it is back. Reloading the source
-during an outage clears those numbers, so the widget shows its no-data notice until the service
-answers.
+during an outage clears those numbers, so the widget shows a notice until the service answers.
 
 ## The OBS Dock will not connect to OBS
 

@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface TransferRequestBuilder extends BaseRequestBuilder<TransferRequestBuilder> {
     /**
-     * Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. Requires teams.roster:read-write.
+     * Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. While the team has no captain, because they were banned or removed from the organization, the owner of the team's organization can name one instead. Requires teams.roster:read-write.
      * @param body Transfer team captaincy to another member.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<TransferTeamCaptaincyResponse>}
@@ -24,7 +24,7 @@ export interface TransferRequestBuilder extends BaseRequestBuilder<TransferReque
      */
      post(body: TransferTeamCaptaincyBody, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<TransferTeamCaptaincyResponse | undefined>;
     /**
-     * Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. Requires teams.roster:read-write.
+     * Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. While the team has no captain, because they were banned or removed from the organization, the owner of the team's organization can name one instead. Requires teams.roster:read-write.
      * @param body Transfer team captaincy to another member.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}

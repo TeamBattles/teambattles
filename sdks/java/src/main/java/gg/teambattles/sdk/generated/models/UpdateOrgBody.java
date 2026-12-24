@@ -17,7 +17,7 @@ public class UpdateOrgBody implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The description property
+     * New description (up to 500 characters).
      */
     private String description;
     /**
@@ -25,7 +25,7 @@ public class UpdateOrgBody implements AdditionalDataHolder, Parsable {
      */
     private Boolean isPublic;
     /**
-     * The name property
+     * New name (up to 50 characters).
      */
     private String name;
     /**
@@ -33,7 +33,7 @@ public class UpdateOrgBody implements AdditionalDataHolder, Parsable {
      */
     private UpdateOrgBodyProfileVisibility profileVisibility;
     /**
-     * The tag property
+     * New tag (up to 10 characters).
      */
     private String tag;
     /**
@@ -61,7 +61,7 @@ public class UpdateOrgBody implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the description property value. The description property
+     * Gets the description property value. New description (up to 500 characters).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -91,7 +91,7 @@ public class UpdateOrgBody implements AdditionalDataHolder, Parsable {
         return this.isPublic;
     }
     /**
-     * Gets the name property value. The name property
+     * Gets the name property value. New name (up to 50 characters).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -107,7 +107,7 @@ public class UpdateOrgBody implements AdditionalDataHolder, Parsable {
         return this.profileVisibility;
     }
     /**
-     * Gets the tag property value. The tag property
+     * Gets the tag property value. New tag (up to 10 characters).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -135,7 +135,7 @@ public class UpdateOrgBody implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the description property value. The description property
+     * Sets the description property value. New description (up to 500 characters).
      * @param value Value to set for the description property.
      */
     public void setDescription(@jakarta.annotation.Nullable final String value) {
@@ -149,7 +149,7 @@ public class UpdateOrgBody implements AdditionalDataHolder, Parsable {
         this.isPublic = value;
     }
     /**
-     * Sets the name property value. The name property
+     * Sets the name property value. New name (up to 50 characters).
      * @param value Value to set for the name property.
      */
     public void setName(@jakarta.annotation.Nullable final String value) {
@@ -163,7 +163,7 @@ public class UpdateOrgBody implements AdditionalDataHolder, Parsable {
         this.profileVisibility = value;
     }
     /**
-     * Sets the tag property value. The tag property
+     * Sets the tag property value. New tag (up to 10 characters).
      * @param value Value to set for the tag property.
      */
     public void setTag(@jakarta.annotation.Nullable final String value) {

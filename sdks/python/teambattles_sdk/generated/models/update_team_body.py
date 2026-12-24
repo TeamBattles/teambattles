@@ -16,9 +16,9 @@ class UpdateTeamBody(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # The description property
+    # New description (up to 500 characters).
     description: Optional[str] = None
-    # The name property
+    # New name (up to 50 characters).
     name: Optional[str] = None
     # The platform property
     platform: Optional[str] = None
@@ -26,7 +26,7 @@ class UpdateTeamBody(AdditionalDataHolder, Parsable):
     profile_visibility: Optional[UpdateTeamBody_profileVisibility] = None
     # The region property
     region: Optional[UpdateTeamBody_region] = None
-    # The tag property
+    # New tag (up to 10 characters).
     tag: Optional[str] = None
     
     @staticmethod

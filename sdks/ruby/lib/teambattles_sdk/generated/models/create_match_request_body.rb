@@ -55,7 +55,7 @@ module TeamBattlesSdk
                 # Match type.
                 @match_type
                 ## 
-                # Optional match notes.
+                # Optional match notes (up to 500 characters).
                 @notes
                 ## 
                 # Platform (defaults to CROSSPLAY).
@@ -358,14 +358,14 @@ module TeamBattlesSdk
                     @match_type = value
                 end
                 ## 
-                ## Gets the notes property value. Optional match notes.
+                ## Gets the notes property value. Optional match notes (up to 500 characters).
                 ## @return a string
                 ## 
                 def notes
                     return @notes
                 end
                 ## 
-                ## Sets the notes property value. Optional match notes.
+                ## Sets the notes property value. Optional match notes (up to 500 characters).
                 ## @param value Value to set for the notes property.
                 ## @return a void
                 ## 

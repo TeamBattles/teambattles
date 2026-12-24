@@ -17,15 +17,15 @@ public class CreateOrgBody implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * Optional organization description.
+     * Optional organization description (up to 500 characters).
      */
     private String description;
     /**
-     * Organization name.
+     * Organization name (1-50 characters).
      */
     private String name;
     /**
-     * Organization tag (short identifier).
+     * Organization tag, a short identifier (1-10 characters).
      */
     private String tag;
     /**
@@ -53,7 +53,7 @@ public class CreateOrgBody implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the description property value. Optional organization description.
+     * Gets the description property value. Optional organization description (up to 500 characters).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -73,7 +73,7 @@ public class CreateOrgBody implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the name property value. Organization name.
+     * Gets the name property value. Organization name (1-50 characters).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -81,7 +81,7 @@ public class CreateOrgBody implements AdditionalDataHolder, Parsable {
         return this.name;
     }
     /**
-     * Gets the tag property value. Organization tag (short identifier).
+     * Gets the tag property value. Organization tag, a short identifier (1-10 characters).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -107,21 +107,21 @@ public class CreateOrgBody implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the description property value. Optional organization description.
+     * Sets the description property value. Optional organization description (up to 500 characters).
      * @param value Value to set for the description property.
      */
     public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
     }
     /**
-     * Sets the name property value. Organization name.
+     * Sets the name property value. Organization name (1-50 characters).
      * @param value Value to set for the name property.
      */
     public void setName(@jakarta.annotation.Nullable final String value) {
         this.name = value;
     }
     /**
-     * Sets the tag property value. Organization tag (short identifier).
+     * Sets the tag property value. Organization tag, a short identifier (1-10 characters).
      * @param value Value to set for the tag property.
      */
     public void setTag(@jakarta.annotation.Nullable final String value) {

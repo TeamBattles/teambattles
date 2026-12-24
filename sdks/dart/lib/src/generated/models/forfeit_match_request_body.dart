@@ -7,7 +7,7 @@ class ForfeitMatchRequestBody implements AdditionalDataHolder, Parsable {
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
     Map<String, Object?> additionalData;
-    ///  Optional forfeit reason.
+    ///  Optional forfeit reason (up to 500 characters).
     String? reason;
     /// Instantiates a new [ForfeitMatchRequestBody] and sets the default values.
     ForfeitMatchRequestBody() :  

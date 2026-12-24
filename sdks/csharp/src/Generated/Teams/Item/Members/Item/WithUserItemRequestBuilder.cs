@@ -40,11 +40,12 @@ namespace TeamBattles.Sdk.Teams.Item.Members.Item
         {
         }
         /// <summary>
-        /// Removes a member from a team, or removes yourself to leave it. To remove another member, the caller (key owner) must be the team captain or co-captain; any member may remove themselves. The team captain cannot be removed this way - disband the team or transfer captaincy first. Requires teams.roster:read-write.
+        /// Removes a member from a team, or removes yourself to leave it. To remove another member, the caller (key owner) must be the team captain, a co-captain, or the owner of the team&apos;s organization; any member may remove themselves. The team captain cannot be removed this way - disband the team or transfer captaincy first. When the team plays in a league, the league&apos;s roster rules apply: the call is refused with 400 below the minimum roster size, 403 while the roster is locked, and 429 when the team has used up its roster changes for the week. A league can also make players wait after they leave or are removed: until then they cannot join another of its teams. Requires teams.roster:read-write.
         /// </summary>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Models.RemoveTeamMemberResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::TeamBattles.Sdk.Models.Error">When receiving a 400 status code</exception>
         /// <exception cref="global::TeamBattles.Sdk.Models.Error">When receiving a 401 status code</exception>
         /// <exception cref="global::TeamBattles.Sdk.Models.Error">When receiving a 403 status code</exception>
         /// <exception cref="global::TeamBattles.Sdk.Models.Error">When receiving a 404 status code</exception>
@@ -62,6 +63,7 @@ namespace TeamBattles.Sdk.Teams.Item.Members.Item
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::TeamBattles.Sdk.Models.Error.CreateFromDiscriminatorValue },
                 { "401", global::TeamBattles.Sdk.Models.Error.CreateFromDiscriminatorValue },
                 { "403", global::TeamBattles.Sdk.Models.Error.CreateFromDiscriminatorValue },
                 { "404", global::TeamBattles.Sdk.Models.Error.CreateFromDiscriminatorValue },
@@ -71,7 +73,7 @@ namespace TeamBattles.Sdk.Teams.Item.Members.Item
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.RemoveTeamMemberResponse>(requestInfo, global::TeamBattles.Sdk.Models.RemoveTeamMemberResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Removes a member from a team, or removes yourself to leave it. To remove another member, the caller (key owner) must be the team captain or co-captain; any member may remove themselves. The team captain cannot be removed this way - disband the team or transfer captaincy first. Requires teams.roster:read-write.
+        /// Removes a member from a team, or removes yourself to leave it. To remove another member, the caller (key owner) must be the team captain, a co-captain, or the owner of the team&apos;s organization; any member may remove themselves. The team captain cannot be removed this way - disband the team or transfer captaincy first. When the team plays in a league, the league&apos;s roster rules apply: the call is refused with 400 below the minimum roster size, 403 while the roster is locked, and 429 when the team has used up its roster changes for the week. A league can also make players wait after they leave or are removed: until then they cannot join another of its teams. Requires teams.roster:read-write.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

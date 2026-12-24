@@ -17,7 +17,7 @@ public class CreateTeamBody implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * Optional team description.
+     * Optional team description (up to 500 characters).
      */
     private String description;
     /**
@@ -25,7 +25,7 @@ public class CreateTeamBody implements AdditionalDataHolder, Parsable {
      */
     private String gameId;
     /**
-     * Team name.
+     * Team name (1-50 characters).
      */
     private String name;
     /**
@@ -45,7 +45,7 @@ public class CreateTeamBody implements AdditionalDataHolder, Parsable {
      */
     private String region;
     /**
-     * Team tag (short identifier).
+     * Team tag, a short identifier (1-10 characters).
      */
     private String tag;
     /**
@@ -73,7 +73,7 @@ public class CreateTeamBody implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the description property value. Optional team description.
+     * Gets the description property value. Optional team description (up to 500 characters).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -106,7 +106,7 @@ public class CreateTeamBody implements AdditionalDataHolder, Parsable {
         return this.gameId;
     }
     /**
-     * Gets the name property value. Team name.
+     * Gets the name property value. Team name (1-50 characters).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -146,7 +146,7 @@ public class CreateTeamBody implements AdditionalDataHolder, Parsable {
         return this.region;
     }
     /**
-     * Gets the tag property value. Team tag (short identifier).
+     * Gets the tag property value. Team tag, a short identifier (1-10 characters).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -177,7 +177,7 @@ public class CreateTeamBody implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the description property value. Optional team description.
+     * Sets the description property value. Optional team description (up to 500 characters).
      * @param value Value to set for the description property.
      */
     public void setDescription(@jakarta.annotation.Nullable final String value) {
@@ -191,7 +191,7 @@ public class CreateTeamBody implements AdditionalDataHolder, Parsable {
         this.gameId = value;
     }
     /**
-     * Sets the name property value. Team name.
+     * Sets the name property value. Team name (1-50 characters).
      * @param value Value to set for the name property.
      */
     public void setName(@jakarta.annotation.Nullable final String value) {
@@ -226,7 +226,7 @@ public class CreateTeamBody implements AdditionalDataHolder, Parsable {
         this.region = value;
     }
     /**
-     * Sets the tag property value. Team tag (short identifier).
+     * Sets the tag property value. Team tag, a short identifier (1-10 characters).
      * @param value Value to set for the tag property.
      */
     public void setTag(@jakarta.annotation.Nullable final String value) {

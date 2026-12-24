@@ -45,7 +45,7 @@ class CreateMatchRequestBody implements AdditionalDataHolder, Parsable {
     CreateMatchRequestBodyMapSelectionType? mapSelectionType;
     ///  Match type.
     CreateMatchRequestBodyMatchType? matchType;
-    ///  Optional match notes.
+    ///  Optional match notes (up to 500 characters).
     String? notes;
     ///  Platform (defaults to CROSSPLAY).
     CreateMatchRequestBodyPlatform? platform;

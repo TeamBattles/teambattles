@@ -7,7 +7,7 @@ class DeclineAcceptanceRequestBody implements AdditionalDataHolder, Parsable {
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
     Map<String, Object?> additionalData;
-    ///  Optional message sent to the declined team.
+    ///  Optional message sent to the declined team (up to 1000 characters).
     String? responseMessage;
     /// Instantiates a new [DeclineAcceptanceRequestBody] and sets the default values.
     DeclineAcceptanceRequestBody() :  

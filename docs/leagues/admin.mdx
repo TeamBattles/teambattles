@@ -40,7 +40,7 @@ The Competition tab manages the competitive structure of your league:
 
 Challenge-specific knobs (the cancel grace-period override, scrimmage point eligibility, and forfeit/refuse penalty overrides) live on the league's points configuration alongside the points engine. See the [Challenge System](/challenges) docs for what each setting controls and how it interacts with default challenge rules:
 
-- `challengeCancelGracePeriodHours` - override how long after acceptance challenged teams may cancel without penalty
+- `challengeCancelGracePeriodHours` - how long after sending it the challenging team can cancel an unanswered challenge without a penalty (default 24 hours). The same time applies when either team cancels an accepted league match through the bot or the API
 - `scrimmageAwardsPoints` - whether challenge matches outside an active season award league points
 - Forfeit and refuse penalty overrides - tune the point deductions a team incurs for forfeiting or refusing a challenge match
 
@@ -51,7 +51,7 @@ The Management tab handles teams and staff:
 - **Teams** - View all teams by status (pending, approved, removed). Approve or deny applications, remove teams, and issue bans.
 - **Staff** - Invite new staff members, change roles, and remove staff. Transfer league ownership.
 - **Penalties** - Issue point deductions, match forfeits, or warnings to teams
-- **Cooldowns** - View and manage team cooldowns. Clear cooldowns or issue manual ones.
+- **Cooldowns** - View players who have to wait before joining another team. Clear cooldowns or issue manual ones.
 
 ## Settings
 

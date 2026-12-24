@@ -18,7 +18,7 @@ class CancelMatchRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $reason Optional cancellation reason.
+     * @var string|null $reason Optional cancellation reason (up to 500 characters).
     */
     private ?string $reason = null;
     
@@ -58,7 +58,7 @@ class CancelMatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the reason property value. Optional cancellation reason.
+     * Gets the reason property value. Optional cancellation reason (up to 500 characters).
      * @return string|null
     */
     public function getReason(): ?string {
@@ -83,7 +83,7 @@ class CancelMatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the reason property value. Optional cancellation reason.
+     * Sets the reason property value. Optional cancellation reason (up to 500 characters).
      * @param string|null $value Value to set for the reason property.
     */
     public function setReason(?string $value): void {

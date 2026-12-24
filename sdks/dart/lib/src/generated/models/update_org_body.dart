@@ -8,15 +8,15 @@ class UpdateOrgBody implements AdditionalDataHolder, Parsable {
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
     Map<String, Object?> additionalData;
-    ///  The description property
+    ///  New description (up to 500 characters).
     String? description;
     ///  The isPublic property
     bool? isPublic;
-    ///  The name property
+    ///  New name (up to 50 characters).
     String? name;
     ///  The profileVisibility property
     UpdateOrgBodyProfileVisibility? profileVisibility;
-    ///  The tag property
+    ///  New tag (up to 10 characters).
     String? tag;
     /// Instantiates a new [UpdateOrgBody] and sets the default values.
     UpdateOrgBody() :  

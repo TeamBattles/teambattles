@@ -52,7 +52,7 @@ class CreateMatchRequestBody(AdditionalDataHolder, Parsable):
     map_selection_type: Optional[CreateMatchRequestBody_mapSelectionType] = None
     # Match type.
     match_type: Optional[CreateMatchRequestBody_matchType] = None
-    # Optional match notes.
+    # Optional match notes (up to 500 characters).
     notes: Optional[str] = None
     # Platform (defaults to CROSSPLAY).
     platform: Optional[CreateMatchRequestBody_platform] = None

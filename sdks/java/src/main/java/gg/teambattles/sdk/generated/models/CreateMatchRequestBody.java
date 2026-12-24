@@ -73,7 +73,7 @@ public class CreateMatchRequestBody implements AdditionalDataHolder, Parsable {
      */
     private CreateMatchRequestBodyMatchType matchType;
     /**
-     * Optional match notes.
+     * Optional match notes (up to 500 characters).
      */
     private String notes;
     /**
@@ -282,7 +282,7 @@ public class CreateMatchRequestBody implements AdditionalDataHolder, Parsable {
         return this.matchType;
     }
     /**
-     * Gets the notes property value. Optional match notes.
+     * Gets the notes property value. Optional match notes (up to 500 characters).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -499,7 +499,7 @@ public class CreateMatchRequestBody implements AdditionalDataHolder, Parsable {
         this.matchType = value;
     }
     /**
-     * Sets the notes property value. Optional match notes.
+     * Sets the notes property value. Optional match notes (up to 500 characters).
      * @param value Value to set for the notes property.
      */
     public void setNotes(@jakarta.annotation.Nullable final String value) {

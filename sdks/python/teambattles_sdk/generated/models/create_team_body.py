@@ -12,11 +12,11 @@ class CreateTeamBody(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Optional team description.
+    # Optional team description (up to 500 characters).
     description: Optional[str] = None
     # Game ID the team competes in.
     game_id: Optional[str] = None
-    # Team name.
+    # Team name (1-50 characters).
     name: Optional[str] = None
     # Owning organization ID. The owner must manage it.
     organization_id: Optional[str] = None
@@ -26,7 +26,7 @@ class CreateTeamBody(AdditionalDataHolder, Parsable):
     playlist_id: Optional[str] = None
     # Optional region.
     region: Optional[str] = None
-    # Team tag (short identifier).
+    # Team tag, a short identifier (1-10 characters).
     tag: Optional[str] = None
     
     @staticmethod

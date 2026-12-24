@@ -11,7 +11,7 @@ import (
 type DeclineAcceptanceRequestBody struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // Optional message sent to the declined team.
+    // Optional message sent to the declined team (up to 1000 characters).
     responseMessage *string
 }
 // NewDeclineAcceptanceRequestBody instantiates a new DeclineAcceptanceRequestBody and sets the default values.
@@ -47,7 +47,7 @@ func (m *DeclineAcceptanceRequestBody) GetFieldDeserializers()(map[string]func(i
     }
     return res
 }
-// GetResponseMessage gets the responseMessage property value. Optional message sent to the declined team.
+// GetResponseMessage gets the responseMessage property value. Optional message sent to the declined team (up to 1000 characters).
 // returns a *string when successful
 func (m *DeclineAcceptanceRequestBody) GetResponseMessage()(*string) {
     return m.responseMessage
@@ -72,7 +72,7 @@ func (m *DeclineAcceptanceRequestBody) Serialize(writer i878a80d2330e89d26896388
 func (m *DeclineAcceptanceRequestBody) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetResponseMessage sets the responseMessage property value. Optional message sent to the declined team.
+// SetResponseMessage sets the responseMessage property value. Optional message sent to the declined team (up to 1000 characters).
 func (m *DeclineAcceptanceRequestBody) SetResponseMessage(value *string)() {
     m.responseMessage = value
 }

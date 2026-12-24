@@ -18,7 +18,7 @@ class DeclineAcceptanceRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $responseMessage Optional message sent to the declined team.
+     * @var string|null $responseMessage Optional message sent to the declined team (up to 1000 characters).
     */
     private ?string $responseMessage = null;
     
@@ -58,7 +58,7 @@ class DeclineAcceptanceRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the responseMessage property value. Optional message sent to the declined team.
+     * Gets the responseMessage property value. Optional message sent to the declined team (up to 1000 characters).
      * @return string|null
     */
     public function getResponseMessage(): ?string {
@@ -83,7 +83,7 @@ class DeclineAcceptanceRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the responseMessage property value. Optional message sent to the declined team.
+     * Sets the responseMessage property value. Optional message sent to the declined team (up to 1000 characters).
      * @param string|null $value Value to set for the responseMessage property.
     */
     public function setResponseMessage(?string $value): void {

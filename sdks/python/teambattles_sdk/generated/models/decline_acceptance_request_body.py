@@ -12,7 +12,7 @@ class DeclineAcceptanceRequestBody(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Optional message sent to the declined team.
+    # Optional message sent to the declined team (up to 1000 characters).
     response_message: Optional[str] = None
     
     @staticmethod

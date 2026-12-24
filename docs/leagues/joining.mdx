@@ -84,17 +84,28 @@ A team captain can choose to leave a league at any time. When a team leaves:
 
 - The team's status changes to **Left**
 - Season stats are preserved but the team no longer appears in active standings
+- Its open league matches are cancelled, along with the challenges it sent or received that nobody has accepted yet
+- League matches that were accepted but have not started count as a forfeit, so the opponent gets the win
 - A cooldown may apply before rejoining
 
 ## Cooldowns After Leaving
 
-Leagues enforce cooldown periods to prevent teams from repeatedly leaving and rejoining. There are three types of cooldowns:
+A league can make players wait before they join another team in the same league. A cooldown belongs to the player, not to the team. There are three types:
 
-| Cooldown Type   | Trigger                     | Description                                             |
-| --------------- | --------------------------- | ------------------------------------------------------- |
-| **Self-leave**  | Team voluntarily leaves     | A waiting period before the team can rejoin              |
-| **Kicked**      | Team removed by league staff| A waiting period after being removed                    |
-| **Manual**      | Set by league staff         | A custom cooldown issued directly by an admin or manager |
+| Cooldown Type  | Trigger                                                       | Description                                              |
+| -------------- | ------------------------------------------------------------- | -------------------------------------------------------- |
+| **Self-leave** | A player leaves their team, or their team leaves the league   | A waiting period set by the league                       |
+| **Kicked**     | A player is removed or banned from their team or organization | A waiting period set by the league                       |
+| **Manual**     | Set by league staff                                           | A custom cooldown issued directly by an admin or manager |
+
+While your cooldown runs:
+
+- You can't join another team in the league, whether by invite, by link, or by join request
+- You can go back to the team you came from, or to any of them if you left several
+- You can't go back before the end of a cooldown that league staff set, also when leaving a team starts a longer one
+- You can't apply to the league with a team you lead
+
+Before you leave a team on the website, you're told until when you can't join another one. If you try to join a team too early, the message says when your cooldown ends.
 
 Leagues can also enable a **repeat leave penalty** - each successive leave multiplies the cooldown duration, up to a configured maximum.
 

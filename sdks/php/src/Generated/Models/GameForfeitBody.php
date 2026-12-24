@@ -23,7 +23,7 @@ class GameForfeitBody implements AdditionalDataHolder, Parsable
     private ?string $forfeitingTeamId = null;
     
     /**
-     * @var string|null $reason Optional human-readable forfeit reason, recorded on the match.
+     * @var string|null $reason Optional human-readable forfeit reason (up to 500 characters), recorded on the match.
     */
     private ?string $reason = null;
     
@@ -72,7 +72,7 @@ class GameForfeitBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the reason property value. Optional human-readable forfeit reason, recorded on the match.
+     * Gets the reason property value. Optional human-readable forfeit reason (up to 500 characters), recorded on the match.
      * @return string|null
     */
     public function getReason(): ?string {
@@ -106,7 +106,7 @@ class GameForfeitBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the reason property value. Optional human-readable forfeit reason, recorded on the match.
+     * Sets the reason property value. Optional human-readable forfeit reason (up to 500 characters), recorded on the match.
      * @param string|null $value Value to set for the reason property.
     */
     public function setReason(?string $value): void {

@@ -18,7 +18,7 @@ Organizations have four member roles with different permissions.
 | ----------- | --------------------------------------------------- |
 | **Owner**   | Full control, can transfer ownership and delete org |
 | **Admin**   | Manage members, teams, and settings                 |
-| **Manager** | Limited management, can invite members              |
+| **Manager** | Same permissions as a Member                        |
 | **Member**  | Basic access, can join teams                        |
 
 ## Permission Matrix
@@ -30,7 +30,7 @@ Organizations have four member roles with different permissions.
 | Disable/enable org    |   ✓   |       |         |        |
 | Change member roles   |   ✓   |       |         |        |
 | Create teams          |   ✓   |   ✓   |         |        |
-| Invite members        |   ✓   |   ✓   |    ✓    |        |
+| Invite members        |   ✓   |   ✓   |         |        |
 | Remove members        |   ✓   |   ✓   |         |        |
 | Approve join requests |   ✓   |   ✓   |         |        |
 | Ban users             |   ✓   |   ✓   |         |        |
@@ -53,11 +53,11 @@ Organizations have four member roles with different permissions.
 2. Find the member
 3. Click **Remove**
 
-The member will be removed from the organization and all its teams.
+The member will be removed from the organization and all its teams. If they were the Captain of a team, the Owner [names a new one](/teams/roles#when-a-team-has-no-captain). They can come back with a new invite, or with an [invite link](/organizations/invites#invite-links) that still works. To keep them out, revoke the link or [ban them](#ban-a-user).
 
 ### Leave the Organization
 
-Any member can leave from the **Members** tab. Before you can leave, you must first leave or transfer any teams you belong to within the organization. The leave dialog lists the teams blocking you, with links to each team's roster.
+Any member can leave from the **Members** tab. Before you can leave, you must first leave or transfer any teams you belong to within the organization, or [disband them](/teams/roles#when-the-captain-wants-to-leave) if you are the only member. The leave dialog lists the teams blocking you, with links to each team's roster, where you can [leave the team](/teams/roster#leave-the-team).
 
 <Note>
 	If a team is locked in an active league match, you can't leave it (and therefore can't leave the
@@ -71,7 +71,8 @@ Prevent a user from rejoining:
 1. Go to **Members** tab
 2. Find the member (or search for a former member)
 3. Click **Ban**
-4. Choose ban type:
+4. Enter a reason if you like, up to 500 characters
+5. Choose ban type:
    - **Temporary** - Set duration (hours, days, weeks)
    - **Permanent** - User can never rejoin
 

@@ -11,7 +11,7 @@ import (
 type ForfeitMatchRequestBody struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // Optional forfeit reason.
+    // Optional forfeit reason (up to 500 characters).
     reason *string
 }
 // NewForfeitMatchRequestBody instantiates a new ForfeitMatchRequestBody and sets the default values.
@@ -47,7 +47,7 @@ func (m *ForfeitMatchRequestBody) GetFieldDeserializers()(map[string]func(i878a8
     }
     return res
 }
-// GetReason gets the reason property value. Optional forfeit reason.
+// GetReason gets the reason property value. Optional forfeit reason (up to 500 characters).
 // returns a *string when successful
 func (m *ForfeitMatchRequestBody) GetReason()(*string) {
     return m.reason
@@ -72,7 +72,7 @@ func (m *ForfeitMatchRequestBody) Serialize(writer i878a80d2330e89d26896388a3f48
 func (m *ForfeitMatchRequestBody) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetReason sets the reason property value. Optional forfeit reason.
+// SetReason sets the reason property value. Optional forfeit reason (up to 500 characters).
 func (m *ForfeitMatchRequestBody) SetReason(value *string)() {
     m.reason = value
 }

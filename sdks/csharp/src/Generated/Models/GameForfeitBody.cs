@@ -23,7 +23,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public string ForfeitingTeamId { get; set; }
 #endif
-        /// <summary>Optional human-readable forfeit reason, recorded on the match.</summary>
+        /// <summary>Optional human-readable forfeit reason (up to 500 characters), recorded on the match.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Reason { get; set; }

@@ -1586,7 +1586,7 @@ export interface ApproveAcceptanceRequestBody extends AdditionalDataHolder, Pars
      */
     availableMaps?: string[] | null;
     /**
-     * Optional message sent to the accepting team.
+     * Optional message sent to the accepting team (up to 1000 characters).
      */
     responseMessage?: string | null;
 }
@@ -1790,7 +1790,7 @@ export interface BoundImageUploadResponse extends Parsable {
  */
 export interface CancelMatchRequestBody extends AdditionalDataHolder, Parsable {
     /**
-     * Optional cancellation reason.
+     * Optional cancellation reason (up to 500 characters).
      */
     reason?: string | null;
 }
@@ -4227,7 +4227,7 @@ export interface CreateMatchRequestBody extends AdditionalDataHolder, Parsable {
      */
     matchType?: CreateMatchRequestBody_matchType | null;
     /**
-     * Optional match notes.
+     * Optional match notes (up to 500 characters).
      */
     notes?: string | null;
     /**
@@ -4439,15 +4439,15 @@ export function createOrganizationLeaderboardResponseFromDiscriminatorValue(pars
  */
 export interface CreateOrgBody extends AdditionalDataHolder, Parsable {
     /**
-     * Optional organization description.
+     * Optional organization description (up to 500 characters).
      */
     description?: string | null;
     /**
-     * Organization name.
+     * Organization name (1-50 characters).
      */
     name?: string | null;
     /**
-     * Organization tag (short identifier).
+     * Organization tag, a short identifier (1-10 characters).
      */
     tag?: string | null;
 }
@@ -4940,7 +4940,7 @@ export function createSubmitScoreBodyFromDiscriminatorValue(parseNode: ParseNode
  */
 export interface CreateTeamBody extends AdditionalDataHolder, Parsable {
     /**
-     * Optional team description.
+     * Optional team description (up to 500 characters).
      */
     description?: string | null;
     /**
@@ -4948,7 +4948,7 @@ export interface CreateTeamBody extends AdditionalDataHolder, Parsable {
      */
     gameId?: string | null;
     /**
-     * Team name.
+     * Team name (1-50 characters).
      */
     name?: string | null;
     /**
@@ -4968,7 +4968,7 @@ export interface CreateTeamBody extends AdditionalDataHolder, Parsable {
      */
     region?: string | null;
     /**
-     * Team tag (short identifier).
+     * Team tag, a short identifier (1-10 characters).
      */
     tag?: string | null;
 }
@@ -6406,7 +6406,7 @@ export function createWebhookTestResultFromDiscriminatorValue(parseNode: ParseNo
  */
 export interface DeclineAcceptanceRequestBody extends AdditionalDataHolder, Parsable {
     /**
-     * Optional message sent to the declined team.
+     * Optional message sent to the declined team (up to 1000 characters).
      */
     responseMessage?: string | null;
 }
@@ -12673,7 +12673,7 @@ export interface EscalateLeagueTicketResponse extends Parsable {
  */
 export interface ForfeitMatchRequestBody extends AdditionalDataHolder, Parsable {
     /**
-     * Optional forfeit reason.
+     * Optional forfeit reason (up to 500 characters).
      */
     reason?: string | null;
 }
@@ -12899,7 +12899,7 @@ export interface GameForfeitBody extends AdditionalDataHolder, Parsable {
      */
     forfeitingTeamId?: string | null;
     /**
-     * Optional human-readable forfeit reason, recorded on the match.
+     * Optional human-readable forfeit reason (up to 500 characters), recorded on the match.
      */
     reason?: string | null;
 }
@@ -24256,7 +24256,7 @@ export interface UpdateLobbyCodeResponse extends Parsable {
  */
 export interface UpdateOrgBody extends AdditionalDataHolder, Parsable {
     /**
-     * The description property
+     * New description (up to 500 characters).
      */
     description?: string | null;
     /**
@@ -24264,7 +24264,7 @@ export interface UpdateOrgBody extends AdditionalDataHolder, Parsable {
      */
     isPublic?: boolean | null;
     /**
-     * The name property
+     * New name (up to 50 characters).
      */
     name?: string | null;
     /**
@@ -24272,7 +24272,7 @@ export interface UpdateOrgBody extends AdditionalDataHolder, Parsable {
      */
     profileVisibility?: UpdateOrgBody_profileVisibility | null;
     /**
-     * The tag property
+     * New tag (up to 10 characters).
      */
     tag?: string | null;
 }
@@ -24382,11 +24382,11 @@ export interface UpdatePointsConfigResponse extends Parsable {
  */
 export interface UpdateTeamBody extends AdditionalDataHolder, Parsable {
     /**
-     * The description property
+     * New description (up to 500 characters).
      */
     description?: string | null;
     /**
-     * The name property
+     * New name (up to 50 characters).
      */
     name?: string | null;
     /**
@@ -24402,7 +24402,7 @@ export interface UpdateTeamBody extends AdditionalDataHolder, Parsable {
      */
     region?: UpdateTeamBody_region | null;
     /**
-     * The tag property
+     * New tag (up to 10 characters).
      */
     tag?: string | null;
 }

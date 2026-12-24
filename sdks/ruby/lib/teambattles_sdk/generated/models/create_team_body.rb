@@ -13,13 +13,13 @@ module TeamBattlesSdk
                 # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
                 @additional_data
                 ## 
-                # Optional team description.
+                # Optional team description (up to 500 characters).
                 @description
                 ## 
                 # Game ID the team competes in.
                 @game_id
                 ## 
-                # Team name.
+                # Team name (1-50 characters).
                 @name
                 ## 
                 # Owning organization ID. The owner must manage it.
@@ -34,7 +34,7 @@ module TeamBattlesSdk
                 # Optional region.
                 @region
                 ## 
-                # Team tag (short identifier).
+                # Team tag, a short identifier (1-10 characters).
                 @tag
                 ## 
                 ## Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -68,14 +68,14 @@ module TeamBattlesSdk
                     return CreateTeamBody.new
                 end
                 ## 
-                ## Gets the description property value. Optional team description.
+                ## Gets the description property value. Optional team description (up to 500 characters).
                 ## @return a string
                 ## 
                 def description
                     return @description
                 end
                 ## 
-                ## Sets the description property value. Optional team description.
+                ## Sets the description property value. Optional team description (up to 500 characters).
                 ## @param value Value to set for the description property.
                 ## @return a void
                 ## 
@@ -114,14 +114,14 @@ module TeamBattlesSdk
                     }
                 end
                 ## 
-                ## Gets the name property value. Team name.
+                ## Gets the name property value. Team name (1-50 characters).
                 ## @return a string
                 ## 
                 def name
                     return @name
                 end
                 ## 
-                ## Sets the name property value. Team name.
+                ## Sets the name property value. Team name (1-50 characters).
                 ## @param value Value to set for the name property.
                 ## @return a void
                 ## 
@@ -206,14 +206,14 @@ module TeamBattlesSdk
                     writer.write_additional_data(@additional_data)
                 end
                 ## 
-                ## Gets the tag property value. Team tag (short identifier).
+                ## Gets the tag property value. Team tag, a short identifier (1-10 characters).
                 ## @return a string
                 ## 
                 def tag
                     return @tag
                 end
                 ## 
-                ## Sets the tag property value. Team tag (short identifier).
+                ## Sets the tag property value. Team tag, a short identifier (1-10 characters).
                 ## @param value Value to set for the tag property.
                 ## @return a void
                 ## 

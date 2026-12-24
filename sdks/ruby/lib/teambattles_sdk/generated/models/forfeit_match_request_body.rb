@@ -13,7 +13,7 @@ module TeamBattlesSdk
                 # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
                 @additional_data
                 ## 
-                # Optional forfeit reason.
+                # Optional forfeit reason (up to 500 characters).
                 @reason
                 ## 
                 ## Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -56,14 +56,14 @@ module TeamBattlesSdk
                     }
                 end
                 ## 
-                ## Gets the reason property value. Optional forfeit reason.
+                ## Gets the reason property value. Optional forfeit reason (up to 500 characters).
                 ## @return a string
                 ## 
                 def reason
                     return @reason
                 end
                 ## 
-                ## Sets the reason property value. Optional forfeit reason.
+                ## Sets the reason property value. Optional forfeit reason (up to 500 characters).
                 ## @param value Value to set for the reason property.
                 ## @return a void
                 ## 

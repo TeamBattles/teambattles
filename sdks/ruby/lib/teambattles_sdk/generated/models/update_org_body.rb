@@ -13,19 +13,19 @@ module TeamBattlesSdk
                 # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
                 @additional_data
                 ## 
-                # The description property
+                # New description (up to 500 characters).
                 @description
                 ## 
                 # The isPublic property
                 @is_public
                 ## 
-                # The name property
+                # New name (up to 50 characters).
                 @name
                 ## 
                 # The profileVisibility property
                 @profile_visibility
                 ## 
-                # The tag property
+                # New tag (up to 10 characters).
                 @tag
                 ## 
                 ## Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -59,14 +59,14 @@ module TeamBattlesSdk
                     return UpdateOrgBody.new
                 end
                 ## 
-                ## Gets the description property value. The description property
+                ## Gets the description property value. New description (up to 500 characters).
                 ## @return a string
                 ## 
                 def description
                     return @description
                 end
                 ## 
-                ## Sets the description property value. The description property
+                ## Sets the description property value. New description (up to 500 characters).
                 ## @param value Value to set for the description property.
                 ## @return a void
                 ## 
@@ -102,14 +102,14 @@ module TeamBattlesSdk
                     @is_public = value
                 end
                 ## 
-                ## Gets the name property value. The name property
+                ## Gets the name property value. New name (up to 50 characters).
                 ## @return a string
                 ## 
                 def name
                     return @name
                 end
                 ## 
-                ## Sets the name property value. The name property
+                ## Sets the name property value. New name (up to 50 characters).
                 ## @param value Value to set for the name property.
                 ## @return a void
                 ## 
@@ -146,14 +146,14 @@ module TeamBattlesSdk
                     writer.write_additional_data(@additional_data)
                 end
                 ## 
-                ## Gets the tag property value. The tag property
+                ## Gets the tag property value. New tag (up to 10 characters).
                 ## @return a string
                 ## 
                 def tag
                     return @tag
                 end
                 ## 
-                ## Sets the tag property value. The tag property
+                ## Sets the tag property value. New tag (up to 10 characters).
                 ## @param value Value to set for the tag property.
                 ## @return a void
                 ## 

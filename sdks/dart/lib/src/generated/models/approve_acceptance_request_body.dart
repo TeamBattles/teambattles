@@ -10,7 +10,7 @@ class ApproveAcceptanceRequestBody implements AdditionalDataHolder, Parsable {
     ///  Deprecated and ignored. The server draws the match's maps from the game's map pools.
     @Deprecated("")
     Iterable<String>? availableMaps;
-    ///  Optional message sent to the accepting team.
+    ///  Optional message sent to the accepting team (up to 1000 characters).
     String? responseMessage;
     /// Instantiates a new [ApproveAcceptanceRequestBody] and sets the default values.
     ApproveAcceptanceRequestBody() :  

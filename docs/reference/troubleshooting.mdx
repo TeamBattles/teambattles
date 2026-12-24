@@ -34,20 +34,27 @@ description: "Solutions to common problems"
 **"I can't create a team"**
 
 - You must be Owner or Admin
-- Ask an admin to promote you or create the team
+- Ask an Owner or Admin to create the team, or ask the Owner to make you an Admin
 
 **"I can't invite members"**
 
-- Managers can invite, Members cannot
-- Ask an admin to promote you
+- You must be Owner or Admin
+- Ask an Owner or Admin to invite them, or ask the Owner to make you an Admin
 
 ## Team Issues
 
 **"I can't join this team"**
 
-- You must be in the parent organization first
+- You must be in the parent organization first. If you have an [invite link](/teams/roles#players-outside-the-organization) to the team, open it to request that
 - You may be banned from the team
 - The team may be disabled
+- If the team plays in a league, its roster may be full or locked, a league match may be in progress, or the team may have used up its roster changes for the week. See [League Rules](/leagues/rules#when-a-roster-changes)
+- You may still be on a [cooldown](/leagues/joining#cooldowns-after-leaving) after leaving another team in the same league
+
+**"I can't leave my team" or "I can't remove a player"**
+
+- The Captain can't leave: [promote another member to Captain](/teams/roles#when-the-captain-wants-to-leave) first
+- If the team plays in a league, the change may take the roster below the league's minimum size, the roster may be locked, a league match may be in progress, or the team may have used up its roster changes for the week. See [League Rules](/leagues/rules#when-a-roster-changes)
 
 **"I was demoted when I promoted someone"**
 
@@ -58,20 +65,19 @@ description: "Solutions to common problems"
 
 **"I can't start a match"**
 
-- Only captains can start matches
-- Both teams must have confirmed rosters
-- Match must be "Accepted" status
+- There is no start button on the website. A match starts with its first submitted score
+- Scores need a "Ready" match. An accepted match becomes Ready once its [lobby code is set](/matches/accepting#getting-ready-to-play)
 
 **"I can't submit scores"**
 
 - Only captains can submit
-- Match must be "In Progress"
-- Verify you have active players
+- The match must be "Ready" or "In Progress"
+- Add a screenshot first: the score fields stay hidden until you do
 
 **"I can't accept a match"**
 
 - Your team must be for the same game
-- You must be Captain or Co-Captain
+- You must be the team's Captain or Co-Captain, or own its organization
 - Meet platform/input requirements
 
 ## Chat Issues
@@ -470,6 +476,17 @@ For everything else about the overlay, see
 
 - If deadlock-api.com stops answering, the widget keeps the last numbers it received and updates
   again once the service is back. Reloading the source during an outage clears them until it answers
+
+**"My overlay says stats are unavailable right now"**
+
+- The service your stats come from could not be reached. Your Steam ID or Riot ID is not the problem:
+  leave the source as it is, and it fills in on its own
+
+**"My Simple Overlay says there is no rank for my Riot ID"**
+
+- Ranks are kept per region, so check the region the notice names first, then your `Name#TAG` and, for
+  Valorant, PC or Console. Copy a fresh link after a change
+- You have no rank until your placement matches are done
 
 
 ## Link preview shows no image or a stale image

@@ -12,7 +12,7 @@ class CancelMatchRequestBody(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Optional cancellation reason.
+    # Optional cancellation reason (up to 500 characters).
     reason: Optional[str] = None
     
     @staticmethod

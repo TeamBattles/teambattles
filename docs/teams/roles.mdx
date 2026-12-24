@@ -23,25 +23,36 @@ Teams have three member roles with different permissions.
 | Action                 | Captain | Co-Captain | Member |
 | ---------------------- | :-----: | :--------: | :----: |
 | Delete team            |   Yes   |            |        |
-| Edit team settings     |   Yes   |    Yes     |        |
+| Edit team settings     |   Yes   |            |        |
 | Manage roster          |   Yes   |    Yes     |        |
 | Invite members         |   Yes   |    Yes     |        |
 | Remove members         |   Yes   |    Yes     |        |
 | Approve join requests  |   Yes   |    Yes     |        |
 | Create matches         |   Yes   |    Yes     |        |
+| Edit matches           |   Yes   |    Yes     |        |
+| Accept matches         |   Yes   |    Yes     |        |
+| Answer match requests  |   Yes   |    Yes     |        |
+| Answer challenges      |   Yes   |    Yes     |        |
+| Set lobby codes        |   Yes   |    Yes     |        |
 | Submit scores          |   Yes   |            |        |
 | Confirm scores         |   Yes   |            |        |
 | Pass host              |   Yes   |            |        |
 | Participate in matches |   Yes   |    Yes     |  Yes   |
 
+On the roster, a Co-Captain can remove Members, but not other Co-Captains.
+
+The owner of the team's organization can also remove members, create, edit, and accept matches for the team, and answer its match requests and challenges, without being on the team. The Matches page lists the matches of all their teams under **My Teams' Matches**.
+
 ## Managing Roles
 
 ### Promote a Member
 
-1. Go to your team's **Members** tab
+1. Go to your team's **Team Roster** tab
 2. Find the member
 3. Click the role dropdown
 4. Select the new role
+
+<Note>Only the Captain can change roles.</Note>
 
 ### Promote to Captain
 
@@ -50,34 +61,54 @@ Teams have three member roles with different permissions.
 	new Captain.
 </Warning>
 
-### Captain Succession
+### When the Captain Wants to Leave
 
-If the Captain leaves the team:
+A team always needs a Captain, so the Captain can't leave it. This also applies when you own the organization. To leave your team:
 
-- The longest-serving Co-Captain becomes Captain
-- If no Co-Captains exist, the longest-serving Member becomes Captain
+1. Promote another member to Captain. You become a Co-Captain
+2. [Leave the team](/teams/roster#leave-the-team)
 
-## Join Requests
+If you are the only member, there is nobody to promote. Disband the team instead: run `/team` with the [TeamBattles bot](/tools/bot/commands), open the team, and select **Disband team**. Disabling the team in its settings is not enough. You stay on a disabled team, and you can't leave the organization while you are on one of its teams.
 
-Users can request to join your team:
+### When a Team Has No Captain
 
-1. User visits your team profile
-2. User clicks "Request to Join"
-3. Captain or Co-Captain reviews the request
-4. Approve or deny
+A Captain who is banned from the team, or removed or banned from the organization, leaves the team without a Captain. Until there is a new one, nobody can edit the team, change roles, or disband it. The owner of the organization names one:
 
-<Note>Join requests remain pending until reviewed - they don't auto-expire.</Note>
+1. Go to the team's **Team Roster** tab
+2. Open the menu next to a member. To take over yourself, join the team first and use the menu in your own row
+3. Click **Change Role**, then **Captain**, and confirm
 
 ## Inviting Members
 
-Invite organization members to your team:
+Captains, Co-Captains, and the owner of the organization can invite players. Only members of the team's organization can join a team.
 
-1. Go to **Members** tab
-2. Click **Invite**
-3. Search for organization members
-4. Or create a shareable invite link
+1. Go to your team's **Team Roster** tab
+2. Click **Invite Member**
+3. Choose how you want to invite:
+   - **Direct Invite** - Search for a member of the organization and send them an invite
+   - **Invite Link** - Set the limits, click **Create Invite Link**, then **Copy Link**, and share it with your players
 
-| Setting    | Default                 |
-| ---------- | ----------------------- |
-| Max uses   | 1                       |
-| Expiration | None (can be permanent) |
+| Link setting | Options                                              | Default |
+| ------------ | ---------------------------------------------------- | ------- |
+| Max uses     | 1, 5, 10, 25, 50, or 100                             | 10      |
+| Expires      | 30 minutes, 1 hour, 1 day, 7 days, 30 days, or never | 7 days  |
+
+Everyone who joins with a link joins as a **Member**. To see or revoke your links, open **Invites** under **Invites & Requests** on the same tab.
+
+<Warning>
+	Removing a player from the team doesn't close your links. They can come back with any link that
+	still works. To keep them out, revoke the link or [have them banned
+	instead](/teams/roster#remove-a-player).
+</Warning>
+
+### Players Outside the Organization
+
+A team link doesn't add anyone to the organization. A player who isn't a member yet and opens the link sees which organization the team belongs to, and can request to join it right there.
+
+Once an Owner or Admin of the organization approves the request, the same link lets the player join the team. Someone without an account can sign up from the link first and comes back to it afterwards.
+
+<Tip>
+	If most of your players are new, send them an [organization invite
+	link](/organizations/invites#invite-links) first. They join without waiting for approval, and can
+	then use the team link.
+</Tip>

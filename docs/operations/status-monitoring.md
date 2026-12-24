@@ -11,7 +11,8 @@
   Deadlock overlay widgets): ok when every service it lists is up, degraded when
   one is down, it answers 429 or its body has an unknown shape, and down when it
   is unreachable or answers any other non-2xx. Each non-ok probe logs its cause.
-  It is not a row on the public status page.
+  It is not a row on the public status page. The probe runs in Convex, so `ok` does
+  not mean the Worker can reach the API (see `infra/cloudflare/README.md`).
 - `GET /metrics` - Prometheus exposition; requires `Authorization: Bearer
   $METRICS_AUTH_TOKEN`.
 - `https://<deployment>.convex.site/health` - Worker-independent DB signal.
@@ -19,6 +20,13 @@
 ## Secrets to set before/at deploy
 - Worker: `METRICS_AUTH_TOKEN` (Bearer for `/metrics`). Set via the deploy
   pipeline's secret store (same mechanism as other Worker secrets).
+- Worker: `HENRIK_API_KEY` (Valorant) and `RIOT_API_KEY` (League of Legends), for the
+  no-account overlay's rank lookups. Those are public, so set the keys only once a version
+  with the `RIOT_RANK_RATE_LIMIT` binding (`wrangler.jsonc`) is live: it keeps one visitor
+  from using up both quotas. The keys are separate copies of the Convex variables of the
+  same names, which sync the ranks saved overlays show. Without one, that game's
+  no-account overlay says its stats are unavailable. `infra/cloudflare/README.md` lists
+  what the logs say.
 - Convex: no secrets, but the probe needs `STREAM_INDEX_URL`
   (`https://indexer.teambattles.gg`) set on each Convex deployment with
   `npx convex env set`. It is a separate copy of the Worker's variable of the same

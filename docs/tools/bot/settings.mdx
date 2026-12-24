@@ -278,7 +278,7 @@ That is a **completely separate** surface from **per-user DM notifications**, wh
 
 - DMs are **opt-in** - the master switch is **off by default**. A user turns it on with [`/settings`](/tools/bot/commands#settings) (or the web notification settings).
 - Users can **mute individual notification types** for DMs independently of what a server routes to channels.
-- A small set of **critical notifications** (payment completed, subscription activated, developer account suspended) bypass per-type mutes - but they still require the DM master switch to be on.
+- A small set of **critical notifications** (payment completed, subscription activated, developer account suspended, moderation notice) bypass per-type mutes - but they still require the DM master switch to be on.
 - The two axes are fully independent: a server routing an event to a channel does not DM anyone, and a user enabling DMs does not change any server's channel routing.
 
 <Info>

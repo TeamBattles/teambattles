@@ -39,7 +39,7 @@ type CreateMatchRequestBody struct {
     mapSelectionType *CreateMatchRequestBody_mapSelectionType
     // Match type.
     matchType *CreateMatchRequestBody_matchType
-    // Optional match notes.
+    // Optional match notes (up to 500 characters).
     notes *string
     // Platform (defaults to CROSSPLAY).
     platform *CreateMatchRequestBody_platform
@@ -417,7 +417,7 @@ func (m *CreateMatchRequestBody) GetMapSelectionType()(*CreateMatchRequestBody_m
 func (m *CreateMatchRequestBody) GetMatchType()(*CreateMatchRequestBody_matchType) {
     return m.matchType
 }
-// GetNotes gets the notes property value. Optional match notes.
+// GetNotes gets the notes property value. Optional match notes (up to 500 characters).
 // returns a *string when successful
 func (m *CreateMatchRequestBody) GetNotes()(*string) {
     return m.notes
@@ -694,7 +694,7 @@ func (m *CreateMatchRequestBody) SetMapSelectionType(value *CreateMatchRequestBo
 func (m *CreateMatchRequestBody) SetMatchType(value *CreateMatchRequestBody_matchType)() {
     m.matchType = value
 }
-// SetNotes sets the notes property value. Optional match notes.
+// SetNotes sets the notes property value. Optional match notes (up to 500 characters).
 func (m *CreateMatchRequestBody) SetNotes(value *string)() {
     m.notes = value
 }

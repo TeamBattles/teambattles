@@ -14,7 +14,7 @@ type ApproveAcceptanceRequestBody struct {
     // Deprecated and ignored. The server draws the match's maps from the game's map pools.
     // Deprecated: 
     availableMaps []string
-    // Optional message sent to the accepting team.
+    // Optional message sent to the accepting team (up to 1000 characters).
     responseMessage *string
 }
 // NewApproveAcceptanceRequestBody instantiates a new ApproveAcceptanceRequestBody and sets the default values.
@@ -72,7 +72,7 @@ func (m *ApproveAcceptanceRequestBody) GetFieldDeserializers()(map[string]func(i
     }
     return res
 }
-// GetResponseMessage gets the responseMessage property value. Optional message sent to the accepting team.
+// GetResponseMessage gets the responseMessage property value. Optional message sent to the accepting team (up to 1000 characters).
 // returns a *string when successful
 func (m *ApproveAcceptanceRequestBody) GetResponseMessage()(*string) {
     return m.responseMessage
@@ -108,7 +108,7 @@ func (m *ApproveAcceptanceRequestBody) SetAdditionalData(value map[string]any)()
 func (m *ApproveAcceptanceRequestBody) SetAvailableMaps(value []string)() {
     m.availableMaps = value
 }
-// SetResponseMessage sets the responseMessage property value. Optional message sent to the accepting team.
+// SetResponseMessage sets the responseMessage property value. Optional message sent to the accepting team (up to 1000 characters).
 func (m *ApproveAcceptanceRequestBody) SetResponseMessage(value *string)() {
     m.responseMessage = value
 }

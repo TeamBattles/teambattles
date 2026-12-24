@@ -37,7 +37,7 @@ public class TransferRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/teams/{identifier}/captaincy/transfer", rawUrl);
     }
     /**
-     * Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. Requires teams.roster:read-write.
+     * Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. While the team has no captain, because they were banned or removed from the organization, the owner of the team&apos;s organization can name one instead. Requires teams.roster:read-write.
      * @param body Transfer team captaincy to another member.
      * @return a {@link TransferTeamCaptaincyResponse}
      * @throws Error When receiving a 400 status code
@@ -52,7 +52,7 @@ public class TransferRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. Requires teams.roster:read-write.
+     * Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. While the team has no captain, because they were banned or removed from the organization, the owner of the team&apos;s organization can name one instead. Requires teams.roster:read-write.
      * @param body Transfer team captaincy to another member.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link TransferTeamCaptaincyResponse}
@@ -77,7 +77,7 @@ public class TransferRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, TransferTeamCaptaincyResponse::createFromDiscriminatorValue);
     }
     /**
-     * Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. Requires teams.roster:read-write.
+     * Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. While the team has no captain, because they were banned or removed from the organization, the owner of the team&apos;s organization can name one instead. Requires teams.roster:read-write.
      * @param body Transfer team captaincy to another member.
      * @return a {@link RequestInformation}
      */
@@ -86,7 +86,7 @@ public class TransferRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. Requires teams.roster:read-write.
+     * Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. While the team has no captain, because they were banned or removed from the organization, the owner of the team&apos;s organization can name one instead. Requires teams.roster:read-write.
      * @param body Transfer team captaincy to another member.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

@@ -11,12 +11,11 @@ Matches are the core of TeamBattles. Challenge other teams and prove your skill.
 | --------------- | ---------------------------- | ------------------------------ |
 | **Draft**       | Created but not published    | Publish to make visible        |
 | **Pending**     | Published, awaiting opponent | Teams send acceptance requests |
-| **Accepted**    | Both teams confirmed         | Prepare rosters and check in   |
-| **Ready**       | Teams checked in             | Match can begin                |
+| **Accepted**    | Both teams confirmed         | [Set the lobby code](/matches/accepting#getting-ready-to-play) |
+| **Ready**       | Lobby code is set            | Play and submit the first score |
 | **In Progress** | Match being played           | Submit scores when done        |
 | **Completed**   | Finished, scores confirmed   | Stats updated                  |
 | **Cancelled**   | Cancelled by creator         | No stats recorded              |
-| **Disputed**    | Active dispute               | Awaiting admin review          |
 | **Forfeited**   | Team forfeited               | Win awarded to other team      |
 
 ## Match Flow
@@ -29,8 +28,7 @@ graph LR
     D --> E[In Progress]
     E --> F[Completed]
     B --> G[Cancelled]
-    E --> H[Disputed]
-    E --> I[Forfeited]
+    E --> H[Forfeited]
 ```
 
 ## Limits

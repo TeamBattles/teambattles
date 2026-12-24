@@ -12,11 +12,11 @@ class CreateOrgBody(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Optional organization description.
+    # Optional organization description (up to 500 characters).
     description: Optional[str] = None
-    # Organization name.
+    # Organization name (1-50 characters).
     name: Optional[str] = None
-    # Organization tag (short identifier).
+    # Organization tag, a short identifier (1-10 characters).
     tag: Optional[str] = None
     
     @staticmethod

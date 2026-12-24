@@ -34,7 +34,7 @@ namespace TeamBattles.Sdk.Teams.Item.Captaincy.Transfer
         {
         }
         /// <summary>
-        /// Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. Requires teams.roster:read-write.
+        /// Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. While the team has no captain, because they were banned or removed from the organization, the owner of the team&apos;s organization can name one instead. Requires teams.roster:read-write.
         /// </summary>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Models.TransferTeamCaptaincyResponse"/></returns>
         /// <param name="body">Transfer team captaincy to another member.</param>
@@ -69,7 +69,7 @@ namespace TeamBattles.Sdk.Teams.Item.Captaincy.Transfer
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.TransferTeamCaptaincyResponse>(requestInfo, global::TeamBattles.Sdk.Models.TransferTeamCaptaincyResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. Requires teams.roster:read-write.
+        /// Transfers team captaincy from the caller (key owner) to another active member, who becomes the new captain. The caller must currently be the team captain and is demoted to co-captain. While the team has no captain, because they were banned or removed from the organization, the owner of the team&apos;s organization can name one instead. Requires teams.roster:read-write.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Transfer team captaincy to another member.</param>

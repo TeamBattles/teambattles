@@ -9,9 +9,9 @@ class UpdateTeamBody implements AdditionalDataHolder, Parsable {
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
     Map<String, Object?> additionalData;
-    ///  The description property
+    ///  New description (up to 500 characters).
     String? description;
-    ///  The name property
+    ///  New name (up to 50 characters).
     String? name;
     ///  The platform property
     String? platform;
@@ -19,7 +19,7 @@ class UpdateTeamBody implements AdditionalDataHolder, Parsable {
     UpdateTeamBodyProfileVisibility? profileVisibility;
     ///  The region property
     UpdateTeamBodyRegion? region;
-    ///  The tag property
+    ///  New tag (up to 10 characters).
     String? tag;
     /// Instantiates a new [UpdateTeamBody] and sets the default values.
     UpdateTeamBody() :  

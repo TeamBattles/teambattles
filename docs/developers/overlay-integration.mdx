@@ -80,13 +80,18 @@ When `data` is `null`, `reason` says why:
 | `no_steam`    | Config-keyed only: the owner has no Steam connection, or its Steam ID cannot be read                        |
 | `unavailable` | Config-keyed only: the config does not exist, the owner's profile is Private or banned, or that widget is off in the config |
 
-A `200` carries `Cache-Control: public, max-age=120`. When deadlock-api.com fails or times out, the
-endpoint answers `503` with `Retry-After: 30`, no `Cache-Control`, and
+A `200` carries `Cache-Control: public, max-age=120`. When deadlock-api.com fails, times out, or cannot
+be reached, the endpoint answers `503` with `Retry-After: 30`, no `Cache-Control`, and
 `{ "error": "UPSTREAM_UNAVAILABLE" }`, so a client should keep the last data it showed.
 
 The search endpoint answers `{ "players": [...] }` with up to six entries of
 `{ accountId, name, avatarUrl, matchesLast30d }`, cached for 300 seconds. deadlock-api.com only lists
-accounts with recent matches, so an empty list does not mean the account does not exist.
+accounts with recent matches, so an empty list does not mean the account does not exist. An outage is
+the same `503` here, never an empty list.
+
+Each address can make 30 requests a minute to the Deadlock endpoints, all five counted together (an
+IPv6 /64 counts as one address). Answers that come from the cache do not count. Past that you get
+`429 error_ip_rate_limited` with `Retry-After: 60`.
 
 <Note>
 	The config-keyed endpoint never returns the owner's Steam ID or Steam name. Its rank answer
@@ -117,28 +122,36 @@ pasted key; the OBS Dock mints its own key during authorization.
 The [Simple Overlay](/tools/battles-overlay/simple) render URL is fully described by its query
 string, so it can be constructed without calling anything first.
 
-| Parameter     | Required | Description                            | Example                   |
-| ------------- | -------- | -------------------------------------- | ------------------------- |
-| `game`        | Yes      | Game short id                          | `val`, `lol`, `bo7`       |
-| `mode`        | Yes      | Game mode id                           | `competitive`, `solo_duo` |
-| `username`    | Yes      | In-game name (URL-encoded)             | `Player%23NA1`            |
-| `layout`      | No       | Widget style                           | `rounded`                 |
-| `orientation` | No       | Widget orientation                     | `horizontal`              |
-| `theme`       | No       | Color theme                            | `dark`                    |
-| `animated`    | No       | Enable animation effects               | `true`                    |
-| `scale`       | No       | Size multiplier                        | `1`                       |
-| `sr`          | No       | Skill Rating (manual games only)       | `2500`                    |
-| `winstreak`   | No       | Current winstreak (manual games only)  | `5`                       |
-| `region`      | No       | Player region (API-backed games)       | `NA`                      |
-| `platform`    | No       | Player platform (API-backed games)     | `pc`                      |
+| Parameter     | Required | Description                                                         | Example                   |
+| ------------- | -------- | ------------------------------------------------------------------- | ------------------------- |
+| `game`        | Yes      | Game short id                                                       | `val`, `lol`, `bo7`       |
+| `mode`        | Yes      | Game mode id                                                        | `competitive`, `solo_duo` |
+| `username`    | Yes      | In-game name (URL-encoded)                                          | `Player%23NA1`            |
+| `layout`      | No       | Widget style                                                        | `rounded`                 |
+| `orientation` | No       | Widget orientation                                                  | `horizontal`              |
+| `theme`       | No       | Color theme                                                         | `dark`                    |
+| `animated`    | No       | Enable animation effects                                            | `true`                    |
+| `scale`       | No       | Size multiplier                                                     | `1`                       |
+| `sr`          | No       | Skill Rating (manual games only)                                    | `2500`                    |
+| `winstreak`   | No       | Current winstreak (manual games only)                               | `5`                       |
+| `region`      | No       | API-backed games: `NA` (default), `BR`, `EU`, `KR`, `LATAM` or `AP` | `EU`                      |
+| `platform`    | No       | Valorant only: `pc` (default) or `console`                          | `pc`                      |
 
 Manual games (currently Black Ops 7) read `sr` and `winstreak` straight from the URL and never
 refresh. API-backed games (Valorant, League of Legends) resolve rank from the Riot Games API through
 `simple/[gameId]` and poll every 300 seconds. That endpoint's rank answers carry
-`Cache-Control: public, max-age=300`; a failed lookup answers `200` with `rankData: null` and
-`Cache-Control: no-store`, so the next poll tries again. Deadlock (`game=dl`, `mode` of `ranked`,
-`session`, or `last_match`) puts the Steam account id in `username`, reads the `simple/deadlock`
-endpoints above, and polls every 120 seconds.
+`Cache-Control: public, max-age=300`. A player Riot does not know answers `200` with
+`rankData: null`. When the rank could not be looked up at all, the endpoint answers `503` with
+`Retry-After: 30` and `error: "UPSTREAM_UNAVAILABLE"`, so a client should keep the last rank it
+showed. Both are `Cache-Control: no-store`, so the next poll tries again. A Riot ID that is not
+`Name#TAG`, an unknown `region`, or an unknown `platform` for Valorant answers `400`.
+
+Each address can look up 10 ranks a minute there, both games counted together (an IPv6 /64 counts as
+one address). Answers that come from the cache do not count. Past that you get
+`429 error_ip_rate_limited` with `Retry-After: 60`.
+
+Deadlock (`game=dl`, `mode` of `ranked`, `session`, or `last_match`) puts the Steam account id in
+`username`, reads the `simple/deadlock` endpoints above, and polls every 120 seconds.
 
 ## OBS Dock device authorization
 

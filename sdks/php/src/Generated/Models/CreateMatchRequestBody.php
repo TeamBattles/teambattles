@@ -89,7 +89,7 @@ class CreateMatchRequestBody implements AdditionalDataHolder, Parsable
     private ?CreateMatchRequestBody_matchType $matchType = null;
     
     /**
-     * @var string|null $notes Optional match notes.
+     * @var string|null $notes Optional match notes (up to 500 characters).
     */
     private ?string $notes = null;
     
@@ -330,7 +330,7 @@ class CreateMatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the notes property value. Optional match notes.
+     * Gets the notes property value. Optional match notes (up to 500 characters).
      * @return string|null
     */
     public function getNotes(): ?string {
@@ -562,7 +562,7 @@ class CreateMatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the notes property value. Optional match notes.
+     * Sets the notes property value. Optional match notes (up to 500 characters).
      * @param string|null $value Value to set for the notes property.
     */
     public function setNotes(?string $value): void {

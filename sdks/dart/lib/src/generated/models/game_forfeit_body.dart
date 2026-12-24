@@ -9,7 +9,7 @@ class GameForfeitBody implements AdditionalDataHolder, Parsable {
     Map<String, Object?> additionalData;
     ///  ID of the team that forfeits. Must be a participant of the match.
     String? forfeitingTeamId;
-    ///  Optional human-readable forfeit reason, recorded on the match.
+    ///  Optional human-readable forfeit reason (up to 500 characters), recorded on the match.
     String? reason;
     /// Instantiates a new [GameForfeitBody] and sets the default values.
     GameForfeitBody() :  

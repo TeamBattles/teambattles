@@ -15,7 +15,7 @@ namespace TeamBattles.Sdk.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Optional organization description.</summary>
+        /// <summary>Optional organization description (up to 500 characters).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -23,7 +23,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>Organization name.</summary>
+        /// <summary>Organization name (1-50 characters).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -31,7 +31,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Organization tag (short identifier).</summary>
+        /// <summary>Organization tag, a short identifier (1-10 characters).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Tag { get; set; }

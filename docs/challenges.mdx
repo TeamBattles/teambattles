@@ -5,11 +5,11 @@ description: "Directly challenge a specific team, in regular play or league comp
 
 A challenge is a one-on-one match invitation aimed at a specific opponent. Instead of publishing an open match for anyone to accept, you pick the team you want to play and they receive an explicit Accept or Refuse prompt.
 
-Challenges run on the same lifecycle as regular matches once accepted (rosters, check-in, scoring), but they have their own creation rules, XP shape, and refusal/cancellation penalties.
+Challenges run on the same lifecycle as regular matches once accepted (rosters, lobby code, scoring), but they have their own creation rules, XP shape, and refusal/cancellation penalties.
 
 ## Overview
 
-Any active team captain can create a challenge from the **Create Match** wizard:
+A team's captain, its co-captains, and the owner of its organization can create a challenge from the **Create Match** wizard:
 
 <Steps>
 	<Step title="Toggle Challenge mode">
@@ -18,10 +18,13 @@ Any active team captain can create a challenge from the **Create Match** wizard:
 	<Step title="Configure the match">
 		Choose game mode, maps, series length, and your roster the same way you would for an open match.
 	</Step>
-	<Step title="Submit">The challenged team receives a notification and can Accept or Refuse.</Step>
+	<Step title="Submit">
+		The challenged team receives a notification and can Accept or Refuse. If you save the
+		challenge as a draft, that happens when you publish it.
+	</Step>
 </Steps>
 
-You cannot challenge yourself, the opponent must play the same game as you, and only the **captain** of the challenged team can respond.
+You cannot challenge yourself, the opponent must play the same game as you, and only the challenged team's captain, its co-captains, or the owner of its organization can respond.
 
 ## Regular vs League Challenges
 
@@ -91,7 +94,7 @@ For a 9-win streak, a win awards `floor(10 + 10 * 0.40) = 14 XP`. For a 9-loss s
 
 ## Forfeit Mechanics
 
-A captain on either team can forfeit an active match (`ACCEPTED`, `READY`, or `IN_PROGRESS`). The forfeiting team takes the loss and the other team takes the win.
+The captain, a co-captain, or the owner of the organization of either team can forfeit an active match (`ACCEPTED`, `READY`, or `IN_PROGRESS`). The forfeiting team takes the loss and the other team takes the win. If you sent the challenge, you find **Forfeit Challenge** in its menu on the Matches page.
 
 | Context                                | XP penalty                                |
 | -------------------------------------- | ----------------------------------------- |
@@ -106,7 +109,7 @@ The pre-match forfeit ratio for regular teams is `0.5`, so the half-base penalty
 
 Refuse penalties apply **only to league challenges**. Refusing a regular challenge cancels the match with no XP change.
 
-When a league captain refuses, the penalty formula is:
+When a league team refuses, the penalty formula is:
 
 ```
 penalty = -(BASE_LOSS_XP + floor(BASE_LOSS_XP * lossStreakBonus) + floor(BASE_LOSS_XP * 1.5))
@@ -129,12 +132,21 @@ With `BASE_LOSS_XP = 3` and the refuse multiplier `1.5`, the second floor term i
 
 ## Cancel Grace Period
 
-The challenger's captain can cancel a pending challenge.
+The challenging team's captain, its co-captains, or the owner of its organization can cancel a pending challenge. Find it under **My Teams' Matches** on the Matches page, open its menu, and select **Cancel Challenge**. Before you confirm, the window says whether cancelling is still free.
 
-- **Regular challenge** - A fixed 24-hour grace window after creation. Cancelling inside the window is free; cancelling after applies the standard forfeit penalty to the challenger and credits the win to the challenged team.
+- **Regular challenge** - A fixed 24-hour grace window after you send it. Cancelling inside the window is free; cancelling after applies the standard forfeit penalty to the challenger and credits the win to the challenged team.
 - **League challenge** - The league can override the grace window per game via `leaguePointsConfig.challengeCancelGracePeriodHours`. If no override exists, it falls back to 24 hours.
 
-The grace clock starts at match creation, not at acceptance.
+The grace clock starts when you send the challenge, not at acceptance. A challenge you saved as a draft counts as sent when you first publish it.
+
+## When a League Changes Its Rules
+
+A league can change its rules, such as its maps, match format, or team size, while a league challenge is still waiting for an answer. If the challenge no longer fits, the challenged team can't accept it as it is:
+
+- The challenging team can change it to fit the new rules. Find it under **My Teams' Matches** on the Matches page, open its menu, and select **Edit**.
+- Either team can end it without a penalty, also after the grace period. The challenged team refuses it. The challenging team selects **Cancel Challenge** in the same menu.
+
+A league that just doesn't play today or at this hour is a different case. A challenge without a scheduled time, or with one that has passed, can still be accepted later, so ending it costs what it always does.
 
 ## Seasons and Challenges
 

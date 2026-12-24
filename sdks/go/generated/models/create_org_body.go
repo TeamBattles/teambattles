@@ -11,11 +11,11 @@ import (
 type CreateOrgBody struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // Optional organization description.
+    // Optional organization description (up to 500 characters).
     description *string
-    // Organization name.
+    // Organization name (1-50 characters).
     name *string
-    // Organization tag (short identifier).
+    // Organization tag, a short identifier (1-10 characters).
     tag *string
 }
 // NewCreateOrgBody instantiates a new CreateOrgBody and sets the default values.
@@ -35,7 +35,7 @@ func CreateCreateOrgBodyFromDiscriminatorValue(parseNode i878a80d2330e89d2689638
 func (m *CreateOrgBody) GetAdditionalData()(map[string]any) {
     return m.additionalData
 }
-// GetDescription gets the description property value. Optional organization description.
+// GetDescription gets the description property value. Optional organization description (up to 500 characters).
 // returns a *string when successful
 func (m *CreateOrgBody) GetDescription()(*string) {
     return m.description
@@ -76,12 +76,12 @@ func (m *CreateOrgBody) GetFieldDeserializers()(map[string]func(i878a80d2330e89d
     }
     return res
 }
-// GetName gets the name property value. Organization name.
+// GetName gets the name property value. Organization name (1-50 characters).
 // returns a *string when successful
 func (m *CreateOrgBody) GetName()(*string) {
     return m.name
 }
-// GetTag gets the tag property value. Organization tag (short identifier).
+// GetTag gets the tag property value. Organization tag, a short identifier (1-10 characters).
 // returns a *string when successful
 func (m *CreateOrgBody) GetTag()(*string) {
     return m.tag
@@ -118,15 +118,15 @@ func (m *CreateOrgBody) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 func (m *CreateOrgBody) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetDescription sets the description property value. Optional organization description.
+// SetDescription sets the description property value. Optional organization description (up to 500 characters).
 func (m *CreateOrgBody) SetDescription(value *string)() {
     m.description = value
 }
-// SetName sets the name property value. Organization name.
+// SetName sets the name property value. Organization name (1-50 characters).
 func (m *CreateOrgBody) SetName(value *string)() {
     m.name = value
 }
-// SetTag sets the tag property value. Organization tag (short identifier).
+// SetTag sets the tag property value. Organization tag, a short identifier (1-10 characters).
 func (m *CreateOrgBody) SetTag(value *string)() {
     m.tag = value
 }

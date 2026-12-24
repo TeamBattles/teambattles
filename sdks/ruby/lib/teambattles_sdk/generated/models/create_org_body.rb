@@ -13,13 +13,13 @@ module TeamBattlesSdk
                 # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
                 @additional_data
                 ## 
-                # Optional organization description.
+                # Optional organization description (up to 500 characters).
                 @description
                 ## 
-                # Organization name.
+                # Organization name (1-50 characters).
                 @name
                 ## 
-                # Organization tag (short identifier).
+                # Organization tag, a short identifier (1-10 characters).
                 @tag
                 ## 
                 ## Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -53,14 +53,14 @@ module TeamBattlesSdk
                     return CreateOrgBody.new
                 end
                 ## 
-                ## Gets the description property value. Optional organization description.
+                ## Gets the description property value. Optional organization description (up to 500 characters).
                 ## @return a string
                 ## 
                 def description
                     return @description
                 end
                 ## 
-                ## Sets the description property value. Optional organization description.
+                ## Sets the description property value. Optional organization description (up to 500 characters).
                 ## @param value Value to set for the description property.
                 ## @return a void
                 ## 
@@ -79,14 +79,14 @@ module TeamBattlesSdk
                     }
                 end
                 ## 
-                ## Gets the name property value. Organization name.
+                ## Gets the name property value. Organization name (1-50 characters).
                 ## @return a string
                 ## 
                 def name
                     return @name
                 end
                 ## 
-                ## Sets the name property value. Organization name.
+                ## Sets the name property value. Organization name (1-50 characters).
                 ## @param value Value to set for the name property.
                 ## @return a void
                 ## 
@@ -106,14 +106,14 @@ module TeamBattlesSdk
                     writer.write_additional_data(@additional_data)
                 end
                 ## 
-                ## Gets the tag property value. Organization tag (short identifier).
+                ## Gets the tag property value. Organization tag, a short identifier (1-10 characters).
                 ## @return a string
                 ## 
                 def tag
                     return @tag
                 end
                 ## 
-                ## Sets the tag property value. Organization tag (short identifier).
+                ## Sets the tag property value. Organization tag, a short identifier (1-10 characters).
                 ## @param value Value to set for the tag property.
                 ## @return a void
                 ## 

@@ -7,11 +7,11 @@ class CreateTeamBody implements AdditionalDataHolder, Parsable {
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
     Map<String, Object?> additionalData;
-    ///  Optional team description.
+    ///  Optional team description (up to 500 characters).
     String? description;
     ///  Game ID the team competes in.
     String? gameId;
-    ///  Team name.
+    ///  Team name (1-50 characters).
     String? name;
     ///  Owning organization ID. The owner must manage it.
     String? organizationId;
@@ -21,7 +21,7 @@ class CreateTeamBody implements AdditionalDataHolder, Parsable {
     String? playlistId;
     ///  Optional region.
     String? region;
-    ///  Team tag (short identifier).
+    ///  Team tag, a short identifier (1-10 characters).
     String? tag;
     /// Instantiates a new [CreateTeamBody] and sets the default values.
     CreateTeamBody() :  

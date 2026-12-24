@@ -24,7 +24,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public List<string> AvailableMaps { get; set; }
 #endif
-        /// <summary>Optional message sent to the accepting team.</summary>
+        /// <summary>Optional message sent to the accepting team (up to 1000 characters).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ResponseMessage { get; set; }

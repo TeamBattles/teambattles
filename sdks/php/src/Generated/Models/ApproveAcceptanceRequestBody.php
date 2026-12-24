@@ -24,7 +24,7 @@ class ApproveAcceptanceRequestBody implements AdditionalDataHolder, Parsable
     private ?array $availableMaps = null;
     
     /**
-     * @var string|null $responseMessage Optional message sent to the accepting team.
+     * @var string|null $responseMessage Optional message sent to the accepting team (up to 1000 characters).
     */
     private ?string $responseMessage = null;
     
@@ -80,7 +80,7 @@ class ApproveAcceptanceRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the responseMessage property value. Optional message sent to the accepting team.
+     * Gets the responseMessage property value. Optional message sent to the accepting team (up to 1000 characters).
      * @return string|null
     */
     public function getResponseMessage(): ?string {
@@ -114,7 +114,7 @@ class ApproveAcceptanceRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the responseMessage property value. Optional message sent to the accepting team.
+     * Sets the responseMessage property value. Optional message sent to the accepting team (up to 1000 characters).
      * @param string|null $value Value to set for the responseMessage property.
     */
     public function setResponseMessage(?string $value): void {

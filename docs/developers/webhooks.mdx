@@ -91,8 +91,15 @@ names in the same `events` list.
 | `match.created`   | A new match was created                          |
 | `match.forfeited` | A team forfeited the match                       |
 | `match.published` | Match was published and visible to opponents     |
-| `match.ready`     | Match is ready to begin (all check-ins complete) |
+| `match.ready`     | First lobby code set, or both teams marked ready |
 | `match.started`   | Match began                                      |
+
+<Note>
+	The endpoints of a game or a league hear about a match once it is public. A match saved as a
+	draft sends them no `match.created`, only `match.published` when it is published, and no
+	`match.cancelled` if it is called off before that. Until the match has an opponent they get no
+	`roster.updated` or `player.checked_in` either, because its line-up is not public yet.
+</Note>
 
 ### Score
 
@@ -118,8 +125,8 @@ names in the same `events` list.
 | `team.banned`              | A team was banned from a league. Carries `leagueId`, `reason` |
 | `team.created`             | A team was created                                            |
 | `team.disbanded`           | A team was disbanded                                          |
-| `team.joined`              | A team joined a match                                         |
-| `team.left`                | A team left a match                                           |
+| `team.joined`              | A player joined a team. Carries `userId`                      |
+| `team.left`                | A player left or was removed from a team. Carries `userId`    |
 | `team.member_role_changed` | A team member role changed                                    |
 | `team.updated`             | Team details were updated                                     |
 

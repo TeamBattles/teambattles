@@ -13,7 +13,7 @@ module TeamBattlesSdk
                 # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
                 @additional_data
                 ## 
-                # Optional message sent to the declined team.
+                # Optional message sent to the declined team (up to 1000 characters).
                 @response_message
                 ## 
                 ## Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -56,14 +56,14 @@ module TeamBattlesSdk
                     }
                 end
                 ## 
-                ## Gets the responseMessage property value. Optional message sent to the declined team.
+                ## Gets the responseMessage property value. Optional message sent to the declined team (up to 1000 characters).
                 ## @return a string
                 ## 
                 def response_message
                     return @response_message
                 end
                 ## 
-                ## Sets the responseMessage property value. Optional message sent to the declined team.
+                ## Sets the responseMessage property value. Optional message sent to the declined team (up to 1000 characters).
                 ## @param value Value to set for the responseMessage property.
                 ## @return a void
                 ## 

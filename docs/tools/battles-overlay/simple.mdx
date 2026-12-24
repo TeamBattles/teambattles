@@ -34,6 +34,13 @@ Open it at [teambattles.gg/overlay/simple](https://teambattles.gg/overlay/simple
 | League of Legends         | Pulled from your Riot account    | Solo/Duo, Flex              |
 | Deadlock                  | Pulled from your Steam ID        | Ranked, Session, Last Match |
 
+## Valorant and League of Legends
+
+Enter your Riot ID as `Name#TAG` and pick the region you play in. For Valorant, also choose PC or
+Console. If you have no rank there, the source shows a notice that names the region, such as "No
+Valorant rank for this Riot ID in region NA"; see
+[Troubleshooting](/tools/battles-overlay/troubleshooting#the-simple-overlay-says-there-is-no-rank-for-this-riot-id).
+
 ## Deadlock
 
 For Deadlock, the form asks for your Steam account instead of a name. Paste your Steam ID or a
@@ -55,7 +62,7 @@ so when you paste one: use your numeric profile link or the name search instead.
 
 Ranked is your rank card. Session shows your record for today and the season, and Last Match shows
 your most recent match. See [Widgets](/tools/battles-overlay/widgets#deadlock) for what each line
-means. If there is no Deadlock data for the ID in the link, the source shows a dimmed "No Deadlock
+means. If there is no Deadlock data for the ID in the link, the source shows a "No Deadlock
 data for this Steam ID" notice; see
 [Troubleshooting](/tools/battles-overlay/troubleshooting#a-deadlock-widget-says-no-deadlock-data-yet).
 
@@ -83,6 +90,11 @@ it running.
 
 **Deadlock** refreshes on its own every two minutes. Stats for a match you just finished can take a
 few minutes to appear.
+
+If the service behind one of these three cannot be reached, the source keeps the last stats it had.
+With nothing to show yet, it says
+[stats are unavailable right now](/tools/battles-overlay/troubleshooting#a-widget-says-stats-are-unavailable-right-now)
+and fills in once it can.
 
 **Black Ops 7** shows the SR you typed in and does not change on its own. When your rank moves, go
 back to [the form](https://teambattles.gg/overlay/simple), enter your new SR, and paste the fresh

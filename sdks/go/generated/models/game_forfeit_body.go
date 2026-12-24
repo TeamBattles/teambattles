@@ -13,7 +13,7 @@ type GameForfeitBody struct {
     additionalData map[string]any
     // ID of the team that forfeits. Must be a participant of the match.
     forfeitingTeamId *string
-    // Optional human-readable forfeit reason, recorded on the match.
+    // Optional human-readable forfeit reason (up to 500 characters), recorded on the match.
     reason *string
 }
 // NewGameForfeitBody instantiates a new GameForfeitBody and sets the default values.
@@ -64,7 +64,7 @@ func (m *GameForfeitBody) GetFieldDeserializers()(map[string]func(i878a80d2330e8
 func (m *GameForfeitBody) GetForfeitingTeamId()(*string) {
     return m.forfeitingTeamId
 }
-// GetReason gets the reason property value. Optional human-readable forfeit reason, recorded on the match.
+// GetReason gets the reason property value. Optional human-readable forfeit reason (up to 500 characters), recorded on the match.
 // returns a *string when successful
 func (m *GameForfeitBody) GetReason()(*string) {
     return m.reason
@@ -99,7 +99,7 @@ func (m *GameForfeitBody) SetAdditionalData(value map[string]any)() {
 func (m *GameForfeitBody) SetForfeitingTeamId(value *string)() {
     m.forfeitingTeamId = value
 }
-// SetReason sets the reason property value. Optional human-readable forfeit reason, recorded on the match.
+// SetReason sets the reason property value. Optional human-readable forfeit reason (up to 500 characters), recorded on the match.
 func (m *GameForfeitBody) SetReason(value *string)() {
     m.reason = value
 }

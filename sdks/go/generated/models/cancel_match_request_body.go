@@ -11,7 +11,7 @@ import (
 type CancelMatchRequestBody struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // Optional cancellation reason.
+    // Optional cancellation reason (up to 500 characters).
     reason *string
 }
 // NewCancelMatchRequestBody instantiates a new CancelMatchRequestBody and sets the default values.
@@ -47,7 +47,7 @@ func (m *CancelMatchRequestBody) GetFieldDeserializers()(map[string]func(i878a80
     }
     return res
 }
-// GetReason gets the reason property value. Optional cancellation reason.
+// GetReason gets the reason property value. Optional cancellation reason (up to 500 characters).
 // returns a *string when successful
 func (m *CancelMatchRequestBody) GetReason()(*string) {
     return m.reason
@@ -72,7 +72,7 @@ func (m *CancelMatchRequestBody) Serialize(writer i878a80d2330e89d26896388a3f487
 func (m *CancelMatchRequestBody) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetReason sets the reason property value. Optional cancellation reason.
+// SetReason sets the reason property value. Optional cancellation reason (up to 500 characters).
 func (m *CancelMatchRequestBody) SetReason(value *string)() {
     m.reason = value
 }

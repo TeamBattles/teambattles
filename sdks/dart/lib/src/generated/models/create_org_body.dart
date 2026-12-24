@@ -7,11 +7,11 @@ class CreateOrgBody implements AdditionalDataHolder, Parsable {
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
     Map<String, Object?> additionalData;
-    ///  Optional organization description.
+    ///  Optional organization description (up to 500 characters).
     String? description;
-    ///  Organization name.
+    ///  Organization name (1-50 characters).
     String? name;
-    ///  Organization tag (short identifier).
+    ///  Organization tag, a short identifier (1-10 characters).
     String? tag;
     /// Instantiates a new [CreateOrgBody] and sets the default values.
     CreateOrgBody() :  

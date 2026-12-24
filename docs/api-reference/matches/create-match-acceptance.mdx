@@ -12,6 +12,8 @@ This endpoint requires `matches.user_matches:read-write` on your API key. A free
 
 The acceptance request is created as the API key owner, derived from the key itself - it is never accepted as a body field. The owner must captain the accepting team (`teamId`), and the proposed `activeRoster` must satisfy the existing match rules (roster size, team membership, and any league constraints). A personal key can only accept matches for teams its owner actually captains - the route binding is a no-op and this authorization is enforced inside Convex. A non-personal key receives `403 API_KEY_PERMISSION_DENIED`.
 
+A challenge is meant for one opponent, so this endpoint refuses it with `403 error_not_challenged_team`. The challenged team answers it with `POST /matches/{matchId}/challenges/accept` or `POST /matches/{matchId}/challenges/refuse`.
+
 This route accepts an optional `Idempotency-Key` header so retries are safe.
 
 ## Request Body

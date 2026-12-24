@@ -11,11 +11,11 @@ import (
 type CreateTeamBody struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // Optional team description.
+    // Optional team description (up to 500 characters).
     description *string
     // Game ID the team competes in.
     gameId *string
-    // Team name.
+    // Team name (1-50 characters).
     name *string
     // Owning organization ID. The owner must manage it.
     organizationId *string
@@ -25,7 +25,7 @@ type CreateTeamBody struct {
     playlistId *string
     // Optional region.
     region *string
-    // Team tag (short identifier).
+    // Team tag, a short identifier (1-10 characters).
     tag *string
 }
 // NewCreateTeamBody instantiates a new CreateTeamBody and sets the default values.
@@ -45,7 +45,7 @@ func CreateCreateTeamBodyFromDiscriminatorValue(parseNode i878a80d2330e89d268963
 func (m *CreateTeamBody) GetAdditionalData()(map[string]any) {
     return m.additionalData
 }
-// GetDescription gets the description property value. Optional team description.
+// GetDescription gets the description property value. Optional team description (up to 500 characters).
 // returns a *string when successful
 func (m *CreateTeamBody) GetDescription()(*string) {
     return m.description
@@ -141,7 +141,7 @@ func (m *CreateTeamBody) GetFieldDeserializers()(map[string]func(i878a80d2330e89
 func (m *CreateTeamBody) GetGameId()(*string) {
     return m.gameId
 }
-// GetName gets the name property value. Team name.
+// GetName gets the name property value. Team name (1-50 characters).
 // returns a *string when successful
 func (m *CreateTeamBody) GetName()(*string) {
     return m.name
@@ -166,7 +166,7 @@ func (m *CreateTeamBody) GetPlaylistId()(*string) {
 func (m *CreateTeamBody) GetRegion()(*string) {
     return m.region
 }
-// GetTag gets the tag property value. Team tag (short identifier).
+// GetTag gets the tag property value. Team tag, a short identifier (1-10 characters).
 // returns a *string when successful
 func (m *CreateTeamBody) GetTag()(*string) {
     return m.tag
@@ -233,7 +233,7 @@ func (m *CreateTeamBody) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 func (m *CreateTeamBody) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetDescription sets the description property value. Optional team description.
+// SetDescription sets the description property value. Optional team description (up to 500 characters).
 func (m *CreateTeamBody) SetDescription(value *string)() {
     m.description = value
 }
@@ -241,7 +241,7 @@ func (m *CreateTeamBody) SetDescription(value *string)() {
 func (m *CreateTeamBody) SetGameId(value *string)() {
     m.gameId = value
 }
-// SetName sets the name property value. Team name.
+// SetName sets the name property value. Team name (1-50 characters).
 func (m *CreateTeamBody) SetName(value *string)() {
     m.name = value
 }
@@ -261,7 +261,7 @@ func (m *CreateTeamBody) SetPlaylistId(value *string)() {
 func (m *CreateTeamBody) SetRegion(value *string)() {
     m.region = value
 }
-// SetTag sets the tag property value. Team tag (short identifier).
+// SetTag sets the tag property value. Team tag, a short identifier (1-10 characters).
 func (m *CreateTeamBody) SetTag(value *string)() {
     m.tag = value
 }

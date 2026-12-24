@@ -15,7 +15,7 @@ class ApproveAcceptanceRequestBody(AdditionalDataHolder, Parsable):
 
     # Deprecated and ignored. The server draws the match's maps from the game's map pools.
     available_maps: Optional[list[str]] = None
-    # Optional message sent to the accepting team.
+    # Optional message sent to the accepting team (up to 1000 characters).
     response_message: Optional[str] = None
     
     @staticmethod

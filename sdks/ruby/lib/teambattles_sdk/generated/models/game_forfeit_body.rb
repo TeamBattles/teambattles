@@ -16,7 +16,7 @@ module TeamBattlesSdk
                 # ID of the team that forfeits. Must be a participant of the match.
                 @forfeiting_team_id
                 ## 
-                # Optional human-readable forfeit reason, recorded on the match.
+                # Optional human-readable forfeit reason (up to 500 characters), recorded on the match.
                 @reason
                 ## 
                 ## Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -75,14 +75,14 @@ module TeamBattlesSdk
                     }
                 end
                 ## 
-                ## Gets the reason property value. Optional human-readable forfeit reason, recorded on the match.
+                ## Gets the reason property value. Optional human-readable forfeit reason (up to 500 characters), recorded on the match.
                 ## @return a string
                 ## 
                 def reason
                     return @reason
                 end
                 ## 
-                ## Sets the reason property value. Optional human-readable forfeit reason, recorded on the match.
+                ## Sets the reason property value. Optional human-readable forfeit reason (up to 500 characters), recorded on the match.
                 ## @param value Value to set for the reason property.
                 ## @return a void
                 ## 

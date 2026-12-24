@@ -18,12 +18,12 @@ class UpdateTeamBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $description The description property
+     * @var string|null $description New description (up to 500 characters).
     */
     private ?string $description = null;
     
     /**
-     * @var string|null $name The name property
+     * @var string|null $name New name (up to 50 characters).
     */
     private ?string $name = null;
     
@@ -43,7 +43,7 @@ class UpdateTeamBody implements AdditionalDataHolder, Parsable
     private ?UpdateTeamBody_region $region = null;
     
     /**
-     * @var string|null $tag The tag property
+     * @var string|null $tag New tag (up to 10 characters).
     */
     private ?string $tag = null;
     
@@ -72,7 +72,7 @@ class UpdateTeamBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the description property value. The description property
+     * Gets the description property value. New description (up to 500 characters).
      * @return string|null
     */
     public function getDescription(): ?string {
@@ -96,7 +96,7 @@ class UpdateTeamBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the name property value. The name property
+     * Gets the name property value. New name (up to 50 characters).
      * @return string|null
     */
     public function getName(): ?string {
@@ -128,7 +128,7 @@ class UpdateTeamBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the tag property value. The tag property
+     * Gets the tag property value. New tag (up to 10 characters).
      * @return string|null
     */
     public function getTag(): ?string {
@@ -158,7 +158,7 @@ class UpdateTeamBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the description property value. The description property
+     * Sets the description property value. New description (up to 500 characters).
      * @param string|null $value Value to set for the description property.
     */
     public function setDescription(?string $value): void {
@@ -166,7 +166,7 @@ class UpdateTeamBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the name property value. The name property
+     * Sets the name property value. New name (up to 50 characters).
      * @param string|null $value Value to set for the name property.
     */
     public function setName(?string $value): void {
@@ -198,7 +198,7 @@ class UpdateTeamBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the tag property value. The tag property
+     * Sets the tag property value. New tag (up to 10 characters).
      * @param string|null $value Value to set for the tag property.
     */
     public function setTag(?string $value): void {

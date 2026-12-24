@@ -6,11 +6,11 @@ description: "Invite members and manage join requests"
 {/*
 IMAGE NEEDED: Invite dialog
 Type: screenshot
-Shows: Invite member dialog with search and role selection
+Shows: Invite member dialog with search
 Notes: Use dark theme
 */}
 
-Bring new members into your organization through invites or join requests.
+Bring new members into your organization through invites, invite links, or join requests. Owners and Admins can invite people and answer requests.
 
 ## Direct Invites
 
@@ -20,25 +20,43 @@ Invite specific users by username:
 	<Step title="Go to Members Tab">Open your organization's Members tab</Step>
 	<Step title="Click Invite Member">Opens the invite dialog</Step>
 	<Step title="Search for User">Find the user by username</Step>
-	<Step title="Select Role">Choose what role they'll have when they join</Step>
 	<Step title="Send Invite">The user receives a notification</Step>
 </Steps>
 
+Everyone who accepts joins as a **Member**, and the Owner can [change their role](/organizations/members) afterwards. That includes people who left or were removed before: you can invite them again, unless they are banned.
+
 ## Invite Links
 
-Create shareable links for multiple people:
+{/*
+IMAGE NEEDED: Invite link tab
+Type: screenshot
+Shows: Invite dialog on the Invite Link tab, with a created link and the Copy Link button
+Notes: Use dark theme
+*/}
+
+Create one link for several people and share it wherever they are, for example in Discord. It also works for people who don't have an account yet.
 
 <Steps>
 	<Step title="Go to Members Tab">Open your organization's Members tab</Step>
-	<Step title="Click Create Invite Link">Opens the link configuration</Step>
-	<Step title="Configure the Link">
-		- **Max uses** - How many times the link can be used (default: 1) - **Expiration** - When the
-		link stops working (optional)
+	<Step title="Click Invite Member">Then switch to the **Invite Link** tab</Step>
+	<Step title="Set the Limits">Choose how many people can use the link and when it expires</Step>
+	<Step title="Share the Link">
+		Click **Create Invite Link**, then **Copy Link**, and paste it where you want to share it
 	</Step>
-	<Step title="Share the Link">Copy and share with potential members</Step>
 </Steps>
 
-<Tip>Invite links can be permanent if you don't set an expiration.</Tip>
+| Setting  | Options                                              | Default |
+| -------- | ---------------------------------------------------- | ------- |
+| Max uses | 1, 5, 10, 25, 50, or 100                             | 10      |
+| Expires  | 30 minutes, 1 hour, 1 day, 7 days, 30 days, or never | 7 days  |
+
+Whatever you choose, your organization can't grow past the [member limit](/subscriptions/organization#organization-benefits-by-tier) of its tier. The form tells you when a link allows more people than you have free spots.
+
+### Opening an Invite Link
+
+The page shows which organization the link is for. Anyone who isn't signed in can sign in or create an account from there, and comes back to the invite afterwards. Clicking **Join** makes them a **Member**.
+
+If someone can't use the link, the page says why: it expired, it has no uses left, it was revoked, it was sent to someone else, your organization is full, or they are banned from it.
 
 ## Join Requests
 
@@ -48,62 +66,67 @@ For **public** organizations, users can request to join:
 2. User clicks "Request to Join"
 3. You receive a notification
 4. Review the request in your Members tab
-5. Approve or deny with an optional message
+5. Approve or deny it
+
+Requests also come from people who open an [invite link to one of your teams](/teams/roles#players-outside-the-organization) without being in the organization. They can ask even if your organization isn't public.
 
 <Note>Join requests do not automatically expire. They remain pending until manually reviewed.</Note>
 
 ## Managing Invites
 
-### Invite Analytics
+### Invite Overview
 
-The Members page displays summary cards with invite statistics at a glance:
+The Members page displays summary cards at a glance:
 
-- **Total Invites** - All invites sent
-- **Pending** - Awaiting response
-- **Accepted** - Successfully joined
-- **Declined/Expired** - Declined or past expiration
+- **This Month** - Invites created in the last 30 days, with the all-time total below
+- **Acceptance Rate** - Share of direct invites that were accepted
+- **Pending Invites** - Invites and links that are still open
+- **Active Links** - Invite links that can still be used
+- **Pending Requests** - Join requests waiting for an answer
 
 ### Invite History
 
-View a complete history of all invites with status filters:
+Open **Invites** under **Invites & Requests** to see every invite and link. A link is listed with the code at the end of its address, how often it was used, and when it expires. Filter the list by status:
 
-- **All** - Every invite ever sent
-- **Pending** - Awaiting response
-- **Accepted** - Successfully joined
+- **All Statuses** - Every invite ever sent
+- **Pending** - Can still be accepted or used
+- **Accepted** - Successfully joined, or a link with no uses left
 - **Declined** - Recipient declined
 - **Expired** - Past expiration date
 - **Revoked** - Manually cancelled
 
-Each invite displays a color-coded status badge showing its current state.
-
-### Revoke an Invite Link
+### Revoke an Invite or Link
 
 1. Go to **Members** tab
-2. Find the invite in the history list
-3. Click the trash icon next to the link
+2. Open **Invites** under **Invites & Requests**
+3. Find the invite. For a link, compare the code with the end of its address
+4. Click **Revoke**
+
+Nobody can join with a revoked link anymore. People who already joined stay members.
+
+<Warning>
+	Removing someone from the organization doesn't close your links. They can come back with any link
+	that still works. To keep them out, revoke the link or [ban
+	them](/organizations/members#ban-a-user).
+</Warning>
+
+<Tip>If a link ends up with the wrong people, revoke it and create a new one.</Tip>
 
 ### View Pending Requests
 
 1. Go to **Members** tab
-2. Click the **Requests** filter
-3. See all pending join requests
-
-## Invite Settings
-
-| Setting    | Default | Notes                  |
-| ---------- | ------- | ---------------------- |
-| Max uses   | 1       | Can be increased       |
-| Expiration | None    | Links can be permanent |
+2. Open **Join Requests** under **Invites & Requests**
+3. Approve or deny each request
 
 ## Troubleshooting
 
 **"My invite link doesn't work"**
 
-- The link may have expired
-- The link may have reached max uses
-- The link may have been revoked
+- Open the link: the page tells you why, for example that it expired, has no uses left, or was revoked, or that the organization is full
+- Make sure you have the whole address. Capital and small letters in the code matter
+- Ask for a new link
 
 **"I didn't receive an invite"**
 
-- Check the Invites tab in notifications
+- Check the **Invites** tab in the bell menu, or open [Your Invites](https://teambattles.gg/invites)
 - The invite may have expired

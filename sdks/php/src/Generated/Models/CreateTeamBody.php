@@ -18,7 +18,7 @@ class CreateTeamBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $description Optional team description.
+     * @var string|null $description Optional team description (up to 500 characters).
     */
     private ?string $description = null;
     
@@ -28,7 +28,7 @@ class CreateTeamBody implements AdditionalDataHolder, Parsable
     private ?string $gameId = null;
     
     /**
-     * @var string|null $name Team name.
+     * @var string|null $name Team name (1-50 characters).
     */
     private ?string $name = null;
     
@@ -53,7 +53,7 @@ class CreateTeamBody implements AdditionalDataHolder, Parsable
     private ?string $region = null;
     
     /**
-     * @var string|null $tag Team tag (short identifier).
+     * @var string|null $tag Team tag, a short identifier (1-10 characters).
     */
     private ?string $tag = null;
     
@@ -82,7 +82,7 @@ class CreateTeamBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the description property value. Optional team description.
+     * Gets the description property value. Optional team description (up to 500 characters).
      * @return string|null
     */
     public function getDescription(): ?string {
@@ -116,7 +116,7 @@ class CreateTeamBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the name property value. Team name.
+     * Gets the name property value. Team name (1-50 characters).
      * @return string|null
     */
     public function getName(): ?string {
@@ -156,7 +156,7 @@ class CreateTeamBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the tag property value. Team tag (short identifier).
+     * Gets the tag property value. Team tag, a short identifier (1-10 characters).
      * @return string|null
     */
     public function getTag(): ?string {
@@ -188,7 +188,7 @@ class CreateTeamBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the description property value. Optional team description.
+     * Sets the description property value. Optional team description (up to 500 characters).
      * @param string|null $value Value to set for the description property.
     */
     public function setDescription(?string $value): void {
@@ -204,7 +204,7 @@ class CreateTeamBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the name property value. Team name.
+     * Sets the name property value. Team name (1-50 characters).
      * @param string|null $value Value to set for the name property.
     */
     public function setName(?string $value): void {
@@ -244,7 +244,7 @@ class CreateTeamBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the tag property value. Team tag (short identifier).
+     * Sets the tag property value. Team tag, a short identifier (1-10 characters).
      * @param string|null $value Value to set for the tag property.
     */
     public function setTag(?string $value): void {

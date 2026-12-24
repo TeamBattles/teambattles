@@ -88,6 +88,7 @@ Because a group has a single delivery target, a Telegram event route offers only
 Telegram has no modal dialogs, so multi-field write actions - entering a score, setting a lobby code, creating a team or org, league staff actions, and so on - are guided **force-reply prompt sequences**. The bot asks for one field at a time; reply to each prompt to answer it.
 
 - Reply to the bot's prompt to provide each value.
+- If an answer is too long, the bot says so and waits for a shorter one. The answers you already gave are kept.
 - Send `/cancel` to abort the flow. There is no Cancel button: a force-reply prompt cannot also carry inline buttons on Telegram (the two are mutually exclusive on one message), so `/cancel` is the sole abort path.
 - A flow times out after about 15 minutes of inactivity; a stranded flow is then cleaned up automatically.
 

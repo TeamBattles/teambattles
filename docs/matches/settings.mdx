@@ -71,7 +71,12 @@ After a match is accepted:
 2. Enter lobby code in the designated field
 3. Opponent sees the code and joins
 
-<Note>Only the hosting team can set/update the lobby code for their maps.</Note>
+Only current members of the two teams can see the code on the match page.
+
+<Note>
+	The captain and co-captains of either team can set or change the lobby code. The first code moves
+	the match from **Accepted** to **Ready**, so that scores can be submitted.
+</Note>
 
 ## Roster Selection
 
@@ -80,6 +85,8 @@ When creating a match:
 1. Select **Active Roster** players (minimum 1)
 2. Select **Bench** players as backups (optional)
 3. Set bench priority
+
+On the website, other teams see your roster only once the match has an opponent. A team you challenge can already read it through the [API](/api-reference/matches/players).
 
 <Warning>
 	Players must have required gaming connections linked (e.g., Activision for CoD, Riot Games for

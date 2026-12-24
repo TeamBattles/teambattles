@@ -60,8 +60,8 @@ panel as usual.
 
 ### Strategies kept on this device
 
-Anything you create is saved in your browser as you go, and there is no limit on how many you can
-keep. They carry a **Local** badge in the **Continue working** grid.
+Anything you create is saved in your browser as you go, about a second after each change, and there is
+no limit on how many you can keep. They carry a **Local** badge in the **Continue working** grid.
 
 <Note>
 	A strategy kept on this device lives **in this browser only**. It survives a reload or an
@@ -70,6 +70,10 @@ keep. They carry a **Local** badge in the **Continue working** grid.
 </Note>
 
 Reloading the page reopens whichever strategy you had open.
+
+You can have the same device strategy open in two tabs. If you draw on it in both, both versions are
+kept: the tab that saves second carries on as a separate strategy, with **(copy)** after its name.
+Saving one version to your account leaves the other on this device.
 
 Signed in, your account strategies appear in the same **Continue working** grid, marked **Saved**.
 
@@ -205,6 +209,9 @@ Select **My boards** (the grid icon) at the left of the editor header. The panel
 Each card shows a thumbnail, the game and map it was built on, when you last changed it, and who can
 see it. The one you have open is marked **Editing**. The list keeps itself up to date as you work.
 
+**New Strategy** inside a board always starts a new one, kept on this device until you save it. The
+strategy you had open is saved first and stays as you left it.
+
 <Note>
 	For boards themselves - creating, filing, sharing, and deleting - see [Managing your
 	boards](/strategy/managing-boards).
@@ -216,8 +223,9 @@ Open the `...` menu on any strategy card:
 
 <Steps>
 	<Step title="Open">
-		Switches the editor to it. Anything unsaved on your current strategy is saved first, so nothing
-		is lost.
+		Switches the editor to it, whether it is on your account or on this device. Anything unsaved on
+		your current strategy is saved first, so nothing is lost. If that save does not go through, or
+		you are offline, you stay on the strategy you have open and are told why.
 	</Step>
 	<Step title="Rename">Up to 120 characters.</Step>
 	<Step title="Change who can see it">
@@ -228,8 +236,8 @@ Open the `...` menu on any strategy card:
 	</Step>
 	<Step title="Copy link">Copies the shareable link.</Step>
 	<Step title="Delete">
-		Permanently deletes it and all its stages, after a confirmation. Delete the one you are working
-		on and you are returned to a fresh board.
+		Permanently deletes it and all its stages. A strategy on your account asks for a confirmation
+		first. Delete the one you are working on and you are returned to the welcome screen.
 	</Step>
 </Steps>
 
@@ -248,29 +256,38 @@ Next time you open it, you choose what to do:
 
 <Steps>
 	<Step title="Sync to account">
-		Sends this device's changes up. The device copy is cleared once it goes through.
+		Opens this device's version and saves it to your account. If your account does not accept it,
+		because it has too many shapes for example, it stays open in the editor so you can fix that and
+		save again.
 	</Step>
 	<Step title="Discard local changes">
 		Keeps what is already on your account and drops what is on this device.
 	</Step>
 </Steps>
 
-The prompt shows when each one was last changed, so you can tell which is newer.
+The prompt shows when each one was last changed, so you can tell which is newer. In the editor you
+have to pick one before you can carry on, because what you see behind the prompt is the version on
+your account.
 
 <Note>
 	Only strategies saved to your account can end up out of step. Device strategies never do, because
 	there is no account copy to compare with.
 </Note>
 
+An account strategy can be open in two tabs as well. While both have changes that have not reached your
+account, this device keeps both versions: the second tab's is listed as a strategy on this device, with
+**(copy)** after its name.
+
 ### When both have changed
 
-If your account copy has also changed since this device last saw it - because you worked on another
-computer, or a collab session moved things - you get **Two different versions of this board** and
-have to choose before you can carry on. You cannot dismiss it, and saving pauses while it is open.
+If your account copy has also changed since this device last saw it - because you worked in another
+tab or on another computer, or a collab session moved things - you get **Two different versions of
+this board** and have to choose before you can carry on. You cannot dismiss it, and saving pauses
+while it is open.
 
 <Steps>
 	<Step title="Keep this device's version">
-		Sends up what is in front of you and overwrites the account copy.
+		Opens this device's version and overwrites the account copy with it.
 	</Step>
 	<Step title="Keep the account version">
 		Keeps what is on your account and drops this device's changes.
@@ -302,6 +319,10 @@ straight away.
 	Your work is not lost when this happens. It stays on this device, and the banner clears the moment
 	a save gets through. Being offline does not count against the retries.
 </Note>
+
+If the strategy was deleted from your account while you had it open, on another device for example,
+your version becomes a strategy on this device. You can go on working on it, and save it to your
+account again as a new one.
 
 ## The editor header
 

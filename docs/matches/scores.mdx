@@ -15,28 +15,29 @@ Notes: Show map-by-map entry
 */}
 
 <Steps>
-	<Step title="Go to Match Page">Navigate to your completed match</Step>
-	<Step title="Click Submit Scores">Only team captains can submit</Step>
-	<Step title="Enter Scores">Input the score for each map played</Step>
-	<Step title="Upload Proof (Optional)">
-		Add screenshots as evidence - Max 10 screenshots - Max 2 MB each
+	<Step title="Go to Match Page">Open the match you played</Step>
+	<Step title="Click Submit Score">
+		Only team captains can submit, whether they play in the match or not
 	</Step>
-	<Step title="Submit">Send for opponent confirmation</Step>
+	<Step title="Pick the Map">Each map has its own tab</Step>
+	<Step title="Upload a Screenshot">
+		Required for every map: the score fields appear once you add one. You can add up to 10, 2 MB each
+	</Step>
+	<Step title="Enter the Score">Input both teams' scores for that map</Step>
+	<Step title="Submit">Send it for opponent confirmation, then do the same for the next map</Step>
 </Steps>
 
 ## Score Confirmation
 
-After you submit:
+After you submit a map, the opposing captain opens the same window and reviews your score and screenshots:
 
-1. Opponent reviews the scores
-2. If accurate, they **Confirm**
-3. If incorrect, they **Dispute**
-4. Once confirmed, stats are updated
+1. If the score is right, they click **Confirm Score**
+2. If it is wrong, they correct it and click **Change Score**. The new score then needs your confirmation
+3. Once enough maps are confirmed to decide the series, the match is completed and stats are updated
 
 <Warning>
-	To submit or view scores you must be a **captain** of either the creator team or the accepted
-	team for that match. Non-captains and members of other teams will see an
-	`ONLY_CAPTAINS_CAN_SUBMIT_SCORES` error.
+	Only the **captains** of the two teams can submit, confirm, or change scores. Other signed-in
+	users see **View Scores** instead.
 </Warning>
 
 <Note>
@@ -46,30 +47,23 @@ After you submit:
 
 ## Filing a Dispute
 
-{/*
-IMAGE NEEDED: Dispute form
-Type: screenshot
-Shows: Dispute creation with evidence upload
-Notes: Show description field
-*/}
-
-If scores are incorrect or there's a problem:
+If you and the other captain cannot agree on a score, or something else went wrong, open a support ticket about the match. Any current member of either team can do this:
 
 <Steps>
-	<Step title="Click Dispute">On the match page</Step>
-	<Step title="Describe the Issue">Explain what went wrong</Step>
-	<Step title="Upload Evidence">Add screenshots as proof</Step>
-	<Step title="Submit">Dispute is sent to admins for review</Step>
+	<Step title="Open Support">Choose **Support** in your user menu, then click **Create Ticket**</Step>
+	<Step title="Pick the Match">
+		Choose **Match**, then one of your recent matches, or paste the match's link. Decide here who else can see the ticket
+	</Step>
+	<Step title="Keep the Match Dispute Category">It is already selected for you</Step>
+	<Step title="Describe the Issue">Explain what went wrong and attach your screenshots</Step>
+	<Step title="Create the Ticket">It goes to TeamBattles staff for review</Step>
 </Steps>
+
+See [Match Dispute Tickets](/support/create#match-dispute-tickets) for who can be added to the ticket.
 
 ## Dispute Resolution
 
-When a dispute is filed:
-
-- Match status changes to "Disputed"
-- Admins review the evidence
-- Resolution is determined
-- Stats are updated based on the ruling
+Staff review what you sent and answer on the ticket, where you can add more details. Filing a ticket does not change the match itself: its status and scores stay as they are while staff look into it.
 
 ## Screenshot Limits
 
@@ -85,11 +79,9 @@ When a dispute is filed:
 **"I can't submit scores"**
 
 - Only team captains can submit
-- Match must be "In Progress" status
-- Verify you have at least one active player
+- The match must be **Ready** or **In Progress**. An accepted match becomes Ready once its [lobby code is set](/matches/accepting#getting-ready-to-play)
+- Add a screenshot first: the score fields stay hidden until you do
 
 **"I can't start the match"**
 
-- Both teams must have confirmed rosters
-- Match must be in "Accepted" status
-- Only captains can start matches
+- There is no start button on the website. A match starts with its first submitted score

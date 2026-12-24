@@ -11,15 +11,15 @@ import (
 type UpdateOrgBody struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // The description property
+    // New description (up to 500 characters).
     description *string
     // The isPublic property
     isPublic *bool
-    // The name property
+    // New name (up to 50 characters).
     name *string
     // The profileVisibility property
     profileVisibility *UpdateOrgBody_profileVisibility
-    // The tag property
+    // New tag (up to 10 characters).
     tag *string
 }
 // NewUpdateOrgBody instantiates a new UpdateOrgBody and sets the default values.
@@ -39,7 +39,7 @@ func CreateUpdateOrgBodyFromDiscriminatorValue(parseNode i878a80d2330e89d2689638
 func (m *UpdateOrgBody) GetAdditionalData()(map[string]any) {
     return m.additionalData
 }
-// GetDescription gets the description property value. The description property
+// GetDescription gets the description property value. New description (up to 500 characters).
 // returns a *string when successful
 func (m *UpdateOrgBody) GetDescription()(*string) {
     return m.description
@@ -105,7 +105,7 @@ func (m *UpdateOrgBody) GetFieldDeserializers()(map[string]func(i878a80d2330e89d
 func (m *UpdateOrgBody) GetIsPublic()(*bool) {
     return m.isPublic
 }
-// GetName gets the name property value. The name property
+// GetName gets the name property value. New name (up to 50 characters).
 // returns a *string when successful
 func (m *UpdateOrgBody) GetName()(*string) {
     return m.name
@@ -115,7 +115,7 @@ func (m *UpdateOrgBody) GetName()(*string) {
 func (m *UpdateOrgBody) GetProfileVisibility()(*UpdateOrgBody_profileVisibility) {
     return m.profileVisibility
 }
-// GetTag gets the tag property value. The tag property
+// GetTag gets the tag property value. New tag (up to 10 characters).
 // returns a *string when successful
 func (m *UpdateOrgBody) GetTag()(*string) {
     return m.tag
@@ -165,7 +165,7 @@ func (m *UpdateOrgBody) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 func (m *UpdateOrgBody) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetDescription sets the description property value. The description property
+// SetDescription sets the description property value. New description (up to 500 characters).
 func (m *UpdateOrgBody) SetDescription(value *string)() {
     m.description = value
 }
@@ -173,7 +173,7 @@ func (m *UpdateOrgBody) SetDescription(value *string)() {
 func (m *UpdateOrgBody) SetIsPublic(value *bool)() {
     m.isPublic = value
 }
-// SetName sets the name property value. The name property
+// SetName sets the name property value. New name (up to 50 characters).
 func (m *UpdateOrgBody) SetName(value *string)() {
     m.name = value
 }
@@ -181,7 +181,7 @@ func (m *UpdateOrgBody) SetName(value *string)() {
 func (m *UpdateOrgBody) SetProfileVisibility(value *UpdateOrgBody_profileVisibility)() {
     m.profileVisibility = value
 }
-// SetTag sets the tag property value. The tag property
+// SetTag sets the tag property value. New tag (up to 10 characters).
 func (m *UpdateOrgBody) SetTag(value *string)() {
     m.tag = value
 }
