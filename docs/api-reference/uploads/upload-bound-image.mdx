@@ -43,6 +43,8 @@ Unlike `/uploads/image-url`, the bytes exist by the time this endpoint returns, 
 
 `image/svg+xml` is intentionally not allowed (SVG can carry script). The stored image is also NSFW-scanned; a flagged image is deleted and the call answers `400 error_nsfw_image_detected`.
 
+An avatar larger than 512x512, a banner wider than 1536 pixels and every GIF is stored as a smaller WebP copy. Shape, transparency and animation stay the same.
+
 <Note>
 	The `storageId` is bound to you, the uploader. A branding write rejects a `storageId` bound to
 	another tenant, so you cannot attach someone else's image.

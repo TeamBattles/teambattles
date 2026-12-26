@@ -90,7 +90,6 @@ exist as env vars - see *Delivery behavior* below.
 | Var | Purpose |
 | --- | --- |
 | `BOT_RENDER_SECRET` | Validates the `x-bot-render-secret` header on `/og/bot/*` (must match the Convex value, or every card 401s to a text fallback) |
-| `PUBLIC_TURNSTILE_SITE_KEY` | Client Turnstile widget on `/bot/link` |
 | `TURNSTILE_SECRET_KEY` | Server-side Turnstile verify before `stampBotVerified` |
 | `TELEGRAM_BOT_USERNAME` | Builds the `t.me` deep link / QR; absent => link tab degrades to manual code paste |
 | `DISCORD_INVITE_URL` | Discord invite link (landing / maintenance) |

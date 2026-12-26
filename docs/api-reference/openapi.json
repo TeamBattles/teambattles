@@ -1999,7 +1999,7 @@
           "Leaderboards"
         ],
         "summary": "Get the API key owner's player rank",
-        "description": "Returns the API key owner's own rank in the global player leaderboard (the principal is ranked, so there is no identifier path param, unlike the team and organization rank endpoints). Sort with sortBy (wins, winRate, or experience; default wins). rank is null when the owner has no completed matches, has a private profile, is currently banned, or ranks beyond the bounded best-effort scan window (about 2000 entries). gameSlug is not supported and returns 400. Requires users.profile:read.",
+        "description": "Returns the API key owner's own rank in the global player leaderboard (the principal is ranked, so there is no identifier path param, unlike the team and organization rank endpoints). Sort with sortBy (wins, winRate, or experience; default wins). Ranks are recalculated about every 15 minutes, so a rank can lag behind the latest matches. rank is null when the owner has no completed matches, has a private profile, or is currently banned, and until the first recalculation after the first match. gameSlug is not supported and returns 400. Requires users.profile:read.",
         "security": [
           {
             "ApiKeyAuth": []
@@ -2197,7 +2197,7 @@
           "Leaderboards"
         ],
         "summary": "Get a team's leaderboard rank",
-        "description": "Resolves a single team by slug or ID and returns its 1-indexed rank on the public team leaderboard. `sortBy` selects the ranking field: wins (default), winRate, or experience. Pass `gameSlug` to rank within one game's leaderboard; omit it for the global (all-games) board. An unknown `gameSlug` returns 404. `rank` is null when the team is excluded from the leaderboard (private or disabled) and also when the team ranks beyond the internal scan window, since the rank is a bounded best-effort computation rather than a full-table sort. A missing or inactive team returns 404; an active but excluded team returns 200 with rank null. Requires teams.profile:read.",
+        "description": "Resolves a single team by slug or ID and returns its 1-indexed rank on the public team leaderboard. `sortBy` selects the ranking field: wins (default), winRate, or experience. Pass `gameSlug` to rank within one game's leaderboard; omit it for the global (all-games) board. An unknown `gameSlug` returns 404. Ranks are recalculated about every 15 minutes, so a rank can lag behind the latest matches. `rank` is null when the team is excluded from the leaderboard (private or disabled, or not a team of the requested game), and for a new team until the next recalculation. A missing or inactive team returns 404; an active but excluded team returns 200 with rank null. Requires teams.profile:read.",
         "security": [
           {
             "ApiKeyAuth": []
@@ -18933,7 +18933,7 @@
           "Uploads"
         ],
         "summary": "Upload an avatar or banner image",
-        "description": "Uploads image BYTES (multipart/form-data: `file`, `slot` = avatar|banner, optional `targetKind` + `targetId`) and returns a storageId already bound to the API key owner, plus its public URL. Branding writes such as PATCH /leagues/{leagueId}/branding only accept storage ids minted here - a raw id from /uploads/image-url is refused with error_image_blob_unbound. Avatars are capped at 1 MB and banners at 2 MB; SVG is rejected and the stored image is NSFW-scanned. Requires uploads.upload:read-write and the writes feature (api_pro).",
+        "description": "Uploads image BYTES (multipart/form-data: `file`, `slot` = avatar|banner, optional `targetKind` + `targetId`) and returns a storageId already bound to the API key owner, plus its public URL. Branding writes such as PATCH /leagues/{leagueId}/branding only accept storage ids minted here - a raw id from /uploads/image-url is refused with error_image_blob_unbound. Avatars are capped at 1 MB and banners at 2 MB; SVG is rejected and the stored image is NSFW-scanned. An avatar larger than 512x512, a banner wider than 1536 pixels and every GIF is stored as a smaller WebP copy, animation included. Requires uploads.upload:read-write and the writes feature (api_pro).",
         "security": [
           {
             "ApiKeyAuth": []

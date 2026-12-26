@@ -19,7 +19,7 @@ TeamBattles polls each streaming platform on two schedules.
 
 ### Background polling (cron, every 2 minutes)
 
-A scheduled job runs every 2 minutes and checks the live status of every user who is currently in a `PENDING`, `ACCEPTED`, `READY`, or `IN_PROGRESS` match. This keeps the indicator current during competitive play without polling the entire user base.
+A scheduled job runs every 2 minutes and checks the live status of every player whose match has an opponent and is being played or about to be: an `ACCEPTED`, `READY`, or `IN_PROGRESS` match that has a start time ahead or in the last 12 hours, or in which something happened in the last 24 hours. This keeps the indicator current during competitive play without polling the entire user base. While your match still waits for an opponent, your status is refreshed when someone opens your profile.
 
 The cron only checks **Twitch** and **YouTube**. Kick is excluded because its public API sits behind Cloudflare and is not reliable for frequent server-side polling.
 

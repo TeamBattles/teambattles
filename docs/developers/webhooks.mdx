@@ -86,7 +86,7 @@ names in the same `events` list.
 | Event             | Description                                      |
 | ----------------- | ------------------------------------------------ |
 | `match.accepted`  | An opponent accepted the match                   |
-| `match.cancelled` | Match was cancelled                              |
+| `match.cancelled` | Match was cancelled, or nobody accepted it in time |
 | `match.completed` | Match finished with a result                     |
 | `match.created`   | A new match was created                          |
 | `match.forfeited` | A team forfeited the match                       |
@@ -356,7 +356,9 @@ Deliveries use **at-least-once** semantics with automatic retries. Every attempt
 
 - Webhooks are delivered within seconds of the event. Your endpoint must respond with a `2xx` status within a 10-second timeout.
 - Requests are sent with `redirect: 'manual'`; any `3xx` response counts as a failed attempt.
-- **Retries:** a transient failure (network error, timeout, `5xx`, or `429`) is retried with exponential backoff (10s, 20s, 40s, ... capped at 6h) for up to **6 attempts**. A non-retriable `4xx` (other than `429`) fails immediately.
+- Deliveries to one endpoint go out oldest first, up to 10 at the same time. The next ones follow when all of these have been answered or have timed out, so a slow answer delays your own next deliveries. Store the event, respond, and do the work afterwards.
+- When your endpoint answers no request in time, twice in a row, TeamBattles waits 20 seconds before it contacts it again. No delivery is dropped because of this wait.
+- **Retries:** a transient failure (network error, timeout, `5xx`, or `429`) is retried with growing waits (20s, 40s, 80s, 160s, then 320s) for up to **6 attempts**. A non-retriable `4xx` (other than `429`) fails immediately.
 - **Dead-letter:** once retries are exhausted (or on a permanent failure) the delivery is marked `dead_lettered`. You can replay a dead-lettered delivery from the API once your endpoint is healthy.
 - After **50 consecutive dead-lettered deliveries**, the endpoint is automatically disabled and you receive an in-app notification.
 

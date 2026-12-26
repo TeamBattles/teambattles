@@ -4,8 +4,9 @@
 - `GET /api/health` - liveness (static, always 200 if the Worker serves).
 - `GET /api/health/deep` - per-component readiness JSON (200, or 503 only when a
   CRITICAL component - app/api_v1/auth/convex - is down). CORS `*`. Soft
-  components (payments, gamerank, stream_index, deadlock) only ever degrade the
-  rollup; `stream_index` carries the stream index recorder's own levels from its
+  components (payments, stream_index, deadlock) only ever degrade the
+  rollup; `payments` is Xsolla's status page. Polar, Riot and HenrikDev have no status
+  a program can read without a key, so subscribe Better Stack to their pages instead; `stream_index` carries the stream index recorder's own levels from its
   keyless `/healthz` (`detail: { twitch, kick? }`, no reasons). `deadlock` reads
   deadlock-api.com's keyless `/v1/info/health` (the third-party API behind the
   Deadlock overlay widgets): ok when every service it lists is up, degraded when
@@ -48,7 +49,7 @@
   `_generated`). Heed the shared-dev-deployment contention: deploy from this
   worktree intentionally.
 - The `probe service health` cron writes the `statusSnapshots` singleton every
-  minute.
+  five minutes.
 
 ## Better Stack
 - See `infra/betterstack/README.md`. Apply Terraform AFTER deploy; import monitor

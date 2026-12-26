@@ -38,11 +38,21 @@ The rest of the overlay works, but one widget is not there.
 
 ## The numbers are out of date
 
-1. **Check the refresh setting.** Sixty seconds is the default; you can go as low as 30 in the Go
-   Live step.
-2. **Check your internet connection.** The overlay needs one to pull in new stats.
+1. **Check your internet connection.** Match scores and your TeamBattles stats show up within
+   seconds. When the connection drops, the overlay keeps its last numbers and catches up by itself
+   once it is back.
+2. **Give ranks a few minutes.** Leaderboard ranks update about every five minutes. Deadlock, Valorant
+   and League of Legends stats follow the refresh setting in the Go Live step: sixty seconds is the
+   default, 30 the lowest.
 3. **Reload the source.** In OBS, right-click the browser source and choose
    **Refresh cache of current page**.
+
+## The overlay shows "Failed to load overlay configuration"
+
+The overlay behind this link was deleted, or it could not be reached. A deleted overlay disappears
+from your stream within seconds. Copy a new link from the
+[overlay editor](https://teambattles.gg/overlay/editor). If the overlay still exists, leave the source
+as it is: it keeps trying.
 
 ## The overlay has a solid background
 
@@ -75,9 +85,8 @@ reads well over gameplay.
 If you do have a match on:
 
 1. **Check your profile visibility.** It must not be set to Private.
-2. **Give it a minute.** The widget picks the match up on the next refresh, so wait out your refresh
-   interval.
-3. **Check the match itself.** It has to be scheduled or in progress, not finished or cancelled.
+2. **Check the match itself.** It has to be scheduled or in progress, not finished or cancelled. The
+   widget appears within seconds of that.
 
 ## A Deadlock widget says "No Deadlock data yet"
 

@@ -61,14 +61,16 @@ itself.
     	2. Choose **Browser**
     	3. Name it something like "Battles Overlay"
     	4. Paste your overlay link
-    	5. Set **Width** to `1920` and **Height** to `1080`, and leave **FPS** at `30`
-    	6. In the **Custom CSS** box, enter:
+    	5. Set **Width** to `1920` and **Height** to `1080`
+    	6. Tick **Use custom frame rate** and leave **FPS** at `30`. Without the tick OBS ignores the
+    	   number and draws the overlay as often as the rest of your scene, which costs more for no gain
+    	7. In the **Custom CSS** box, enter:
 
     	```css
     	body { background: transparent; }
     	```
 
-    	7. Select **OK**
+    	8. Select **OK**
     </Step>
 
 </Steps>
@@ -125,8 +127,9 @@ itself.
 ## Tips
 
 <Tip>
-	**How often it refreshes.** Sixty seconds suits most streams. Drop it to 30 in the Go Live step if
-	you want scores to move faster during a match.
+	**How often it refreshes.** Match scores, your stats, and changes you save in the editor show up
+	within seconds. The refresh setting in the Go Live step is for Deadlock, Valorant and League of
+	Legends stats, which come from other services. Sixty seconds suits most streams.
 </Tip>
 
 <Tip>
