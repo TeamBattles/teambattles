@@ -35,6 +35,19 @@ Manage everyone entered:
 - **Check-in** - the check-in board showing which approved teams have checked in.
 - **Disqualification and removal** - remove a team, or disqualify one. A disqualification propagates through a live bracket, awarding walkovers to the affected opponents.
 
+#### When a Team Closes
+
+A team drops out by itself when its Captain disbands it, or when its organization is deleted. You find it in the tournament's activity.
+
+| Stage of the tournament | What happens |
+| ----------------------- | ------------ |
+| Before the start | The entry or application is withdrawn, and its place is free again. An open invite counts as declined |
+| Running, and the team still has matches to play | The team is disqualified, and its opponents get a walkover |
+| Running, but the team is already out | Nothing changes. The team keeps its placement |
+| Finished | Nothing changes |
+
+A team that is only disabled stays in the tournament. When its next match comes up and it is still disabled, its opponent gets a walkover. A match that was already created can still be played.
+
 ### Matches and Bracket
 
 View the generated rounds, nodes, and bracket, and step in when needed:

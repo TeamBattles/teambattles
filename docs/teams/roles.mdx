@@ -68,7 +68,29 @@ A team always needs a Captain, so the Captain can't leave it. This also applies 
 1. Promote another member to Captain. You become a Co-Captain
 2. [Leave the team](/teams/roster#leave-the-team)
 
-If you are the only member, there is nobody to promote. Disband the team instead: run `/team` with the [TeamBattles bot](/tools/bot/commands), open the team, and select **Disband team**. Disabling the team in its settings is not enough. You stay on a disabled team, and you can't leave the organization while you are on one of its teams.
+If you are the only member, there is nobody to promote. [Disband the team](#disband-a-team) instead. Disabling the team in its settings is not enough. You stay on a disabled team, and you can't leave the organization while you are on one of its teams.
+
+### Disband a Team
+
+Only the Captain can disband a team.
+
+<Warning>Disbanding a team can't be undone.</Warning>
+
+1. Go to your team's **Settings** tab
+2. Scroll to **Danger Zone** and click **Disband Team**
+3. Type the name of the team and click **Disband Team** again
+
+You can also run `/team` with the [TeamBattles bot](/tools/bot/commands), open the team, and select **Disband team**.
+
+When a team is disbanded:
+
+- Everyone is taken off the team
+- The team leaves its leagues and forfeits league matches that were already accepted
+- Its other open matches and challenges are called off, and the other team is told
+- The team [drops out of its tournaments](/tournaments/admin#when-a-team-closes)
+- Matches it has played stay in the history
+
+To take a break instead, use **Disable Team** in the same place. Everyone stays on the team, and you can enable it again. The team leaves its leagues in both cases. In a tournament it stays entered, but its opponents get a walkover for every match that comes up while it is disabled.
 
 ### When a Team Has No Captain
 
