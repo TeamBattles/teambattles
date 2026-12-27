@@ -9,7 +9,7 @@ class BoundImageUploadResponse(Parsable):
     """
     A stored, NSFW-scanned image bound to the API key owner.
     """
-    # Convex storage id, already bound to the API key owner. Use it on a write.
+    # Storage ID, already bound to the API key owner. Use it on a write.
     storage_id: Optional[str] = None
     # Public CDN URL for the stored image.
     url: Optional[str] = None

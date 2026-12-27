@@ -32,7 +32,7 @@ class GamesRequestBuilder extends BaseRequestBuilder<GamesRequestBuilder> {
     ///  [rawUrl] The raw URL to use for the request builder.
     ///  [requestAdapter] The request adapter to use to execute the requests.
     GamesRequestBuilder.withUrl(String rawUrl, RequestAdapter requestAdapter) : super(requestAdapter, "{+baseurl}/leagues/{identifier}/games", {RequestInformation.rawUrlKey : rawUrl}) ;
-    /// Returns games configured for a league resolved by slug or Convex ID. Requires leagues.league_public:read.
+    /// Returns games configured for a league resolved by slug or league ID. Requires leagues.league_public:read.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     Future<LeagueGames?> postAsync([void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) async {
         var requestInfo = toPostRequestInformation(requestConfiguration);
@@ -45,7 +45,7 @@ class GamesRequestBuilder extends BaseRequestBuilder<GamesRequestBuilder> {
         };
         return await requestAdapter.send<LeagueGames>(requestInfo, LeagueGames.createFromDiscriminatorValue, errorMapping);
     }
-    /// Returns games configured for a league resolved by slug or Convex ID. Requires leagues.league_public:read.
+    /// Returns games configured for a league resolved by slug or league ID. Requires leagues.league_public:read.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     RequestInformation toPostRequestInformation([void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) {
         var requestInfo = RequestInformation(httpMethod : HttpMethod.post, urlTemplate : urlTemplate, pathParameters :  pathParameters);

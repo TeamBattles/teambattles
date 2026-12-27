@@ -1,9 +1,9 @@
 ---
 title: PHP SDK
-description: Install and use the official TeamBattles PHP SDK to call the developer API.
+description: Install the TeamBattles PHP SDK and make your first request.
 ---
 
-The PHP SDK is published to Packagist as `teambattles/sdk`. It is generated from the [OpenAPI spec](/developers/api-reference) with [Microsoft Kiota](https://learn.microsoft.com/en-us/openapi/kiota/) and regenerates on every API change.
+The PHP SDK is on Packagist as `teambattles/sdk`.
 
 ## Install
 
@@ -11,7 +11,9 @@ The PHP SDK is published to Packagist as `teambattles/sdk`. It is generated from
 composer require teambattles/sdk
 ```
 
-## Authenticated first call
+## List your matches
+
+Your [API key](/developers/authentication) needs the `matches.user_matches: read` scope.
 
 ```php
 <?php
@@ -20,7 +22,6 @@ use TeamBattles\Sdk\Models\MatchesRequestBody;
 
 $client = TeamBattlesClientFactory::create(getenv('TEAMBATTLES_API_KEY'));
 
-// List the authenticated user's matches (requires matches.user_matches: read)
 $body = new MatchesRequestBody();
 $body->setNumItems(25);
 $result = $client->user()->matches()->post($body)->wait();
@@ -29,6 +30,4 @@ foreach ($result->getPage() as $match) {
 }
 ```
 
-## Authentication
-
-The factory wires an `Authorization: Bearer tb_<your-key>` header on every request. Create keys at [Settings > Developer](https://teambattles.gg/settings/developer) and review scopes in the [authentication guide](/developers/authentication). Treat the `error` machine code in error responses - not the `details` message - as the stable programmatic contract.
+For other endpoints, see the [API overview](/developers). If a request fails, see [Error codes](/developers/error-codes).

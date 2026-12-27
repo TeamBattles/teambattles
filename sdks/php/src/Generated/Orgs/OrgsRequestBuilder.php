@@ -28,7 +28,7 @@ class OrgsRequestBuilder extends BaseRequestBuilder
     
     /**
      * Gets an item from the TeamBattles/Sdk/Generated.orgs.item collection
-     * @param string $identifier Organization slug or Convex organization ID.
+     * @param string $identifier Organization slug or organization ID.
      * @return WithIdentifierItemRequestBuilder
     */
     public function byIdentifier(string $identifier): WithIdentifierItemRequestBuilder {

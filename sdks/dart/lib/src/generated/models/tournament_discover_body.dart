@@ -11,7 +11,7 @@ class TournamentDiscoverBody implements AdditionalDataHolder, Parsable {
     Map<String, Object?> additionalData;
     ///  Filter by bracket format.
     TournamentFormat? format;
-    ///  Filter to a single game by Convex ID.
+    ///  Filter to a single game by its ID.
     String? gameId;
     ///  Page size, 1-50.
     int? limit;

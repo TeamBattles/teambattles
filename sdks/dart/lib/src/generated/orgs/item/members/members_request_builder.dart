@@ -10,7 +10,7 @@ import './members_get_response.dart';
 /// Builds and executes requests for operations under \orgs\{identifier}\members
 class MembersRequestBuilder extends BaseRequestBuilder<MembersRequestBuilder> {
     /// Gets an item from the teambattles.orgs.item.members.item collection
-    ///  [userId] Convex user ID of the member to remove.
+    ///  [userId] User ID of the member to remove.
     WithUserItemRequestBuilder byUserId(String userId) {
         var urlTplParams = Map.of(pathParameters);
         urlTplParams.putIfAbsent('userId', () => userId);

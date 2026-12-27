@@ -51,7 +51,7 @@ class GamesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns games configured for a league resolved by slug or Convex ID. Requires leagues.league_public:read.
+     * Returns games configured for a league resolved by slug or league ID. Requires leagues.league_public:read.
      * @param GamesRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<LeagueGames|null>
      * @throws Exception
@@ -69,7 +69,7 @@ class GamesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns games configured for a league resolved by slug or Convex ID. Requires leagues.league_public:read.
+     * Returns games configured for a league resolved by slug or league ID. Requires leagues.league_public:read.
      * @param GamesRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

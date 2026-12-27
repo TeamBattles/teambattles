@@ -8,7 +8,7 @@ using System;
 namespace TeamBattles.Sdk.Models
 {
     /// <summary>
-    /// A freshly minted Convex storage upload URL. POST the image to it to receive a storageId for use on a downstream write.
+    /// A new image upload URL. POST the image to it to receive a storageId for use on a downstream write.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ImageUploadUrlResponse : IParsable

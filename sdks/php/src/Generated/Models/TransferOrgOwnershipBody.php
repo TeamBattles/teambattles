@@ -18,7 +18,7 @@ class TransferOrgOwnershipBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $newOwnerId Convex user ID of the active organization member to promote to owner.
+     * @var string|null $newOwnerId User ID of the active organization member to promote to owner.
     */
     private ?string $newOwnerId = null;
     
@@ -58,7 +58,7 @@ class TransferOrgOwnershipBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the newOwnerId property value. Convex user ID of the active organization member to promote to owner.
+     * Gets the newOwnerId property value. User ID of the active organization member to promote to owner.
      * @return string|null
     */
     public function getNewOwnerId(): ?string {
@@ -83,7 +83,7 @@ class TransferOrgOwnershipBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the newOwnerId property value. Convex user ID of the active organization member to promote to owner.
+     * Sets the newOwnerId property value. User ID of the active organization member to promote to owner.
      * @param string|null $value Value to set for the newOwnerId property.
     */
     public function setNewOwnerId(?string $value): void {

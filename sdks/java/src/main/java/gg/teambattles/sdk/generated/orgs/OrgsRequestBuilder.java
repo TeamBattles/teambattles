@@ -32,7 +32,7 @@ public class OrgsRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Gets an item from the gg.teambattles.sdk.generated.orgs.item collection
-     * @param identifier Organization slug or Convex organization ID.
+     * @param identifier Organization slug or organization ID.
      * @return a {@link WithIdentifierItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

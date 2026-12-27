@@ -12,7 +12,7 @@ class TransferTeamCaptaincyBody(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Convex user ID of the active team member to promote to captain.
+    # User ID of the active team member to promote to captain.
     new_captain_id: Optional[str] = None
     
     @staticmethod

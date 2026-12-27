@@ -20,7 +20,7 @@ class MembersRequestBuilder extends BaseRequestBuilder
 {
     /**
      * Gets an item from the TeamBattles/Sdk/Generated.orgs.item.members.item collection
-     * @param string $userId Convex user ID of the member to remove.
+     * @param string $userId User ID of the member to remove.
      * @return WithUserItemRequestBuilder
     */
     public function byUserId(string $userId): WithUserItemRequestBuilder {

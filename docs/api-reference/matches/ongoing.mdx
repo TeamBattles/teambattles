@@ -1,13 +1,9 @@
 ---
 title: "List Ongoing Matches"
-description: "List ongoing matches for the API key owner's active teams."
+description: "List the accepted, ready, and in-progress matches of every team you are on."
 openapi: "GET /user/ongoing-matches"
 ---
 
-## Permission Required
+## Access
 
-This endpoint requires `matches.user_matches`.
-
-## User Scope
-
-The user is always derived from the API key. The endpoint does not accept a `userId` parameter.
+- **Permission:** `matches.user_matches:read`

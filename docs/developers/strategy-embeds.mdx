@@ -1,16 +1,9 @@
 ---
 title: Strategy Embeds
-description: Embed a shared Battles Strategy board in a page as an iframe, and drive its playback with postMessage.
+description: Put a shared strategy board on your web page and control it with JavaScript.
 ---
 
-Any shared [strategy](/strategy/managing-strategies) can be embedded in a web page as an iframe.
-The embed accepts query parameters for its initial state, and a `playback:*` postMessage protocol
-for runtime control.
-
-Streamers and coaches who only want the embed code do not need this page - the strategy editor's
-share dialog hands you a ready-made snippet.
-
-## Quick start
+You can show any shared [strategy](/strategy/managing-strategies) on your own page in an iframe. If you only need the embed code, copy it from the strategy's share window. See [Embedding](/strategy/embedding).
 
 ```html
 <iframe
@@ -23,51 +16,48 @@ share dialog hands you a ready-made snippet.
 
 ## URL parameters
 
-| Parameter  | Default     | Description                                           |
-| ---------- | ----------- | ----------------------------------------------------- |
-| `autoplay` | `1`         | Start playback on mount (`0` or `1`).                 |
-| `loop`     | `1`         | Loop back to the first stage at the end (`0` or `1`). |
-| `controls` | `0`         | Show the Play/Stop button (`0` or `1`).               |
-| `chips`    | `0`         | Show stage chips (`0` or `1`).                        |
-| `start`    | first stage | Stage id or 1-based index to start on.                |
-| `speed`    | `1`         | Playback multiplier, clamped to `[0.25, 4.0]`.        |
-| `branding` | `1`         | Show the "Powered by TeamBattles" link (`0` or `1`).  |
+| Parameter  | Default              | Description                                          |
+| ---------- | -------------------- | ---------------------------------------------------- |
+| `autoplay` | `1`                  | Start playing right away (`0` or `1`)                |
+| `loop`     | The strategy's setting | Start again after the last stage (`0` or `1`)      |
+| `controls` | `0`                  | Show the Play/Stop button (`0` or `1`)               |
+| `chips`    | `0`                  | Show the list of stages (`0` or `1`)                 |
+| `start`    | The first stage      | The stage to start on: its ID, or its number from 1  |
+| `speed`    | `1`                  | Playback speed, from `0.25` to `4`                   |
+| `branding` | `1`                  | Show the "Powered by TeamBattles" link (`0` or `1`)  |
 
-Stage selection remains authoritative for map levels. If a selected stage has no `levelId`, the
-embed uses the built-in map's default level. There is no level URL parameter or level-specific
-postMessage command; use `playback:goto` to select a stage.
+On maps with more than one floor, each stage shows its own floor. To show a different floor, go to a stage that uses it.
 
-## postMessage API
+A strategy made on a [custom map](/strategy/custom-maps) shows no background to anyone but its owner.
 
-Send messages to the iframe with `iframe.contentWindow.postMessage({ type, ... }, "*")`:
+## Control playback
 
-| Type                | Payload                        | Effect                                     |
-| ------------------- | ------------------------------ | ------------------------------------------ |
-| `playback:play`     | -                              | Start playback if paused.                  |
-| `playback:pause`    | -                              | Stop the in-flight tween.                  |
-| `playback:toggle`   | -                              | Flip play/pause.                           |
-| `playback:goto`     | `{ stageId? }` or `{ index? }` | Switch to a stage.                         |
-| `playback:setSpeed` | `{ value: number }`            | Update speed multiplier (next transition). |
-| `playback:setLoop`  | `{ value: boolean }`           | Update loop setting.                       |
+Send messages to the iframe with `iframe.contentWindow.postMessage({ type, ... }, "https://teambattles.gg")`:
 
-The iframe broadcasts back on every transition and on play/pause:
+| Type                | Also send                      | What it does                          |
+| ------------------- | ------------------------------ | ------------------------------------- |
+| `playback:play`     | -                              | Plays                                 |
+| `playback:pause`    | -                              | Stops                                 |
+| `playback:toggle`   | -                              | Switches between playing and stopped  |
+| `playback:goto`     | `{ stageId }` or `{ index }`   | Goes to a stage. `index` starts at 1  |
+| `playback:setSpeed` | `{ value: number }`            | Changes the speed from the next stage |
+| `playback:setLoop`  | `{ value: boolean }`           | Turns looping on or off               |
+
+The iframe sends your page a message when it loads and each time a stage starts. It doesn't send one when playback stops.
 
 ```json
 { "type": "playback:state", "isPlaying": true, "currentStageId": "stg_1", "currentStageIndex": 0 }
 ```
 
-## Example: external Play button
+Here, `currentStageIndex` starts at 0.
+
+### Example: your own Play button
 
 ```html
 <button
-	onclick="document.getElementById('strategy').contentWindow.postMessage({ type: 'playback:toggle' }, '*')"
+	onclick="document.getElementById('strategy').contentWindow.postMessage({ type: 'playback:toggle' }, 'https://teambattles.gg')"
 >
 	Play / Pause
 </button>
-<iframe id="strategy" src="https://teambattles.gg/strategy/embed/abc?controls=0"></iframe>
+<iframe id="strategy" src="https://teambattles.gg/strategy/embed/<shareSlug>?controls=0"></iframe>
 ```
-
-<Note>
-	A strategy built on a [custom map](/strategy/custom-maps) only shows that map for its owner, so an
-	embed of one appears without its background to everyone else.
-</Note>

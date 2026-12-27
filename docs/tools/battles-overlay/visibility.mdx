@@ -1,57 +1,30 @@
 ---
 title: "Visibility and Privacy"
-description: "What your overlay shows on stream, and the profile settings that control it"
+description: "What your viewers can see, and why a widget might be empty"
 ---
 
-Your overlay link is public and safe to paste into your streaming software. It contains no password
-and no key - anyone who has it sees the same widgets your viewers see, and nothing more.
+Your overlay link is safe to use on stream. It has no password in it, and anyone who opens it only sees
+what your viewers see.
 
-There is nothing to set up for access. A widget fills in as long as the profile, team, or
-organization it is showing is visible to the public.
+## Why a widget is empty
 
-## What each widget needs
+| Widget                                    | What it needs                                                      |
+| ----------------------------------------- | ------------------------------------------------------------------ |
+| User Stats, Your Rank, Active Match       | Your profile is not **Private**                                    |
+| Referral Code                             | Your profile is not **Private**, and you have a referral code      |
+| Game ranks                                | Your profile is not **Private**, and your rank is in Game Stats    |
+| Deadlock Ranked, Session, and Last Match  | Your profile is not **Private**, and your Steam ID is connected    |
+| Team Stats                                | You picked a team, and its profile is **Public**                   |
+| Org Stats                                 | You picked an organization, and it is **Public**                   |
+| Top Players                               | Nothing. It always works                                           |
 
-| Widget             | Shows                | Needs                                                             |
-| ------------------ | -------------------- | ----------------------------------------------------------------- |
-| User Stats         | Your own stats       | Your profile is not set to Private                                |
-| Leaderboard Rank   | Your own rank        | Your profile is not set to Private                                |
-| Active Match       | Your current match   | Your profile is not set to Private                                |
-| Referral Code      | Your referral code   | Your profile is not set to Private, and you have a referral code  |
-| Game Rank          | Your rank in a game  | Your profile is not set to Private, and a rank set in Game Stats  |
-| Deadlock Ranked, Session, Last Match | Your Deadlock rank, record, or last match | Your profile is not set to Private, the widget is turned on in this overlay, and a readable Steam ID on your Steam connection |
-| Team Stats         | A team you are on    | A team chosen in the editor, with its profile set to Public       |
-| Organization Stats | An organization      | An organization chosen in the editor, set to Public               |
-| Top 3 Players      | The public top three | Nothing - it always works                                         |
-
-If a widget appears empty on stream, the profile behind it is almost always the reason.
-
-## Change your profile visibility
-
-Open [Settings](https://teambattles.gg/settings) and set your profile to **Public** or **Limited**.
-Both work for overlays. **Private** hides your data everywhere, including on stream.
-
-Team and organization widgets follow the team or organization's own visibility setting, not yours,
-so a private team stays empty on your overlay even when your own profile is public. A team leader or
-organization owner can change it from the team or organization settings page.
-
-<Note>
-	The Top 3 Players widget never shows anyone who has set their profile to Private, whoever is
-	watching.
-</Note>
+Change who can see your profile in [Settings](https://teambattles.gg/settings). **Public** and
+**Limited** both work. A team or organization has its own setting, which its owner or leaders can change.
 
 ## What your viewers can see
 
-Only what is already public on your profile: the wins, losses, streaks, ranks, and match scores that
-anyone visiting your profile page would see. Your email address, settings, and private matches never
-appear on an overlay.
+Viewers see the stats in your widgets and your TeamBattles name. They never see your email address,
+your settings, your Steam ID, or your private matches.
 
-Deadlock widgets are the one exception to "already on your profile": their stats come from
-deadlock-api.com, looked up with the Steam ID on your connection. They only answer for an overlay
-that has that widget turned on, and the overlay data carries your TeamBattles name and the stats,
-never your Steam ID or Steam name. A Steam ID that is missing or cannot be read leaves the widget on
-its "No Deadlock data yet" notice. See [Widgets](/tools/battles-overlay/widgets#deadlock).
-
-## Building your own integration
-
-If you want to call the overlay data directly instead of using a browser source, see
-[Overlay Integration](/developers/overlay-integration) in the developer docs.
+Deadlock stats show even though they are not on your TeamBattles profile. Turn off the Deadlock widgets
+if you don't want to share them.

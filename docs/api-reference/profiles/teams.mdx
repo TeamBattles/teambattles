@@ -1,16 +1,11 @@
 ---
 title: "Get Team Profile"
-description: "Read API-safe team profile and roster resources."
+description: "Read a team's profile."
 openapi: "GET /teams/{identifier}"
 ---
 
-## Permission Required
+To read the roster, call `GET /teams/{identifier}/members` with `teams.roster:read`. If the team is not public, only its active members can read the roster.
 
-Team profile reads require `teams.profile`. Team member roster reads require `teams.roster`.
+## Access
 
-## Related Endpoints
-
-- `GET /teams/{identifier}`
-- `GET /teams/{identifier}/members`
-
-Private team rosters are only returned to active team members.
+- **Permission:** `teams.profile:read`

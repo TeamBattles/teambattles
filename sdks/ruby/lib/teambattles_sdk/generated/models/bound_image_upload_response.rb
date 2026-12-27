@@ -10,7 +10,7 @@ module TeamBattlesSdk
             class BoundImageUploadResponse
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # Convex storage id, already bound to the API key owner. Use it on a write.
+                # Storage ID, already bound to the API key owner. Use it on a write.
                 @storage_id
                 ## 
                 # Public CDN URL for the stored image.
@@ -45,14 +45,14 @@ module TeamBattlesSdk
                     writer.write_string_value("url", @url)
                 end
                 ## 
-                ## Gets the storageId property value. Convex storage id, already bound to the API key owner. Use it on a write.
+                ## Gets the storageId property value. Storage ID, already bound to the API key owner. Use it on a write.
                 ## @return a string
                 ## 
                 def storage_id
                     return @storage_id
                 end
                 ## 
-                ## Sets the storageId property value. Convex storage id, already bound to the API key owner. Use it on a write.
+                ## Sets the storageId property value. Storage ID, already bound to the API key owner. Use it on a write.
                 ## @param value Value to set for the storageId property.
                 ## @return a void
                 ## 

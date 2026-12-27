@@ -13,7 +13,7 @@ module TeamBattlesSdk
                 # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
                 @additional_data
                 ## 
-                # Convex user ID of the active organization member to promote to owner.
+                # User ID of the active organization member to promote to owner.
                 @new_owner_id
                 ## 
                 ## Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -56,14 +56,14 @@ module TeamBattlesSdk
                     }
                 end
                 ## 
-                ## Gets the newOwnerId property value. Convex user ID of the active organization member to promote to owner.
+                ## Gets the newOwnerId property value. User ID of the active organization member to promote to owner.
                 ## @return a string
                 ## 
                 def new_owner_id
                     return @new_owner_id
                 end
                 ## 
-                ## Sets the newOwnerId property value. Convex user ID of the active organization member to promote to owner.
+                ## Sets the newOwnerId property value. User ID of the active organization member to promote to owner.
                 ## @param value Value to set for the newOwnerId property.
                 ## @return a void
                 ## 

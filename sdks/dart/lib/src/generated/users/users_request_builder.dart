@@ -6,7 +6,7 @@ import './item/with_identifier_item_request_builder.dart';
 /// Builds and executes requests for operations under \users
 class UsersRequestBuilder extends BaseRequestBuilder<UsersRequestBuilder> {
     /// Gets an item from the teambattles.users.item collection
-    ///  [identifier] Username or Convex user ID.
+    ///  [identifier] Username or user ID.
     WithIdentifierItemRequestBuilder byIdentifier(String identifier) {
         var urlTplParams = Map.of(pathParameters);
         urlTplParams.putIfAbsent('identifier', () => identifier);

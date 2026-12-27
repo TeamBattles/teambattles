@@ -2,7 +2,7 @@
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
 
 /// auto generated
-/// A freshly minted Convex storage upload URL. POST the image to it to receive a storageId for use on a downstream write.
+/// A new image upload URL. POST the image to it to receive a storageId for use on a downstream write.
 class ImageUploadUrlResponse implements Parsable {
     ///  Short-lived, single-use URL to POST the image bytes to.
     String? uploadUrl;

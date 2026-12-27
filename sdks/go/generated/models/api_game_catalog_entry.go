@@ -13,7 +13,7 @@ type ApiGameCatalogEntry struct {
     bannerImage *string
     // The category property
     category *string
-    // Active Convex games-table ID, when available for match APIs.
+    // ID of the game to use with the match, league, and tournament endpoints, when available.
     convexId *string
     // The coverImage property
     coverImage *string
@@ -65,7 +65,7 @@ func (m *ApiGameCatalogEntry) GetBannerImage()(*string) {
 func (m *ApiGameCatalogEntry) GetCategory()(*string) {
     return m.category
 }
-// GetConvexId gets the convexId property value. Active Convex games-table ID, when available for match APIs.
+// GetConvexId gets the convexId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
 // returns a *string when successful
 func (m *ApiGameCatalogEntry) GetConvexId()(*string) {
     return m.convexId
@@ -478,7 +478,7 @@ func (m *ApiGameCatalogEntry) SetBannerImage(value *string)() {
 func (m *ApiGameCatalogEntry) SetCategory(value *string)() {
     m.category = value
 }
-// SetConvexId sets the convexId property value. Active Convex games-table ID, when available for match APIs.
+// SetConvexId sets the convexId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
 func (m *ApiGameCatalogEntry) SetConvexId(value *string)() {
     m.convexId = value
 }

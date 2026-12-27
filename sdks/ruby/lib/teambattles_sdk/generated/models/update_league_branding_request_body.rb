@@ -13,10 +13,10 @@ module TeamBattlesSdk
                 # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
                 @additional_data
                 ## 
-                # Convex storage ID for the league avatar.
+                # Storage ID of the league avatar.
                 @avatar_storage_id
                 ## 
-                # Convex storage ID for the league banner.
+                # Storage ID of the league banner.
                 @banner_storage_id
                 ## 
                 # The description property
@@ -46,14 +46,14 @@ module TeamBattlesSdk
                     @additional_data = value
                 end
                 ## 
-                ## Gets the avatarStorageId property value. Convex storage ID for the league avatar.
+                ## Gets the avatarStorageId property value. Storage ID of the league avatar.
                 ## @return a string
                 ## 
                 def avatar_storage_id
                     return @avatar_storage_id
                 end
                 ## 
-                ## Sets the avatarStorageId property value. Convex storage ID for the league avatar.
+                ## Sets the avatarStorageId property value. Storage ID of the league avatar.
                 ## @param value Value to set for the avatarStorageId property.
                 ## @return a void
                 ## 
@@ -61,14 +61,14 @@ module TeamBattlesSdk
                     @avatar_storage_id = value
                 end
                 ## 
-                ## Gets the bannerStorageId property value. Convex storage ID for the league banner.
+                ## Gets the bannerStorageId property value. Storage ID of the league banner.
                 ## @return a string
                 ## 
                 def banner_storage_id
                     return @banner_storage_id
                 end
                 ## 
-                ## Sets the bannerStorageId property value. Convex storage ID for the league banner.
+                ## Sets the bannerStorageId property value. Storage ID of the league banner.
                 ## @param value Value to set for the bannerStorageId property.
                 ## @return a void
                 ## 

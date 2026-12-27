@@ -1,27 +1,14 @@
 ---
 title: "Reply To League Ticket"
-description: "Add a reply or internal note to a league support ticket."
+description: "Add a reply or an internal note to a league ticket."
 openapi: "POST /leagues/{identifier}/tickets/{ticketId}/reply"
 ---
 
-## Permission Required
+Send `isInternal: true` for a note that only league staff see. If the ticket was `awaiting_response`, it moves to `in_progress`.
 
-This endpoint requires a personal or developer API key whose owner is currently a league **ADMIN** of the league in the path, with the `tickets` capability set to `write` on the key. League API access is gated at api_pro on the **league owner's** plan.
+## Access
 
-## Membership Required
-
-The API key owner must have a **MANAGER or higher** role in the league, or be a TeamBattles staff member.
-
-## League Identifier
-
-The `{identifier}` path parameter accepts a league slug or Convex league ID.
-
-## Ticket ID
-
-The `{ticketId}` path parameter is the league ticket to reply to.
-
-## Behavior
-
-Replies are written as ticket messages by the API key owner. When the ticket has no first response timestamp, the reply records one. If the ticket was waiting on a response, the status moves to `in_progress`.
-
-Set `isInternal` to `true` to create an internal note for league staff.
+- **Permission:** `leagues.capabilities.tickets:write`
+- **Who:** the key's owner must be an admin or the owner of the league
+- **Plan:** the league owner needs Pro or higher
+- **League:** put the league's slug in the path, not its ID

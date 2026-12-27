@@ -29,7 +29,7 @@ namespace TeamBattles.Sdk.Models
         public int? MapIndex { get; set; }
         /// <summary>Accepted/opponent team score (integer, 0-1000).</summary>
         public int? OpponentTeamScore { get; set; }
-        /// <summary>Optional Convex storage ids from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).</summary>
+        /// <summary>Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? ScreenshotStorageIds { get; set; }

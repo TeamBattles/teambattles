@@ -17,7 +17,7 @@ namespace TeamBattles.Sdk.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Filter by bracket format.</summary>
         public global::TeamBattles.Sdk.Models.TournamentFormat? Format { get; set; }
-        /// <summary>Filter to a single game by Convex ID.</summary>
+        /// <summary>Filter to a single game by its ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? GameId { get; set; }

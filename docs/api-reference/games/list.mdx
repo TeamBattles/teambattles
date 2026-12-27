@@ -1,13 +1,18 @@
 ---
 title: "List Games"
-description: "List the public TeamBattles game catalog and objectives."
+description: "List every game with its modes, maps, playlists, and objectives."
 openapi: "GET /games"
 ---
 
-## Permission Required
+## Access
 
-This endpoint requires a valid API key, but no additional permission scope.
+- **Permission:** none. Any valid API key works.
 
-## What's Returned
+## Which ID to use
 
-Returns the public static game catalog, available objectives, and `convexId` for games that are active and available to match APIs.
+Each game has two IDs:
+
+- `id` is the readable one, such as `valorant`. Use it for [Get Game Playlists](/api-reference/games/playlists) and for your [game ranks](/api-reference/user/upsert-user-game-rank).
+- `convexId` is the one to send as `gameId` to match, league, and tournament endpoints. It is `null` while the game is not available there.
+
+Fields that end in `Key`, such as `nameKey`, hold translation keys, not text to show.

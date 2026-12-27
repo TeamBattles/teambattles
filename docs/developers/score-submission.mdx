@@ -1,35 +1,29 @@
 ---
 title: Score Submission
-description: Submit match scores programmatically using the TeamBattles API for captain, game developer, and league admin flows.
+description: Send match scores as a team captain, a game server, or a league admin.
 ---
 
-## Overview
+There are three ways to submit scores. All of them need a Pro or Studio [developer plan](/developers/authentication#plans-and-feature-gates).
 
-TeamBattles supports three score submission flows, which differ in authentication,
-endpoint, and confirmation behavior:
+|                   | Team captain                                           | Game server                          | League admin                                           |
+| ----------------- | ------------------------------------------------------ | ------------------------------------ | ------------------------------------------------------ |
+| **Key**           | A key of a captain, co-captain, or organization owner  | A game developer key                 | A key of a current league admin                        |
+| **Scope**         | `matches.team_matches: read-write`                     | `game.scores: write`                 | `leagues.capabilities.scores: write`                   |
+| **Matches**       | Your team's                                            | Your game's                          | The league's                                           |
+| **Whose plan**    | Yours                                                  | Yours                                | The league owner's                                     |
+| **Confirmation**  | The other team must confirm                            | Confirmed right away                 | Confirmed right away                                   |
 
-1. **Captain Score Submission** - a team captain submits on `POST /api/v1/matches/{matchId}/scores`; the opposing captain must confirm.
-2. **Game Developer Score Submission** - a game server submits verified scores on `POST /api/v1/game/matches/{matchId}/scores`; scores are auto-confirmed.
-3. **League Admin Score Submission** - a league admin submits verified scores on `POST /api/v1/leagues/{identifier}/matches/{matchId}/scores`; scores are auto-confirmed.
+You can submit scores once a match is ready or in progress. The match finishes by itself when enough maps are confirmed to decide the winner.
 
-## Captain Score Submission
+`mapIndex` starts at 0, so the first map is `0`. Scores can be from 0 to 1000. `creatorTeamScore` is for the team that created the match, and `opponentTeamScore` is for the team that accepted it.
 
-Captains submit scores for their team. The opposing team must confirm the score.
+## Team captain
 
-### Submit Score
+### Submit a score
 
 ```bash
 POST /api/v1/matches/{matchId}/scores
 ```
-
-**Headers:**
-
-```
-Authorization: Bearer tb_your_api_key
-Content-Type: application/json
-```
-
-**Body:**
 
 ```json
 {
@@ -41,34 +35,17 @@ Content-Type: application/json
 }
 ```
 
-| Field               | Type     | Required | Description                  |
-| ------------------- | -------- | -------- | ---------------------------- |
-| `mapIndex`          | number   | Yes      | Zero-based map index         |
-| `mapId`             | string   | Yes      | Map identifier string        |
-| `creatorTeamScore`  | number   | Yes      | Creator team's score (>= 0)  |
-| `opponentTeamScore` | number   | Yes      | Accepted team's score (>= 0) |
-| `screenshotUrls`    | string[] | No       | Array of screenshot URLs     |
+`screenshotUrls` is optional. You can add up to 10 public `https://` links.
 
-**Response:**
+The score stays `PENDING` until the other team confirms it. If they disagree, they can submit their own score for the map. It replaces yours, and you must confirm it.
 
-```json
-{
-	"success": true,
-	"action": "submitted",
-	"mapIndex": 0,
-	"scoreStatus": "PENDING"
-}
-```
+### Confirm a score
 
-### Confirm Score
-
-The opposing team's captain confirms a submitted score using PATCH on the same endpoint.
+A captain of the other team sends:
 
 ```bash
 PATCH /api/v1/matches/{matchId}/scores
 ```
-
-**Body:**
 
 ```json
 {
@@ -76,71 +53,19 @@ PATCH /api/v1/matches/{matchId}/scores
 }
 ```
 
-**Response:**
+### Get the scores
 
-```json
-{
-	"success": true,
-	"action": "confirmed",
-	"mapIndex": 0,
-	"scoreStatus": "CONFIRMED"
-}
-```
+`GET /api/v1/matches/{matchId}/scores` returns every map's score and how many maps each team has won.
 
-### Get Scores
+## Game server
 
-Retrieve all map scores for a match, including series score summary.
+### One match
 
-```bash
-GET /api/v1/matches/{matchId}/scores
-```
-
-**Response:**
-
-```json
-{
-	"scores": [
-		{
-			"mapIndex": 0,
-			"mapId": "dust2",
-			"creatorTeamScore": 13,
-			"opponentTeamScore": 7,
-			"screenshotUrls": [],
-			"scoreStatus": "CONFIRMED",
-			"submittedBy": { "userId": "...", "teamId": "...", "name": "Player" },
-			"confirmedBy": { "userId": "...", "teamId": "...", "confirmedAt": "..." },
-			"createdAt": "2024-01-15T12:00:00.000Z"
-		}
-	],
-	"seriesScore": {
-		"creatorMapWins": 1,
-		"opponentMapWins": 0
-	},
-	"timestamp": "2024-01-15T12:30:00.000Z"
-}
-```
-
-## Game Developer Score Submission
-
-<Note>
-	Requires Game Developer approval for the specific game. Scores submitted via this endpoint are
-	automatically confirmed.
-</Note>
-
-### Submit Verified Score
+Send one or more maps:
 
 ```bash
 POST /api/v1/game/matches/{matchId}/scores
 ```
-
-**Headers:**
-
-```
-Authorization: Bearer tb_your_game_api_key
-Content-Type: application/json
-```
-
-**Body:**
 
 ```json
 {
@@ -149,15 +74,13 @@ Content-Type: application/json
 			"mapIndex": 0,
 			"mapId": "de_dust2",
 			"creatorTeamScore": 13,
-			"opponentTeamScore": 9,
-			"screenshotUrls": ["https://..."],
-			"playerStats": {}
+			"opponentTeamScore": 9
 		}
 	]
 }
 ```
 
-**Response:**
+You can also add `screenshotUrls` and `playerStats` to each map.
 
 ```json
 {
@@ -167,66 +90,17 @@ Content-Type: application/json
 }
 ```
 
-`success` is `true` only when every map confirms; `count` is the number of confirmed maps. A failed map appears as `{ "mapIndex": n, "status": "failed", "error": "<code>" }` and does not abort the others. The per-item `status` is lowercase.
+Check each map in `submitted`. If one fails, it has `"status": "failed"` and an `error`, and the others still go through. `success` is `true` only when every map is confirmed.
 
-### Submit Single Map Score
+To send a single map, you can use `POST /api/v1/game/matches/{matchId}/scores/{mapIndex}` instead. Leave `mapIndex` out of the body.
 
-```bash
-POST /api/v1/game/matches/{matchId}/scores/{mapIndex}
-```
+### Many matches
 
-Submit one map. `mapIndex` comes from the URL path, so it is not in the body.
-
-**Body:**
-
-```json
-{
-	"mapId": "de_dust2",
-	"creatorTeamScore": 13,
-	"opponentTeamScore": 9
-}
-```
-
-**Response:**
-
-```json
-{
-	"success": true,
-	"mapIndex": 0,
-	"scoreStatus": "CONFIRMED"
-}
-```
-
-(`scoreStatus` is uppercase `CONFIRMED` here, unlike the lowercase batch `status`.)
-
-### Batch Match Scores
-
-Submit map scores for **multiple matches** in one request. Each item is independently scope-checked and processed; the request always returns `200` with a per-item result, so a single bad item does not fail the whole batch.
+Send up to 50 scores for different matches:
 
 ```bash
 POST /api/v1/game/matches/batch-scores
 ```
-
-**Headers:**
-
-```
-Authorization: Bearer tb_your_game_api_key
-Content-Type: application/json
-```
-
-Batch submission is naturally idempotent (re-submitting an unconfirmed map overwrites it; a confirmed map returns `error_score_already_submitted_by_game`), so it does not use an `Idempotency-Key`.
-
-**Body:** an `items` array (1-50 items). Each item:
-
-| Field               | Type     | Required | Description                  |
-| ------------------- | -------- | -------- | ---------------------------- |
-| `matchId`           | string   | Yes      | Match to submit for          |
-| `mapIndex`          | number   | Yes      | Zero-based map index (>= 0)  |
-| `mapId`             | string   | Yes      | Map identifier               |
-| `creatorTeamScore`  | number   | Yes      | Creator team score (>= 0)    |
-| `opponentTeamScore` | number   | Yes      | Accepted team score (>= 0)   |
-| `screenshotUrls`    | string[] | No       | Screenshot URLs              |
-| `playerStats`       | object   | No       | Per-player stats for the map |
 
 ```json
 {
@@ -237,96 +111,18 @@ Batch submission is naturally idempotent (re-submitting an unconfirmed map overw
 }
 ```
 
-**Response (always 200):**
+The response is `200` even when some scores fail, so check each item in `submitted`. Batches also have their own [rate limit](/developers/rate-limits#batch-endpoints).
 
-```json
-{
-	"success": true,
-	"submitted": [
-		{ "matchId": "match_123", "mapIndex": 0, "status": "confirmed" },
-		{ "matchId": "match_456", "mapIndex": 1, "status": "failed", "error": "error_game_scope_mismatch" }
-	],
-	"count": 1
-}
-```
+## League admin
 
-`success` is `true` only when every item is `confirmed`; `count` is the number of confirmed items. A failed item carries a bare machine `error` code (an item for a match outside your bound game yields `error_game_scope_mismatch`). A body with more than 50 items is rejected with `400 error_invalid_num_items`.
+The league endpoints work like the game server ones. Put the league's slug in the URL:
 
-Requires `game.scores: write`.
+| To send          | Use                                                                      |
+| ---------------- | ------------------------------------------------------------------------ |
+| One match        | `POST /api/v1/leagues/{identifier}/matches/{matchId}/scores`             |
+| A single map     | `POST /api/v1/leagues/{identifier}/matches/{matchId}/scores/{mapIndex}`  |
+| Many matches     | `POST /api/v1/leagues/{identifier}/matches/batch-scores`                 |
 
-## League Admin Score Submission
+## Try again safely
 
-<Note>
-	League admins submit verified scores with a personal or developer API key whose owner
-	is currently a league ADMIN of the league whose match you are scoring. Scores
-	auto-confirm immediately - the opposing captain does not need to confirm.
-</Note>
-
-### Submit Map Scores
-
-```bash
-POST /api/v1/leagues/{identifier}/matches/{matchId}/scores
-```
-
-Submit every map for the match in one request (same envelope as the game-developer batch).
-
-**Body:**
-
-```json
-{
-	"maps": [
-		{ "mapIndex": 0, "mapId": "de_dust2", "creatorTeamScore": 13, "opponentTeamScore": 9 }
-	]
-}
-```
-
-**Response:**
-
-```json
-{
-	"success": true,
-	"submitted": [{ "mapIndex": 0, "status": "confirmed" }],
-	"count": 1
-}
-```
-
-### Submit Single Map Score
-
-```bash
-POST /api/v1/leagues/{identifier}/matches/{matchId}/scores/{mapIndex}
-```
-
-Submit one map. `mapIndex` comes from the URL path, so it is not in the body.
-
-**Body:**
-
-```json
-{
-	"mapId": "de_dust2",
-	"creatorTeamScore": 13,
-	"opponentTeamScore": 9
-}
-```
-
-**Response:**
-
-```json
-{
-	"success": true,
-	"mapIndex": 0,
-	"scoreStatus": "CONFIRMED"
-}
-```
-
-This flow requires the league `scores` capability (`leagueCapability: scores`) and the
-`leagueOperatorApi` feature, which is gated on the league owner's plan.
-
-## Key Differences
-
-| Feature             | Captain Submission                 | Game Developer Submission | League Admin                 |
-| ------------------- | ---------------------------------- | ------------------------- | ---------------------------- |
-| Authentication      | User API key                       | Game developer API key    | Personal/developer key, owner is league ADMIN |
-| Auto-confirmation   | No (requires opponent)             | Yes                       | Yes                          |
-| Metadata support    | No                                 | Yes                       | Yes                          |
-| Game scope          | Any                                | Approved games only       | League in the URL path       |
-| Permission required | `matches.team_matches: read-write` | `game.scores: write`      | `leagueCapability: scores` (feature-gated `leagueOperatorApi`) |
+If you didn't get a response, you can send the same score again. See [what happens when you do](/developers/idempotency#retries-that-are-safe-without-it).

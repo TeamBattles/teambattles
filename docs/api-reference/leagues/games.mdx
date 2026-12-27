@@ -1,13 +1,11 @@
 ---
 title: "Get League Games"
-description: "List games configured for a league."
+description: "List the games of a league."
 openapi: "POST /leagues/{identifier}/games"
 ---
 
-## Permission Required
+The `id` of an entry is the `leagueGameId` that [Toggle](/api-reference/leagues/toggle-league-game) and [Remove](/api-reference/leagues/remove-league-game) ask for. `gameId` is the game itself.
 
-This endpoint requires `leagues.league_public`.
+## Access
 
-## League Identifier
-
-The `{identifier}` path parameter accepts a league slug or Convex league ID.
+- **Permission:** `leagues.league_public:read`

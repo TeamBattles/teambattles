@@ -166,7 +166,7 @@ namespace TeamBattles.Sdk.Leagues.Item
         {
         }
         /// <summary>
-        /// Returns the public profile for a single league, resolved by slug or Convex ID. Requires the leagues.league_public:read permission.
+        /// Returns the public profile for a single league, resolved by slug or league ID. Requires the leagues.league_public:read permission.
         /// </summary>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Models.LeagueProfileResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -193,7 +193,7 @@ namespace TeamBattles.Sdk.Leagues.Item
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.LeagueProfileResponse>(requestInfo, global::TeamBattles.Sdk.Models.LeagueProfileResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the public profile for a single league, resolved by slug or Convex ID. Requires the leagues.league_public:read permission.
+        /// Returns the public profile for a single league, resolved by slug or league ID. Requires the leagues.league_public:read permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

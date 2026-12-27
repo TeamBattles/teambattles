@@ -1,93 +1,30 @@
 ---
 title: "League Rules"
-description: "Game rules and match enforcement in leagues"
+description: "What a league can decide, and why a match or player might be refused"
 ---
 
-Leagues define rules for each supported game. These rules are enforced automatically when matches are created and accepted and when a team's roster changes, ensuring all competition follows the league's standards.
+Each league sets its own rules for each game. You find them on the league's page under **Rules**.
 
-## What Rules Can Be Set
+## What a league can decide
 
-League admins configure rules per game. The following rule categories are available:
+- Which game modes and maps you can play
+- How long a series is, and how many players are on a side
+- Which days and times you can play
+- Whether teams can challenge each other
+- How big a roster can be, and how often it can change
 
-| Category            | Examples                                                                 |
-| ------------------- | ------------------------------------------------------------------------ |
-| **Playlists**       | Restrict which game modes teams can play (e.g., Hardpoint only)          |
-| **Maps**            | Limit matches to specific maps                                          |
-| **Match format**    | Set the format (e.g., Best of 3, Best of 5)                             |
-| **Team size**       | Define minimum and maximum players per team                              |
-| **Competitive mode**| Force competitive/ranked mode for all matches                            |
-| **Scheduling**      | Allow or block specific days, set time windows, and configure timezones  |
-| **Challenges**      | Enable/disable challenges, set limits per season or per day              |
-| **Wagers**          | Allow or disallow wagers, set min/max amounts                            |
-| **Roster**          | Set min/max roster size, enable roster locks, limit roster changes       |
+## When the rules are checked
 
-<Note>Not all rules need to be set. Any unset rule uses the platform default, giving teams full flexibility in that area.</Note>
+**When you create or accept a match.** If you choose a league while creating a match, you only see options that it allows. The day and time of the match count, not when you create it. So you can plan a Saturday match on a Wednesday. If something doesn't fit, a message tells you which rule it is.
 
-## How Rules Are Enforced
+**When your roster changes.** A player may not be able to join or leave because:
 
-Rules are validated at three key moments:
+- the team would have too few or too many players
+- the team is playing a league match right now
+- the league only allows changes on certain days
+- the team has used up its changes for the week
+- the player [has to wait](/leagues/joining#waiting-time-after-leaving) after leaving another team
 
-### At Match Creation
+## Written guidelines
 
-When a team creates a match within a league context, the system checks:
-
-- Is the selected playlist allowed?
-- Is the selected map allowed?
-- Is the team size within the league's range?
-- Is the match scheduled on an allowed day and within the time window?
-- Are challenge limits respected?
-- Are wager amounts within bounds?
-
-If any rule is violated, the match cannot be created and the team sees an error explaining which rule was not met.
-
-Day and time rules look at when the match is planned, not at when you create it. You can book a Saturday match on a Wednesday even if the league only plays on weekends. A match without a scheduled time, or with one that has passed, counts as played right away.
-
-When you pick a league in the match creation wizard, its options follow the league's rules up front: only allowed playlists and maps are offered, the series length follows the league's match format, the map pool stays competitive when the league requires it, and the team size control offers only the sizes the league allows.
-
-### At Match Acceptance
-
-When a captain approves the opponent for their match, or a team accepts a challenge, the system checks the playlist, maps, match format, team size, competitive mode, day, and time again. The league may have changed its rules since the match was created, and a match without a scheduled time counts as played right away. A challenge that no longer fits can be [changed or ended without a penalty](/challenges#when-a-league-changes-its-rules).
-
-<Tip>If you are getting errors when creating matches, check the league's rules page to see what restrictions are in place.</Tip>
-
-### When a Roster Changes
-
-When a player joins, leaves, or is removed from a team in the league, the system checks the roster rules for the game that team plays:
-
-- Does the team stay within the minimum and maximum roster size?
-- Is a league match in progress? If so, the roster is locked until it ends.
-- Is the change inside the league's roster change window?
-- Has the team used up its roster changes for the week?
-- Does the player who joins still have to wait after leaving another team in the league? See [Cooldowns After Leaving](/leagues/joining#cooldowns-after-leaving).
-
-If a rule is violated, the change is refused with an error explaining why. Rules for the league's other games do not affect your team.
-
-## Display Rules
-
-In addition to enforced rules, leagues can publish **display rules** - guidelines and expectations shown on the league's rules page. These are informational and not enforced by the system.
-
-To add one, open **Competition > Rules** in the league admin, pick the game, and choose **Add Rule**. Each rule has a category, a title, and an optional description. Rules that share a category name are grouped under that category on the league's rules page, and a new rule is added after the ones already there - the category field suggests the league's existing categories so you can match a name exactly. Deleting a rule removes only that rule; a category disappears once its last rule is deleted. Drag categories to change the order they appear in.
-
-Display rules are organized into categories and can cover topics like:
-
-- Communication expectations
-- Sportsmanship guidelines
-- Streaming requirements
-- Dispute resolution processes
-
-## Rule Templates
-
-{/*
-IMAGE NEEDED: Rule template selection in admin panel
-Type: screenshot
-Shows: Template picker when configuring game rules
-Notes: Use dark theme, show official and custom templates
-*/}
-
-TeamBattles provides **official rule templates** for popular games. League admins can:
-
-- **Apply a template** to quickly configure rules for a game
-- **Customize after applying** - Templates set a starting point that can be modified
-- **Create custom templates** - Save your own rule configurations for reuse
-
-<Note>Templates are game-specific. A template created for one game cannot be applied to a different game.</Note>
+A league can also publish guidelines, such as how to behave or whether to stream your matches. TeamBattles doesn't check these. The league's staff do.

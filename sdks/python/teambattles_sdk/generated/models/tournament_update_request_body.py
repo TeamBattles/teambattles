@@ -21,7 +21,7 @@ class TournamentUpdateRequestBody(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+    # Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
     banner_storage_id: Optional[str] = None
     # The checkInOpensMinutesBefore property
     check_in_opens_minutes_before: Optional[int] = None
@@ -35,9 +35,9 @@ class TournamentUpdateRequestBody(AdditionalDataHolder, Parsable):
     format: Optional[TournamentUpdateRequestBody_format] = None
     # Format-specific configuration. Sent whole - it replaces the stored object rather than merging into it.
     format_config: Optional[TournamentFormatConfig] = None
-    # Convex game id.
+    # Game ID.
     game_id: Optional[str] = None
-    # Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+    # Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
     logo_storage_id: Optional[str] = None
     # Re-checked against the format entrant ceiling AND the host plan's participant limit whenever it or `format` changes.
     max_participants: Optional[int] = None
@@ -45,7 +45,7 @@ class TournamentUpdateRequestBody(AdditionalDataHolder, Parsable):
     min_participants: Optional[int] = None
     # The name property
     name: Optional[str] = None
-    # Convex game playlist id.
+    # Game playlist ID.
     playlist_id: Optional[str] = None
     # The prizeBreakdown property
     prize_breakdown: Optional[list[TournamentPrizeBreakdownEntry]] = None

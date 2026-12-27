@@ -1,62 +1,49 @@
 ---
 title: "Troubleshooting"
-description: "Fixes for the problems that come up most with Battles Overlay"
+description: "Fixes for common Battles Overlay problems"
 ---
 
-## The overlay is blank
+## Nothing shows on stream
 
-Your stream shows nothing where the overlay should be.
+1. Copy your link again from the editor's **Go Live** step and paste it into your streaming app.
+2. Check that your profile is not set to **Private** in [Settings](https://teambattles.gg/settings).
+3. Update your streaming app.
 
-1. **Check the link.** Copy it again from the editor's Go Live step. It should look like
-   `https://teambattles.gg/overlay/render/your-overlay-id`.
-2. **Check your profile visibility.** Widgets showing your own data stay empty while your profile is
-   set to Private. Change it in [Settings](https://teambattles.gg/settings), or see
+## One widget is missing or empty
+
+1. Check that it is turned on in the editor's **Widgets** step.
+2. For **Team Stats** or **Org Stats**, check that you picked a team or organization and that it is
+   public.
+3. For your own stats, check that your profile is not **Private**. See
    [Visibility and Privacy](/tools/battles-overlay/visibility).
-3. **Add the transparency setting.** In your browser source properties, put this in the
-   **Custom CSS** box:
 
-```css
-body {
-	background: transparent;
-}
-```
+**Active Match** only shows while you have a match scheduled or in progress.
 
-4. **Update your streaming software.** Older versions of OBS Studio can struggle with newer web
-   pages.
+## The numbers are old
 
-## One widget is missing
+1. Wait a few minutes. Leaderboard places update about every 15 minutes, and finished Deadlock matches
+   can take a few minutes to show up.
+2. Check your internet connection.
+3. In OBS, right-click the source and select **Refresh cache of current page**.
 
-The rest of the overlay works, but one widget is not there.
+If Deadlock, Valorant, or League of Legends stats stay the same, the service they come from may be down.
+They update again by themselves when it is back.
 
-1. **Check it is turned on** in the editor's Widgets step.
-2. **Check whose data it shows.** Team Stats needs that team to be public, Org Stats needs that
-   organization to be public, and anything showing your own data needs your profile to not be
-   Private. The editor warns you about this on the Widgets step. See
-   [Visibility and Privacy](/tools/battles-overlay/visibility).
-3. **Check you picked a team or organization.** Team Stats and Org Stats need one selected in the
-   picker beneath their switch.
+## "Stats are unavailable right now"
 
-## The numbers are out of date
+The service your stats come from can't be reached. Your Steam ID or Riot ID is not the problem. Leave
+the source as it is, and it fills in by itself.
 
-1. **Check your internet connection.** Match scores and your TeamBattles stats show up within
-   seconds. When the connection drops, the overlay keeps its last numbers and catches up by itself
-   once it is back.
-2. **Give ranks a few minutes.** Leaderboard ranks update about every five minutes. Deadlock, Valorant
-   and League of Legends stats follow the refresh setting in the Go Live step: sixty seconds is the
-   default, 30 the lowest.
-3. **Reload the source.** In OBS, right-click the browser source and choose
-   **Refresh cache of current page**.
+## "Failed to load overlay configuration"
 
-## The overlay shows "Failed to load overlay configuration"
-
-The overlay behind this link was deleted, or it could not be reached. A deleted overlay disappears
-from your stream within seconds. Copy a new link from the
-[overlay editor](https://teambattles.gg/overlay/editor). If the overlay still exists, leave the source
-as it is: it keeps trying.
+This overlay was probably deleted. Open the [overlay editor](https://teambattles.gg/overlay/editor) and
+copy the link of an overlay you still have. If yours is still there, leave the source as it is. It keeps
+trying.
 
 ## The overlay has a solid background
 
-Add this to the **Custom CSS** box in your browser source properties:
+Lower **Background Opacity** in the editor's **Style** step. If the whole screen is covered, open the
+source's settings in your streaming app and paste this into **Custom CSS**:
 
 ```css
 body {
@@ -64,145 +51,46 @@ body {
 }
 ```
 
-Also check **Background opacity** in the editor's Style step. Somewhere between 70% and 85% usually
-reads well over gameplay.
+## The overlay is the wrong size
 
-## The overlay is too big or too small
+1. Set the source to `1920` wide and `1080` high.
+2. Change **Scale** in the editor's **Style** step to make every widget bigger or smaller.
 
-1. **Use the Size slider** in the editor's Style step to scale every widget at once.
-2. **Check the source size.** Set the browser source to `1920` wide by `1080` high. Other sizes can
-   make things look stretched.
-3. **Resize it in OBS.** Right-click the source and use **Transform > Edit Transform** for finer
-   control.
+## A Deadlock widget is empty, wrong, or Unranked
 
-## The Active Match widget never appears
+You might see "No Deadlock data yet", "No Deadlock data for this Steam ID", or another player's stats.
 
-<Note>
-	This widget hides itself when you have no match on. That is normal - it comes back when one
-	starts.
-</Note>
+1. **Check your Steam ID.** It has 17 digits. For your own overlay, look in
+   [Settings > Connections](https://teambattles.gg/settings/connections). The Deadlock card in
+   [Settings > Game Stats](https://teambattles.gg/settings/game-stats) shows the Steam name it belongs
+   to. For the Simple Overlay, enter the ID again and copy a new link.
+2. **Check your matches.** You stay **Unranked** until your placement matches are done. **Last Match**
+   needs at least one ranked or unranked match. Private lobbies don't count.
+3. **Check your profile.** It can't be set to **Private**.
 
-If you do have a match on:
+If you asked deadlock-api.com to delete your data, there is nothing to show.
 
-1. **Check your profile visibility.** It must not be set to Private.
-2. **Check the match itself.** It has to be scheduled or in progress, not finished or cancelled. The
-   widget appears within seconds of that.
+## The Simple Overlay can't find my rank
 
-## A Deadlock widget says "No Deadlock data yet"
+The message says "No Valorant rank for this Riot ID", or the same for League of Legends.
 
-In the full overlay the widget is dimmed and reads "No Deadlock data yet - check your Steam ID in
-Settings > Connections". In the [Simple Overlay](/tools/battles-overlay/simple) it reads "No Deadlock
-data for this Steam ID" instead.
+1. **Check the region.** Pick the one you play in. For League of Legends, **Europe** means EU West,
+   **Latin America** means LAN, and **Asia Pacific** means Oceania. Other servers don't work.
+2. **Check your Riot ID.** Enter your name and tag together, such as `Name#TAG`.
+3. **For Valorant**, check that you picked the right one of PC or Console.
+4. **Check that you have a rank.** You don't get one until your placement matches are done.
 
-1. **Check your Steam ID.** For the full overlay, open
-   [Settings > Connections](https://teambattles.gg/settings/connections) and make sure Steam is added
-   with your numeric Steam ID (17 digits), not a custom profile name. The Deadlock card in
-   [Settings > Game Stats](https://teambattles.gg/settings/game-stats) tells you when the ID cannot be
-   read. For the Simple Overlay, compare the ID you typed in the form with the one on your Steam
-   profile, then copy a fresh link. A custom profile link, or anything that is not a Steam ID, shows
-   the notice straight away.
-2. **Check your profile visibility.** For the full overlay, your profile must not be set to Private.
-   See [Visibility and Privacy](/tools/battles-overlay/visibility).
-3. **Check you have played.** Last Match has nothing to show until you have a ranked or unranked
-   standard match. Private-lobby matches do not count.
-4. **Remember where the stats come from.** Deadlock stats come from deadlock-api.com. If you asked
-   them to delete your data, there is no data to show, so all three widgets show this notice. A
-   widget that was already showing numbers keeps them.
+Then copy the new link and paste it over the old one in your streaming app.
 
-## A widget says stats are unavailable right now
+## The OBS Dock won't connect to OBS
 
-The notice names the game, such as "Deadlock stats are unavailable right now". The service your stats
-come from could not be reached, so nothing is wrong with your Steam ID or Riot ID. Leave the source as
-it is: it keeps trying and fills in on its own. The full overlay tries again at its next refresh, the
-Simple Overlay every two minutes for Deadlock and every five for Valorant and League of Legends.
+1. In OBS, open **Tools > WebSocket Server Settings** and tick **Enable WebSocket Server**.
+2. Select **Show Connect Info**. Enter the same port and password in the dock.
+3. Select **Connect** again.
 
-## The Simple Overlay says there is no rank for this Riot ID
-
-The notice names your game and region, such as "No Valorant rank for this Riot ID in region NA".
-
-1. **Check the region.** Ranks are kept per region, so a player from Europe has none in North America.
-   Pick the region you play in and copy a fresh link. For League of Legends, Europe means the EU West
-   server, Latin America means LAN, and Asia Pacific means Oceania. Ranks on other servers, such as
-   EU Nordic & East, cannot be looked up.
-2. **Check your Riot ID.** It is your name and tag together, such as `Name#TAG`, spelled the way your
-   Riot account shows it.
-3. **Check PC or Console.** For Valorant, pick the one you play on.
-4. **Check that you have a rank.** Until your placement matches are done there is nothing to show.
-
-If the notice says "Check the Riot ID, region and platform in this link" instead, one of the three
-cannot be read. Make a new link with the [form](https://teambattles.gg/overlay/simple) or the OBS Dock
-and paste it over the old one.
-
-## The Deadlock rank card shows Unranked
-
-1. **You may still be in placement.** Deadlock gives you no rank until your placement matches are
-   done, so the card shows **Unranked**. It moves after a ranked match is recorded.
-2. **Check the Steam ID.** See [A Deadlock widget shows the wrong player, or nothing](#a-deadlock-widget-shows-the-wrong-player-or-nothing).
-
-## A Deadlock widget shows the wrong player, or nothing
-
-A mistyped Steam ID is not reported as an error. deadlock-api.com answers for an ID it has never
-seen the same way as for a new player, so what you see depends on the overlay:
-
-| Widget     | Full overlay           | Simple Overlay                         |
-| ---------- | ---------------------- | -------------------------------------- |
-| Ranked     | Unranked               | "No Deadlock data for this Steam ID"   |
-| Session    | `0W - 0L`              | `0W - 0L`                              |
-| Last Match | "No Deadlock data yet" | "No Deadlock data for this Steam ID"   |
-
-If the mistyped ID belongs to another player, all three widgets show that player's stats. The
-Deadlock card in [Settings > Game Stats](https://teambattles.gg/settings/game-stats) shows the Steam
-name behind the ID on your connection, so you can check it is yours. For the Simple Overlay, compare
-the ID you typed with the one on your Steam profile.
-
-## Deadlock stats are a few minutes behind
-
-A match can take a few minutes to show up after it ends. TeamBattles keeps each answer from
-deadlock-api.com for about two minutes, so there is nothing to fix, and a **Refresh** setting below
-two minutes does not make Deadlock numbers move faster.
-
-## A Deadlock widget kept old numbers
-
-If deadlock-api.com stops answering, the widgets keep showing the last numbers they received instead
-of an error or a blank space, and update again on their own once it is back. Reloading the source
-during an outage clears those numbers, so the widget shows a notice until the service answers.
-
-## The OBS Dock will not connect to OBS
-
-### The connection is switched off
-
-OBS does not enable it by default.
-
-1. In OBS Studio, open **Tools > WebSocket Server Settings**
-2. Tick **Enable WebSocket Server**
-3. Select **Apply**
-4. Try connecting from the dock again
-
-### The port is different
-
-The usual port is `4455`, but it can be changed.
-
-1. In OBS, open **Tools > WebSocket Server Settings**
-2. Select **Show Connect Info** to see the port in use
-3. Enter that port in the dock before connecting
-
-### It is asking for a password
-
-1. In OBS, open **Tools > WebSocket Server Settings**
-2. Select **Show Connect Info** to reveal the password
-3. Enter it when the dock asks
-
-### Your firewall is in the way
-
-This is rare, but antivirus or firewall software can block the connection between the dock and OBS
-on your own machine.
-
-1. Allow connections to `127.0.0.1` on the port OBS is using
-2. Turn the firewall off briefly to confirm that is the cause
-3. If it is, add an exception for OBS Studio rather than leaving it off
+If it still won't connect, check that your firewall or antivirus is not blocking OBS.
 
 ## Still stuck?
 
-1. Try the [general troubleshooting guide](/reference/troubleshooting)
-2. Ask in the [TeamBattles Discord](https://teambattles.gg/discord)
-3. [Open a support ticket](https://teambattles.gg/support)
+Ask in the [TeamBattles Discord](https://teambattles.gg/discord) or
+[open a support ticket](https://teambattles.gg/support).

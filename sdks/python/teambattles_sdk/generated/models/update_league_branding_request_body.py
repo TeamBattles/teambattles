@@ -15,9 +15,9 @@ class UpdateLeagueBrandingRequestBody(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Convex storage ID for the league avatar.
+    # Storage ID of the league avatar.
     avatar_storage_id: Optional[str] = None
-    # Convex storage ID for the league banner.
+    # Storage ID of the league banner.
     banner_storage_id: Optional[str] = None
     # The description property
     description: Optional[str] = None

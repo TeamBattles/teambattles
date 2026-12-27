@@ -36,7 +36,7 @@ class MembersRequestBuilder(BaseRequestBuilder):
     def by_user_id(self,user_id: str) -> WithUserItemRequestBuilder:
         """
         Gets an item from the teambattles_sdk.generated.orgs.item.members.item collection
-        param user_id: Convex user ID of the member to remove.
+        param user_id: User ID of the member to remove.
         Returns: WithUserItemRequestBuilder
         """
         if user_id is None:

@@ -36,7 +36,7 @@ class OrgsRequestBuilder(BaseRequestBuilder):
     def by_identifier(self,identifier: str) -> WithIdentifierItemRequestBuilder:
         """
         Gets an item from the teambattles_sdk.generated.orgs.item collection
-        param identifier: Organization slug or Convex organization ID.
+        param identifier: Organization slug or organization ID.
         Returns: WithIdentifierItemRequestBuilder
         """
         if identifier is None:

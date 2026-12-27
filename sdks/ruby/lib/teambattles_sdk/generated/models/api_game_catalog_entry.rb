@@ -16,7 +16,7 @@ module TeamBattlesSdk
                 # The category property
                 @category
                 ## 
-                # Active Convex games-table ID, when available for match APIs.
+                # ID of the game to use with the match, league, and tournament endpoints, when available.
                 @convex_id
                 ## 
                 # The coverImage property
@@ -91,14 +91,14 @@ module TeamBattlesSdk
                     @category = value
                 end
                 ## 
-                ## Gets the convexId property value. Active Convex games-table ID, when available for match APIs.
+                ## Gets the convexId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
                 ## @return a string
                 ## 
                 def convex_id
                     return @convex_id
                 end
                 ## 
-                ## Sets the convexId property value. Active Convex games-table ID, when available for match APIs.
+                ## Sets the convexId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
                 ## @param value Value to set for the convexId property.
                 ## @return a void
                 ## 

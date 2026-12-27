@@ -39,7 +39,7 @@ class SubmitScoreBody implements AdditionalDataHolder, Parsable
     private ?int $opponentTeamScore = null;
     
     /**
-     * @var array<string>|null $screenshotStorageIds Optional Convex storage ids from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+     * @var array<string>|null $screenshotStorageIds Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
     */
     private ?array $screenshotStorageIds = null;
     
@@ -135,7 +135,7 @@ class SubmitScoreBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the screenshotStorageIds property value. Optional Convex storage ids from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+     * Gets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
      * @return array<string>|null
     */
     public function getScreenshotStorageIds(): ?array {
@@ -205,7 +205,7 @@ class SubmitScoreBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the screenshotStorageIds property value. Optional Convex storage ids from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+     * Sets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
      * @param array<string>|null $value Value to set for the screenshotStorageIds property.
     */
     public function setScreenshotStorageIds(?array $value): void {

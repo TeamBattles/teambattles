@@ -53,7 +53,7 @@ export interface MembersGetResponse extends Parsable {
 export interface MembersRequestBuilder extends BaseRequestBuilder<MembersRequestBuilder> {
     /**
      * Gets an item from the teambattles.orgs.item.members.item collection
-     * @param userId Convex user ID of the member to remove.
+     * @param userId User ID of the member to remove.
      * @returns {WithUserItemRequestBuilder}
      */
      byUserId(userId: string) : WithUserItemRequestBuilder;

@@ -13,7 +13,7 @@ class UsersRequestBuilder extends BaseRequestBuilder
 {
     /**
      * Gets an item from the TeamBattles/Sdk/Generated.users.item collection
-     * @param string $identifier Username or Convex user ID.
+     * @param string $identifier Username or user ID.
      * @return WithIdentifierItemRequestBuilder
     */
     public function byIdentifier(string $identifier): WithIdentifierItemRequestBuilder {

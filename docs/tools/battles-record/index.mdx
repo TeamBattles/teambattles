@@ -1,315 +1,129 @@
 ---
 title: "Battles Record"
-description: "Automatically record live streams from Twitch, YouTube, and Kick"
+description: "Record Twitch, YouTube, and Kick streams automatically when a channel goes live"
 ---
 
-A desktop application and Docker container for automatically recording live streams from Twitch, YouTube, and Kick. Set up your favorite channels, configure quality preferences, and let Battles Record capture streams whenever they go live.
+Battles Record is a free desktop app for Windows and Linux. Add the channels you follow, and it
+records their streams whenever they go live, then saves each one as a video on your computer.
 
-## Features
+## What you can do
 
 <CardGroup cols={2}>
-	<Card title="Multi-Platform" icon="video">
-		Record from Twitch, YouTube, and Kick with a single application
+	<Card title="Record live streams" icon="circle-play" href="/tools/battles-record/platforms">
+		Add Twitch, YouTube, and Kick channels. Recording starts and stops on its own.
 	</Card>
-	<Card title="Automatic Recording" icon="circle-play">
-		Detect when channels go live and start recording automatically
+	<Card title="Choose what to record" icon="calendar" href="/tools/battles-record/schedules">
+		Only record at certain times, or only certain games and titles.
 	</Card>
-	<Card title="Quality Control" icon="sliders">
-		Choose from source quality down to 360p per channel
+	<Card
+		title="Download videos"
+		icon="download"
+		href="/tools/battles-record/recordings#download-videos-from-your-browser"
+	>
+		Save videos from 1000+ sites with the Battles Replay browser extension.
 	</Card>
-	<Card title="Post-Processing" icon="wand-magic-sparkles">
-		Re-encode, copy, or concatenate recordings with FFmpeg
+	<Card title="Keep your disk tidy" icon="hard-drive" href="/tools/battles-record/storage">
+		Set limits for each channel and clear out old recordings.
 	</Card>
-	<Card title="Storage Management" icon="hard-drive">
-		Set quotas and retention policies to manage disk space
+	<Card title="Get notified" icon="bell" href="/tools/battles-record/notifications">
+		Get a Discord or Telegram message when a recording starts or ends.
 	</Card>
-	<Card title="Media Server Integration" icon="server">
-		Automatic Jellyfin library updates with NFO metadata
-	</Card>
-	<Card title="Notifications" icon="bell">
-		Discord, Telegram, or webhook alerts for recording events
-	</Card>
-	<Card title="API Access" icon="code">
-		REST API and WebSocket for real-time status and control
-	</Card>
-	<Card title="Extension Integration" icon="puzzle-piece">
-		Connect with Battles Replay for remote downloads and channel management
-	</Card>
-	<Card title="Download Manager" icon="download">
-		Download from 1000+ sites via yt-dlp with queue and format selection
+	<Card title="Watch in Jellyfin" icon="tv" href="/tools/battles-record/jellyfin">
+		Save recordings as shows, with artwork, for your Jellyfin media server.
 	</Card>
 </CardGroup>
 
-## Architecture
+## Get started
 
-Battles Record consists of two main components:
+<Steps>
+	<Step title="Install the app">
+		Follow the [installation guide](/tools/battles-record/installation).
+	</Step>
+	<Step title="Add a channel">
+		Open **Channels** and select **Add Channel**. See
+		[Add channels](/tools/battles-record/platforms).
+	</Step>
+	<Step title="Set up FFmpeg">
+		This free tool turns recordings into video files. See
+		[Set up FFmpeg](/tools/battles-record/post-processing#set-up-ffmpeg).
+	</Step>
+	<Step title="Leave it running">
+		Battles Record records while it is open or running in the background, and your computer is on.
+	</Step>
+</Steps>
 
-1. **br-daemon** - Rust backend service that monitors channels, captures streams, and exposes a REST API + WebSocket for real-time updates
-2. **br-ui** - Tauri 2 + SvelteKit desktop application for managing the daemon
+## What you need
 
-The application can run as:
+- Windows 10 or later, or Ubuntu 22.04 or later
+- A steady internet connection. Recording uses about as much data as watching the stream
+- Plenty of free disk space. A 1080p stream can take around 3 GB an hour
 
-- **Desktop App** (Windows, Linux) - Tauri-based native application with system tray, sidecar daemon management, and auto-reconnect
-- **Docker Container** - Headless server deployment with REST API access (standard and NVIDIA GPU images)
-
-## Quick Links
-
-<CardGroup cols={2}>
-	<Card title="Installation" icon="download" href="/tools/battles-record/installation">
-		Get started with desktop or Docker deployment
-	</Card>
-	<Card title="Add Channels" icon="plus" href="/tools/battles-record/platforms">
-		Set up Twitch, YouTube, and Kick channels
-	</Card>
-	<Card title="Configure Storage" icon="folder" href="/tools/battles-record/storage">
-		Set up recording directories and quotas
-	</Card>
-	<Card title="Troubleshooting" icon="circle-question" href="/tools/battles-record/troubleshooting">
-		Common issues and solutions
-	</Card>
-</CardGroup>
-
-## System Requirements
-
-### Desktop Application
-
-| Component   | Minimum                  | Recommended                   |
-| ----------- | ------------------------ | ----------------------------- |
-| **OS**      | Windows 10, Ubuntu 20.04 | Latest version                |
-| **RAM**     | 2 GB                     | 4 GB+                         |
-| **Storage** | 10 GB free               | 100 GB+ for recordings        |
-| **CPU**     | Dual-core                | Quad-core for post-processing |
-
-### Docker Container
-
-| Component   | Minimum               | Recommended     |
-| ----------- | --------------------- | --------------- |
-| **Docker**  | 20.10+                | Latest stable   |
-| **RAM**     | 512 MB                | 1 GB+           |
-| **Storage** | Volume mount required | SSD recommended |
+To keep recording while your own computer is off, you can run Battles Record on a home server or NAS
+with Docker instead. See [Advanced setup](/tools/battles-record/advanced).
 
 ## Privacy
 
-**All data stays local.** Recordings, configuration, and credentials are stored on your device or server. No data is sent to TeamBattles.
+Your recordings, settings, and sign-ins stay on your own computer or server. When you connect a
+platform account, the sign-in passes through teambattles.gg, but it is not stored there.
 
-[View Privacy Policy](https://teambattles.gg/tools/battles-record/privacy)
+[Read the privacy policy](https://teambattles.gg/tools/battles-record/privacy)
 
 ## Changelog
+
+Older changes are in the [full changelog on GitHub](https://github.com/TeamBattles/battles-record/blob/main/CHANGELOG.md).
 
 <Accordion title="v2.0.2 - November 25, 2026">
 ### Added
 
-- The Activity log records downloads (queued, complete, failed) under a new Download filter, plus channels added or removed, channel errors, platform logins updated or expired, browser extension connections and failed library installs
+- The Activity page now also shows downloads (with a new **Download** filter), channels you add or remove, channel errors, platform sign-ins that expire, and browsers that connect
 
 ### Changed
 
-- Notifications are wider (384px instead of 320px) on windows at least 640px wide; narrower windows keep full-width notifications
+- Pop-up messages are wider in larger windows
 
 ### Fixed
 
-- Notifications, download errors and Activity event details split words across lines (for example "B" / "attles Replay"); text now wraps between words and only breaks a word too long for the line
-- Channels added from Battles Replay kept the capitalisation they were sent with (for example `@THATSGOODSPORTS`) and YouTube handles could miss their `@`, so the same channel could be added twice; every channel name is now stored lowercase with YouTube's `@`, however it is added. Existing channels keep their names
-- Twitch and Kick VODs sent from Battles Replay were labelled "other" on their download card and saved under `downloads/other/`; the platform now comes from the address when the extension doesn't name one, and clips are filed under Twitch or Kick instead of `twitch_clip` / `kick_clip`
-- YouTube channels that are offline showed "API error: yt-dlp failed: ... The channel is not currently live" in the Activity log on every check instead of simply reading as offline
-- The dashboard's Recent Activity and the Activity log filled with "Unknown event: download_progress" during downloads, pushing real events out of the log
-- Adding a channel could replace the Channels page with "500 Internal Error" when the server's channel-added notice arrived before its reply, listing the channel twice
+- Long messages no longer break in the middle of a word
+- The same channel can no longer be added twice because of capital letters or a missing `@` on YouTube. Channels you already had keep their names
+- Twitch and Kick videos sent from Battles Replay show the right platform and are saved in its folder, instead of under "other"
+- YouTube channels that are offline no longer fill the Activity page with errors
+- Downloads no longer fill the Dashboard and Activity page with "Unknown event"
+- Adding a channel no longer sometimes shows "500 Internal Error" or lists the channel twice
 </Accordion>
 
 <Accordion title="v2.0.1 - November 25, 2026">
 ### Fixed
 
-- The 2.0.0 app refused to connect to a 2.0.0 server with "Client version 2.0.0 is too new for this server"; the server now accepts any app in its own major version
+- The app no longer refuses to connect with the message "Client version 2.0.0 is too new for this server"
 </Accordion>
 
 <Accordion title="v2.0.0 - November 24, 2026">
 ### Added
 
-- First-run Welcome Screen introducing the app and letting new users pick their appearance before server setup; drag anywhere on it to move the window, and Settings can show it again
-- Rounded app window corners on Windows and Linux, following the Rounding setting and squaring off when maximized
-- Appearance settings shared with teambattles.gg and Battles Replay: background (Onyx, Navy, Graphite, Bone, System), accent (red, amber, cyan, lime), rounding (sharp, soft, round), density (comfortable, compact), high contrast and reduced motion
-- Honeycomb (hex mesh) pattern on page headers, panel headers and dialog headers, with an accent ripple on page headers
-- Battles Replay connects by approval: click Connect in the extension and allow it in Battles Record, with no pair code to copy
-- Battles Record offers to start the local service when Battles Replay connects, with an option to always start it
-- Download cards have an Open folder button, and an Open file button once the download is complete, which plays the file in your default app (local service only)
+- A Welcome Screen when you first open the app. You can show it again from Settings
+- New appearance settings: background, accent color, rounding, density, high contrast, and reduced motion
+- Battles Replay connects when you approve it, with no code to copy. If Battles Record is not running its local service, it offers to start it
+- Downloads have an **Open folder** button, and an **Open file** button once they finish
 
 ### Changed
 
-- Desktop app restyled to the Arena Onyx design language used by teambattles.gg and Battles Replay: onyx surfaces, accent-colored primary actions, status color tokens and Bebas Neue page titles
-- Cards, panels and dialogs now use rounded hairline borders with gradient corner accents instead of corner brackets
-- Titlebar theme button is now a menu of the five backgrounds; the previous light/dark/system choice is migrated automatically
-- Titlebar is slightly taller with a larger app icon
-- Sidebar groups navigation into Record and Admin sections with an accent marker on the active page
-- Daemon dependencies updated to their latest major versions (axum 0.8, reqwest 0.13, jsonwebtoken 12, rand 0.10, sysinfo 0.40, tokio-tungstenite 0.30, zip 9 and others)
-- Daemon HTTPS now uses rustls instead of the system TLS library, so builds no longer need OpenSSL
-- Desktop app updated to SvelteKit 3, Vite 8, TypeScript 6, Vitest 5, ESLint 10 and @lucide/svelte 1.x
-- Docker images build with Rust 1.96
-- Checkboxes are drawn in the app's theme instead of the operating system's native style
-- Number fields have larger − / + buttons in place of the tiny native up/down arrows
-- Dropdowns (page filters, Settings, cleanup tools, channel settings) use the app's own menu instead of the system dropdown, fixing their doubled border and the focus outline that reappeared after picking an option
-- New Battles Record icon (scroll and quill) for the app window, taskbar, tray, installers, Store tiles, favicon and README
-- The window, dock, taskbar and tray icons show the scroll and quill without its black background, filling more of the icon, and Linux uses the 256px image for the window icon instead of scaling up the 32px one
-- Default window size raised to 900x800 so the Welcome Screen fits without scrolling; a window that would open larger than the screen is shrunk to fit
-- The app listens for Battles Replay on 127.0.0.1:9555 (falling back to 9556 and 9557) whichever server it is viewing; extension downloads and channels go to this PC's local service, whose extension server now runs on a private port
-- Settings > Browser Extension shows the extension port, the local service state, an option to start the service automatically and the approved browsers; the status bar's extension menu shows the same
-- Messages to Battles Replay carry snake_case error codes instead of English sentences: `error`, `pair_failed`, `disconnected` and `connection_denied` have a `code`, download failures and summaries an `error_code`, and optional `detail` text is diagnostic only; `already_queued` carries `existing_id` and `quota_exceeded` its byte counts. The former `EXTRACT_FAILED`/`DOWNLOAD_FAILED`/`*_FAILED` codes are replaced by codes for the actual cause
+- A new look that matches teambattles.gg and Battles Replay, with a new icon
+- The theme button at the top is now a menu with five backgrounds
+- The sidebar is split into **Record** and **Admin**
+- Videos and channels you send from Battles Replay always go to the computer you are using, even while the app is showing a remote server
 
 ### Removed
 
-- "Show Corner Brackets" setting, replaced by the new appearance settings
-- Unused `notify` and `@sveltejs/adapter-auto` dependencies
-- Pair codes for the browser extension, and the library and downloads summary in the status bar's extension menu
+- Pair codes for the browser extension
+- The "Show Corner Brackets" setting
 
 ### Fixed
 
-- Cleanup Tools and Manual Token Entry cards no longer show square corners behind their rounded edges
-- Battles Replay could not connect while the app was viewing a remote server, and the only way to pair it was a hard-to-find button in the status bar
-- "Enter token manually" on a platform card now opens the manual token form for that platform instead of only changing its selection
-- An empty `jwt_secret` now falls back to a generated temporary secret instead of signing tokens with an empty key
-- Treat explicit empty extension cookie lists as anonymous for previews and downloads; explicit cookies bypass automatic yt-dlp account configuration, while omitted cookies retain daemon-local fallback.
-- Adding a channel from Battles Replay that is already in the recording list now returns that channel's id (`existing_id` on `channel_exists`), so the extension can offer Remove for it
-- Library installs and updates requested by Battles Replay that fail now send `library_install_failed` with a code (`download_failed`, `extract_failed`, `unsupported_platform`, `storage_error`) instead of only being logged
-- After switching servers the app kept receiving live updates from the previous server, so pages showed stale status until they were reopened
-- Settings > Library Management shows "Installing..." or "Updating..." while Battles Replay installs or updates a library, and updates when it finishes
-- Downloads from Battles Replay are named with the title the extension sends rather than yt-dlp's. A Twitch recording sent as its bare playlist used to save as `index-dvr`, and the next one was skipped as already downloaded
-- Downloading the Twitch recording of a stream that is still live started near the live edge, losing everything broadcast before it, and sat at 0% until the stream ended. It now starts from the beginning and follows the broadcast until it ends, and the download shows a Live badge with the size and speed so far instead of a percentage (`live: true` on `download_progress`)
-- A finished download records the exact file yt-dlp wrote instead of the newest file in its channel folder, which could belong to another download of that channel
-</Accordion>
-
-<Accordion title="v1.4.0 - March 26, 2026">
-### Added
-
-#### Browser Extension Integration
-- Extension WebSocket server with pairing, HMAC authentication, and rate-limited code validation
-- Extension protocol: `add_channel`, `remove_channel`, `channels_state`, `uninstall_library` commands
-- `channels_state` message sent on connect with full channel list (id, name, platform, status, profile image)
-- `channel_added` / `channel_removed` broadcasts to all connected clients (extension and Tauri UI)
-- Channel add from extension persists to config, triggers immediate live check, and starts recording if live
-- Channel remove from extension persists, stops active recording, and broadcasts to all clients
-- Extension connection/disconnection events forwarded to Tauri UI in real time
-- Pair code generation with `has_active_code()` status for UI display
-- Message log viewer with JSON syntax highlighting and inline summary previews
-
-#### Download Manager (yt-dlp)
-- Full download queue with concurrency control, pause/resume/cancel/prioritize
-- yt-dlp subprocess management with progress streaming and cookie forwarding
-- Download storage statistics with per-channel breakdown
-- Filtered download cleanup by age, channel, and platform with dry-run preview
-- Duplicate URL rejection prevents queuing the same video twice
-- Index reconciliation on startup: removes orphans, deduplicates, marks interrupted downloads as failed
-- Audio-only format detection skips incompatible post-processing (mp4 merge, thumbnail embedding)
-- Better yt-dlp error reporting: shows actual stderr output instead of generic messages
-- Enriched PATH for JS runtimes (Node.js, Bun, Deno) needed for YouTube signature extraction
-- Default output template now includes resolution: `%(title)s [%(height)sp].%(ext)s`
-
-#### Library Management
-- FFmpeg update checking via BtbN GitHub API with 24-hour cache
-- FFmpeg downloads switched from nightly master builds to latest stable releases
-- Library uninstall: `DELETE /api/libraries/:name` endpoint and `uninstall_library` extension command
-- Library install/update events now broadcast to all WebSocket and extension clients
-- Per-library Install/Uninstall buttons in settings (replaces bulk "Install Libraries" button)
-- System-wide library detection with info tooltip showing OS-specific uninstall instructions
-- Bun added to library management display alongside yt-dlp and FFmpeg
-
-#### Settings & Storage UI
-- Library Management moved to its own settings section
-- Downloads directory configurable via `--downloads-dir` CLI flag and settings UI
-- Downloads directory stored in Tauri settings (persists across restarts)
-- Download storage stats page with per-channel usage breakdown and progress bars
-- Tabbed cleanup panel (Recordings / Downloads) with filtered cleanup support
-- Extension connection status: "Disconnect" when connected, "Remove" when offline
-- Microsoft Store MSIX packaging support
-
-#### Real-Time Updates
-- `channel_added` / `channel_removed` WebSocket events update Channels page and Dashboard instantly
-- Library status changes (install/update/uninstall) broadcast to all clients
-- Dashboard refreshes channel count on add/remove events
-- Profile cache cleaned up when channels are removed
-
-### Changed
-- Download progress bars use Svelte Tween animation instead of CSS transitions
-- Toast notifications positioned above status bar
-- Pause now works for queued downloads (not just actively downloading ones)
-- FFmpeg update check failures are non-fatal (logged, doesn't block yt-dlp update check)
-- API client handles HTTP 204 No Content responses
-- Download removal is optimistic (removes from UI immediately before API call)
-- Extension `AddChannel` handler validates platform, checks duplicates, persists config
-
-### Fixed
-- FFmpeg version always returned null (`--version` flag not recognized by FFmpeg)
-- FFmpeg BtbN stable builds reported version as `n8.0` instead of `8.0`
-- Downloads directory flashed default `./downloads` before showing configured path
-- "Pause All" showed "download not found" for queued downloads
-- yt-dlp YouTube extraction failed without JS runtime in PATH
-- Audio-only downloads failed with "unsupported filetype for thumbnail embedding"
-- Empty cookie array stripped authentication instead of falling back to persistent cookies
-- Dashboard channel count not updated when channels added/removed via extension
-- Profile cache leaked memory for removed channels
-- Library status not refreshed after uninstall
-</Accordion>
-
-<Accordion title="v1.3.1 - March 14, 2026">
-### Added
-- Stale-while-revalidate pattern for page navigation - existing data shown immediately on return visits instead of loading spinners
-</Accordion>
-
-<Accordion title="v1.3.0 - March 13, 2026">
-### Changed
-- Jellyfin seasons now use year-based grouping (Season 2024) instead of month-based
-- Episode filenames include ISO date for browsability (e.g., `xQc - S2024E001 - 2024-01-05 - Title.mp4`)
-- Season poster shows year and episode count instead of specific date
-
-### Fixed
-- Episode thumbnails now use actual stream thumbnail URL
-- YouTube and Kick recordings are now exported to Jellyfin (previously silently skipped)
-- Season metadata episode count now uses correct platform
-- Jellyfin export no longer skips when profile fetch fails (uses minimal fallback)
-</Accordion>
-
-<Accordion title="v1.2.0 - February 9, 2026">
-	### Added - Automatic update checking for daemon and desktop app via GitHub Releases API (every 6
-	hours) - Update notification banners in UI (dismissible, persisted across sessions) -
-	Client-daemon compatibility validation with `min_client_version` and `max_client_version` fields -
-	Incompatibility warning banner when client version is outside the supported range -
-	`check_for_updates` daemon config option (default: true) - `BR_CHECK_FOR_UPDATES` Docker
-	environment variable - `update` field in `/api/status` response with latest version info
-</Accordion>
-
-<Accordion title="v1.1.0 - February 9, 2026">
-### Fixed
-- Buttons becoming non-interactable in release builds after using the server selector dropdown
-- CSP blocking inline styles in release builds, preventing dropdown and menu positioning
-- CSP blocking Tauri IPC protocol, forcing slower postMessage fallback
-- CSP blocking remote server health checks and data URI images
-- Titlebar drag region race condition caused by duplicate drag handlers
-
-### Changed
-
-- Tray icon "Exit" now uses the same close flow as the X button (instant UI hide, saved preference check, confirmation dialog)
-- Removed `DropdownMenu.Portal` from server selector to avoid WebView2 hit-test corruption on Windows
-- Added `select-none` to button base styles to prevent text selection on click
-- Updated CSP to properly allow inline styles, Tauri IPC, remote connections, and data URIs
-- Toast notifications no longer overflow when message contains long unbreakable strings
-</Accordion>
-
-<Accordion title="v1.0.0 - February 4, 2026">
-Initial release of Battles Record.
-
-### Core Features
-
-- Multi-platform live stream recording (Twitch, YouTube, Kick)
-- HLS segment downloading with crash recovery and atomic writes
-- Post-processing with three output formats (re-encode, copy, concatenate)
-- GPU-accelerated encoding (NVIDIA NVENC, Intel Quick Sync, AMD AMF)
-- Global and per-channel storage quotas with retention policies
-- Per-channel schedules with day/time windows and timezone support
-- Content filters for titles, games, and minimum viewer count
-- Jellyfin integration with TV show structure and rich image generation
-- OAuth 2.0 authentication for Twitch, YouTube, and Kick with bundled credentials
-- YouTube cookie authentication as OAuth alternative
-- Discord, Telegram, and generic webhook notifications
-- JWT authentication with Admin and Viewer roles
-- Tauri 2 desktop application with system tray and sidecar daemon
-- Full REST API and WebSocket for real-time event streaming
-- Docker deployment with standard and NVIDIA GPU images
-- TOML configuration with hot-reload
+- Battles Replay can connect while the app is showing a remote server
+- After you switch servers, pages no longer show the old server's status
+- Downloads from Battles Replay are named after the video. Some Twitch videos used to be saved as `index-dvr`, and the next one was skipped
+- Downloading a Twitch stream that is still live now starts from the beginning and continues until the stream ends
+- **Open file** no longer opens a different download from the same channel
+- **Enter token manually** opens the form for the platform you picked
+- Settings shows when a tool is being installed or updated
 </Accordion>

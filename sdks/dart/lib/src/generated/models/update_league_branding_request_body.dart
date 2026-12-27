@@ -8,9 +8,9 @@ class UpdateLeagueBrandingRequestBody implements AdditionalDataHolder, Parsable 
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
     Map<String, Object?> additionalData;
-    ///  Convex storage ID for the league avatar.
+    ///  Storage ID of the league avatar.
     String? avatarStorageId;
-    ///  Convex storage ID for the league banner.
+    ///  Storage ID of the league banner.
     String? bannerStorageId;
     ///  The description property
     String? description;

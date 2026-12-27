@@ -14,7 +14,7 @@ import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type 
 export interface OrganizationsRequestBuilder extends BaseRequestBuilder<OrganizationsRequestBuilder> {
     /**
      * Gets an item from the teambattles.leaderboards.organizations.item collection
-     * @param identifier Organization slug or Convex organization ID.
+     * @param identifier Organization slug or organization ID.
      * @returns {WithIdentifierItemRequestBuilder}
      */
      byIdentifier(identifier: string) : WithIdentifierItemRequestBuilder;

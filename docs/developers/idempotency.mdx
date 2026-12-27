@@ -1,61 +1,38 @@
 ---
 title: Idempotency
-description: Safely retry write requests with the Idempotency-Key header without creating duplicate side effects.
+description: Retry a request safely without creating the same thing twice.
 ---
 
-## Overview
+If your connection drops, you can't tell whether a request went through. Send an `Idempotency-Key` header, and you can retry without creating the same match, ticket, or tournament twice.
 
-State-changing `POST` endpoints accept an optional `Idempotency-Key` request header. Supply
-a unique key (a UUID is ideal) per logical operation, and you can safely retry on a network
-failure: the first request is processed and its response is stored; a retry with the **same
-key and the same body** replays the stored response instead of repeating the work.
-
-```
+```text
 Idempotency-Key: 8f1c4b6e-2d3a-4f5b-9c1e-0a2b3c4d5e6f
 ```
 
-A request is deduplicated per (your API key, the route, the idempotency key) - so the same
-key may be reused freely across different endpoints.
+Use a new key for each action, such as a UUID. Use the same key only when you retry that action.
 
-## Behavior
+| You send                     | What happens                                                |
+| ---------------------------- | ----------------------------------------------------------- |
+| Same key, same body          | You get the original response. Nothing is created twice.    |
+| Same key, different body     | You get `409 error_idempotency_key_conflict`.               |
+| No key                       | The request runs as normal, so a retry can create a duplicate. |
 
-| Situation                    | Result                                                          |
-| ---------------------------- | -------------------------------------------------------------- |
-| Same key, same body          | The original response is replayed (no duplicate side effect).   |
-| Same key, **different** body | `409 error_idempotency_key_conflict`.                          |
-| No `Idempotency-Key` header  | Normal processing (no dedupe).                                  |
+We remember a key for 24 hours.
 
-Stored idempotency records are retained for **24 hours**, after which the same key may be
-reused for a new operation.
+## Where it works
 
-## Where it applies
+- **Matches** - create, publish, accept, ready up, start, cancel, forfeit, set the lobby code, submit attendance, and answer challenges and acceptances
+- **Teams and organizations** - create a team, create an organization, and add an organization member
+- **Tournaments** - create a tournament
+- **Leagues** - create a season
+- **Game developer matches** - create, change status, forfeit, and submit player stats
+- **Chat** - send or report a message
+- **Support tickets** - create a ticket or reply to one
 
-`Idempotency-Key` is honored on the write endpoints where a retry could otherwise create a
-duplicate or double-apply an effect:
+Other endpoints ignore the header.
 
-- **Game developer matches** - create a match, forfeit a match.
-- **League admin** - create a season.
-- **Personal match writes** - create / accept / ready / cancel / set lobby code / forfeit /
-  submit attendance for a match you captain.
-- **Chat** - send a message, report a message.
-- **Support & league tickets** - create a ticket, reply to a ticket.
+## Retries that are safe without it
 
-Endpoints that are not in this list ignore the header.
-
-## Score submission is naturally idempotent
-
-Score endpoints do **not** use `Idempotency-Key` and do not need it. Re-submitting an
-**unconfirmed** map overwrites it; re-submitting an **already-confirmed** map returns a
-per-item `error_score_already_submitted_by_game`. So a retried score submission is always
-safe without a key.
-
-State-guarded transitions are likewise naturally idempotent: endpoints that gate on the
-match's current state (the game-developer `start` / `cancel` / status PATCH)
-reject a re-run against an already-transitioned match with `error_match_not_in_valid_state`
-instead of double-applying the transition, so retrying one is safe.
-
-## Error codes
-
-| Code                             | HTTP | Meaning                                                     |
-| -------------------------------- | ---- | ---------------------------------------------------------- |
-| `error_idempotency_key_conflict` | 409  | The key was already used with a different request body.     |
+- **Scores from a game server or league admin** - a map that's already confirmed returns `error_score_already_submitted_by_game`, and nothing changes.
+- **Scores from a team captain** - sending a map again replaces its score. The other team must then confirm it, even if they had already.
+- **Match status** - if the change already went through, you get `409 error_match_not_in_valid_state` and nothing changes.

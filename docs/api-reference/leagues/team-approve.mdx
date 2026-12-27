@@ -1,25 +1,21 @@
 ---
 title: "Approve League Team Application"
-description: "Approve a pending team application for a league."
+description: "Let a team that has applied into the league."
 openapi: "POST /leagues/{identifier}/teams/{leagueTeamId}/approve"
 ---
 
-## Permission Required
+The team's captain is notified.
 
-This endpoint requires a personal or developer API key whose owner is currently a league **ADMIN** of the league in the path, with the `teams` capability set to `write` on the key. League API access is gated at api_pro on the **league owner's** plan.
+## Access
 
-## Membership Required
+- **Permission:** `leagues.capabilities.teams:write`
+- **Who:** the key's owner must be an admin or the owner of the league
+- **Plan:** the league owner needs Pro or higher
+- **League:** put the league's slug in the path, not its ID
 
-The API key owner must have a **MANAGER or higher** role in the league, or be a TeamBattles staff member.
+## Errors
 
-## League Identifier
-
-The `{identifier}` path parameter accepts a league slug or Convex league ID.
-
-## League Team ID
-
-The `{leagueTeamId}` path parameter is the pending `leagueTeams` record to approve.
-
-## Behavior
-
-Approving a team marks the pending application as `APPROVED`, records the reviewer, applies league team limits, notifies the team captain, and writes a league activity entry.
+| Response | When |
+| --- | --- |
+| `409 error_team_already_in_league` | The team has joined another league |
+| `403 error_league_team_limit_reached` | The league has reached its plan's team limit |

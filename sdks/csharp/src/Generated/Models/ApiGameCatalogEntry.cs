@@ -29,7 +29,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public string Category { get; set; }
 #endif
-        /// <summary>Active Convex games-table ID, when available for match APIs.</summary>
+        /// <summary>ID of the game to use with the match, league, and tournament endpoints, when available.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ConvexId { get; set; }

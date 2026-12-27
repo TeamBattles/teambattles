@@ -155,7 +155,7 @@ module TeamBattlesSdk
                         super(path_parameters, request_adapter, "{+baseurl}/leagues/{identifier}")
                     end
                     ## 
-                    ## Returns the public profile for a single league, resolved by slug or Convex ID. Requires the leagues.league_public:read permission.
+                    ## Returns the public profile for a single league, resolved by slug or league ID. Requires the leagues.league_public:read permission.
                     ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                     ## @return a Fiber of league_profile_response
                     ## 
@@ -170,7 +170,7 @@ module TeamBattlesSdk
                         return @request_adapter.send_async(request_info, lambda {|pn| TeamBattlesSdk::Generated::Models::LeagueProfileResponse.create_from_discriminator_value(pn) }, error_mapping)
                     end
                     ## 
-                    ## Returns the public profile for a single league, resolved by slug or Convex ID. Requires the leagues.league_public:read permission.
+                    ## Returns the public profile for a single league, resolved by slug or league ID. Requires the leagues.league_public:read permission.
                     ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                     ## @return a request_information
                     ## 

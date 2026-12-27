@@ -1,6 +1,6 @@
 ---
 title: "Notifications"
-description: "Stay updated on your teams, matches, leagues, and account"
+description: "What you get notified about and how to change it"
 ---
 
 {/*
@@ -10,143 +10,49 @@ Shows: Notification dropdown with various notification types
 Notes: Show unread indicator
 */}
 
-Stay updated on everything happening with your organizations, teams, matches, leagues, and account.
+Click the **bell icon** at the top to see your notifications. Click one to open it, or mark them all as read.
 
-## Accessing Notifications
+The **Invites** tab in the same menu shows invites to organizations and teams that wait for your answer. You also find them at [Your Invites](https://teambattles.gg/invites).
 
-Click the **bell icon** in the navigation to view notifications.
+## What you hear about
 
-## Notification Categories
+| Type | Examples |
+| --- | --- |
+| **Matches** | Challenges, requests to play, a new lobby code, scores to check, cancelled matches |
+| **Organizations and teams** | Invites, join requests, people joining or leaving |
+| **Leagues** | Answers to your application, a season starting or ending, bans and penalties |
+| **Tournaments** | Invites, check-in, your next match, results, offers for free agents |
+| **Payments** | Payments and your plan |
+| **Other** | League announcements, referrals, and messages about your account |
 
-Notifications are grouped into eight categories with 81 individual notification types in total. Three of them only go to TeamBattles staff: a new application to create a league, a new developer application, and a tournament submitted for review.
-
-| Category     | Types | What it covers                                                          |
-| ------------ | ----- | ----------------------------------------------------------------------- |
-| Match        | 16    | Challenges, schedule changes, scores, attendance, lobby codes           |
-| Organization | 8     | Invites, join requests, member changes, ownership transfers             |
-| Team         | 7     | Invites, join requests, member changes                                  |
-| Payment      | 2     | Payment receipts and subscription activations                           |
-| League       | 23    | Applications, season events, bans, penalties, cooldowns, staff changes  |
-| Developer    | 8     | API application status, API metrics alerts, webhook health, suspensions |
-| Tournament   | 13    | Applications, invites, check-ins, free-agent offers, results            |
-| Other        | 4     | Announcements, referral signups and milestones, moderation notices      |
-
-### Match Notifications
-
-- Match challenge received
-- Match challenge accepted / refused
-- Match request received / approved / declined
-- Match updated, which includes being added to its roster
-- Match completed / cancelled / forfeited
-- Match deleted / unpublished
-- Score needs review / confirmed
-- Lobby code updated
-- Attendance changed
-
-There is no reminder before a match starts. Your [calendar](/calendar) shows what is coming up.
-
-### Organization Notifications
-
-- Invite received
-- Join request received / approved / declined
-- You joined or were removed
-- A member left (owners and admins)
-- Ownership transferred
-
-### Team Notifications
-
-- Invite received
-- Join request received / approved / declined
-- You joined or were removed
-- A member left (captain and co-captains)
-
-### Payment Notifications
-
-- Payment completed
-- Subscription activated
-
-### League Notifications
-
-Notifications about your team's place in a league go to the team's captain.
-
-- Your application to create a league approved / denied
-- Your team's application approved / denied
-- A team applied to join the league (league staff)
-- Team removed from league
-- Bans and penalties issued, bans revoked
-- Cooldowns issued / cleared
-- League points changed
-- Season started / ended
-- Suspended / unsuspended / shutdown
-- Staff invited, role changed, removed
-- Ticket escalated
-- Ownership transferred
-
-### Developer Notifications
-
-- API application approved / denied
-- Developer account suspended
-- Webhook auto-disabled
-- Webhook close to disabled
-- API key near its rate ceiling
-- Unusual API traffic (a volume spike, or an idle key in use again)
-
-### Tournament Notifications
-
-- Application approved / denied
-- Tournament invite
-- Check-in open / match ready
-- Disqualified / champion
-- Tournament approval status / cancelled
-- Free-agent offer received / accepted / declined
-
-### Other Notifications
-
-- Announcements from the league your team plays in, for team captains
-- Referral signup
-- Referral milestone
-- Moderation notice
+Captains get more than other players, such as challenges and scores to check. News about a team's place in a league goes to its Captain.
 
 <Note>
-	Replies to your support tickets do not send a notification yet. Your
-	[tickets](/support) are marked with a pulsing dot when someone has replied.
+	There is no reminder before a match, and no notification when we answer a support ticket. Check your
+	[calendar](/calendar) and your [tickets](/support).
 </Note>
 
-## Managing Notifications
+## Choose what you get
 
-From the notification panel:
+{/*
+IMAGE NEEDED: Notification preferences page
+Type: screenshot
+Shows: Notification preferences with category cards and toggles
+Notes: Show expanded category with individual type toggles
+*/}
 
-- **View all** - See recent notifications
-- **Mark as read** - Clear individual notifications
-- **Mark all read** - Clear all at once
-- **Click** - Go to related content
+1. Go to **Settings > Notifications**
+2. Turn a whole group on or off, or open it to choose single notifications
 
-## Pending Invites
+Turning a group back on turns on everything in it.
 
-Invites wait for your answer in the **Invites** tab of the bell menu and on the [Your Invites](https://teambattles.gg/invites) page. In both places you can:
+A few have a **lock icon** and always stay on: payments, a new plan, and warnings about your account.
 
-- See pending organization invites
-- See pending team invites
-- Accept or decline with one click
+## Get them on Discord or Telegram
 
-The bell menu also shows who invited you, the role, and the expiration date (if set).
+The [Battles Bot](/tools/bot/notifications#direct-messages-bot-dms) can send you your notifications as direct messages. This is off until you turn it on:
 
-## Notification Preferences
+- **Discord** - link your account, then turn on **Enable Discord DMs** in **Settings > Notifications**
+- **Telegram** - send the bot `/settings`
 
-Control which notifications you receive and how you get them. You can toggle entire categories or individual notification types.
-
-| Channel | Status          | Description                                                                                                     |
-| ------- | --------------- | --------------------------------------------------------------------------------------------------------------- |
-| In-App  | Active          | Notifications inside the app                                                                                    |
-| Bot DM  | Active (opt-in) | Direct messages from the [Battles Bot](/tools/bot/notifications#direct-messages-bot-dms) on Discord or Telegram |
-| Email   | Coming soon     | Notifications sent to your email                                                                                |
-| Push    | Coming soon     | Browser push notifications                                                                                      |
-
-<Note>
-	Bot direct messages are off until you turn them on. Email and push toggles appear in your
-	preferences but do not deliver yet - they are reserved for upcoming releases.
-</Note>
-
-A small set of notifications is treated as critical and cannot be disabled: payment completion, subscription activation, developer account suspension, and moderation notices. These always appear in the In-App channel so you do not miss billing or account-status changes.
-
-For full details on configuring your preferences, see [Notification Settings](/settings/notifications).
+Email and browser notifications are planned, but not available yet.

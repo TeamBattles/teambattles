@@ -58,7 +58,7 @@ public class GamesRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/leagues/{identifier}/games", rawUrl);
     }
     /**
-     * Returns games configured for a league resolved by slug or Convex ID. Requires leagues.league_public:read.
+     * Returns games configured for a league resolved by slug or league ID. Requires leagues.league_public:read.
      * @return a {@link LeagueGames}
      * @throws Error When receiving a 401 status code
      * @throws Error When receiving a 403 status code
@@ -71,7 +71,7 @@ public class GamesRequestBuilder extends BaseRequestBuilder {
         return post(null);
     }
     /**
-     * Returns games configured for a league resolved by slug or Convex ID. Requires leagues.league_public:read.
+     * Returns games configured for a league resolved by slug or league ID. Requires leagues.league_public:read.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link LeagueGames}
      * @throws Error When receiving a 401 status code
@@ -92,7 +92,7 @@ public class GamesRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, LeagueGames::createFromDiscriminatorValue);
     }
     /**
-     * Returns games configured for a league resolved by slug or Convex ID. Requires leagues.league_public:read.
+     * Returns games configured for a league resolved by slug or league ID. Requires leagues.league_public:read.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -100,7 +100,7 @@ public class GamesRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(null);
     }
     /**
-     * Returns games configured for a league resolved by slug or Convex ID. Requires leagues.league_public:read.
+     * Returns games configured for a league resolved by slug or league ID. Requires leagues.league_public:read.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

@@ -1,13 +1,11 @@
 ---
 title: "List Organization Leaderboard"
-description: "Read public organization leaderboard entries and organization rank lookups."
+description: "Rank organizations by wins, win rate, or experience."
 openapi: "GET /leaderboards/organizations"
 ---
 
-## Permission Required
+An organization's stats add up its active teams, without private or disabled ones. To get one organization's rank, call `GET /leaderboards/organizations/{identifier}/rank`.
 
-Organization leaderboard reads require `orgs.profile`.
+## Access
 
-## Related Endpoint
-
-Use `GET /leaderboards/organizations/{identifier}/rank` to get an organization's rank. Organization stats are computed from active, non-disabled, non-private teams.
+- **Permission:** `orgs.profile:read`

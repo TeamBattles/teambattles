@@ -152,7 +152,7 @@ export interface AddOrgMemberBody extends AdditionalDataHolder, Parsable {
      */
     role?: AddOrgMemberBody_role | null;
     /**
-     * Convex user ID of the member to add.
+     * User ID of the member to add.
      */
     targetUserId?: string | null;
 }
@@ -277,7 +277,7 @@ export interface ApiGameCatalogEntry extends Parsable {
      */
     category?: string | null;
     /**
-     * Active Convex games-table ID, when available for match APIs.
+     * ID of the game to use with the match, league, and tournament endpoints, when available.
      */
     convexId?: string | null;
     /**
@@ -1777,7 +1777,7 @@ export type BillingSummary_tier = (typeof BillingSummary_tierObject)[keyof typeo
  */
 export interface BoundImageUploadResponse extends Parsable {
     /**
-     * Convex storage id, already bound to the API key owner. Use it on a write.
+     * Storage ID, already bound to the API key owner. Use it on a write.
      */
     storageId?: string | null;
     /**
@@ -13466,7 +13466,7 @@ export interface GameStatusUpdateResponse extends Parsable {
     timestamp?: string | null;
 }
 /**
- * A freshly minted Convex storage upload URL. POST the image to it to receive a storageId for use on a downstream write.
+ * A new image upload URL. POST the image to it to receive a storageId for use on a downstream write.
  */
 export interface ImageUploadUrlResponse extends Parsable {
     /**
@@ -21832,7 +21832,7 @@ export interface SubmitScoreBody extends AdditionalDataHolder, Parsable {
      */
     opponentTeamScore?: number | null;
     /**
-     * Optional Convex storage ids from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+     * Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
      */
     screenshotStorageIds?: string[] | null;
     /**
@@ -22326,7 +22326,7 @@ export interface TournamentCloseRegistrationResponse extends Parsable {
  */
 export interface TournamentCreateRequestBody extends AdditionalDataHolder, Parsable {
     /**
-     * Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+     * Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
      */
     bannerStorageId?: string | null;
     /**
@@ -22362,7 +22362,7 @@ export interface TournamentCreateRequestBody extends AdditionalDataHolder, Parsa
      */
     freeAgentsEnabled?: boolean | null;
     /**
-     * Convex game id.
+     * Game ID.
      */
     gameId?: string | null;
     /**
@@ -22382,7 +22382,7 @@ export interface TournamentCreateRequestBody extends AdditionalDataHolder, Parsa
      */
     leaguePointsEnabled?: boolean | null;
     /**
-     * Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+     * Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
      */
     logoStorageId?: string | null;
     /**
@@ -22398,7 +22398,7 @@ export interface TournamentCreateRequestBody extends AdditionalDataHolder, Parsa
      */
     name?: string | null;
     /**
-     * Convex game playlist id.
+     * Game playlist ID.
      */
     playlistId?: string | null;
     /**
@@ -22566,7 +22566,7 @@ export interface TournamentDiscoverBody extends AdditionalDataHolder, Parsable {
      */
     format?: TournamentFormat | null;
     /**
-     * Filter to a single game by Convex ID.
+     * Filter to a single game by its ID.
      */
     gameId?: string | null;
     /**
@@ -23306,7 +23306,7 @@ export interface TournamentSponsorTag extends AdditionalDataHolder, Parsable {
      */
     customPrefix?: string | null;
     /**
-     * Convex storage id for the sponsor logo, from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url is rejected with 400 error_image_blob_unbound. On an update, re-send the id already stored on each sponsor row you are not changing.
+     * Storage ID of the sponsor logo, from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url is rejected with 400 error_image_blob_unbound. On an update, re-send the id already stored on each sponsor row you are not changing.
      */
     logoStorageId?: string | null;
     /**
@@ -23533,7 +23533,7 @@ export interface TournamentTeamRosterAddBody extends AdditionalDataHolder, Parsa
  */
 export interface TournamentUpdateRequestBody extends AdditionalDataHolder, Parsable {
     /**
-     * Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+     * Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
      */
     bannerStorageId?: string | null;
     /**
@@ -23561,11 +23561,11 @@ export interface TournamentUpdateRequestBody extends AdditionalDataHolder, Parsa
      */
     formatConfig?: TournamentFormatConfig | null;
     /**
-     * Convex game id.
+     * Game ID.
      */
     gameId?: string | null;
     /**
-     * Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+     * Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
      */
     logoStorageId?: string | null;
     /**
@@ -23581,7 +23581,7 @@ export interface TournamentUpdateRequestBody extends AdditionalDataHolder, Parsa
      */
     name?: string | null;
     /**
-     * Convex game playlist id.
+     * Game playlist ID.
      */
     playlistId?: string | null;
     /**
@@ -23700,7 +23700,7 @@ export interface TransferLeagueOwnershipResponse extends Parsable {
  */
 export interface TransferOrgOwnershipBody extends AdditionalDataHolder, Parsable {
     /**
-     * Convex user ID of the active organization member to promote to owner.
+     * User ID of the active organization member to promote to owner.
      */
     newOwnerId?: string | null;
 }
@@ -23719,7 +23719,7 @@ export interface TransferOrgOwnershipResponse extends Parsable {
  */
 export interface TransferTeamCaptaincyBody extends AdditionalDataHolder, Parsable {
     /**
-     * Convex user ID of the active team member to promote to captain.
+     * User ID of the active team member to promote to captain.
      */
     newCaptainId?: string | null;
 }
@@ -24103,11 +24103,11 @@ export interface UpdateGameRulesRequestBody_teamSize extends AdditionalDataHolde
  */
 export interface UpdateLeagueBrandingRequestBody extends AdditionalDataHolder, Parsable {
     /**
-     * Convex storage ID for the league avatar.
+     * Storage ID of the league avatar.
      */
     avatarStorageId?: string | null;
     /**
-     * Convex storage ID for the league banner.
+     * Storage ID of the league banner.
      */
     bannerStorageId?: string | null;
     /**

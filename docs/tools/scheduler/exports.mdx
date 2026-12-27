@@ -3,117 +3,58 @@ title: "Share and back up"
 description: "Copy lineup names, download lineup images, and keep a copy of your schedule"
 ---
 
-Everything here is made on your own computer. Your roster and schedule are never uploaded.
-
 ## Share the lineups
 
-| Option                          | What you get                                                          |
-| ------------------------------- | --------------------------------------------------------------------- |
-| **Copy list of names**          | The starters and every substitute for one match.                      |
-| **Copy all name lists**         | Every match in one block of text, in order.                           |
-| **Download lineup card image**  | A ready-to-post image for one match.                                  |
-| **All lineup cards (one file)** | One image with every match on it. Matches without a lineup are left out. |
-| **Board overview image**        | A picture of your whole schedule, available even before your first run. |
+Open **Export** in the side panel and choose what you need:
 
-Copying names and downloading cards become available once at least one match has a lineup, whether
-built for you or made by hand. They wait while an animated run is still playing.
+| Option                          | What you get                                            |
+| ------------------------------- | ------------------------------------------------------- |
+| **Copy list of names**          | The starters and substitutes for one match, as text     |
+| **Copy all name lists**         | The same for every match                                |
+| **Download lineup card image**  | An image of one match's lineup                          |
+| **All lineup cards (one file)** | One image with the lineup for every match               |
+| **Board overview image**        | An image of your whole schedule, with or without lineups |
 
-### One match
-
-Use a single lineup card when you only need to post one match. It shows the starters, the
-substitutes, how many are starting, the start time, and who is on Host and IGL.
+You can save images as PNG, JPEG, or WebP, and choose the size. Images use your TeamBattles theme and
+always show the time zone, so everyone reads the times correctly.
 
 ![An exported Battles Scheduler lineup card for one match time with six starters, five substitutes, and assigned Host and IGL duties](../../images/scheduler/scheduler-lineup-card.png)
 
-You can save images as PNG, JPEG, or WebP, at normal, double, or triple size. If the size you asked
-for is more than your browser can draw, Battles Scheduler drops it down a step. If a combined image
-is still too big, save each match on its own instead.
-
-<Note>
-	An out-of-date lineup can still be shared. Images get a marker saying so, and copied names match
-	what is on the board right now.
-</Note>
-
-### Every match in one image
-
-**All lineup cards (one file)** puts every match into a single image, each in its own card, in
-order.
-
-![A combined Battles Scheduler export showing lineup cards for six match times](../../images/scheduler/scheduler-lineup-cards.png)
-
-### The whole board
-
-The board overview turns your entire schedule into one picture, so it can travel as a single image.
-
-![A Battles Scheduler board overview with six match times, starters, and substitutes](../../images/scheduler/scheduler-board-overview.png)
-
-### How the images look
-
-Every image carries the TeamBattles look - the honeycomb background and the TeamBattles logo.
-Whole-schedule images also get a colored bar across the top and your schedule's name.
-
-Colors follow whatever TeamBattles looks like to you, so an image matches the site you are looking
-at. Signed in, the theme and accent color from [Appearance settings](../../settings/appearance)
-carry into everything you save.
-
-<Note>
-	Times in an image always name their time zone, even when the app itself does not show one because
-	the whole schedule is in a single zone. It keeps a card unambiguous for whoever you send it to.
-</Note>
-
 ## Keep a backup
 
-Schedules live in this browser only. Download a schedule file when you want to:
+Your schedules are only in this browser. Select **Export .tbsched** to download a copy, and **Import
+.tbsched** to open it again on any computer.
 
-- Keep a schedule safe before clearing your browser data
-- Move it to another browser or another computer
-- Hold on to a copy outside TeamBattles
-- Use one schedule as the starting point for the next
-
-**Export .tbsched** is available from both the schedule list and the editor. Opening a file back up
-creates a normal schedule, and lets you choose which parts to bring across.
-
-<Warning>
-	Your work is saved as you go, but that is not a backup. Clearing this site's data deletes every
-	schedule in this browser.
-</Warning>
+You can also open an old file to start your next schedule, and choose which parts to bring over.
 
 ## Limits
 
-| Item                    | Limit                                                     |
-| ----------------------- | --------------------------------------------------------- |
-| Players                 | 64 per schedule                                           |
-| Match times             | 64 per schedule                                           |
-| Together/apart pairings | 512 per schedule                                          |
-| Players per match       | 1 to 32; 6 to begin with                                  |
-| Minimum gap             | 0 to 720 minutes; 30 to begin with                        |
-| Schedule file size      | 8 MB                                                      |
-| Undo steps              | Up to 50, or at least 5 on very large schedules           |
+| Item                    | Limit                     |
+| ----------------------- | ------------------------- |
+| Players                 | 64 in each schedule       |
+| Match times             | 64 in each schedule       |
+| Players in each match   | 1 to 32 (6 to start with) |
+| Links between players   | 512 in each schedule      |
 
-## Troubleshooting
+## When something goes wrong
 
-### My schedule is gone
+**My schedule is gone**
 
-Schedules only exist in the browser you made them in. If that browser's data was cleared, open your
-backup file to get the schedule back.
+Schedules stay in the browser where you made them. If its data was cleared, open your backup file.
 
-### I cannot edit anything
+**I can't edit anything**
 
-You need a laptop or desktop screen. If another tab has the schedule open, select **Take over**. If
-that does nothing, close the other tab and try again.
+Use a laptop or desktop. If the schedule is open in another tab, select **Take over** to edit it here.
 
-### Copying names or saving a card is greyed out
+**I can't copy names or save a lineup image**
 
-Wait for the animated run to finish. If you have not built any lineups yet, run it or place players
-by hand first.
+Select **Simulate** first, or place players yourself. If an animation is playing, wait for it to finish.
 
-### The combined image will not save
+**An image won't save**
 
-Save the matches individually, or pick a smaller image size. If JPEG or WebP fails, try PNG.
+Choose a smaller size or PNG, or save each match on its own.
 
-### A schedule file will not open
+**"This browser is out of storage"**
 
-Check that it came from Battles Scheduler, is under 8 MB, and was made by a compatible version.
-
-For anything to do with your browser or your account, see
-[Troubleshooting](../../reference/troubleshooting).
+New changes are no longer being saved. Select **Export .tbsched** so you don't lose your schedule, then
+free up space.

@@ -12,7 +12,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class BoundImageUploadResponse implements Parsable 
 {
     /**
-     * @var string|null $storageId Convex storage id, already bound to the API key owner. Use it on a write.
+     * @var string|null $storageId Storage ID, already bound to the API key owner. Use it on a write.
     */
     private ?string $storageId = null;
     
@@ -43,7 +43,7 @@ class BoundImageUploadResponse implements Parsable
     }
 
     /**
-     * Gets the storageId property value. Convex storage id, already bound to the API key owner. Use it on a write.
+     * Gets the storageId property value. Storage ID, already bound to the API key owner. Use it on a write.
      * @return string|null
     */
     public function getStorageId(): ?string {
@@ -68,7 +68,7 @@ class BoundImageUploadResponse implements Parsable
     }
 
     /**
-     * Sets the storageId property value. Convex storage id, already bound to the API key owner. Use it on a write.
+     * Sets the storageId property value. Storage ID, already bound to the API key owner. Use it on a write.
      * @param string|null $value Value to set for the storageId property.
     */
     public function setStorageId(?string $value): void {

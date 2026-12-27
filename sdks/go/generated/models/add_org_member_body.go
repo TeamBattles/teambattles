@@ -13,7 +13,7 @@ type AddOrgMemberBody struct {
     additionalData map[string]any
     // The role to assign to the new member. Ownership is set on creation.
     role *AddOrgMemberBody_role
-    // Convex user ID of the member to add.
+    // User ID of the member to add.
     targetUserId *string
 }
 // NewAddOrgMemberBody instantiates a new AddOrgMemberBody and sets the default values.
@@ -64,7 +64,7 @@ func (m *AddOrgMemberBody) GetFieldDeserializers()(map[string]func(i878a80d2330e
 func (m *AddOrgMemberBody) GetRole()(*AddOrgMemberBody_role) {
     return m.role
 }
-// GetTargetUserId gets the targetUserId property value. Convex user ID of the member to add.
+// GetTargetUserId gets the targetUserId property value. User ID of the member to add.
 // returns a *string when successful
 func (m *AddOrgMemberBody) GetTargetUserId()(*string) {
     return m.targetUserId
@@ -100,7 +100,7 @@ func (m *AddOrgMemberBody) SetAdditionalData(value map[string]any)() {
 func (m *AddOrgMemberBody) SetRole(value *AddOrgMemberBody_role)() {
     m.role = value
 }
-// SetTargetUserId sets the targetUserId property value. Convex user ID of the member to add.
+// SetTargetUserId sets the targetUserId property value. User ID of the member to add.
 func (m *AddOrgMemberBody) SetTargetUserId(value *string)() {
     m.targetUserId = value
 }

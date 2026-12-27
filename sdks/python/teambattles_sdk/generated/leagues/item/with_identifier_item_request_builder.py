@@ -54,7 +54,7 @@ class WithIdentifierItemRequestBuilder(BaseRequestBuilder):
     
     async def post(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[LeagueProfileResponse]:
         """
-        Returns the public profile for a single league, resolved by slug or Convex ID. Requires the leagues.league_public:read permission.
+        Returns the public profile for a single league, resolved by slug or league ID. Requires the leagues.league_public:read permission.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[LeagueProfileResponse]
         """
@@ -76,7 +76,7 @@ class WithIdentifierItemRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Returns the public profile for a single league, resolved by slug or Convex ID. Requires the leagues.league_public:read permission.
+        Returns the public profile for a single league, resolved by slug or league ID. Requires the leagues.league_public:read permission.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

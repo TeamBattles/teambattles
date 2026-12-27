@@ -1,91 +1,69 @@
 ---
-title: "Subscriptions"
-description: "Unlock premium features and higher limits on TeamBattles"
+title: "Plans & Limits"
+description: "What you get for free and what a paid plan adds"
 ---
 
-TeamBattles offers optional subscription tiers that unlock additional features, higher limits, and faster benefit-action cooldowns. There is no in-app currency - every paid tier is a recurring real-money plan, billed monthly or yearly.
+You can play, join leagues, and enter tournaments for free. A paid plan gives you higher limits and a few extras. Every paid plan starts with a 7-day free trial, and paying yearly gives you 2 months free.
 
-## Tier Comparison
+## Compare plans
 
-| Feature                              | Free     | Basic ($4.99/mo · $49.90/yr) | Standard ($9.99/mo · $99.90/yr) | Premium ($19.99/mo · $199.90/yr) |
-| ------------------------------------ | -------- | ---------------------------- | ------------------------------- | -------------------------------- |
-| **Organizations**                    | 1        | 3                | 5                   | 10                  |
-| **Teams per Org**                    | 2        | 5                | 10                  | 20                  |
-| **Org Members**                      | 20       | 50               | 100                 | 200                 |
-| **Org Teams**                        | 2        | 4                | 8                   | 10                  |
-| **Leagues per user**                 | 1        | 2                | 3                   | 5                   |
-| **API Keys**                         | 2        | 3                | 5                   | 10                  |
-| **Open Tickets**                     | 2        | 3                | 5                   | 10                  |
-| **Saved strategies (Total)**         | 3        | Unlimited        | Unlimited           | Unlimited           |
-| **Saved strategies (Per map)**       | Unlimited| 3                | 5                   | 10                  |
-| **Custom maps**                      | 0        | 0                | 0                   | 50                  |
-| **Strategy boards (per user)**[^1]   | 200      | 200              | 200                 | 200                 |
-| **Discovery Listing**                | No       | Yes              | Yes                 | Yes                 |
-| **Private Visibility**               | No       | Yes              | Yes                 | Yes                 |
-| **OBS overlay watermark removal**    | No       | Yes              | Yes                 | Yes                 |
-| **Strategy GIF export (no watermark)**| No      | Watermarked      | Yes                 | Yes                 |
-| **Mid-Week Roster Update**           | No       | No               | No                  | Yes                 |
+| | Free | Basic | Standard | Premium |
+| --- | --- | --- | --- | --- |
+| **Monthly** | - | $4.99 | $9.99 | $19.99 |
+| **Yearly** | - | $49.90 | $99.90 | $199.90 |
 
-Yearly billing is 2 months free. Every paid tier starts with a 7-day free trial.
+### For you
 
-[^1]: Strategy boards are not tier-gated. The 200-board cap is a flat anti-abuse constant (`BOARD_CAP = 200` in `src/convex/functions/strategies/boards.ts`), not a per-tier limit.
+| | Free | Basic | Standard | Premium |
+| --- | --- | --- | --- | --- |
+| Organizations you can own | 1 | 3 | 5 | 10 |
+| Teams you can captain per organization | 2 | 5 | 10 | 20 |
+| Leagues you can own | 1 | 2 | 3 | 5 |
+| Teams in your league | 16 | 32 | 64 | 128 |
+| Staff in your league | 5 | 10 | 20 | 50 |
+| Tournaments at once | 1 | 2 | 5 | 10 |
+| Teams in your tournament | 16 | 32 | 64 | 128 |
+| Sponsors per tournament | 1 | 2 | 4 | 8 |
+| Open support tickets | 2 | 3 | 5 | 10 |
+| Saved brackets | 3 | 10 | 25 | 100 |
+| Saved strategies | 3 in total | 3 per map | 5 per map | 10 per map |
+| Custom strategy maps | No | No | No | 50 |
+| Host live strategy sessions | No | No | No | Yes |
+| Overlay without watermark | No | Yes | Yes | Yes |
+| Save a strategy as an animation | No | Yes | Yes | Yes |
+| Strategy images without watermark | No | No | Yes | Yes |
 
-<Note>
-	**Strategy save limits use dual-axis gating.** On the **default (Free)** tier, `strategiesPerMap` is unlimited and `strategiesTotal` caps you at 3 saved strategies across all maps. On any **paid tier**, `strategiesTotal` is unlimited and `strategiesPerMap` caps how many strategies you can save per map (3 on Basic, 5 on Standard, 10 on Premium). The two limits never apply at the same time.
-</Note>
+### For your organization
 
-## Benefit Actions
+| | Free | Basic | Standard | Premium |
+| --- | --- | --- | --- | --- |
+| Members | 20 | 50 | 100 | 200 |
+| Teams | 2 | 4 | 8 | 10 |
+| Listed in Discover | No | Yes | Yes | Yes |
+| Can be set to Private | No | Yes | Yes | Yes |
 
-Some actions are not unlocked outright - your tier sets how **often** you can perform them. Each action has a per-entity cooldown that is anchored permanently, so cancelling and resubscribing never refreshes a cooldown.
+These apply once you [choose an organization for your plan](/subscriptions/organization).
 
-| Benefit                       | Scopes            | Free          | Basic           | Standard        | Premium         |
-| ----------------------------- | ----------------- | ------------- | --------------- | --------------- | --------------- |
-| **Change custom URL**         | User, Org, Team   | Locked        | 1x / week       | 1x / week       | 1x / week       |
-| **Rename**                    | User, Org, Team   | 1x / 6 months | 1x / month      | 1x / month      | 1x / month      |
-| **Reset Stats**               | User, Team, Org   | Locked        | 1x / 3 months   | 1x / 2 months   | 1x / month      |
-| **Remove Donut & Breadstick** | User              | Locked        | 1x / month      | 1x / 2 weeks    | 1x / week       |
-| **Feature org listing**       | Org               | Locked        | 1x / month (1 day) | 1x / month (3 days) | 1x / month (7 days) |
+## Limited actions
 
-<Note>
-	Resetting an organization's stats also resets all of its teams. The cooldown is anchored on the organization, not on the individual teams.
-</Note>
+Some actions can only be done every so often:
 
-## How Subscriptions Work
+| Action | Free | Basic | Standard | Premium |
+| --- | --- | --- | --- | --- |
+| Change a name | Every 6 months | Monthly | Monthly | Monthly |
+| Choose a custom link | No | Weekly | Weekly | Weekly |
+| Reset stats | No | Every 3 months | Every 2 months | Monthly |
+| Feature your organization | No | Monthly, for 1 day | Monthly, for 3 days | Monthly, for 7 days |
+| Clear Donuts & Breadsticks | No | Monthly | Every 2 weeks | Weekly |
 
-- **User-level**: Each subscription belongs to an individual user.
-- **Org assignment**: You assign your subscription to one organization to unlock org-level benefits.
-- **Effective tier**: An organization's tier is the highest among all subscriptions assigned to it; a team inherits its parent org's tier.
-- **Soft limits**: If you downgrade, existing items above the new limit are preserved but you cannot add more.
-- **Subscription badge**: Your tier is displayed on your public profile (can be hidden in billing settings).
-- **Referral trials**: Referring active players grants Premium trial days (see [Referrals](/referrals)).
+Resetting an organization's stats also resets all of its teams. Cancelling and subscribing again doesn't shorten the wait.
 
-## The Subscription Sheet
+## Gift D&B Removal
 
-Every subscription moment - a locked feature, an action on cooldown, a plan change, or a limit reached - opens one universal sheet. The sheet explains why the action is unavailable (for example, "available again in 9 days, or upgrade for weekly"), shows the tier you need, and routes you to Polar hosted checkout to subscribe or change plans. On desktop the sheet slides in from the right; on mobile it slides up from the bottom.
+This one-time purchase clears another player's Donut and Breadstick counts. You can't buy it for yourself.
 
-## A la Carte Purchases
+## If you change to a lower plan
 
-A small set of one-time, real-money items can be purchased directly (fulfilled through Polar). Today the only such item is **Gift D&B Removal**, which clears another user's Donut and Breadstick counts. You cannot gift it to yourself, and you cannot gift it to a banned user - the checkout is blocked before any payment when the recipient is currently banned (an expired ban does not block).
+You keep everything you have. You just can't add more until you're under the new limit.
 
-## Developer & API Plans
-
-Developer plans are a **separate billing axis** from the consumer tiers above. They raise public API rate limits and unlock webhooks and the League Admin API. They are billed to your user account and are **not org-assignable** - they have no relationship to the consumer effective-tier system, so subscribing to a developer plan does not change an organization's tier.
-
-| Plan           | Price                         | Trial   | How to subscribe |
-| -------------- | ----------------------------- | ------- | ---------------- |
-| **Pro**        | $29.99/mo · $299.90/yr        | 14 days | Self-serve checkout |
-| **Studio**     | $119.99/mo · $1199.90/yr      | None    | Self-serve checkout |
-| **Enterprise** | Custom                        | None    | Contact sales    |
-
-Pro and Studio are self-serve through Polar hosted checkout. Enterprise is provisioned manually - reach out through Contact sales for custom API limits and terms.
-
-## Getting Started
-
-<CardGroup cols={2}>
-	<Card title="Billing" icon="credit-card" href="/subscriptions/billing">
-		Manage your subscription and payment history
-	</Card>
-	<Card title="Organization" icon="building" href="/subscriptions/organization">
-		Assign your subscription to an organization
-	</Card>
-</CardGroup>
+Building an app or a game with our data? See [developer plans](/developers#plans).

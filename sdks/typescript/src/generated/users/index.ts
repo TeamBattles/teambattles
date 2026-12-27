@@ -12,7 +12,7 @@ import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type 
 export interface UsersRequestBuilder extends BaseRequestBuilder<UsersRequestBuilder> {
     /**
      * Gets an item from the teambattles.users.item collection
-     * @param identifier Username or Convex user ID.
+     * @param identifier Username or user ID.
      * @returns {WithIdentifierItemRequestBuilder}
      */
      byIdentifier(identifier: string) : WithIdentifierItemRequestBuilder;

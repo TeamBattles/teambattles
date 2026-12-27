@@ -12,7 +12,7 @@ module TeamBattlesSdk
                 
                 ## 
                 ## Gets an item from the TeamBattlesSdk::Generated.users.item collection
-                ## @param identifier Username or Convex user ID.
+                ## @param identifier Username or user ID.
                 ## @return a with_identifier_item_request_builder
                 ## 
                 def by_identifier(identifier)

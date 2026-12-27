@@ -1,54 +1,49 @@
 ---
 title: API Conventions
-description: Pagination envelopes and request limits shared across the TeamBattles API.
+description: IDs, dates, pages of results, and other rules that apply across the TeamBattles API.
 ---
+
+To see every endpoint and try it with your own key, open an API section in the sidebar. You can also [download the OpenAPI file](/api-reference/openapi.json) for tools like Postman.
+
+## Requests
+
+- The base URL is `https://teambattles.gg/api/v1`.
+- Send and receive JSON.
+- Many endpoints that only read data use `POST`, so you can send filters in the body. They work on the Free plan.
+- Dates are either ISO 8601 text, such as `2026-02-23T15:30:00Z`, or Unix time in milliseconds. Each endpoint's page says which.
+
+## Names in the URL
+
+| Path                          | What to send                         |
+| ----------------------------- | ------------------------------------ |
+| `/users/{identifier}`         | Username or user ID                  |
+| `/teams/{identifier}`         | Team slug or ID                      |
+| `/orgs/{identifier}`          | Organization slug or ID              |
+| `/leagues/{identifier}`       | League slug                          |
+| `/tournaments/{identifier}`   | Tournament slug. An ID returns `404` |
+
+A slug is the name in the page's web address.
 
 ## Pagination
 
-The v1 API is mid-migration and currently exposes two pagination envelope shapes. Check each endpoint's reference page for its exact response shape.
+Lists come back one page at a time. To get the next page, send the cursor from the last response. Leave it out for the first page.
 
-### Native envelope (match listing endpoints)
+| Endpoints                                                     | Page size (1-100) | Next cursor         | Last page when       |
+| ------------------------------------------------------------- | ----------------- | ------------------- | -------------------- |
+| User, team, and organization matches                          | `numItems`        | `continueCursor`    | `isDone` is `true`   |
+| Webhook deliveries                                            | `limit`           | `continueCursor`    | `isDone` is `true`   |
+| Open matches, match chat, tickets, payments, league activity feed | `limit`       | `nextCursor`        | `hasMore` is `false` |
+| Game developer matches                                        | `limit`           | `pagination.cursor` | `pagination.hasMore` is `false` |
 
-The three match listing endpoints use Convex's native pagination envelope:
+Always send it back as `cursor`:
 
-- `POST /api/v1/user/matches` - see [User Matches](/api-reference/user/matches)
-- `POST /api/v1/teams/{teamId}/matches` - see [Team Matches](/api-reference/teams/matches)
-- `POST /api/v1/orgs/{orgId}/matches` - see [Organization Matches](/api-reference/orgs/matches)
-
-**Request fields:** `numItems` (page size, default 25) and `cursor` (opaque string from the previous response, or omit/`null` for the first page).
-
-**Response shape:** `{ page, isDone, continueCursor }`. Iterate `page` for results, check `isDone` to know when you've reached the end, and pass `continueCursor` as `cursor` in the next request.
-
-```bash
-POST /api/v1/user/matches
-Content-Type: application/json
-
+```json
 {
-  "numItems": 25,
-  "cursor": "g2wAAAACYQJhAmo="
+	"numItems": 25,
+	"cursor": "<continueCursor from the last response>"
 }
 ```
 
-### Legacy envelope (all other v1 endpoints)
+The league list (`POST /leagues`) and tournament list (`POST /tournaments/discover`) use page numbers instead: send `page`, starting at 1, and a `limit` from 1 to 50.
 
-Most remaining v1 paginated endpoints still wrap results in a legacy envelope: `{ matches, pagination: { cursor, hasMore }, timestamp }`. Pass `cursor` (and typically `limit`) in the request body to get the next page. This shape will be migrated to the native envelope in a follow-up release.
-
-```bash
-POST /api/v1/game/matches
-Content-Type: application/json
-
-{
-  "cursor": "25",
-  "limit": 25
-}
-```
-
-## Request limits
-
-| Code                      | HTTP | Meaning                                                                                                                          |
-| ------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `error_invalid_num_items` | 400  | Item count out of range: the `numItems` 1-100 range on match-listing endpoints, or the 50-item ceiling on score-batch endpoints. |
-| `error_invalid_limit`     | 400  | The `limit` is out of range: 1-50 on the league discovery list (`POST /leagues`), 1-100 on every other paginated endpoint (including league standings and penalties).                                                     |
-
-For `Idempotency-Key` conflicts (`409 error_idempotency_key_conflict`) see the
-[Idempotency](/developers/idempotency) guide.
+Don't store cursors for later. An old cursor returns `400 error_invalid_cursor`. Start again without one.

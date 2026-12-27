@@ -7,7 +7,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 @dataclass
 class ImageUploadUrlResponse(Parsable):
     """
-    A freshly minted Convex storage upload URL. POST the image to it to receive a storageId for use on a downstream write.
+    A new image upload URL. POST the image to it to receive a storageId for use on a downstream write.
     """
     # Short-lived, single-use URL to POST the image bytes to.
     upload_url: Optional[str] = None

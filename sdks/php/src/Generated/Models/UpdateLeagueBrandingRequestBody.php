@@ -18,12 +18,12 @@ class UpdateLeagueBrandingRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $avatarStorageId Convex storage ID for the league avatar.
+     * @var string|null $avatarStorageId Storage ID of the league avatar.
     */
     private ?string $avatarStorageId = null;
     
     /**
-     * @var string|null $bannerStorageId Convex storage ID for the league banner.
+     * @var string|null $bannerStorageId Storage ID of the league banner.
     */
     private ?string $bannerStorageId = null;
     
@@ -72,7 +72,7 @@ class UpdateLeagueBrandingRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the avatarStorageId property value. Convex storage ID for the league avatar.
+     * Gets the avatarStorageId property value. Storage ID of the league avatar.
      * @return string|null
     */
     public function getAvatarStorageId(): ?string {
@@ -80,7 +80,7 @@ class UpdateLeagueBrandingRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the bannerStorageId property value. Convex storage ID for the league banner.
+     * Gets the bannerStorageId property value. Storage ID of the league banner.
      * @return string|null
     */
     public function getBannerStorageId(): ?string {
@@ -158,7 +158,7 @@ class UpdateLeagueBrandingRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the avatarStorageId property value. Convex storage ID for the league avatar.
+     * Sets the avatarStorageId property value. Storage ID of the league avatar.
      * @param string|null $value Value to set for the avatarStorageId property.
     */
     public function setAvatarStorageId(?string $value): void {
@@ -166,7 +166,7 @@ class UpdateLeagueBrandingRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the bannerStorageId property value. Convex storage ID for the league banner.
+     * Sets the bannerStorageId property value. Storage ID of the league banner.
      * @param string|null $value Value to set for the bannerStorageId property.
     */
     public function setBannerStorageId(?string $value): void {

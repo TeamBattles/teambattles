@@ -18,7 +18,7 @@ class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable {
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
     Map<String, Object?> additionalData;
-    ///  Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+    ///  Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
     String? bannerStorageId;
     ///  The checkInOpensMinutesBefore property
     int? checkInOpensMinutesBefore;
@@ -36,7 +36,7 @@ class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable {
     TournamentFormatConfig? formatConfig;
     ///  Whether unaffiliated players may join a free-agent pool. NOT editable afterwards through the update endpoint.
     bool? freeAgentsEnabled;
-    ///  Convex game id.
+    ///  Game ID.
     String? gameId;
     ///  Your own user id when hostType is `user`; the organization id when `org`; the league id when `league`. You must genuinely hold that authority - see the endpoint description.
     String? hostId;
@@ -46,7 +46,7 @@ class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable {
     Iterable<TournamentPlacementPointsEntry>? leaguePointsByPlacement;
     ///  LEAGUE HOSTS ONLY. Sending it with a user or org host is a 400.
     bool? leaguePointsEnabled;
-    ///  Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+    ///  Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
     String? logoStorageId;
     ///  Entrant cap. Also bounded by the format ceiling (SINGLE_ELIMINATION and DOUBLE_ELIMINATION 128, SWISS 64, ROUND_ROBIN 32) and by the host plan's participant limit, both checked server-side.
     int? maxParticipants;
@@ -54,7 +54,7 @@ class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable {
     int? minParticipants;
     ///  Tournament name, 3-80 characters after trimming.
     String? name;
-    ///  Convex game playlist id.
+    ///  Game playlist ID.
     String? playlistId;
     ///  The prizeBreakdown property
     Iterable<TournamentPrizeBreakdownEntry>? prizeBreakdown;

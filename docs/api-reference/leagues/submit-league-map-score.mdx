@@ -1,82 +1,30 @@
 ---
 title: "Submit One League Match Map Score"
-description: "Submit the score for a single map of a league match."
+description: "Submit the score of one map of a league match."
 openapi: "POST /leagues/{identifier}/matches/{matchId}/scores/{mapIndex}"
 ---
 
-## Permission Required
+## Access
 
-This endpoint requires a personal or developer API key whose owner is currently a league **ADMIN** of the league in the path, with the `scores` league capability set to `write` on the key. League API access is gated at api_pro on the **league owner's** plan; when the owner's plan lacks it, the request receives `403 error_api_feature_required`.
+- **Permission:** `leagues.capabilities.scores:write`
+- **Who:** the key's owner must be an admin or the owner of the league
+- **Plan:** the league owner needs Pro or higher
+- **League:** put the league's slug in the path, not its ID
 
-## Access / Membership Rules
+## Good to know
 
-You must have a **MANAGER or higher** role in the league (or be a TeamBattles staff member) to submit scores. If you lack the required access, you'll receive a `403` error.
+- Scores are confirmed right away. The other team does not have to accept them.
+- The match must belong to this league and its active season, and both teams must be approved members.
+- The first map is `mapIndex` 0.
+- A map that already has a confirmed score is refused with `error_score_already_submitted_by_game`, so retrying is safe.
+- To attach screenshots, upload them with [Get An Image Upload URL](/api-reference/uploads/create-image-upload-url) and send the IDs as `screenshotStorageIds`.
+- `playerStats` uses the format described in [Set Player Stats](/api-reference/game/submit-game-player-stats).
 
-The `{identifier}` path parameter is the league **slug** - the URL-friendly league name (e.g., `my-league`). The match referenced by `{matchId}` must belong to the league in the path, and `{mapIndex}` is the zero-based index of the map within the series.
+## Errors
 
-## What's Returned
-
-Submits the score for the single map identified by the `{mapIndex}` path parameter; league admin scores are auto-confirmed. On success the response is `{ "success": true, "mapIndex": <number>, "scoreStatus": "CONFIRMED" }`.
-
-## Request Body
-
-| Parameter              | Type   | Required | Description                                                                                    |
-| ---------------------- | ------ | -------- | ---------------------------------------------------------------------------------------------- |
-| `mapId`                | string | Yes      | Identifier of the map that was played.                                                         |
-| `creatorTeamScore`     | number | Yes      | Score for the creator team (integer, 0-1000).                                                  |
-| `opponentTeamScore`    | number | Yes      | Score for the opponent (accepted) team (integer, 0-1000).                                      |
-| `screenshotUrls`       | array  | No       | External screenshot URLs supporting the score. Each must be a public https URL.                |
-| `screenshotStorageIds` | array  | No       | Storage IDs from `POST /uploads/image-url`. Preferred over `screenshotUrls` (validated blobs). |
-| `playerStats`          | object | No       | Per-player stats keyed by user ID.                                                             |
-
-<RequestExample>
-
-```bash cURL
-curl -X POST https://teambattles.gg/api/v1/leagues/my-league/matches/jh7match123/scores/0 \
-  -H "Authorization: Bearer tb_your_api_key" \
-  -H "Content-Type: application/json" \
-  -d '{"mapId": "skidrow", "creatorTeamScore": 6, "opponentTeamScore": 3}'
-```
-
-```javascript JavaScript
-const leagueSlug = "my-league";
-const matchId = "jh7match123";
-const mapIndex = 0;
-
-const response = await fetch(
-	`https://teambattles.gg/api/v1/leagues/${leagueSlug}/matches/${matchId}/scores/${mapIndex}`,
-	{
-		method: "POST",
-		headers: {
-			Authorization: "Bearer tb_your_api_key",
-			"Content-Type": "application/json"
-		},
-		body: JSON.stringify({
-			mapId: "skidrow",
-			creatorTeamScore: 6,
-			opponentTeamScore: 3
-		})
-	}
-);
-
-const { success, mapIndex: index, scoreStatus } = await response.json();
-console.log(success, index, scoreStatus);
-```
-
-```python Python
-import requests
-
-league_slug = 'my-league'
-match_id = 'jh7match123'
-map_index = 0
-
-response = requests.post(
-    f'https://teambattles.gg/api/v1/leagues/{league_slug}/matches/{match_id}/scores/{map_index}',
-    headers={'Authorization': 'Bearer tb_your_api_key'},
-    json={'mapId': 'skidrow', 'creatorTeamScore': 6, 'opponentTeamScore': 3}
-)
-
-print(response.json())
-```
-
-</RequestExample>
+| Response | When |
+| --- | --- |
+| `403 error_league_scope_mismatch` | The match belongs to another league |
+| `404 error_league_season_not_found` | The match is not part of the league's active season |
+| `409 error_match_not_in_valid_state` | The match is not ready or in progress |
+| `409 error_score_already_submitted_by_game` | The map already has a confirmed score |

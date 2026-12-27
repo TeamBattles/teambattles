@@ -14,7 +14,7 @@ class OrgsRequestBuilder extends BaseRequestBuilder<OrgsRequestBuilder> {
         return DiscoverRequestBuilder(pathParameters, requestAdapter);
     }
     /// Gets an item from the teambattles.orgs.item collection
-    ///  [identifier] Organization slug or Convex organization ID.
+    ///  [identifier] Organization slug or organization ID.
     WithIdentifierItemRequestBuilder byIdentifier(String identifier) {
         var urlTplParams = Map.of(pathParameters);
         urlTplParams.putIfAbsent('identifier', () => identifier);

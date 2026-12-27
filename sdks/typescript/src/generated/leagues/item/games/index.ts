@@ -25,7 +25,7 @@ export interface GamesRequestBuilder extends BaseRequestBuilder<GamesRequestBuil
      */
      byLeagueGameId(leagueGameId: string) : WithLeagueGameItemRequestBuilder;
     /**
-     * Returns games configured for a league resolved by slug or Convex ID. Requires leagues.league_public:read.
+     * Returns games configured for a league resolved by slug or league ID. Requires leagues.league_public:read.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<LeagueGames>}
      * @throws {ErrorEscaped} error when the service returns a 401 status code
@@ -36,7 +36,7 @@ export interface GamesRequestBuilder extends BaseRequestBuilder<GamesRequestBuil
      */
      post(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<LeagueGames | undefined>;
     /**
-     * Returns games configured for a league resolved by slug or Convex ID. Requires leagues.league_public:read.
+     * Returns games configured for a league resolved by slug or league ID. Requires leagues.league_public:read.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

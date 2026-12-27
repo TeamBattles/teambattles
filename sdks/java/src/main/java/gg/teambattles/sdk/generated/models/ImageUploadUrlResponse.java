@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * A freshly minted Convex storage upload URL. POST the image to it to receive a storageId for use on a downstream write.
+ * A new image upload URL. POST the image to it to receive a storageId for use on a downstream write.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ImageUploadUrlResponse implements Parsable {

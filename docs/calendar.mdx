@@ -1,87 +1,20 @@
 ---
 title: "Calendar"
-description: "Track scheduled matches, tournament dates, and subscription events in one visual calendar"
+description: "See your matches, tournament dates, and subscription dates in one place"
 ---
 
-The Calendar gives you a single visual view of your scheduled matches, the key dates of tournaments your teams are entered in, and your subscription renewal or expiration events. Events refresh automatically as data changes, so you do not need to reload to see updates.
+Open **Calendar** from the main menu. Switch between **Month**, **Week**, and **Day** at the top. Click anything on the calendar to open it.
 
-## Accessing the Calendar
+## What you see
 
-The Calendar is a top-level entry in the main navigation. Open it from the **Calendar** link in the main navigation, or go directly to `/calendar`.
+| Type | What appears |
+| --- | --- |
+| **Matches** | Every scheduled match you or your teams are part of, including tournament matches |
+| **Tournaments** | When registration closes, when check-in opens, and when the tournament starts |
+| **Subscriptions** | When your plan renews or ends |
 
-<Note>
-	The Calendar renders client-side using live data. When you first open it, you will see a brief
-	loading state while events are fetched.
-</Note>
+The calendar updates by itself when a match is moved or cancelled.
 
-## Views
+## Show or hide types
 
-Use the view toggle in the Calendar header, next to the previous, **Today**, and next buttons, to switch between three layouts:
-
-- **Month** - Overview of the full month with event indicators on each day.
-- **Week** - A week at a glance, showing events across time slots.
-- **Day** - A focused single-day view with all events for that day.
-
-## Event Types
-
-The Calendar shows three kinds of events.
-
-### Match Events
-
-Every match with a scheduled start time that you or your teams are involved in appears on the Calendar. Each event shows the matchup, status, and a link to the match page.
-
-### Tournament Events
-
-For each tournament one of your teams is entered in (registration pending or approved), the Calendar shows up to three milestones. Cancelled tournaments are left out.
-
-| Event               | When it appears                                                  | Color   | Click target        |
-| ------------------- | ---------------------------------------------------------------- | ------- | ------------------- |
-| Registration closes | The tournament has a registration deadline                       | Amber   | The tournament page |
-| Check-in opens      | The tournament requires check-in and has a start time            | Green   | The tournament page |
-| Tournament starts   | The tournament has a start time                                  | Primary | The tournament page |
-
-Scheduled tournament matches appear as match events.
-
-### Subscription Events
-
-Your active subscription can produce up to two events on the Calendar so that you can plan around billing.
-
-| Event                  | When it appears                                                         | Color       | Click target        |
-| ---------------------- | ----------------------------------------------------------------------- | ----------- | ------------------- |
-| Subscription renews    | Subscription status is `active` and a next charge date is set           | Amber       | `/settings/billing` |
-| Subscription expires   | Subscription status is `non_renewing` or `trialing` and an end date is set | Destructive | `/settings/billing` |
-
-<Tip>
-	A non-renewing or trialing subscription does not renew automatically. Use the expiration event as a
-	reminder to update your plan in **Settings -> Billing** before it ends.
-</Tip>
-
-## Filtering Events
-
-Use the **Event Types** button in the Calendar header, next to the view toggle, to choose which kinds of events the Calendar displays. The button shows your current selection as pills: **All** when every type is shown, the selected types otherwise, and **None** when you have hidden them all.
-
-Click the button to open the filter, then click a pill to show or hide that type:
-
-- **Matches**
-- **Tournaments**
-- **Subscriptions**
-
-A highlighted pill with a check mark is shown; a plain pill is hidden. On small screens the button shows each selected type as an icon only. Filters apply to the current view straight away and stay in place while you switch views or move between dates. They reset when you leave the Calendar.
-
-## Real-Time Updates
-
-The Calendar uses live queries, so events refresh automatically as data changes. When a match is scheduled, rescheduled, or cancelled, or when your subscription status changes, the Calendar reflects the update without a refresh.
-
-## Event Interactions
-
-<Steps>
-	<Step title="Click an event">
-		Click any event tile in the Calendar to open it.
-	</Step>
-	<Step title="Match events">
-		Click a match event to open the match page, where you can see the lobby, attendance, and scores.
-	</Step>
-	<Step title="Subscription events">
-		Click a subscription renewal or expiration event to jump to **Settings -> Billing**, where you can review your plan and update payment details.
-	</Step>
-</Steps>
+Click **Event Types** at the top and choose what to show. Your choice resets when you leave the calendar.

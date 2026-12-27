@@ -129,7 +129,7 @@ class WithIdentifierItemRequestBuilder extends BaseRequestBuilder<WithIdentifier
     ///  [rawUrl] The raw URL to use for the request builder.
     ///  [requestAdapter] The request adapter to use to execute the requests.
     WithIdentifierItemRequestBuilder.withUrl(String rawUrl, RequestAdapter requestAdapter) : super(requestAdapter, "{+baseurl}/leagues/{identifier}", {RequestInformation.rawUrlKey : rawUrl}) ;
-    /// Returns the public profile for a single league, resolved by slug or Convex ID. Requires the leagues.league_public:read permission.
+    /// Returns the public profile for a single league, resolved by slug or league ID. Requires the leagues.league_public:read permission.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     Future<LeagueProfileResponse?> postAsync([void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) async {
         var requestInfo = toPostRequestInformation(requestConfiguration);
@@ -140,7 +140,7 @@ class WithIdentifierItemRequestBuilder extends BaseRequestBuilder<WithIdentifier
         };
         return await requestAdapter.send<LeagueProfileResponse>(requestInfo, LeagueProfileResponse.createFromDiscriminatorValue, errorMapping);
     }
-    /// Returns the public profile for a single league, resolved by slug or Convex ID. Requires the leagues.league_public:read permission.
+    /// Returns the public profile for a single league, resolved by slug or league ID. Requires the leagues.league_public:read permission.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     RequestInformation toPostRequestInformation([void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) {
         var requestInfo = RequestInformation(httpMethod : HttpMethod.post, urlTemplate : urlTemplate, pathParameters :  pathParameters);

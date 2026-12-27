@@ -1,11 +1,9 @@
 ---
 title: "Get League Season"
-description: "Read one season that belongs to a league."
+description: "Read one season of a league."
 openapi: "POST /leagues/{identifier}/seasons/{seasonId}"
 ---
 
-## Permission Required
+## Access
 
-This endpoint requires `leagues.league_public`.
-
-The season must belong to the resolved league.
+- **Permission:** `leagues.league_public:read`

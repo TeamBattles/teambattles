@@ -103,7 +103,7 @@ func (m *WithIdentifierItemRequestBuilder) Penalties()(*ItemPenaltiesRequestBuil
 func (m *WithIdentifierItemRequestBuilder) Points()(*ItemPointsRequestBuilder) {
     return NewItemPointsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
-// Post returns the public profile for a single league, resolved by slug or Convex ID. Requires the leagues.league_public:read permission.
+// Post returns the public profile for a single league, resolved by slug or league ID. Requires the leagues.league_public:read permission.
 // returns a LeagueProfileResponseable when successful
 // returns a ErrorEscaped error when the service returns a 401 status code
 // returns a ErrorEscaped error when the service returns a 403 status code
@@ -167,7 +167,7 @@ func (m *WithIdentifierItemRequestBuilder) Teams()(*ItemTeamsRequestBuilder) {
 func (m *WithIdentifierItemRequestBuilder) Tickets()(*ItemTicketsRequestBuilder) {
     return NewItemTicketsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
-// ToPostRequestInformation returns the public profile for a single league, resolved by slug or Convex ID. Requires the leagues.league_public:read permission.
+// ToPostRequestInformation returns the public profile for a single league, resolved by slug or league ID. Requires the leagues.league_public:read permission.
 // returns a *RequestInformation when successful
 func (m *WithIdentifierItemRequestBuilder) ToPostRequestInformation(ctx context.Context, requestConfiguration *WithIdentifierItemRequestBuilderPostRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

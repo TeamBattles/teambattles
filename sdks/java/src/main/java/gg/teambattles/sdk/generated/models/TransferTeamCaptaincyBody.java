@@ -17,7 +17,7 @@ public class TransferTeamCaptaincyBody implements AdditionalDataHolder, Parsable
      */
     private Map<String, Object> additionalData;
     /**
-     * Convex user ID of the active team member to promote to captain.
+     * User ID of the active team member to promote to captain.
      */
     private String newCaptainId;
     /**
@@ -55,7 +55,7 @@ public class TransferTeamCaptaincyBody implements AdditionalDataHolder, Parsable
         return deserializerMap;
     }
     /**
-     * Gets the newCaptainId property value. Convex user ID of the active team member to promote to captain.
+     * Gets the newCaptainId property value. User ID of the active team member to promote to captain.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -79,7 +79,7 @@ public class TransferTeamCaptaincyBody implements AdditionalDataHolder, Parsable
         this.additionalData = value;
     }
     /**
-     * Sets the newCaptainId property value. Convex user ID of the active team member to promote to captain.
+     * Sets the newCaptainId property value. User ID of the active team member to promote to captain.
      * @param value Value to set for the newCaptainId property.
      */
     public void setNewCaptainId(@jakarta.annotation.Nullable final String value) {

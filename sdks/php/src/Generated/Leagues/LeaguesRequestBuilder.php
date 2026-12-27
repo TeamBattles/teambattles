@@ -27,7 +27,7 @@ class LeaguesRequestBuilder extends BaseRequestBuilder
     
     /**
      * Gets an item from the TeamBattles/Sdk/Generated.leagues.item collection
-     * @param string $identifier League slug or Convex league ID.
+     * @param string $identifier League slug or league ID.
      * @return WithIdentifierItemRequestBuilder
     */
     public function byIdentifier(string $identifier): WithIdentifierItemRequestBuilder {

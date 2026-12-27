@@ -31,7 +31,7 @@ public class LeaguesRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Gets an item from the gg.teambattles.sdk.generated.leagues.item collection
-     * @param identifier League slug or Convex league ID.
+     * @param identifier League slug or league ID.
      * @return a {@link WithIdentifierItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

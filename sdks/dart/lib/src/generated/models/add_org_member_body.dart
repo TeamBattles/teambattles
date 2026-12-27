@@ -10,7 +10,7 @@ class AddOrgMemberBody implements AdditionalDataHolder, Parsable {
     Map<String, Object?> additionalData;
     ///  The role to assign to the new member. Ownership is set on creation.
     AddOrgMemberBodyRole? role;
-    ///  Convex user ID of the member to add.
+    ///  User ID of the member to add.
     String? targetUserId;
     /// Instantiates a new [AddOrgMemberBody] and sets the default values.
     AddOrgMemberBody() :  

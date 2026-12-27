@@ -20,7 +20,7 @@ export interface OrgsRequestBuilder extends BaseRequestBuilder<OrgsRequestBuilde
     get discover(): DiscoverRequestBuilder;
     /**
      * Gets an item from the teambattles.orgs.item collection
-     * @param identifier Organization slug or Convex organization ID.
+     * @param identifier Organization slug or organization ID.
      * @returns {WithIdentifierItemRequestBuilder}
      */
      byIdentifier(identifier: string) : WithIdentifierItemRequestBuilder;

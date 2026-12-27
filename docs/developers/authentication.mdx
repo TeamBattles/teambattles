@@ -1,278 +1,118 @@
 ---
 title: Authentication
-description: Learn how to authenticate with the TeamBattles API using API keys and bearer tokens.
+description: Create an API key, choose what it can do, and send it with your requests.
 ---
 
-## API Keys
-
-All API requests require authentication via an API key passed as a Bearer token in the `Authorization` header.
+Send your API key in the `Authorization` header of every request:
 
 ```bash
-curl -H "Authorization: Bearer tb_your_api_key_here" \
-  https://teambattles.gg/api/v1/matches
+curl https://teambattles.gg/api/v1/games \
+  -H "Authorization: Bearer tb_your_api_key"
 ```
 
-### Creating an API Key
+Every key starts with `tb_`.
 
-Keys are created with a four-step wizard from [Settings > Developer](https://teambattles.gg/settings/developer):
+<Warning>
+	Treat your key like a password. Keep it on your server, and never put it in a web page, a mobile app, or a public repository.
+</Warning>
+
+## Creating an API key
+
+Go to [Settings > Developer](https://teambattles.gg/settings/developer) and select **Create API Key**.
 
 <Steps>
-  <Step title="Template">
-    Pick a preset from the template gallery to pre-fill the scopes for a common use
-    case (see [Key presets](#key-presets) below), or start from a blank key and set
-    everything yourself.
+  <Step title="Choose a template">
+    Pick a template to fill in the permissions for a common use, or select **Start blank**.
   </Step>
   <Step title="Identity">
-    Give the key a descriptive label (e.g. "Production Server"), choose the **key type**
-    (personal or developer-app), bind it to a game where the developer-app type requires
-    it, and optionally set an expiry date.
+    Name the key, choose its [type](#key-types), and set when it expires. A game developer key also needs a game.
   </Step>
   <Step title="Permissions">
-    Select the granular [permission scopes](#permission-scopes) your integration needs.
-    Scopes that your plan or account type cannot grant are disabled.
+    Choose what the key can read and change. Give it only what it needs. You can add more later.
   </Step>
   <Step title="Review">
-    Confirm the key's identity and scopes, then create it. The full API key is revealed
-    once on this step - copy it immediately.
+    Check the key, then select **Create key** and copy it.
   </Step>
 </Steps>
 
 <Warning>
-	Copy your API key immediately after creation. It cannot be retrieved later. If you lose it, you
-	must create a new one.
+	The key is shown only once. If you lose it, rotate its secret or create a new key.
 </Warning>
 
-### Permission Scopes
+You can manage each key from the same page:
 
-Each API key carries granular permission scopes, and each scope uses one of four level shapes: most use access levels (`none`, `read`, `read-write`); read-only scopes use `none`/`read`; write-only scopes use `none`/`write`; and connection scopes use `none`/`enabled`.
+- **Pause key** - the key stops working until you resume it.
+- **Rotate secret** - you get a new secret for the same key. The old one stops working right away.
+- **Edit** - change the name, permissions, or expiry.
+- **Delete** - the key stops working for good.
 
-| Category        | Scope                                      | Values                 | Description                            |
-| --------------- | ------------------------------------------ | ---------------------- | -------------------------------------- |
-| **Matches**     | `user_matches`                             | none, read, read-write | Access your match history              |
-| **Matches**     | `team_matches`                             | none, read, read-write | Access team match history              |
-| **Matches**     | `org_matches`                              | none, read, read-write | Access organization match history      |
-| **Matches**     | `public_matches`                           | none, read             | Discover published open matches        |
-| **Connections** | `discord`, `twitch`, `github`, `battlenet` | none, enabled          | Access linked platform data            |
-| **Game**        | `scores`                                   | none, write            | Submit scores via API                  |
-| **Game**        | `lifecycle`                                | none, read, read-write | Query/manage match lifecycle           |
-| **Game**        | `ranks`                                    | none, read, read-write | Read player game ranks                 |
-| **Users**       | `profile`                                  | none, read             | Read user profile data                 |
-| **Teams**       | `profile`, `roster`                        | none, read, read-write | Read or manage team profile and roster |
-| **Orgs**        | `profile`, `roster`                        | none, read, read-write | Read profile/members or manage organization roster |
-| **Billing**     | `read`                                     | none, read             | Read your tier, subscriptions, entitlements, and payments (personal keys only) |
-| **Tickets**     | `read`                                     | none, read             | Read your support tickets              |
-| **Tickets**     | `write`                                    | none, write            | Create or update support tickets       |
-| **Strategies**  | `read`                                     | none, read             | Read your saved strategies             |
-| **Chat**        | `read`                                     | none, read             | Read match chat                        |
-| **Chat**        | `write`                                    | none, write            | Send match chat messages               |
-| **Stream**      | `read`                                     | none, read             | Read overlay and streaming config      |
-| **Webhooks**    | `manage`                                   | none, enabled          | Create and manage webhook endpoints    |
-| **Uploads**     | `upload`                                   | none, read, read-write | Mint short-lived upload URLs for images (requires read-write) |
-| **Platform**    | `platform.staff`                           | none, enabled          | Consent to act as Platform Staff on write endpoints (staff accounts only - see [Platform staff elevation](#platform-staff-elevation)) |
+## Key types
 
-#### League capabilities
+- **Personal** - acts as you, on your own account, teams, and organizations.
+- **Game developer** - works for one game that you're approved for. It can submit verified scores and run matches for that game.
 
-Any personal or developer key can also carry a `leagues` block with three access scopes - `league_public` (read), `league_admin` (read or read-write), and `settings_read` (read) - plus an optional `leagues.capabilities` allowlist. Each capability is **write-only**: it grants its action only when explicitly set to `write`. These league scopes are honored on a league route only when the key's owner is currently a league ADMIN of the league in the URL path. The 14 capability keys are:
+Either type can call the [League Admin API](/developers/league-operator-api) if you're an admin of the league.
 
-`scores`, `seasons`, `teams`, `members`, `bans`, `penalties`, `cooldowns`, `rules`, `points`, `branding`, `games`, `display_rules`, `tickets`, `announcements`.
+## Permission scopes
 
-<Note>
-	Game API permissions (scores, lifecycle, ranks) are only available to approved Game Developers.
-	League capabilities are honored only when your key's owner is currently a league ADMIN of the
-	league in the path, and league API WRITE access is gated on the league owner's plan (admin reads are free, authority-gated, and rate-limited by the owner's plan). Webhook management
-	requires General Developer access. League capabilities are write-only - they are ignored unless
-	set to `write`.
-</Note>
+Each scope is off (`none`) until you turn it on. A request without the right scope returns `403 error_api_key_permission_denied`. Each endpoint's reference page names the scope it needs.
 
-### Scope and behavior notes for write operations
+| Scope                                            | Levels               | What it allows                                                          |
+| ------------------------------------------------ | -------------------- | ----------------------------------------------------------------------- |
+| `matches.user_matches`                           | `read`, `read-write` | Read your matches, or create and manage them                            |
+| `matches.team_matches`                           | `read`, `read-write` | Read your teams' matches, or submit and confirm scores                  |
+| `matches.org_matches`                            | `read`, `read-write` | Read your organizations' matches                                        |
+| `matches.public_matches`                         | `read`               | Find open matches                                                       |
+| `users.profile`                                  | `read`               | Read player profiles, stats, connections, and leaderboards              |
+| `teams.profile`                                  | `read`, `read-write` | Read team profiles, or create, edit, and delete teams                   |
+| `teams.roster`                                   | `read`, `read-write` | Read team members, or manage them                                       |
+| `orgs.profile`                                   | `read`, `read-write` | Read organizations and their members, or create, edit, and delete organizations |
+| `orgs.roster`                                    | `read-write`         | Add, remove, and change organization members, or transfer ownership     |
+| `game.scores`                                    | `write`              | Submit verified scores and player stats (game developer keys)           |
+| `game.lifecycle`                                 | `read`, `read-write` | Read your game's matches, or create and manage them (game developer keys) |
+| `game.ranks`                                     | `read`, `read-write` | Read or change your own game ranks                                      |
+| `chat.read`, `chat.write`                        | `read` / `write`     | Read match chat, or send and report messages                            |
+| `tickets.read`, `tickets.write`                  | `read` / `write`     | Read your support tickets, or create and reply to them                  |
+| `billing.read`                                   | `read`               | Read your plan, subscriptions, and payments (personal keys only)        |
+| `strategies.read`                                | `read`               | Read a shared strategy, or one of your own                              |
+| `stream.read`                                    | `read`               | See who is live                                                         |
+| `connections.*`                                  | `enabled`            | `connections.twitch` reads Twitch chat badges. The others aren't used yet |
+| `uploads.upload`                                 | `read-write`         | Upload images                                                           |
+| `webhooks.manage`                                | `enabled`            | Create and manage [webhooks](/developers/webhooks)                      |
+| `leagues.*`                                      | See below            | Read leagues, or run your own                                           |
+| `tournaments.*`                                  | See the guide        | Read, run, or enter tournaments. See the [Tournament API](/developers/tournament-api#scopes) |
 
-A few intentional asymmetries apply to the public write surfaces. Branch on these so your integration sets the right scopes and handles transfers correctly.
+### League capabilities
 
-- **Organizations read-via-profile, write-via-roster split.** Reading organization members (`GET /orgs/{identifier}/members`) authorizes on `orgs.profile`, the same scope that reads the org profile. Adding, removing, or changing the role of a member - and transferring ownership - requires `orgs.roster` (read-write). Teams are symmetric (both reads and roster writes key off `teams.roster`); organizations deliberately keep the existing GET on `orgs.profile` and gate only the new writes on `orgs.roster`.
-- **Captaincy transfer emits two events; ownership transfer emits one.** `POST /teams/{identifier}/captaincy/transfer` does not emit a dedicated transfer event - it emits **two** `team.member_role_changed` webhook events (one for the outgoing captain, one for the incoming captain). When the owner of the organization names a captain for a team that has none, there is only the event for the new captain. `POST /orgs/{identifier}/ownership/transfer` emits a single `organization.ownership_transferred` event. Subscribe accordingly when reacting to leadership changes.
-- **Not every match-lifecycle write emits a webhook.** Only three of the six match-lifecycle endpoints emit an event: `publish` emits `match.published`, `acceptances/{id}/approve` emits `match.accepted` (plus `roster.updated`), and `start` emits `match.started`. The other three - `challenges/accept`, `challenges/refuse`, and `acceptances/{id}/decline` - transition the match but emit **no** webhook event; they notify the affected users in-app only. Do not assume a webhook fires on every transition. Team, organization, and league-announcement writes do emit their documented events (`team.*` / `organization.*` / `league.announcement`).
+| Scope                    | Levels               | What it allows                                                                                 |
+| ------------------------ | -------------------- | ---------------------------------------------------------------------------------------------- |
+| `leagues.league_public`  | `read`               | Read public league data                                                                        |
+| `leagues.league_admin`   | `read`, `read-write` | Read admin data. `read-write` lets a league owner transfer the league, turn it on or off, or ask to close it |
+| `leagues.settings_read`  | `read`               | Read league settings                                                                           |
+| `leagues.capabilities.*` | `write`              | Make changes, one area at a time                                                               |
 
-### Platform staff elevation
+The capabilities are `scores`, `seasons`, `teams`, `members`, `bans`, `penalties`, `cooldowns`, `rules`, `points`, `branding`, `games`, `display_rules`, `tickets`, and `announcements`.
 
-TeamBattles staff can act on the public API through an explicit, fully audited **three-factor elevation**. It applies to **write** endpoints only - admin and organizer reads never elevate.
+Except for `league_public`, these work only while you're an admin of the league you name in the request.
 
-Elevation is granted for a single request only when **all three** factors are present:
+## Plans and feature gates
 
-1. **Scope** - the key carries the `platform.staff` scope set to `enabled`. This scope is offered in the key wizard only to accounts whose own role is `staff` or higher.
-2. **Header** - the request sends the `X-TB-Elevate: platform-staff` header (per-call opt-in; any other value, or its absence, means no elevation).
-3. **Owner role** - the key owner holds the `management` developer role, re-derived server-side from the owner's account at authorize time.
+The API has three developer plans. Compare prices and subscribe at [teambattles.gg/subscribe/developer](https://teambattles.gg/subscribe/developer).
 
-```bash
-curl -X PATCH \
-  -H "Authorization: Bearer tb_your_staff_key" \
-  -H "X-TB-Elevate: platform-staff" \
-  -H "Content-Type: application/json" \
-  -d '{"status":"CANCELLED"}' \
-  https://teambattles.gg/api/v1/leagues/{identifier}/matches/{matchId}/status
-```
+|                                      | Free               | Pro                 | Studio               |
+| ------------------------------------ | ------------------ | ------------------- | -------------------- |
+| Game developer keys                  | 1 (read-only)      | 10                  | 50                   |
+| Webhook endpoints                    | 0                  | 20                  | 100                  |
+| Create, change, or delete data       | No                 | Yes                 | Yes                  |
+| [Rate limit](/developers/rate-limits) | 1/sec, burst 60   | 10/sec, burst 300   | 30/sec, burst 1000   |
 
-<Note>
-	The elevation verdict is computed server-side and is never read from the request body. Elevation grants **authority**, not billing - the owner-plan feature gate (`leagueOperatorApi` / `tournamentOrganizerApi`) still applies, so an elevated write to an entity whose owner lacks the write feature still returns `error_api_feature_required`. A `platform.staff` key that sends the header on a **read** is still denied by the resource's authority floor (for example `error_league_admin_required`).
-</Note>
+You can have up to 5 game developer keys for the same game.
 
-Every elevated write is audited: the activity or moderation log row is stamped as staff-acted and rendered as a distinct **"Platform Staff"** actor (the actor's username is suppressed, the actor id retained), and a forensic `apiKeyAuditLog` row records `elevated: true`. Elevated league writes also carry `actedAsStaff: true` in their [league webhook](/developers/webhooks#league) payloads. In the web console, staff perform the same elevated writes through a per-action **"Act as Platform Staff"** confirmation prompt rather than the header.
+The number of **personal keys** depends on your account subscription instead: 2 on a free account, 3 with Basic, 5 with Standard, and 10 with Premium.
 
-TeamBattles management can suspend API elevation platform-wide without a deploy. While it is suspended the header is ignored on every key: the request runs with the key owner's ordinary authority, so a call that needed elevation gets the resource's normal denial (for example `error_league_admin_required`). The web console's "Act as Platform Staff" prompt is not affected.
+Some requests use someone else's plan:
 
-### Key presets
+- **League Admin API** - the league owner's plan. Making changes needs Pro or higher. Reading doesn't.
+- **Tournament organizer endpoints** - the plan of the tournament's host. All of them need Pro or higher. See [Who needs the plan](/developers/tournament-api#who-needs-the-plan).
 
-The wizard's template gallery ships two one-click permission presets. A preset is only
-selectable when every connection in its required-connections list is linked on your account.
-
-| Preset           | Scopes set                                                                                | Required connections |
-| ---------------- | ----------------------------------------------------------------------------------------- | -------------------- |
-| `battles-replay` | `matches.user_matches: read`, `connections.twitch: enabled`                               | Twitch               |
-| `league-manager` | `matches.team_matches: read`, `leagues.league_public: read`, `leagues.league_admin: read` | none                 |
-
-### How scopes combine
-
-A request is authorized by checking the calling key against the endpoint's scope
-requirement. Every requirement is one of six kinds:
-
-| Kind               | What it checks                                                                 |
-| ------------------ | ------------------------------------------------------------------------------ |
-| `access`           | A category permission at a level (`read` / `read-write` / `write`).            |
-| `game`             | A game scope (`scores` / `lifecycle` / `ranks`) on a game-developer key.       |
-| `connection`       | A connection toggle (`discord` / `twitch` / `github` / `battlenet`) is `enabled`. |
-| `leagueCapability` | A league capability (e.g. `scores`, `seasons`), honored only when the key's owner is currently a league ADMIN of the league in the path. |
-| `webhook`          | The `webhooks.manage` scope.                                                    |
-| `anyOf`            | A set of requirements where **any one** match authorizes the request.          |
-
-Most endpoints need a single scope. Some accept `anyOf` - for example, reading a league is
-granted by **either** the `league_public` read scope **or** the `league_admin` access scope,
-so a public-read key and a league-admin key can both call it.
-
-### Principal types
-
-Every API key is one of two principal types, which determines what it can act on:
-
-- **Personal** - acts as you, over your own data (your matches, connections, profile).
-- **Game developer** - bound to a single game; submits verified scores and drives the
-  match lifecycle for that game.
-
-There is no league key type. League capabilities can be carried by either a personal or a
-game-developer key; they are honored only when the key's owner is currently a league ADMIN
-of the league in the URL path. The key type does not matter for league access.
-
-### Plans and feature gates
-
-API access is sold on three developer plans: **Free**, **Pro**, and **Studio**. Your
-developer plan governs your write access, how many developer-app keys and webhook
-endpoints you can create, and your rate-limit ceiling. Compare them and subscribe at
-[teambattles.gg/subscribe/developer](https://teambattles.gg/subscribe/developer) - developer
-plans are billed separately from any consumer subscription.
-
-| Capability               | Free          | Pro              | Studio           |
-| ------------------------ | ------------- | ---------------- | ---------------- |
-| Developer-app keys       | 1 (read-only) | 10 (read+write)  | 50 (read+write)  |
-| Webhook endpoints        | 0             | 20               | 100              |
-| Write access             | -             | Yes              | Yes              |
-| League Admin API writes  | -             | Yes              | Yes              |
-| Rate limit (refill/burst)| 1/sec, 60     | 10/sec, 300      | 30/sec, 1000     |
-
-Three capabilities are gated behind a paid (**Pro** or higher) plan:
-
-| Feature              | Requires  | What it unlocks                                  |
-| -------------------- | --------- | ------------------------------------------------ |
-| `writes`             | Pro       | Any write/mutating endpoint (Free is read-only). |
-| `webhooks`           | Pro       | Creating and managing webhook endpoints.         |
-| `leagueOperatorApi`  | Pro       | League Admin API **writes** (admin reads are free).  |
-
-If your plan is too low you receive `403 error_api_plan_required`; if the specific feature
-is not on your plan you receive `403 error_api_feature_required`.
-
-<Note>
-	**League Admin API writes** are gated on the **league owner's** plan, not the calling key
-	owner's - one owner purchase covers all of that owner's leagues. The six admin **read**
-	routes are free (authority-gated to a current league ADMIN). On every league route the
-	rate-limit ceiling is the league owner's plan.
-</Note>
-
-#### Personal keys vs developer capability
-
-These are two independent axes:
-
-- **Personal key count scales with your account subscription.** Personal keys
-  (`principalType: personal`) are governed by your consumer account tier, not your
-  developer plan.
-- **Developer capability scales with your developer plan.** The developer-app key limit,
-  webhook endpoint limit, write access, and rate-limit ceiling above all come from your
-  developer plan (Free / Pro / Studio). League Admin API write access is the exception - it is
-  gated on the **league owner's** plan, as noted above.
-
-A user can hold a consumer subscription and a developer plan at the same time; each axis
-is purchased and counted separately.
-
-### Key Prefix
-
-API keys start with `tb_` followed by a random string. When viewing your keys in the dashboard, only the prefix is shown for security.
-
-### Viewing key usage
-
-Every key's traffic - volume, error rates, latency, and rate-limit pressure - is
-visualized on the [metrics page](https://teambattles.gg/settings/developer/metrics) in
-your developer settings, filterable by key and principal type. See
-[Monitoring Your API Usage](/developers/metrics).
-
-## Error Responses
-
-Authentication and API errors return standard HTTP status codes with a consistent format:
-
-```json
-{
-	"error": "error_code",
-	"details": "Additional information (optional)"
-}
-```
-
-The `error` field is a stable, machine-readable code. Branch on `error`, not on the human-readable `details` message (which is optional and frequently absent on auth and permission failures).
-
-### Common Error Codes
-
-| Code                              | HTTP Status | Description                                          |
-| --------------------------------- | ----------- | --------------------------------------------------- |
-| `error_api_key_required`          | 401         | No API key provided in Authorization header         |
-| `error_api_key_invalid`           | 401         | API key is invalid or revoked                       |
-| `error_api_key_expired`           | 401         | API key has passed its expiry date                  |
-| `error_api_key_muted`             | 403         | API key is paused                                   |
-| `error_api_key_permission_denied` | 403         | API key lacks required permission                   |
-| `error_api_plan_required`         | 403         | Endpoint requires a higher API subscription plan    |
-| `error_api_feature_required`      | 403         | Endpoint requires an API feature not on your plan   |
-| `error_game_scope_mismatch`       | 403         | API key is not approved for the requested game      |
-| `error_league_admin_required`     | 403         | Key owner is not currently a league ADMIN of that league |
-| `error_league_scope_mismatch`     | 403         | On match write routes: the match does not belong to the league in the path |
-| `error_not_match_participant`     | 403         | User is not allowed to read that match              |
-| `error_api_rate_limited`          | 429         | Rate limit exceeded, or momentary write contention from concurrent requests (see rate-limit headers below) |
-| `error_team_membership_required`  | 403         | User is not an active member of the team            |
-| `error_org_membership_required`   | 403         | User is not an active member of the organization    |
-| `error_team_not_found`            | 404         | Team ID or slug not found                           |
-| `error_org_not_found`             | 404         | Organization ID or slug not found                   |
-| `error_league_not_found`          | 404         | League ID or slug not found                         |
-| `error_league_game_not_found`     | 404         | League game configuration was not found             |
-| `error_league_season_not_found`   | 404         | League season ID was not found for that league      |
-| `error_invalid_request`           | 400         | Request body or parameters are invalid              |
-| `error_invalid_cursor`            | 400         | Pagination cursor is invalid or expired             |
-| `error_invalid_limit`             | 400         | Pagination `limit` out of range: 1-50 on `POST /leagues`, 1-100 elsewhere |
-| `error_invalid_date_format`       | 400         | Date parameter is not valid ISO 8601                |
-| `error_internal`                  | 500         | Internal server error                               |
-
-### Rate Limiting
-
-API responses carry rate-limit headers on both allowed and rejected requests:
-
-| Header                  | Description                                              |
-| ----------------------- | ------------------------------------------------------- |
-| `X-RateLimit-Limit`     | Maximum requests allowed in the current window (exact)  |
-| `X-RateLimit-Remaining` | Estimated requests remaining (approximate, since buckets are sharded) |
-| `X-RateLimit-Reset`     | Seconds until the window resets (a conservative upper bound) |
-| `Retry-After`           | Seconds to wait before retrying, a conservative upper bound (only on a 429 response) |
-
-When the limit is exceeded, the API returns `429` with `error_api_rate_limited`. The same
-`429` code can also indicate momentary write contention when many requests for one key or
-IP arrive at once; in both cases, wait `Retry-After` seconds (at most) before retrying. See
-the [Rate Limits](/developers/rate-limits) guide for the bucket model and header semantics.
+If the plan doesn't cover a request, you get `403 error_api_feature_required`.

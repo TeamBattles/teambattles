@@ -21,7 +21,7 @@ public class AddOrgMemberBody implements AdditionalDataHolder, Parsable {
      */
     private AddOrgMemberBodyRole role;
     /**
-     * Convex user ID of the member to add.
+     * User ID of the member to add.
      */
     private String targetUserId;
     /**
@@ -68,7 +68,7 @@ public class AddOrgMemberBody implements AdditionalDataHolder, Parsable {
         return this.role;
     }
     /**
-     * Gets the targetUserId property value. Convex user ID of the member to add.
+     * Gets the targetUserId property value. User ID of the member to add.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -100,7 +100,7 @@ public class AddOrgMemberBody implements AdditionalDataHolder, Parsable {
         this.role = value;
     }
     /**
-     * Sets the targetUserId property value. Convex user ID of the member to add.
+     * Sets the targetUserId property value. User ID of the member to add.
      * @param value Value to set for the targetUserId property.
      */
     public void setTargetUserId(@jakarta.annotation.Nullable final String value) {

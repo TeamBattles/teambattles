@@ -1,101 +1,45 @@
 ---
-title: "Upsert A League Display Rule"
-description: "Create or update an informational display rule for a league game."
+title: "Create Or Update A League Display Rule"
+description: "Write a category of rules for players to read."
 openapi: "POST /leagues/{identifier}/display-rules/upsert"
 ---
 
-## Permission Required
+## Access
 
-This endpoint requires a personal or developer API key whose owner is currently a league **ADMIN** of the league in the path, with the `display_rules` league capability set to `write` on the key. League API access is gated at api_pro on the **league owner's** plan; when the owner's plan lacks it, the request receives `403 error_api_feature_required`.
+- **Permission:** `leagues.capabilities.display_rules:write`
+- **Who:** the key's owner must be an admin or the owner of the league
+- **Plan:** the league owner needs Pro or higher
+- **League:** put the league's slug in the path, not its ID
 
-## Access / Membership Rules
+## Good to know
 
-You must have a **MANAGER or higher** role in the league (or be a TeamBattles staff member) to manage display rules. If you lack the required access, you'll receive a `403` error.
+- A category is found by its name. If it exists, its settings and `content` are **replaced**, so send every section you want to keep.
+- These texts are not enforced. To limit what can be played, use [Update League Game Rules](/api-reference/leagues/update-league-rules).
+- The game must be turned on in the league. `gameId` is the `convexId` of the game in [List Games](/api-reference/games/list).
 
-The `{identifier}` path parameter is the league **slug** - the URL-friendly league name (e.g., `my-league`).
+## Fields
 
-## What's Returned
+| Field | Meaning |
+| --- | --- |
+| `categoryOrder` | Position in the list. Lower comes first |
+| `isCustomCategory` | `true` for your own category, `false` for one of the built-in ones |
+| `isOverride` | `true` replaces the built-in text of the category, `false` adds yours after it |
+| `scope` | Limit the category to certain `modes` or `playlists` |
+| `content` | Up to 50 sections and 200 items in total. An item can have 1000 characters |
 
-Creates or updates an informational display rule category for one of the league's games. Categories are matched by name: when the category already exists, its settings and `content` are **replaced** by the request body, so send every section you want to keep. On success the response is `{ "success": true, "displayRuleId": "<id>", "timestamp": "<ISO 8601>" }`.
+## Example body
 
-## Request Body
-
-| Parameter          | Type    | Required | Description                                                                       |
-| ------------------ | ------- | -------- | -------------------------------------------------------------------------------- |
-| `gameId`           | string  | Yes      | Game ID whose display rule should change.                                        |
-| `category`         | string  | Yes      | Display rule category (1-100 characters).                                        |
-| `categoryOrder`    | number  | Yes      | Sort position of the category among the game's display rules.                    |
-| `isCustomCategory` | boolean | Yes      | Whether this is a custom (admin-defined) category rather than a built-in one. |
-| `isOverride`       | boolean | Yes      | Whether this rule overrides a default category's content.                        |
-| `content`          | object  | Yes      | Rule content: `{ sections: [{ heading?, items: string[] }] }`. Up to 50 sections and 200 items in total; each section holds up to 50 items, headings up to 200 characters, items up to 1000 characters. |
-| `scope`            | object  | No       | Optional scoping: `{ modes?: string[], playlists?: string[] }`.                  |
-| `categoryIcon`     | string  | No       | Optional icon identifier for the category.                                       |
-
-<RequestExample>
-
-```bash cURL
-curl -X POST https://teambattles.gg/api/v1/leagues/my-league/display-rules/upsert \
-  -H "Authorization: Bearer tb_your_api_key" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "gameId": "jh7game123",
-    "category": "Match Conduct",
-    "categoryOrder": 0,
-    "isCustomCategory": true,
-    "isOverride": false,
-    "content": { "sections": [{ "heading": "Sportsmanship", "items": ["Be respectful in chat."] }] }
-  }'
-```
-
-```javascript JavaScript
-const leagueSlug = "my-league";
-
-const response = await fetch(
-	`https://teambattles.gg/api/v1/leagues/${leagueSlug}/display-rules/upsert`,
-	{
-		method: "POST",
-		headers: {
-			Authorization: "Bearer tb_your_api_key",
-			"Content-Type": "application/json"
-		},
-		body: JSON.stringify({
-			gameId: "jh7game123",
-			category: "Match Conduct",
-			categoryOrder: 0,
-			isCustomCategory: true,
-			isOverride: false,
-			content: {
-				sections: [{ heading: "Sportsmanship", items: ["Be respectful in chat."] }]
-			}
-		})
+```json
+{
+	"gameId": "j97game123",
+	"category": "Match Conduct",
+	"categoryOrder": 0,
+	"isCustomCategory": true,
+	"isOverride": false,
+	"content": {
+		"sections": [
+			{ "heading": "Sportsmanship", "items": ["Be respectful in chat."] }
+		]
 	}
-);
-
-const { success, displayRuleId, timestamp } = await response.json();
-console.log(success, displayRuleId, timestamp);
+}
 ```
-
-```python Python
-import requests
-
-league_slug = 'my-league'
-
-response = requests.post(
-    f'https://teambattles.gg/api/v1/leagues/{league_slug}/display-rules/upsert',
-    headers={'Authorization': 'Bearer tb_your_api_key'},
-    json={
-        'gameId': 'jh7game123',
-        'category': 'Match Conduct',
-        'categoryOrder': 0,
-        'isCustomCategory': True,
-        'isOverride': False,
-        'content': {
-            'sections': [{'heading': 'Sportsmanship', 'items': ['Be respectful in chat.']}]
-        }
-    }
-)
-
-print(response.json())
-```
-
-</RequestExample>

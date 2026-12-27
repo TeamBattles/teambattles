@@ -35,7 +35,7 @@ class TeamsRequestBuilder(BaseRequestBuilder):
     def by_identifier(self,identifier: str) -> WithIdentifierItemRequestBuilder:
         """
         Gets an item from the teambattles_sdk.generated.teams.item collection
-        param identifier: Team slug or Convex team ID.
+        param identifier: Team slug or team ID.
         Returns: WithIdentifierItemRequestBuilder
         """
         if identifier is None:

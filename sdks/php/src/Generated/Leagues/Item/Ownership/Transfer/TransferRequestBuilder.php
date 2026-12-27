@@ -32,7 +32,7 @@ class TransferRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Transfers league ownership to another staff member. Requires a personal or developer API key whose owner is currently a league ADMIN of the league in the path, with leagues.league_admin:read-write access on the key; Convex re-checks current OWNER authority. League API access is gated at api_pro on the league owner's plan.
+     * Transfers league ownership to another staff member. Requires a personal or developer API key whose owner currently owns the league in the path, with leagues.league_admin:read-write access on the key. League API access is gated at api_pro on the league owner's plan.
      * @param TransferLeagueOwnershipRequestBody $body Transfers league ownership to an existing staff member.
      * @param TransferRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<TransferLeagueOwnershipResponse|null>
@@ -53,7 +53,7 @@ class TransferRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Transfers league ownership to another staff member. Requires a personal or developer API key whose owner is currently a league ADMIN of the league in the path, with leagues.league_admin:read-write access on the key; Convex re-checks current OWNER authority. League API access is gated at api_pro on the league owner's plan.
+     * Transfers league ownership to another staff member. Requires a personal or developer API key whose owner currently owns the league in the path, with leagues.league_admin:read-write access on the key. League API access is gated at api_pro on the league owner's plan.
      * @param TransferLeagueOwnershipRequestBody $body Transfers league ownership to an existing staff member.
      * @param TransferRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

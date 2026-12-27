@@ -23,7 +23,7 @@ import java.util.Objects;
 public class TeamsRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the gg.teambattles.sdk.generated.teams.item collection
-     * @param identifier Team slug or Convex team ID.
+     * @param identifier Team slug or team ID.
      * @return a {@link WithIdentifierItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

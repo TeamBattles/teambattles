@@ -1,11 +1,32 @@
 ---
 title: Game Developer API
-description: Submit verified scores and drive the match lifecycle for your game with a game-bound developer key.
+description: Create matches for your game, run them, and submit verified scores from your game server.
 ---
 
-The **Game Developer API** lets a game server submit verified scores, manage the match
-lifecycle, and report rosters and player stats. It requires a **game-developer** key
-(`principalType: developer-app`) bound to a specific game, the
-`game.scores`/`game.lifecycle` scopes, and a paid (Pro or higher) developer plan for
-writes. The Free plan allows a single read-only developer-app key; write access starts at
-Pro. See [Plans and feature gates](/developers/authentication#plans-and-feature-gates).
+Use this API to connect your game to TeamBattles. You need:
+
+- Approval for your game. [Apply in Settings > Developer](/developers#get-started).
+- A **game developer key** for that game with the `game.lifecycle` and `game.scores` scopes. It only works for matches in that game.
+- A Pro or Studio [developer plan](/developers/authentication#plans-and-feature-gates) to create matches or submit scores.
+
+## Match lifecycle
+
+<Steps>
+  <Step title="Create the match">
+    [Create a match](/api-reference/game/create-game-match) between two teams. It starts as `ACCEPTED`. Send an [`Idempotency-Key`](/developers/idempotency), so a retry doesn't create a second match.
+  </Step>
+  <Step title="Wait for the teams">
+    The match becomes `READY` when both teams ready up or a captain sets the lobby code. You can listen for the `match.ready` [webhook](/developers/webhooks#match).
+  </Step>
+  <Step title="Start it">
+    [Change the status](/api-reference/game/update-game-match-status) to `IN_PROGRESS`, or send the first score. That starts the match too.
+  </Step>
+  <Step title="Submit scores">
+    [Submit scores](/developers/score-submission#game-server) as maps finish. When a team has won enough maps, the match becomes `COMPLETED`. You can't set that status yourself.
+  </Step>
+</Steps>
+
+To end a match early:
+
+- **Cancel** - change the status to `CANCELLED` while the match is `ACCEPTED` or `IN_PROGRESS`.
+- **Forfeit** - [forfeit the match](/api-reference/game/forfeit-game-match) for one team. The other team wins.

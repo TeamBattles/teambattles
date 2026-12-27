@@ -13,7 +13,7 @@ module TeamBattlesSdk
                 # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
                 @additional_data
                 ## 
-                # Convex user ID of the active team member to promote to captain.
+                # User ID of the active team member to promote to captain.
                 @new_captain_id
                 ## 
                 ## Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -56,14 +56,14 @@ module TeamBattlesSdk
                     }
                 end
                 ## 
-                ## Gets the newCaptainId property value. Convex user ID of the active team member to promote to captain.
+                ## Gets the newCaptainId property value. User ID of the active team member to promote to captain.
                 ## @return a string
                 ## 
                 def new_captain_id
                     return @new_captain_id
                 end
                 ## 
-                ## Sets the newCaptainId property value. Convex user ID of the active team member to promote to captain.
+                ## Sets the newCaptainId property value. User ID of the active team member to promote to captain.
                 ## @param value Value to set for the newCaptainId property.
                 ## @return a void
                 ## 

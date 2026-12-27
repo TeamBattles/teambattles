@@ -1,0 +1,168 @@
+---
+title: "Advanced setup"
+description: "Edit the settings file, or run Battles Record on a server or NAS with Docker"
+---
+
+Most people do not need this page. It covers the settings that are not in the app, and running Battles
+Record on a server that is always on.
+
+## Edit the settings file
+
+A few settings of the desktop app, such as [notifications](/tools/battles-record/notifications), can only
+be changed in its settings file.
+
+<Steps>
+	<Step title="Find the file">
+		In the app, go to **Settings > Servers**. Under **Local Service**, find **Config File** and select the
+		folder icon. If the file is not there yet, add a channel first.
+	</Step>
+	<Step title="Stop the local service">
+		Make sure nothing is recording, then select the **Stop** button beside **Local Service**. If you skip
+		this, the app can overwrite your changes.
+	</Step>
+	<Step title="Make your change">
+		Open `br-config.toml` in Notepad or another text editor, make your change, and save it.
+	</Step>
+	<Step title="Start the local service">Go back to the app and select **Start**.</Step>
+</Steps>
+
+## Run it on a server with Docker
+
+With Docker, Battles Record keeps recording when your own computer is off. You control it from the desktop
+app.
+
+You need [Docker](https://docs.docker.com/get-docker/) with Docker Compose, on a computer with a 64-bit
+Intel or AMD processor.
+
+<Steps>
+	<Step title="Create the compose file">
+		Make a new folder, and save this in it as `docker-compose.yml`:
+		```yaml
+		services:
+		  battles-record:
+		    image: ghcr.io/teambattles/battles-record:latest
+		    container_name: battles-record
+		    restart: unless-stopped
+		    ports:
+		      - "8080:8080"
+		    volumes:
+		      - ./recordings:/data/recordings
+		      - ./library:/data/library
+		      - ./downloads:/data/downloads
+		      - ./images:/data/images
+		      - ./config:/config
+		    environment:
+		      - BR_JWT_SECRET=a-long-random-text
+		      - BR_ADMIN_USERNAME=admin
+		      - BR_ADMIN_PASSWORD=your-password
+		```
+	</Step>
+	<Step title="Change the last three lines">
+		All three are required. For `BR_JWT_SECRET`, use any long random text, such as the result of
+		`openssl rand -hex 32`. It keeps sign-ins safe.
+	</Step>
+	<Step title="Start it">
+		In the same folder, run:
+		```bash
+		docker compose up -d
+		```
+	</Step>
+	<Step title="Connect the desktop app">
+		In the app, go to **Settings > Servers** and select **Add Remote Server**. Enter
+		`http://YOUR-SERVER-IP:8080` and your admin username and password. There is no web page at that
+		address.
+	</Step>
+</Steps>
+
+### Where files are kept
+
+The part before each `:` is a folder on your server. Change it to save files somewhere else, such as
+`/mnt/media/recordings:/data/recordings`.
+
+| Folder         | What is in it                          |
+| -------------- | -------------------------------------- |
+| `./recordings` | Streams while they are being recorded  |
+| `./library`    | Finished videos                        |
+| `./downloads`  | Downloaded videos                      |
+| `./images`     | Channel pictures                       |
+| `./config`     | Your channel list and settings         |
+
+### Optional settings
+
+Add any of these under `environment`:
+
+| Setting                                             | What it does                                                                    |
+| --------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `BR_PP_OUTPUT_FORMAT`                               | The [file format](/tools/battles-record/post-processing#choose-a-file-format): `mp4_reencode`, `mp4_copy`, or `ts_concat` |
+| `BR_JELLYFIN_ENABLED=true`                          | Saves recordings for [Jellyfin](/tools/battles-record/jellyfin)                 |
+| `BR_DISCORD_WEBHOOK_URL`                            | Sends [notifications](/tools/battles-record/notifications) to Discord           |
+| `BR_TELEGRAM_BOT_TOKEN` and `BR_TELEGRAM_CHAT_ID`   | Sends notifications to Telegram                                                 |
+
+Every other setting is listed in the
+[example compose file on GitHub](https://github.com/TeamBattles/battles-record/blob/main/docker-compose.yml).
+
+<Warning>
+	Your channels are kept when the server restarts. Other changes you make from the app are not, such as
+	users, connected accounts, and the file format. Put the settings you want to keep in the compose file.
+</Warning>
+
+### Use an NVIDIA graphics card
+
+This makes finished videos faster to create. Install the
+[NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+on your server, then change the image in your compose file and add the two parts below:
+
+```yaml
+services:
+  battles-record:
+    image: ghcr.io/teambattles/battles-record:nvidia
+    environment:
+      - BR_PP_VIDEO_CODEC=h264_nvenc
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+```
+
+Keep the rest of the file as it was.
+
+### Update
+
+Run these in the folder with your compose file. Updating stops any recording, so do it when nothing is
+live.
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+### Reset the admin password
+
+Change `BR_ADMIN_PASSWORD` in your compose file, then run:
+
+```bash
+docker compose up -d
+```
+
+### Connect from outside your home
+
+Do not open port 8080 to the internet, because your password would be sent without protection. Use one of
+these instead:
+
+- **A VPN**, such as Tailscale or WireGuard. This is the easiest choice, and the app connects the same way
+  as at home
+- **A reverse proxy with HTTPS**, such as Caddy or Nginx Proxy Manager. Point it at port 8080 and allow
+  WebSocket connections, then use your `https://` address in **Add Remote Server**
+
+### Uninstall
+
+```bash
+docker compose down
+docker image rm ghcr.io/teambattles/battles-record:latest
+```
+
+Your recordings and settings stay in the folders beside your compose file. Delete them if you no longer
+need them.

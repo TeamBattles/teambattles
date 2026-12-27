@@ -18,7 +18,7 @@ class TransferTeamCaptaincyBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $newCaptainId Convex user ID of the active team member to promote to captain.
+     * @var string|null $newCaptainId User ID of the active team member to promote to captain.
     */
     private ?string $newCaptainId = null;
     
@@ -58,7 +58,7 @@ class TransferTeamCaptaincyBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the newCaptainId property value. Convex user ID of the active team member to promote to captain.
+     * Gets the newCaptainId property value. User ID of the active team member to promote to captain.
      * @return string|null
     */
     public function getNewCaptainId(): ?string {
@@ -83,7 +83,7 @@ class TransferTeamCaptaincyBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the newCaptainId property value. Convex user ID of the active team member to promote to captain.
+     * Sets the newCaptainId property value. User ID of the active team member to promote to captain.
      * @param string|null $value Value to set for the newCaptainId property.
     */
     public function setNewCaptainId(?string $value): void {

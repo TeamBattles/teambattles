@@ -19,7 +19,7 @@ type SubmitScoreBody struct {
     mapIndex *int32
     // Accepted/opponent team score (integer, 0-1000).
     opponentTeamScore *int32
-    // Optional Convex storage ids from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+    // Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
     screenshotStorageIds []string
     // Optional external screenshot URLs (validated as public https server-side, max 10). Prefer screenshotStorageIds for validated blobs.
     screenshotUrls []string
@@ -139,7 +139,7 @@ func (m *SubmitScoreBody) GetMapIndex()(*int32) {
 func (m *SubmitScoreBody) GetOpponentTeamScore()(*int32) {
     return m.opponentTeamScore
 }
-// GetScreenshotStorageIds gets the screenshotStorageIds property value. Optional Convex storage ids from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+// GetScreenshotStorageIds gets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
 // returns a []string when successful
 func (m *SubmitScoreBody) GetScreenshotStorageIds()([]string) {
     return m.screenshotStorageIds
@@ -215,7 +215,7 @@ func (m *SubmitScoreBody) SetMapIndex(value *int32)() {
 func (m *SubmitScoreBody) SetOpponentTeamScore(value *int32)() {
     m.opponentTeamScore = value
 }
-// SetScreenshotStorageIds sets the screenshotStorageIds property value. Optional Convex storage ids from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+// SetScreenshotStorageIds sets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
 func (m *SubmitScoreBody) SetScreenshotStorageIds(value []string)() {
     m.screenshotStorageIds = value
 }

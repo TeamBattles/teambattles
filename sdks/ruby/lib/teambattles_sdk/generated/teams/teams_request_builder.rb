@@ -15,7 +15,7 @@ module TeamBattlesSdk
                 
                 ## 
                 ## Gets an item from the TeamBattlesSdk::Generated.teams.item collection
-                ## @param identifier Team slug or Convex team ID.
+                ## @param identifier Team slug or team ID.
                 ## @return a with_identifier_item_request_builder
                 ## 
                 def by_identifier(identifier)

@@ -17,11 +17,11 @@ public class UpdateLeagueBrandingRequestBody implements AdditionalDataHolder, Pa
      */
     private Map<String, Object> additionalData;
     /**
-     * Convex storage ID for the league avatar.
+     * Storage ID of the league avatar.
      */
     private String avatarStorageId;
     /**
-     * Convex storage ID for the league banner.
+     * Storage ID of the league banner.
      */
     private String bannerStorageId;
     /**
@@ -65,7 +65,7 @@ public class UpdateLeagueBrandingRequestBody implements AdditionalDataHolder, Pa
         return this.additionalData;
     }
     /**
-     * Gets the avatarStorageId property value. Convex storage ID for the league avatar.
+     * Gets the avatarStorageId property value. Storage ID of the league avatar.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -73,7 +73,7 @@ public class UpdateLeagueBrandingRequestBody implements AdditionalDataHolder, Pa
         return this.avatarStorageId;
     }
     /**
-     * Gets the bannerStorageId property value. Convex storage ID for the league banner.
+     * Gets the bannerStorageId property value. Storage ID of the league banner.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -149,14 +149,14 @@ public class UpdateLeagueBrandingRequestBody implements AdditionalDataHolder, Pa
         this.additionalData = value;
     }
     /**
-     * Sets the avatarStorageId property value. Convex storage ID for the league avatar.
+     * Sets the avatarStorageId property value. Storage ID of the league avatar.
      * @param value Value to set for the avatarStorageId property.
      */
     public void setAvatarStorageId(@jakarta.annotation.Nullable final String value) {
         this.avatarStorageId = value;
     }
     /**
-     * Sets the bannerStorageId property value. Convex storage ID for the league banner.
+     * Sets the bannerStorageId property value. Storage ID of the league banner.
      * @param value Value to set for the bannerStorageId property.
      */
     public void setBannerStorageId(@jakarta.annotation.Nullable final String value) {

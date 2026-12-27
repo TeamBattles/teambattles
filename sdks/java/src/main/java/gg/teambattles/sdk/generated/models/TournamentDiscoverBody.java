@@ -21,7 +21,7 @@ public class TournamentDiscoverBody implements AdditionalDataHolder, Parsable {
      */
     private TournamentFormat format;
     /**
-     * Filter to a single game by Convex ID.
+     * Filter to a single game by its ID.
      */
     private String gameId;
     /**
@@ -90,7 +90,7 @@ public class TournamentDiscoverBody implements AdditionalDataHolder, Parsable {
         return this.format;
     }
     /**
-     * Gets the gameId property value. Filter to a single game by Convex ID.
+     * Gets the gameId property value. Filter to a single game by its ID.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -158,7 +158,7 @@ public class TournamentDiscoverBody implements AdditionalDataHolder, Parsable {
         this.format = value;
     }
     /**
-     * Sets the gameId property value. Filter to a single game by Convex ID.
+     * Sets the gameId property value. Filter to a single game by its ID.
      * @param value Value to set for the gameId property.
      */
     public void setGameId(@jakarta.annotation.Nullable final String value) {

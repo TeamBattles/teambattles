@@ -13,7 +13,7 @@ namespace TeamBattles.Sdk.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BoundImageUploadResponse : IParsable
     {
-        /// <summary>Convex storage id, already bound to the API key owner. Use it on a write.</summary>
+        /// <summary>Storage ID, already bound to the API key owner. Use it on a write.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? StorageId { get; set; }

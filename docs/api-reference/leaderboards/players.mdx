@@ -1,13 +1,11 @@
 ---
 title: "List Player Leaderboard"
-description: "Read the global player leaderboard and the API key owner's player rank."
+description: "Rank players by wins, win rate, or experience."
 openapi: "GET /leaderboards/players"
 ---
 
-## Permission Required
+Player rankings cover all games together, so sending `gameSlug` answers `400 error_invalid_input`. To get your own rank, call `GET /leaderboards/players/me/rank`.
 
-Player leaderboard reads require `users.profile`.
+## Access
 
-## Related Endpoint
-
-Use `GET /leaderboards/players/me/rank` to get the API key owner's rank. Player leaderboards are global; `gameSlug` is rejected on player leaderboard routes.
+- **Permission:** `users.profile:read`

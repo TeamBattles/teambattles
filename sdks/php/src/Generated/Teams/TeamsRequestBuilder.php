@@ -20,7 +20,7 @@ class TeamsRequestBuilder extends BaseRequestBuilder
 {
     /**
      * Gets an item from the TeamBattles/Sdk/Generated.teams.item collection
-     * @param string $identifier Team slug or Convex team ID.
+     * @param string $identifier Team slug or team ID.
      * @return WithIdentifierItemRequestBuilder
     */
     public function byIdentifier(string $identifier): WithIdentifierItemRequestBuilder {

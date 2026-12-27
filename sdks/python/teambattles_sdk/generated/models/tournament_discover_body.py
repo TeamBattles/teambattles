@@ -22,7 +22,7 @@ class TournamentDiscoverBody(AdditionalDataHolder, Parsable):
     page: Optional[int] = 1
     # Filter by bracket format.
     format: Optional[TournamentFormat] = None
-    # Filter to a single game by Convex ID.
+    # Filter to a single game by its ID.
     game_id: Optional[str] = None
     # Case-insensitive name substring. Ignored below 2 characters.
     search: Optional[str] = None

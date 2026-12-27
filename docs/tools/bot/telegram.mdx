@@ -1,111 +1,71 @@
 ---
-title: "Telegram"
-description: "Use the Battles Bot on Telegram: web-first account linking, group install, per-group toggles, force-reply write flows, and how Telegram differs from Discord"
+title: "Battles Bot on Telegram"
+description: "Link your Telegram, add Battles Bot to a group, and see what works differently from Discord"
 ---
 
-The Battles Bot runs on Telegram as well as Discord. The same ten slash commands work; this page covers the Telegram-specific install, linking, and the documented platform differences. For the cross-platform DM and event-routing model, see [Notifications & event routing](/tools/bot/notifications).
+Battles Bot has the same [commands](/tools/bot/commands) on Telegram as on Discord. This page covers linking, groups, and what works differently.
 
-<Note>
-	In a private chat with the bot, every reply is already private. In a group, the private part of a
-	button action surfaces as a transient in-Telegram callback toast (the small popup over the chat,
-	truncated to about 200 characters) - it is never posted to the group and is not a "check your
-	direct chat" message.
-</Note>
-
-## Add to Telegram
-
-Find the Battles Bot on Telegram (the BotFather username your operator set up) and either start a private chat with it or add it to a group.
-
-## Link your account
-
-Before the bot can act on your behalf, link it to your TeamBattles account and complete a one-time human verification, the same web-first flow as Discord.
+## Link your Telegram
 
 <Steps>
 	<Step title="Open the link page">
-		Go to [teambattles.gg/bot/link](https://teambattles.gg/bot/link) and switch to the
-		**Telegram** tab. You must be signed in to TeamBattles.
+		Go to [teambattles.gg/bot/link](https://teambattles.gg/bot/link), sign in, and find **Link
+		Telegram**.
 	</Step>
-	<Step title="Complete human verification">
-		Finish the Cloudflare verification on the Telegram tab. This one-time check confirms you are a
-		real person. Completing it is what makes you write-eligible the moment `/start` lands, so do
-		this before opening the deep link in the next step.
-	</Step>
-	<Step title="Open the deep link">
-		The page shows a `t.me/<bot>?start=<code>` deep link (and a QR code). Tap it to send
-		`/start <code>` to the bot. The code is single-use and expires after about ten minutes -
-		refreshing the page mints a new one (mints are rate-limited to 5 per hour, so a barrage of
-		refreshes is eventually throttled).
+	<Step title="Get your link">Finish the human check and press **Verify & get link**.</Step>
+	<Step title="Open the bot">
+		Press **Open in Telegram**, or scan the QR code with your phone. Then press **Start** in
+		Telegram.
 	</Step>
 	<Step title="Done">
-		The bot confirms the link. Run `/profile` to check everything is connected.
+		The bot tells you that your account is linked. Type `/profile` to check.
 	</Step>
 </Steps>
 
-<Note>
-	If your operator has not configured `TELEGRAM_BOT_USERNAME`, the page cannot build the `t.me`
-	deep link or QR code. The tab instead shows the raw code with a manual instruction: open the bot
-	yourself and send it (`/start <code>`).
-</Note>
+If **Start** does not work, copy the code from the link page and send it to the bot as `/start` followed by the code.
 
-<Note>
-	If you send a bare `/start` with no code, the bot replies with a button into the
-	[link page](https://teambattles.gg/bot/link) so you can mint a code.
-</Note>
+| Problem | What to do |
+| --- | --- |
+| The code is invalid or expired | A code works once and only for 10 minutes. Refresh the link page to get a new one. You can get 5 codes per hour |
+| This Telegram is linked to a different account | Sign in to that TeamBattles account and unlink it first |
 
-### When `/start <code>` fails
+To unlink, open the link page and press **Unlink Telegram**.
 
-A `/start <code>` can fail two documented ways:
+## Private chat or group
 
-- **Invalid code** - the code is expired, unknown, or no longer pending. The bot tells you the code is invalid; mint a fresh one from the link page.
-- **Already linked to another user** - this Telegram account is already linked to a *different* TeamBattles account. Unlink it from that account first (see below), then link it here.
+Use a **private chat** with the bot for your own things, such as finding matches and managing your team. Only you see the replies, and every menu works.
 
-### Unlink
+In a **group**, everyone sees the bot's replies to commands. Most buttons there only show you a short pop-up instead of opening the next step.
 
-Once linked, the **Telegram** tab on the link page shows an **Unlink** button. Unlinking removes both the connection mirror and the trusted identity row, so the bot can no longer act on your behalf until you link again.
+`/setup`, `/league`, and `/notifyhere` work only in groups.
 
-## Use the bot in a group
+## Add the bot to a group
 
-Add the bot to a Telegram group to use it there. The group's `/` command menu lists every command, including the two group-only ones (`/setup` and `/league`).
+1. Link your Telegram first. The person who adds the bot owns its settings for that group.
+2. Add the bot to the group like any other member.
+3. Type `/setup` in the group to open its [settings](/tools/bot/settings).
 
-- When the person who **adds the bot** is already a linked TeamBattles user, the group binds automatically (via Telegram's membership update).
-- If the person who adds the bot is **not** a linked TeamBattles user, no group binding is created at all - a linked group **admin** must run `/setup` to claim the group. This is why the "otherwise an admin runs `/setup`" path exists.
+If the person who added the bot had no linked account, the first linked person to type `/setup` becomes the owner.
 
-Group commands are gated by your Telegram **group-admin** status - the bot checks the group's administrators before running an admin-only action. `/setup` and `/league` are group-only (they do not run in a private chat), matching their Discord behavior. Beyond those built-in admin actions, an owner or manager can also restrict a plugin command (`/match` or `/league`) to group admins with the per-command **Admins only** toggle in [bot settings](/tools/bot/settings#command-access) - Telegram's equivalent of Discord's role and channel allowlists.
+## Alerts in a group
 
-<Info>
-	Telegram has no per-channel or per-role allowlists like Discord. The on / off model for a group is
-	the per-group plugin and command toggles in the web [bot settings](/tools/bot/settings).
-</Info>
+Alerts are posted in the group itself, so there is no channel to pick.
 
-## Per-group toggles
+1. In [bot settings](/tools/bot/settings), add the leagues, organizations, teams, or games you want to hear about.
+2. For each alert you want, choose **Channel**. Alerts left on **Inherit** or **Mute** are not posted.
 
-Plugins and commands are enabled per group from the web [bot settings](/tools/bot/settings), the same model as Discord servers. A Telegram group has no channel tree, so routed messages (like announcements) target the group chat itself.
+If your group has topics, open the topic where alerts should go and type `/notifyhere` there. To move them back to the main chat, type `/notifyhere` in **General**. Only the bot's owner and managers can do this.
 
-Because a group has a single delivery target, a Telegram event route offers only **Inherit / Channel / Mute** - there is no per-channel picker. When a route is set to **Channel**, the worker posts to the group chat itself. See [Notifications & event routing](/tools/bot/notifications) for the full routing matrix.
+## Answer the bot's questions
 
-## Write actions (force-reply flows)
+When something needs typing, such as a score or a team name, the bot asks for one thing at a time.
 
-Telegram has no modal dialogs, so multi-field write actions - entering a score, setting a lobby code, creating a team or org, league staff actions, and so on - are guided **force-reply prompt sequences**. The bot asks for one field at a time; reply to each prompt to answer it.
+- **Reply** to the bot's message with your answer. In a group, it ignores anything that is not a reply to its question.
+- Send `/cancel` to stop.
+- If you do not answer for 15 minutes, the bot stops asking and you have to start again.
 
-- Reply to the bot's prompt to provide each value.
-- If an answer is too long, the bot says so and waits for a shorter one. The answers you already gave are kept.
-- Send `/cancel` to abort the flow. There is no Cancel button: a force-reply prompt cannot also carry inline buttons on Telegram (the two are mutually exclusive on one message), so `/cancel` is the sole abort path.
-- A flow times out after about 15 minutes of inactivity; a stranded flow is then cleaned up automatically.
+## What works differently
 
-<Note>
-	You have one active flow at a time. Starting a new flow supersedes any in-progress one. In a
-	group, your replies route to your own in-progress flow.
-</Note>
-
-## Platform parity
-
-Everything the Discord bot does, the Telegram bot does. The slash commands come from the same shared catalog - see the [Commands](/tools/bot/commands) page - but the *registered set* differs slightly per platform: Telegram registers 8 commands in private chats and all 10 in groups (those 8 plus the two group-only ones, `/setup` and `/league`), while Discord registers all 10 (using per-command DM permissions for the two group-only ones). Telegram shows a chat's command menu from a single scope without merging across scopes, so the group set has to carry the full list - otherwise the 8 universal commands would be missing from a group's `/` autocomplete (they would still run when typed, just not appear). Command descriptions are registered in English only. The documented behavioral differences are:
-
-- **Private replies** - Discord uses per-message ephemeral replies. On Telegram, a private chat is already private; in a group, the private part of a button action surfaces as a transient in-Telegram callback toast (truncated to about 200 characters), never posted to the group.
-- **No member picker** - Discord member dropdowns are simply dropped on Telegram (a bot cannot enumerate chat members). The substitute is typing an `@username` or picking from a numbered list.
-- **Cards are images, DMs are text** - image summary cards render the same, but Telegram clamps text to 4096 characters and image-card captions to 1024 characters, so long card text that fits on Discord can truncate inside a Telegram caption. Direct-message notifications are text only, with no avatar or photo embedding.
-- **Direct messages are opt-in** - bot DMs are off by default. You turn the master toggle on, and can mute individual notification types, from [bot settings](/tools/bot/settings) (see also [Notifications & event routing](/tools/bot/notifications)). A small critical-notification set bypasses per-type mutes but still requires the master toggle to be on. DMs auto-disable after 5 consecutive delivery rejections.
-
-## Operator setup
-
-Standing up the Telegram bot requires the `TELEGRAM_BOT_TOKEN` and `TELEGRAM_WEBHOOK_SECRET` secrets, plus the optional `TELEGRAM_BOT_USERNAME` (without it the link page falls back to the manual paste-the-code step above). Run `pnpm bot:register-telegram` to register the command set (`setMyCommands` for the private and group scopes) and point Telegram at the webhook (`setWebhook`).
+- **Managing members** - you cannot add or remove people, change roles, transfer a team or organization, or leave an organization. Use Discord or the website.
+- **Choosing a lineup** - the bot always fills it from your roster.
+- **Limiting commands** - you can limit a command to group admins, but not to roles or channels. See [Command access](/tools/bot/settings#command-access).

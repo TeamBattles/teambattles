@@ -11,7 +11,7 @@ import (
 type TransferOrgOwnershipBody struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // Convex user ID of the active organization member to promote to owner.
+    // User ID of the active organization member to promote to owner.
     newOwnerId *string
 }
 // NewTransferOrgOwnershipBody instantiates a new TransferOrgOwnershipBody and sets the default values.
@@ -47,7 +47,7 @@ func (m *TransferOrgOwnershipBody) GetFieldDeserializers()(map[string]func(i878a
     }
     return res
 }
-// GetNewOwnerId gets the newOwnerId property value. Convex user ID of the active organization member to promote to owner.
+// GetNewOwnerId gets the newOwnerId property value. User ID of the active organization member to promote to owner.
 // returns a *string when successful
 func (m *TransferOrgOwnershipBody) GetNewOwnerId()(*string) {
     return m.newOwnerId
@@ -72,7 +72,7 @@ func (m *TransferOrgOwnershipBody) Serialize(writer i878a80d2330e89d26896388a3f4
 func (m *TransferOrgOwnershipBody) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetNewOwnerId sets the newOwnerId property value. Convex user ID of the active organization member to promote to owner.
+// SetNewOwnerId sets the newOwnerId property value. User ID of the active organization member to promote to owner.
 func (m *TransferOrgOwnershipBody) SetNewOwnerId(value *string)() {
     m.newOwnerId = value
 }

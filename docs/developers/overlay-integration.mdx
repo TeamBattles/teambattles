@@ -1,180 +1,111 @@
 ---
 title: Overlay Integration
-description: Endpoints behind Battles Overlay render URLs, the Simple Overlay query parameters, and the OBS Dock device-authorization flow.
+description: Build your own links and tools for Battles Overlay.
 ---
 
-This page documents the HTTP surface behind [Battles Overlay](/tools/battles-overlay). Streamers do
-not need any of it - the editor produces a URL you paste into OBS. It is here for anyone building
-against the overlay directly.
+This page is for developers who build on [Battles Overlay](/tools/battles-overlay). If you only want an overlay on your stream, use the [Simple Overlay](/tools/battles-overlay/simple) or the [overlay editor](/tools/battles-overlay/editor) instead.
 
-## Public endpoints (no API key)
+## Overlay links
 
-These power what a browser source actually loads. They are entity-keyed and gated only by the
-visibility flags on the underlying record: user-scoped endpoints require the owner's
-`profileVisibility` to be `public` or `limited`, team endpoints require
-`profileVisibility === "public"`, and organization endpoints require `isPublic === true`.
+A saved overlay's link is `https://teambattles.gg/overlay/render/{configId}`. Add `?widget=<widgetKey>` to show only one widget.
 
-| Endpoint                                              | Used by                                    |
-| ----------------------------------------------------- | ------------------------------------------ |
-| `GET /api/v1/overlay/config/[configId]`               | Render URL fetches the overlay config      |
-| `GET /api/v1/overlay/user/[userId]/stats`             | User Stats widget                          |
-| `GET /api/v1/overlay/user/[userId]/active-match`      | Active Match widget                        |
-| `GET /api/v1/overlay/user/[userId]/rank`              | Leaderboard Rank widget                    |
-| `GET /api/v1/overlay/user/[userId]/game-rank/[gameId]`| Game Rank widgets                          |
-| `GET /api/v1/overlay/user/[userId]/referral`          | Referral Code widget                       |
-| `GET /api/v1/overlay/team/[id]/stats`                 | Team Stats widget                          |
-| `GET /api/v1/overlay/org/[id]/stats`                  | Organization Stats widget                  |
-| `GET /api/v1/overlay/leaderboard/top-players`         | Top 3 Players widget                       |
-| `GET /api/v1/overlay/simple/[gameId]`                 | Simple Overlay (no-account flow)           |
-| `GET /api/v1/overlay/config/[configId]/deadlock/[part]` | Deadlock widgets in a saved overlay      |
-| `GET /api/v1/overlay/simple/deadlock/rank`            | Simple Overlay Deadlock Ranked             |
-| `GET /api/v1/overlay/simple/deadlock/session`         | Simple Overlay Deadlock Session            |
-| `GET /api/v1/overlay/simple/deadlock/last-match`      | Simple Overlay Deadlock Last Match         |
-| `GET /api/v1/overlay/simple/deadlock/search`          | Simple Overlay Steam name search           |
-| `POST /api/v1/overlay/dock/auth`                      | OBS Dock device-flow request               |
-| `GET /api/v1/overlay/dock/auth`                       | OBS Dock device-flow poll                  |
-
-A render URL is `https://teambattles.gg/overlay/render/{configId}`, optionally with
-`?widget=<widgetKey>` to render a single widget. It carries the config id and nothing else - there
-is no key parameter and no secret in the URL.
-
-## Deadlock endpoints
-
-Deadlock stats are fetched live from [deadlock-api.com](https://deadlock-api.com) and never stored.
-The config-keyed endpoint resolves the overlay owner's Steam ID on the server. The `simple` rank,
-session, and last-match endpoints take a Steam ID in the query string, and the search endpoint takes
-part of a Steam name.
-
-| Endpoint                                      | Parameters                                                       |
-| --------------------------------------------- | ---------------------------------------------------------------- |
-| `config/[configId]/deadlock/[part]`           | `part` is `rank`, `session`, or `last-match`; `since` on session |
-| `simple/deadlock/rank`                        | `steam`                                                          |
-| `simple/deadlock/session`                     | `steam`, `since`                                                 |
-| `simple/deadlock/last-match`                  | `steam`                                                          |
-| `simple/deadlock/search`                      | `q`, 3 to 32 characters                                          |
-
-- `steam` is a 17-digit SteamID64, a 32-bit account id, `[U:1:N]`, or a
-  `steamcommunity.com/profiles/<SteamID64>` link. Anything else answers `400`.
-- `since` is the Unix time, in seconds, of the viewer's local midnight. It must be a multiple of 900,
-  no more than 15 minutes in the future (to allow for a fast clock), and no more than 26 hours ago,
-  or the endpoint answers `400`.
-
-The rank, session, and last-match endpoints answer `200` with `{ data, reason }`. `data` is the
-widget's data, or `null` when there is nothing to show:
-
-```json No data
-{ "data": null, "reason": "not_found" }
-```
-
-| Part         | `data`                                                                                                   |
-| ------------ | -------------------------------------------------------------------------------------------------------- |
-| `rank`       | Rank card data with `displayName` and `apiData: { badge, tier, subrank, progress }`; `progress` is `{ current, max }` or `null` |
-| `session`    | `{ today, season, updatedAt }`: `today` is `{ wins, losses, winRate }`; `season` adds `name`, `kd`, and `topHero`, or is `null` with no ranked season running |
-| `last-match` | `{ hero, won, kills, deaths, assists, souls, durationS, startedAt, ranked, rankedDelta, updatedAt }`     |
-
-When `data` is `null`, `reason` says why:
-
-| `reason`      | Meaning                                                                                                     |
-| ------------- | ----------------------------------------------------------------------------------------------------------- |
-| `not_found`   | deadlock-api.com has no data for the player, including one who asked it to delete their data, or no match qualifies for Last Match |
-| `no_steam`    | Config-keyed only: the owner has no Steam connection, or its Steam ID cannot be read                        |
-| `unavailable` | Config-keyed only: the config does not exist, the owner's profile is Private or banned, or that widget is off in the config |
-
-A `200` carries `Cache-Control: public, max-age=120`. When deadlock-api.com fails, times out, or cannot
-be reached, the endpoint answers `503` with `Retry-After: 30`, no `Cache-Control`, and
-`{ "error": "UPSTREAM_UNAVAILABLE" }`, so a client should keep the last data it showed.
-
-The search endpoint answers `{ "players": [...] }` with up to six entries of
-`{ accountId, name, avatarUrl, matchesLast30d }`, cached for 300 seconds. deadlock-api.com only lists
-accounts with recent matches, so an empty list does not mean the account does not exist. An outage is
-the same `503` here, never an empty list.
-
-Each address can make 30 requests a minute to the Deadlock endpoints, all five counted together (an
-IPv6 /64 counts as one address). Answers that come from the cache do not count. Past that you get
-`429 error_ip_rate_limited` with `Retry-After: 60`.
-
-<Note>
-	The config-keyed endpoint never returns the owner's Steam ID or Steam name. Its rank answer
-	carries the owner's TeamBattles display name; the `simple` rank answer carries the Steam name.
-</Note>
-
-## API-key endpoints (owner management)
-
-These manage a caller's own overlay configurations and require an
-`Authorization: Bearer tb_...` header. The visual editor uses the signed-in session rather than a
-pasted key; the OBS Dock mints its own key during authorization.
-
-| Endpoint                                    | Purpose                                     |
-| ------------------------------------------- | ------------------------------------------- |
-| `GET /api/v1/overlay/configs`               | List your saved overlay configurations      |
-| `PATCH /api/v1/overlay/config/[configId]`   | Update one of your overlay configurations   |
-| `GET /api/v1/overlay/user/teams`            | Team selector data for the editor and dock  |
-| `GET /api/v1/overlay/user/orgs`             | Organization selector data                  |
-
-<Note>
-	`config/[configId]` appears in both tables. The public `GET` is what a render URL uses to load a
-	config by id; the API-key-required `PATCH` saves changes to it. The two methods are intentionally
-	on the same path.
-</Note>
+Anyone with the link can see the overlay, but the link can't be used to change it.
 
 ## Simple Overlay parameters
 
-The [Simple Overlay](/tools/battles-overlay/simple) render URL is fully described by its query
-string, so it can be constructed without calling anything first.
+You can build a [Simple Overlay](/tools/battles-overlay/simple) link yourself. It needs no account and no API key:
 
-| Parameter     | Required | Description                                                         | Example                   |
-| ------------- | -------- | ------------------------------------------------------------------- | ------------------------- |
-| `game`        | Yes      | Game short id                                                       | `val`, `lol`, `bo7`       |
-| `mode`        | Yes      | Game mode id                                                        | `competitive`, `solo_duo` |
-| `username`    | Yes      | In-game name (URL-encoded)                                          | `Player%23NA1`            |
-| `layout`      | No       | Widget style                                                        | `rounded`                 |
-| `orientation` | No       | Widget orientation                                                  | `horizontal`              |
-| `theme`       | No       | Color theme                                                         | `dark`                    |
-| `animated`    | No       | Enable animation effects                                            | `true`                    |
-| `scale`       | No       | Size multiplier                                                     | `1`                       |
-| `sr`          | No       | Skill Rating (manual games only)                                    | `2500`                    |
-| `winstreak`   | No       | Current winstreak (manual games only)                               | `5`                       |
-| `region`      | No       | API-backed games: `NA` (default), `BR`, `EU`, `KR`, `LATAM` or `AP` | `EU`                      |
-| `platform`    | No       | Valorant only: `pc` (default) or `console`                          | `pc`                      |
+```text
+https://teambattles.gg/overlay/simple/render?game=val&mode=competitive&username=Player%23NA1&region=EU
+```
 
-Manual games (currently Black Ops 7) read `sr` and `winstreak` straight from the URL and never
-refresh. API-backed games (Valorant, League of Legends) resolve rank from the Riot Games API through
-`simple/[gameId]` and poll every 300 seconds. That endpoint's rank answers carry
-`Cache-Control: public, max-age=300`. A player Riot does not know answers `200` with
-`rankData: null`. When the rank could not be looked up at all, the endpoint answers `503` with
-`Retry-After: 30` and `error: "UPSTREAM_UNAVAILABLE"`, so a client should keep the last rank it
-showed. Both are `Cache-Control: no-store`, so the next poll tries again. A Riot ID that is not
-`Name#TAG`, an unknown `region`, or an unknown `platform` for Valorant answers `400`.
+| Parameter     | Required | Description                                                                                         | Default      |
+| ------------- | -------- | --------------------------------------------------------------------------------------------------- | ------------ |
+| `game`        | Yes      | `val` (Valorant), `lol` (League of Legends), `bo7` (Black Ops 7), or `dl` (Deadlock)                 |              |
+| `mode`        | Yes      | The game mode, such as `competitive` or `solo_duo`. For Deadlock: `ranked`, `session`, or `last_match` |            |
+| `username`    | Yes      | The player's in-game name, URL-encoded. For Riot games, `Name#TAG`. For Deadlock, a Steam ID         |              |
+| `region`      | No       | Riot games only: `NA`, `BR`, `EU`, `KR`, `LATAM`, or `AP`                                            | `NA`         |
+| `platform`    | No       | Valorant only: `pc` or `console`                                                                    | `pc`         |
+| `sr`          | No       | Black Ops 7 only: the Skill Rating to show                                                          | `0`          |
+| `winstreak`   | No       | Black Ops 7 only: the win streak to show                                                            | `0`          |
+| `layout`      | No       | `rounded`, `angular`, or `minimal`                                                                  | `rounded`    |
+| `orientation` | No       | `horizontal` or `vertical`                                                                          | `horizontal` |
+| `theme`       | No       | `dark` or `light`                                                                                   | `dark`       |
+| `animated`    | No       | `true` or `false`                                                                                   | `true`       |
+| `scale`       | No       | Size, where `1` is normal                                                                           | `1`          |
 
-Each address can look up 10 ranks a minute there, both games counted together (an IPv6 /64 counts as
-one address). Answers that come from the cache do not count. Past that you get
-`429 error_ip_rate_limited` with `Retry-After: 60`.
+To get a working link to copy from, make one at [teambattles.gg/overlay/simple](https://teambattles.gg/overlay/simple).
 
-Deadlock (`game=dl`, `mode` of `ranked`, `session`, or `last_match`) puts the Steam account id in
-`username`, reads the `simple/deadlock` endpoints above, and polls every 120 seconds.
+## Public endpoints
 
-## OBS Dock device authorization
+These don't need an API key. You get data only if the player's profile is Public or Limited, or the team's or organization's profile is Public.
 
-The [OBS Dock](/tools/battles-overlay/dock) pairs with an account using a two-code,
-RFC 8628-style split, so anyone who sees the short user-facing code cannot claim the resulting API
-key.
+| Endpoint                                                      | Returns                                |
+| ------------------------------------------------------------- | -------------------------------------- |
+| `GET /api/v1/overlay/config/{configId}`                       | A saved overlay's settings             |
+| `GET /api/v1/overlay/user/{userId}/stats`                     | A player's stats                       |
+| `GET /api/v1/overlay/user/{userId}/active-match`              | A player's current match               |
+| `GET /api/v1/overlay/user/{userId}/rank`                      | A player's leaderboard rank            |
+| `GET /api/v1/overlay/user/{userId}/game-rank/{gameId}`        | A player's rank in a game              |
+| `GET /api/v1/overlay/user/{userId}/referral`                  | A referral code (Public profiles only) |
+| `GET /api/v1/overlay/team/{id}/stats`                         | A team's stats                         |
+| `GET /api/v1/overlay/org/{id}/stats`                          | An organization's stats                |
+| `GET /api/v1/overlay/leaderboard/top-players`                 | The top 3 players                      |
+| `GET /api/v1/overlay/simple/{gameId}`                         | A Valorant or League of Legends rank   |
 
-| Field        | Format                                | Notes                                                                                                       |
-| ------------ | ------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| User code    | 6 characters from `A-Z2-9`            | Shown in OBS, typed in the browser. The alphabet excludes `I`, `O`, `0`, and `1` to avoid look-alikes.       |
-| Device code  | 64 hex characters (32 random bytes)   | Stays inside the dock, never displayed. Used to poll for the issued API key.                                 |
-| Lifetime     | 10 minutes (`CODE_TTL_MS`)            | Both codes expire together; the dock generates a new pair automatically.                                     |
-| Poll cadence | Every 3 seconds                       | The dock polls `checkDockAuthStatus` directly against Convex while the panel is open.                         |
-| Cleanup      | Every 5 minutes                       | A server cron deletes expired codes from the dock-auth table.                                                 |
+### Valorant and League of Legends ranks
 
-### Permissions on the dock key
+For `{gameId}`, use `valorant` or `league_of_legends`. Send the same `username`, `mode`, `region`, and `platform` as in the link above. Answers stay the same for 5 minutes, so there's no need to ask more often.
 
-Authorizing creates (or refreshes) an API key labeled **OBS Dock** on the account. It is
-deliberately narrow: only `matches.user_matches: read` is enabled, with every other scope set to
-`none`. The dock-only endpoints (`configs`, `config/[configId]` PATCH, `user/teams`, `user/orgs`)
-do not gate on scopes at all - they check only that the key belongs to the caller.
+| Response                    | Meaning                                                                         |
+| --------------------------- | ------------------------------------------------------------------------------- |
+| `200` with `rankData: null` | Riot doesn't know this player                                                   |
+| `400`                       | The Riot ID, region, or platform is wrong                                       |
+| `503`                       | We couldn't look it up. Keep showing the last rank and try again in 30 seconds  |
+| `429`                       | You looked up more than 10 new ranks in a minute. Wait 60 seconds               |
 
-The key is owner-scoped and minted per device. Revoking it from
-[Developer Settings](https://teambattles.gg/settings/developer) logs the dock out immediately;
-re-authorizing writes a fresh key onto the same `OBS Dock` row rather than accumulating stale
-entries.
+### Deadlock stats
+
+| Endpoint                                                  | Query                                       |
+| --------------------------------------------------------- | ------------------------------------------- |
+| `GET /api/v1/overlay/simple/deadlock/rank`                | `steam`                                     |
+| `GET /api/v1/overlay/simple/deadlock/session`             | `steam`, `since`                            |
+| `GET /api/v1/overlay/simple/deadlock/last-match`          | `steam`                                     |
+| `GET /api/v1/overlay/simple/deadlock/search`              | `q`: 3 to 32 characters of a Steam name     |
+| `GET /api/v1/overlay/config/{configId}/deadlock/{part}`   | `part` is `rank`, `session`, or `last-match`. `session` also needs `since` |
+
+- `steam` can be a 17-digit Steam ID, an account ID, `[U:1:N]`, or a `steamcommunity.com/profiles/...` link.
+- `since` is the start of the player's day, as Unix time in seconds. It must be a multiple of 900 and no more than 26 hours ago.
+
+Rank, session, and last match return `{ data, reason }`:
+
+| Part         | `data`                                                                                               |
+| ------------ | ---------------------------------------------------------------------------------------------------- |
+| `rank`       | `displayName` and `apiData: { badge, tier, subrank, progress }`. `progress` is `{ current, max }` or `null` |
+| `session`    | `today: { wins, losses, winRate }`, `season` (the same, plus `name`, `kd`, and `topHero`, or `null`), and `updatedAt` |
+| `last-match` | `hero`, `won`, `kills`, `deaths`, `assists`, `souls`, `durationS`, `startedAt`, `ranked`, `rankedDelta`, and `updatedAt` |
+
+If there's nothing to show, `data` is `null` and `reason` says why:
+
+| `reason`      | Meaning                                                                          |
+| ------------- | -------------------------------------------------------------------------------- |
+| `not_found`   | There are no stats for this player, or no match to show                          |
+| `no_steam`    | The overlay's owner hasn't connected Steam                                       |
+| `unavailable` | The overlay doesn't exist, its owner's profile is Private, or the widget is off  |
+
+Search returns up to 6 `players`, each with `accountId`, `name`, `avatarUrl`, and `matchesLast30d`. It only finds players with recent matches.
+
+Stats stay the same for 2 minutes, and searches for 5. You can make 30 new requests a minute. After that you get a `429`, so wait 60 seconds. If you get a `503`, keep showing the last stats and try again in 30 seconds.
+
+Deadlock stats come from [deadlock-api.com](https://deadlock-api.com).
+
+## Manage your own overlays
+
+These need an API key. Any of your keys works, whatever its scopes.
+
+| Endpoint                                    | What it does                             |
+| ------------------------------------------- | ---------------------------------------- |
+| `GET /api/v1/overlay/configs`               | Lists your saved overlays                |
+| `PATCH /api/v1/overlay/config/{configId}`   | Changes one of your overlays             |
+| `GET /api/v1/overlay/user/teams`            | Lists teams you can show in an overlay   |
+| `GET /api/v1/overlay/user/orgs`             | Lists organizations you can show         |

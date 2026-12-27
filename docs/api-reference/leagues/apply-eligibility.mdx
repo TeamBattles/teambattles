@@ -1,13 +1,11 @@
 ---
 title: "Get League Apply Eligibility"
-description: "Check which of the API key owner's teams can apply to a league."
+description: "Check which of your teams can apply to a league."
 openapi: "POST /leagues/{identifier}/apply-eligibility"
 ---
 
-## Permission Required
+By default this checks every team you captain or co-captain. To check just one of them, send its `teamId`.
 
-This endpoint requires `leagues.league_public`.
+## Access
 
-## Team-Specific Checks
-
-If you include `teamId`, the API key owner must be a captain or co-captain of that team.
+- **Permission:** `leagues.league_public:read`

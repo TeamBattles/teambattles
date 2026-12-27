@@ -7,7 +7,7 @@ class TransferOrgOwnershipBody implements AdditionalDataHolder, Parsable {
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
     Map<String, Object?> additionalData;
-    ///  Convex user ID of the active organization member to promote to owner.
+    ///  User ID of the active organization member to promote to owner.
     String? newOwnerId;
     /// Instantiates a new [TransferOrgOwnershipBody] and sets the default values.
     TransferOrgOwnershipBody() :  

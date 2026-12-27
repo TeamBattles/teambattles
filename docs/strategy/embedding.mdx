@@ -1,73 +1,40 @@
 ---
 title: "Sharing and embedding"
-description: "Share a strategy with a link, or put it on a web page so it plays there"
+description: "Share a strategy with a link, or show it on your website"
 ---
 
-Once a strategy is saved to your account, it gets a link. Anyone you send that link to sees your play
-on a read-only page and can watch it run through its stages.
+You can share any strategy that is saved to your account.
 
-You can also drop that same play into a web page of your own, where it plays in place - useful for a
-team site, a wiki, a blog post, or a coaching write-up.
+## Share a link
 
-## Get the link
+Select **Share** in the editor, or choose **Copy link** in the strategy's menu under **My boards**.
+Who can open the link depends on the strategy's **Visibility**, which you change in the same menu:
 
-Open the actions menu on a strategy card and choose **Copy link**. Who can open it depends on the
-strategy's visibility:
+| Visibility   | Who can open it                              |
+| ------------ | -------------------------------------------- |
+| **Private**  | Only you                                     |
+| **Unlisted** | Anyone with the link                         |
+| **Public**   | Anyone, and other people can find it         |
 
-| Visibility   | Who can open the link                      |
-| ------------ | ------------------------------------------ |
-| **Private**  | Only you                                   |
-| **Unlisted** | Anyone you send the link to                |
-| **Public**   | Anyone, and it can be found by other people |
+## Put it on your website
 
-Change the visibility any time from the same menu. See
-[Managing your strategies](/strategy/managing-strategies) for the rest of the actions.
+Set the strategy to **Unlisted** or **Public**, then paste this into your page:
 
-<Note>
-	A strategy kept on this device has no link. Save it to your account first.
-</Note>
+```html
+<iframe
+	src="https://teambattles.gg/strategy/embed/your-strategy-code"
+	width="600"
+	height="600"
+	frameborder="0"
+></iframe>
+```
 
-## Put it on a web page
+Replace `your-strategy-code` with the code at the end of your share link.
 
-<Steps>
-	<Step title="Save it and make it shareable">
-		Set the strategy's visibility to **Unlisted** or **Public** in the Save dialog. A private
-		strategy will not show for anyone else.
-	</Step>
-	<Step title="Take the address">
-		Your embed address is `https://teambattles.gg/strategy/embed/` followed by the same code that
-		is at the end of your share link.
-	</Step>
-	<Step title="Paste it into your page">
-		Add it to your page with a snippet like this one:
-
-		```html
-		<iframe
-			src="https://teambattles.gg/strategy/embed/your-strategy-code"
-			width="600"
-			height="600"
-			frameborder="0"
-		></iframe>
-		```
-	</Step>
-</Steps>
-
-You can also set how it behaves by adding options to the end of the address - whether it starts
-playing on its own, whether it loops, whether visitors get play and stop buttons, which stage it
-starts on, and how fast it runs. The full list is on the
-[Strategy Embeds](/developers/strategy-embeds) page.
-
-If a built-in map has multiple levels, the selected stage decides which level the embed shows. The
-embed changes levels as playback or stage selection changes.
-
-<Note>
-	A strategy built on a [custom map](/strategy/custom-maps) only shows that map for you, so an
-	embedded copy appears without its background to everyone else. Share it as a downloaded offline
-	copy instead.
-</Note>
-
-## Controlling it from your own page
-
-If you are building the page yourself and want your own play button, or want the strategy to jump to
-a particular stage when a visitor selects something, that is covered in
+If you build your own site and want autoplay, looping, or your own controls, see
 [Strategy Embeds](/developers/strategy-embeds).
+
+<Note>
+	If your strategy uses a [custom map](/strategy/custom-maps), other people see your drawings but not
+	the map.
+</Note>

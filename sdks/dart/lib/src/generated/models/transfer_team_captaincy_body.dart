@@ -7,7 +7,7 @@ class TransferTeamCaptaincyBody implements AdditionalDataHolder, Parsable {
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
     Map<String, Object?> additionalData;
-    ///  Convex user ID of the active team member to promote to captain.
+    ///  User ID of the active team member to promote to captain.
     String? newCaptainId;
     /// Instantiates a new [TransferTeamCaptaincyBody] and sets the default values.
     TransferTeamCaptaincyBody() :  

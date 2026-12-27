@@ -102,7 +102,7 @@ export interface LeaguesRequestBuilder extends BaseRequestBuilder<LeaguesRequest
     get templates(): TemplatesRequestBuilder;
     /**
      * Gets an item from the teambattles.leagues.item collection
-     * @param identifier League slug or Convex league ID.
+     * @param identifier League slug or league ID.
      * @returns {WithIdentifierItemRequestBuilder}
      */
      byIdentifier(identifier: string) : WithIdentifierItemRequestBuilder;

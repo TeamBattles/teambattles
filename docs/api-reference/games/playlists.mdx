@@ -1,13 +1,11 @@
 ---
 title: "Get Game Playlists"
-description: "List playlists, modes, maps, and map pools for a game."
+description: "List the playlists of one game, with the modes in each."
 openapi: "GET /games/{id}/playlists"
 ---
 
-## Permission Required
+Put the game's `id` from [List Games](/api-reference/games/list) in the path, not its `convexId`. Playlist IDs are only unique within a game.
 
-This endpoint requires a valid API key, but no additional permission scope.
+## Access
 
-## Game Identifier
-
-The `{id}` path parameter is the public static game ID or slug from `GET /games`, not a Convex document ID.
+- **Permission:** none. Any valid API key works.

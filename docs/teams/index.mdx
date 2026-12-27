@@ -1,17 +1,9 @@
 ---
 title: "Teams"
-description: "Competitive units within organizations"
+description: "Your squad for one game"
 ---
 
-Teams are the competitive units within organizations. Each team is tied to a specific game and competes in matches.
-
-## What Teams Do
-
-- **Compete** - Challenge other teams and accept matches
-- **Track stats** - Win/loss records, XP, streaks
-- **Manage rosters** - Active players and bench
-
-## Team Profiles
+A team plays one game and belongs to an [organization](/organizations). It has a roster, a Captain, and its own record.
 
 {/*
 IMAGE NEEDED: Team profile page
@@ -20,42 +12,24 @@ Shows: Team profile with stats, roster, and match history
 Notes: Use dark theme
 */}
 
-Your team profile displays:
+There are two types of team:
 
-- Name, tag, avatar, and banner
-- Parent organization
-- Game and playlist (game mode)
-- Platform and region preferences
-- Statistics (wins, losses, XP/points, streaks)
-- Active roster and bench
+- **Regular** - for everyday matches
+- **League** - for playing in a [league](/leagues)
 
-## Team Types
-
-| Type        | XP Display           | Use Case                  |
-| ----------- | -------------------- | ------------------------- |
-| **Regular** | "150 XP"             | Standard competitive play |
-| **League**  | "15.0 pts" (XP / 10) | Organized league play     |
-
-<Note>Both types earn the same XP - only the display format changes.</Note>
-
-## Limits
-
-| Setting  | Limit                                                      |
-| -------- | ---------------------------------------------------------- |
-| Name     | Up to 50 characters, unique within the organization        |
-| Tag      | 2-5 characters (uppercase), unique within the organization |
-| Captains | 1 per team                                                 |
-| Roster   | No hard limit                                              |
-| Avatar   | 1 MB max                                                   |
-| Banner   | 2 MB max                                                   |
-
-## Next Steps
+Both earn XP in the same way. League teams [show it as points](/account/xp#league-teams-show-points).
 
 <CardGroup cols={2}>
-	<Card title="Create a Team" icon="plus" href="/teams/create">
-		Start your competitive squad
+	<Card title="Create a team" icon="plus" href="/teams/create">
+		Start your squad
 	</Card>
-	<Card title="Manage Roster" icon="users" href="/teams/roster">
+	<Card title="Manage your roster" icon="users" href="/teams/roster">
 		Active players and bench
+	</Card>
+	<Card title="Roles and invites" icon="user-shield" href="/teams/roles">
+		Captains, co-captains, and inviting players
+	</Card>
+	<Card title="Play a match" icon="swords" href="/matches">
+		Find an opponent
 	</Card>
 </CardGroup>

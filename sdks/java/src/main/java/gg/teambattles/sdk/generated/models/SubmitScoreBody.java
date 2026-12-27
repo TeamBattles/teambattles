@@ -33,7 +33,7 @@ public class SubmitScoreBody implements AdditionalDataHolder, Parsable {
      */
     private Integer opponentTeamScore;
     /**
-     * Optional Convex storage ids from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+     * Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
      */
     private java.util.List<String> screenshotStorageIds;
     /**
@@ -112,7 +112,7 @@ public class SubmitScoreBody implements AdditionalDataHolder, Parsable {
         return this.opponentTeamScore;
     }
     /**
-     * Gets the screenshotStorageIds property value. Optional Convex storage ids from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+     * Gets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -177,7 +177,7 @@ public class SubmitScoreBody implements AdditionalDataHolder, Parsable {
         this.opponentTeamScore = value;
     }
     /**
-     * Sets the screenshotStorageIds property value. Optional Convex storage ids from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+     * Sets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
      * @param value Value to set for the screenshotStorageIds property.
      */
     public void setScreenshotStorageIds(@jakarta.annotation.Nullable final java.util.List<String> value) {

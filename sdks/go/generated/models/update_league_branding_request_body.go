@@ -11,9 +11,9 @@ import (
 type UpdateLeagueBrandingRequestBody struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // Convex storage ID for the league avatar.
+    // Storage ID of the league avatar.
     avatarStorageId *string
-    // Convex storage ID for the league banner.
+    // Storage ID of the league banner.
     bannerStorageId *string
     // The description property
     description *string
@@ -41,12 +41,12 @@ func CreateUpdateLeagueBrandingRequestBodyFromDiscriminatorValue(parseNode i878a
 func (m *UpdateLeagueBrandingRequestBody) GetAdditionalData()(map[string]any) {
     return m.additionalData
 }
-// GetAvatarStorageId gets the avatarStorageId property value. Convex storage ID for the league avatar.
+// GetAvatarStorageId gets the avatarStorageId property value. Storage ID of the league avatar.
 // returns a *string when successful
 func (m *UpdateLeagueBrandingRequestBody) GetAvatarStorageId()(*string) {
     return m.avatarStorageId
 }
-// GetBannerStorageId gets the bannerStorageId property value. Convex storage ID for the league banner.
+// GetBannerStorageId gets the bannerStorageId property value. Storage ID of the league banner.
 // returns a *string when successful
 func (m *UpdateLeagueBrandingRequestBody) GetBannerStorageId()(*string) {
     return m.bannerStorageId
@@ -187,11 +187,11 @@ func (m *UpdateLeagueBrandingRequestBody) Serialize(writer i878a80d2330e89d26896
 func (m *UpdateLeagueBrandingRequestBody) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetAvatarStorageId sets the avatarStorageId property value. Convex storage ID for the league avatar.
+// SetAvatarStorageId sets the avatarStorageId property value. Storage ID of the league avatar.
 func (m *UpdateLeagueBrandingRequestBody) SetAvatarStorageId(value *string)() {
     m.avatarStorageId = value
 }
-// SetBannerStorageId sets the bannerStorageId property value. Convex storage ID for the league banner.
+// SetBannerStorageId sets the bannerStorageId property value. Storage ID of the league banner.
 func (m *UpdateLeagueBrandingRequestBody) SetBannerStorageId(value *string)() {
     m.bannerStorageId = value
 }

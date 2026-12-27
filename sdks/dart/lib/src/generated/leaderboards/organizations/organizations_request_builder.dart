@@ -9,7 +9,7 @@ import './organizations_request_builder_get_query_parameters.dart';
 /// Builds and executes requests for operations under \leaderboards\organizations
 class OrganizationsRequestBuilder extends BaseRequestBuilder<OrganizationsRequestBuilder> {
     /// Gets an item from the teambattles.leaderboards.organizations.item collection
-    ///  [identifier] Organization slug or Convex organization ID.
+    ///  [identifier] Organization slug or organization ID.
     WithIdentifierItemRequestBuilder byIdentifier(String identifier) {
         var urlTplParams = Map.of(pathParameters);
         urlTplParams.putIfAbsent('identifier', () => identifier);

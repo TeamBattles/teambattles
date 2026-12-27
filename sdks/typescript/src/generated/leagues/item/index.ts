@@ -143,7 +143,7 @@ export interface WithIdentifierItemRequestBuilder extends BaseRequestBuilder<Wit
      */
     get tickets(): TicketsRequestBuilder;
     /**
-     * Returns the public profile for a single league, resolved by slug or Convex ID. Requires the leagues.league_public:read permission.
+     * Returns the public profile for a single league, resolved by slug or league ID. Requires the leagues.league_public:read permission.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<LeagueProfileResponse>}
      * @throws {ErrorEscaped} error when the service returns a 401 status code
@@ -152,7 +152,7 @@ export interface WithIdentifierItemRequestBuilder extends BaseRequestBuilder<Wit
      */
      post(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<LeagueProfileResponse | undefined>;
     /**
-     * Returns the public profile for a single league, resolved by slug or Convex ID. Requires the leagues.league_public:read permission.
+     * Returns the public profile for a single league, resolved by slug or league ID. Requires the leagues.league_public:read permission.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

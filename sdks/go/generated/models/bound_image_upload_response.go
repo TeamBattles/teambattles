@@ -9,7 +9,7 @@ import (
 
 // BoundImageUploadResponse a stored, NSFW-scanned image bound to the API key owner.
 type BoundImageUploadResponse struct {
-    // Convex storage id, already bound to the API key owner. Use it on a write.
+    // Storage ID, already bound to the API key owner. Use it on a write.
     storageId *string
     // Public CDN URL for the stored image.
     url *string
@@ -51,7 +51,7 @@ func (m *BoundImageUploadResponse) GetFieldDeserializers()(map[string]func(i878a
     }
     return res
 }
-// GetStorageId gets the storageId property value. Convex storage id, already bound to the API key owner. Use it on a write.
+// GetStorageId gets the storageId property value. Storage ID, already bound to the API key owner. Use it on a write.
 // returns a *string when successful
 func (m *BoundImageUploadResponse) GetStorageId()(*string) {
     return m.storageId
@@ -77,7 +77,7 @@ func (m *BoundImageUploadResponse) Serialize(writer i878a80d2330e89d26896388a3f4
     }
     return nil
 }
-// SetStorageId sets the storageId property value. Convex storage id, already bound to the API key owner. Use it on a write.
+// SetStorageId sets the storageId property value. Storage ID, already bound to the API key owner. Use it on a write.
 func (m *BoundImageUploadResponse) SetStorageId(value *string)() {
     m.storageId = value
 }

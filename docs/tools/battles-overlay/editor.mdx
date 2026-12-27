@@ -1,21 +1,11 @@
 ---
 title: "Editor Guide"
-description: "Build and customize your stream overlay in four steps"
+description: "Build your stream overlay in four steps"
 ---
 
-The overlay editor walks you through four steps: pick your widgets, style them, arrange them, and go
-live. Open it at [teambattles.gg/overlay/editor](https://teambattles.gg/overlay/editor).
-
-Your finished overlay is a link. Save your work, copy the link, paste it into your streaming
-software. There is no password in it and nothing else to configure.
-
-## How the editor is laid out
-
-The screen splits in two:
-
-- **The preview** on one side shows your overlay exactly as it will appear on a 1920 x 1080 stream,
-  including the watermark. It updates as you change things.
-- **The steps** on the other: **Widgets**, **Style**, **Arrange**, and **Go Live**.
+Open the editor at [teambattles.gg/overlay/editor](https://teambattles.gg/overlay/editor). It has four
+steps: **Widgets**, **Style**, **Arrange**, and **Go Live**. The preview beside them shows how your
+overlay will look on stream.
 
 <img
 	src="../../images/tools/battles-overlay/preview-1.png"
@@ -24,89 +14,25 @@ The screen splits in two:
 	height="1350"
 />
 
-### Moving between steps
-
-- On a **new overlay**, steps unlock as you go. If one is still locked, the reason appears under the
-  step list - usually no widgets turned on yet, or a team still to be chosen.
-- On a **saved overlay**, you can jump to any step.
-- After your first save, you land back on **Go Live**, where your link is.
-
-### Your saved overlays
-
-Under the preview, **Your Overlays** lists everything you have saved, each card showing its name and
-how many widgets it uses. The one you are working on is marked **Editing**; select another card to
-switch to it. A counter in the header tracks how many of your five slots are used and turns red when
-you are full.
-
-**New overlay** starts from scratch. It is unavailable if you are already on a blank overlay, or if
-all five slots are used - delete one to free a slot. Unsaved work always gets a confirmation before
-you leave it.
-
 ## Step 1: Widgets
 
-Turn on what you want to show. Only what is turned on appears in the preview and on your stream.
+Turn on what you want to show. [Widgets](/tools/battles-overlay/widgets) explains each one.
 
-- **TeamBattles** - User Stats, Team Stats, Org Stats, Active Match, Your Rank, Top Players, and
-  Referral Code.
-- **Game widgets** - one switch per widget for each game, such as BO7 Ranked Play, Valorant
-  Competitive, or Deadlock's Ranked, Session, and Last Match. Rank data comes from
-  [Settings > Game Stats](https://teambattles.gg/settings/game-stats); Deadlock reads your Steam
-  connection instead. When a game widget you turned on has nothing to show yet, one warning under
-  the list names those games, with a link to Settings > Game Stats for missing rank data or to
-  [Settings > Connections](https://teambattles.gg/settings/connections) for a missing Steam
-  connection. It goes away once the data is there or you turn those widgets off.
+For **Team Stats** and **Org Stats**, also pick the team or organization. If it is not public, you see a
+warning, because the widget would be empty on stream.
 
-The [Widgets](/tools/battles-overlay/widgets) page covers what each one shows.
-
-### Choosing a team or organization
-
-Turning on **Team Stats** or **Org Stats** opens a picker underneath so you can say which one to
-show.
-
-- Signed out, or not on any team, and the widget is unavailable with a link to fix it.
-- Choose a private team or organization and a warning tells you the widget will be empty on stream.
-  Making it public fixes it - see [Visibility and Privacy](/tools/battles-overlay/visibility).
+Some game widgets need you to add your rank or connect an account first. The editor tells you which
+ones, with a link to fix it.
 
 ## Step 2: Style
 
-Set the look of the whole overlay.
-
-### Layout
-
-| Layout  | Looks like                                                                |
-| ------- | ------------------------------------------------------------------------- |
-| Rounded | Soft corners and gentle gradients. The default.                           |
-| Angular | Sharp esports-broadcast styling with angled edges and accent-colored trim. |
-| Minimal | Stripped back and compact - small text, small avatars, single rows.        |
-
-### Global controls
-
-| Setting              | What it does                                       | Default |
-| -------------------- | -------------------------------------------------- | ------- |
-| Theme                | Light or dark                                      | Dark    |
-| Background opacity   | How see-through the widget backgrounds are         | 80%     |
-| Text opacity         | How see-through the text is                        | 100%    |
-| Size                 | Scales every widget together, from 0.5x to 2x      | 1.0     |
-| Animated             | Effects on game widgets, such as a winstreak flame | On      |
-| Vertical Orientation | Stands game widgets upright                        | Off     |
-
-**Animated** and **Vertical Orientation** only appear once you have a rank widget turned on, such as
-BO7 Ranked Play or Deadlock Ranked. Turning on only the Deadlock Session or Last Match widget does
-not show them, because those widgets have one layout and no animation.
-
-### Colors
-
-Open **Customize Colors** to set an accent color, and optionally your own text, muted text, border,
-and background colors. Rounded and Angular also let you color their background pattern. Enter colors
-as a six-digit hex value such as `#22D3EE`.
-
-### Mixing layouts
-
-Open **Widget styles** to see every widget you have on, with the layout it is using -
-**Global - Rounded** when it follows the overlay, or **Custom - Minimal** when it has its own. It
-starts collapsed; once any widget has its own layout, the header says how many do. Give an
-individual widget a different layout to mix them; choose the same one as the overlay to put it back
-on **Global**.
+- **Layout** - **Rounded** has soft corners, **Angular** has sharp edges, and **Minimal** is small and
+  simple.
+- **Theme**, **Background Opacity**, **Text Opacity**, and **Scale** - change the whole overlay at once.
+- **Customize Colors** - set your own colors with codes such as `#22D3EE`.
+- **Widget styles** - give one widget a different layout from the rest.
+- **Animated** and **Vertical Orientation** - turn effects on or off and stand rank widgets upright.
+  You see these when a rank widget is on.
 
 <img
 	src="../../images/tools/battles-overlay/preview-2.png"
@@ -118,24 +44,8 @@ on **Global**.
 
 ## Step 3: Arrange
 
-Drag widgets around the preview. A label shows which one is selected.
-
-| To do this | Do that                                                              |
-| ---------- | -------------------------------------------------------------------- |
-| Select     | Click a widget                                                       |
-| Move       | Drag it                                                              |
-| Nudge      | Arrow keys move it a little, Shift and arrow keys move it further     |
-| Deselect   | Click an empty part of the preview                                   |
-
-<Tip>Widgets stop at the edges of the preview, so nothing ends up off-screen on your stream.</Tip>
-
-### Grid and snapping
-
-**Grid** and **Snap** sit in the toolbar above the preview.
-
-- **Grid** draws alignment lines across the preview. With it off you get a faint dot pattern instead.
-- **Snap** pulls widgets into line as you drag them - with the grid, with other widgets' edges, and
-  with the centre of the screen. Coloured guides appear while you drag and vanish when you let go.
+Drag widgets to where you want them. For small moves, select a widget and use the arrow keys. **Grid**
+shows lines to line things up, and **Snap** pulls widgets into line as you drag.
 
 <picture>
 	<source
@@ -151,54 +61,22 @@ Drag widgets around the preview. A label shows which one is selected.
 	/>
 </picture>
 
-### Watermark
-
-On a free account, a small "teambattles.gg" watermark sits on one of your widgets, and you choose
-which one here. The preview shows it exactly where it will land on stream.
-
-Upgrading to Basic ($4.99/mo) or higher removes it, and this picker is replaced by a note saying so.
+On a free account, one widget has a small teambattles.gg mark on it. You can choose which one under
+**Watermark**. Basic and higher plans remove it.
 
 ## Step 4: Go Live
 
-Name your overlay, save it, and copy your link.
+1. Enter a **Name**.
+2. Select **Save Config**. You need to be signed in.
+3. Copy your **Overlay URL** and [add it to your streaming app](/tools/battles-overlay/setup).
 
-- **Name** - required before you can save.
-- **Refresh** - how often the overlay asks for Deadlock, Valorant and League of Legends stats, from
-  30 to 300 seconds. Sixty is the default. Everything else shows up by itself: match scores, your
-  stats and changes you save here within seconds, leaderboard ranks about every five minutes.
-- **Save** - needs you to be signed in. You can keep five overlays; once you have five, you have to
-  delete one before creating another.
+**Refresh Interval** sets how often Deadlock, Valorant, and League of Legends stats update. 60 seconds
+suits most streams. Everything else updates by itself.
 
-### Your overlay link
+To check your overlay before you go live, select **Preview**. It opens in a new tab with sample stats.
 
-Saving gives you a link with a copy button. It looks like this:
+## Your saved overlays
 
-```text
-https://teambattles.gg/overlay/render/your-overlay-id
-```
-
-That link is the whole thing. Paste it into your streaming software and your overlay appears.
-
-### One link per widget
-
-Go Live also lists a separate link for each widget you have turned on, each with its own copy
-button. Use these when you would rather place widgets individually in your streaming software than
-arrange them here.
-
-### Getting it onto your stream
-
-The step finishes with instructions for OBS: add a **Browser** source, paste the link, and set it to
-**1920 x 1080 at 30 FPS**, with **Use custom frame rate** ticked. The [Setup Guide](/tools/battles-overlay/setup) has the same steps for
-other streaming apps.
-
-## Nothing gets lost
-
-- Leaving the editor or switching overlays with unsaved changes asks you first, and so does closing
-  the browser tab.
-- A new overlay you have not saved yet is kept in your browser as you build it. It survives signing
-  in, so you come back to "Restored your unsaved overlay draft" rather than an empty editor.
-
-## Preview it first
-
-**Preview** in the toolbar opens your overlay in a new tab filled with sample data, so you can check
-how it reads before putting it on stream.
+**Your Overlays** lists everything you have saved. Select one to edit it, or select **New config** to
+start another. You can keep five. To make room, open one you don't need and select **Delete Config** in
+the **Go Live** step.

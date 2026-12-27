@@ -15,7 +15,7 @@ class SubmitScoreBody implements AdditionalDataHolder, Parsable {
     int? mapIndex;
     ///  Accepted/opponent team score (integer, 0-1000).
     int? opponentTeamScore;
-    ///  Optional Convex storage ids from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+    ///  Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
     Iterable<String>? screenshotStorageIds;
     ///  Optional external screenshot URLs (validated as public https server-side, max 10). Prefer screenshotStorageIds for validated blobs.
     Iterable<String>? screenshotUrls;

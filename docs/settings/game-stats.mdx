@@ -1,90 +1,35 @@
 ---
 title: "Game Stats"
-description: "Track and display your competitive ranks across supported games"
+description: "Add your ranks and show them on your stream"
 ---
 
-Game Stats lets you track your competitive rank for supported games and display it on your stream overlay. Access it at **Settings > Game Stats**.
+Go to **Settings > Game Stats** to add your rank for each game. You can then show it on your stream with the [overlay](/tools/battles-overlay).
 
-## Supported Games
+| Game | How your rank gets there |
+| --- | --- |
+| Call of Duty: Black Ops 7 | You type it in |
+| Valorant | From your Riot Games account |
+| League of Legends | From your Riot Games account |
+| Deadlock | From your Steam account |
 
-| Game                      | Source | Modes                       | Rank System                             |
-| ------------------------- | ------ | --------------------------- | --------------------------------------- |
-| Call of Duty: Black Ops 7 | Manual | Ranked Play, Warzone Ranked | SR-based (Bronze through Top 250)       |
-| Valorant                  | API    | Competitive                 | Tier-based (Iron 1 through Radiant)     |
-| League of Legends         | API    | Solo/Duo, Flex              | Tier-based (Iron IV through Challenger) |
-| Deadlock                  | Live   | Ranked                      | Tier-based (Initiate 1 through Eternus) |
+## Black Ops 7
 
-- **Manual** games require you to enter your Skill Rating (SR) directly.
-- **API** games sync your rank automatically from the Riot Games API.
-- **Live** games read your rank from your Steam connection every time it is shown. There is nothing
-  to sync and no Sync button.
+1. Choose **Call of Duty: Black Ops 7**, then **Ranked Play** or **Warzone Ranked**
+2. Type in your SR (Skill Rating). You see your rank as you type
 
-## Setting Up Manual Ranks (BO7)
+Come back and change it when your SR changes.
 
-<Steps>
-	<Step title="Go to Game Stats">Navigate to **Settings > Game Stats**</Step>
-	<Step title="Select game and mode">Choose Call of Duty: Black Ops 7 and your preferred mode (Ranked Play or Warzone Ranked)</Step>
-	<Step title="Enter your SR">Type your current Skill Rating. A live preview shows your rank badge, tier name, and progress bar.</Step>
-</Steps>
+## Valorant and League of Legends
 
-## Setting Up API Ranks (Valorant, LoL)
+1. Link your Riot Games account in **Settings > Connections**
+2. In **Game Stats**, choose the game and mode
+3. Click **Sync**
 
-<Steps>
-	<Step title="Connect Riot Games">Go to **Settings > Connections** and connect your Riot Games account if you haven't already</Step>
-	<Step title="Go to Game Stats">Navigate to **Settings > Game Stats**</Step>
-	<Step title="Select game and mode">Choose Valorant or League of Legends and your preferred mode</Step>
-	<Step title="Sync your rank">Click **Sync** to fetch your current rank from the Riot API. Your rank badge, tier, and rating will appear automatically.</Step>
-</Steps>
+You can update it every 15 minutes. While your overlay is running, your rank also updates by itself.
 
-<Note>
-	API rank data is cached for 15 minutes. If you click Sync again within that window, the cached
-	data is returned. After 15 minutes, a fresh fetch is performed.
-</Note>
+## Deadlock
 
-Once you have synced, a running overlay keeps your Valorant and League of Legends rank up to date
-on its own: while it is open it re-fetches your rank about every 15 minutes, so a ranked game shows
-up without coming back here. A change it picks up sends the same `rank.updated`
-[webhook](/developers/webhooks) as a sync from this page. The overlay only refreshes ranks that
-came from a Riot sync: a rank you set another way, from `/profile` in the
-[bot](/tools/bot/commands) or through the [API](/api-reference/user/upsert-user-game-rank), stays
-as you set it. Only a sync from this page replaces it.
+1. Link Steam in **Settings > Connections**. Use your 17-digit Steam ID or a profile link that contains it. A custom profile name doesn't work
+2. Open **Game Stats** and check that the Steam name on the Deadlock card is yours
 
-## Deadlock (Steam)
-
-<Steps>
-	<Step title="Connect Steam">Go to **Settings > Connections** and add Steam with your numeric 17-digit Steam ID or a numeric profile link (`steamcommunity.com/profiles/...`), not a custom profile name</Step>
-	<Step title="Check the Game Stats card">Open **Settings > Game Stats**. The Deadlock card shows your rank, your progress through the current subrank where there is one, and the Steam account name behind the ID, so you can confirm it is yours.</Step>
-</Steps>
-
-Deadlock stats come from [deadlock-api.com](https://deadlock-api.com), a third-party Deadlock stats
-service, and are never stored on TeamBattles. The card also tells you when:
-
-- you have no Steam connection, with a link to Connections
-- the Steam ID on your connection cannot be read
-- deadlock-api.com has no data for the ID, including when you asked them to delete your data
-- deadlock-api.com cannot be reached right now
-
-The card previews your rank only. Your daily and season record and your last match are overlay
-widgets: see [Widgets](/tools/battles-overlay/widgets#deadlock).
-
-## What's Displayed
-
-Each game rank shows:
-
-- **Rank badge** - The official rank icon for your tier
-- **Tier name** - Your current rank (e.g., "Diamond 2", "Gold I")
-- **Rating** - SR for BO7, RR (Rating Rating) for Valorant, LP (League Points) for LoL
-- **Progress bar** - Visual progress toward the next rank tier
-- **Peak rank** (Valorant only) - Your highest achieved rank
-
-## Displaying Ranks on Stream
-
-Once your rank data is set, you can display it on your stream using the overlay:
-
-1. **Full overlay editor** - Enable game widgets in the [Overlay Editor](/tools/battles-overlay/editor) under the "Game Specific" tab
-2. **Simple overlay** - Use the [Simple Overlay](/tools/battles-overlay/simple) for a quick, no-account-required setup
-
-<Tip>
-	Game rank widgets support animation effects (like winstreak flames) and horizontal or vertical
-	orientation. Configure these in the overlay editor's style controls.
-</Tip>
+There is nothing to update. Your rank comes from [deadlock-api.com](https://deadlock-api.com), a separate stats service, each time it is shown. If the card has no data, that service may not know your account yet or may be unavailable.

@@ -1,13 +1,11 @@
 ---
 title: "Get League Templates"
-description: "List league rule templates visible to API clients."
+description: "List the rule templates you can apply to a league game."
 openapi: "POST /leagues/templates"
 ---
 
-## Permission Required
+To use one, send its `id` to [Apply A League Rule Template](/api-reference/leagues/apply-league-rule-template).
 
-This endpoint requires `leagues.league_public`.
+## Access
 
-## Filters
-
-The request body can include `gameId` and `isOfficial`.
+- **Permission:** `leagues.league_public:read`

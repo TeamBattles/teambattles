@@ -25,7 +25,7 @@ namespace TeamBattles.Sdk.Leagues
             get => new global::TeamBattles.Sdk.Leagues.Templates.TemplatesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the TeamBattles.Sdk.leagues.item collection</summary>
-        /// <param name="position">League slug or Convex league ID.</param>
+        /// <param name="position">League slug or league ID.</param>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Leagues.Item.WithIdentifierItemRequestBuilder"/></returns>
         public global::TeamBattles.Sdk.Leagues.Item.WithIdentifierItemRequestBuilder this[string position]
         {

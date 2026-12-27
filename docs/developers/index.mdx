@@ -1,107 +1,56 @@
 ---
 title: Overview
-description: Build integrations with the TeamBattles API to submit scores, manage matches, and receive real-time event notifications.
+description: Use the TeamBattles API to read data, submit scores, run leagues and tournaments, and get notified when things happen.
 ---
 
-## Overview
+With the TeamBattles API you can:
 
-The TeamBattles Developer Platform provides APIs for game developers and third-party integrations to interact with the competitive gaming platform programmatically.
+- **Read public data** - games, players, teams, organizations, leaderboards, matches, leagues, and tournaments
+- **Manage your own account** - your matches, teams, organizations, and match chat
+- **Submit scores** - from your game server, as a team captain, or as a league admin
+- **Run leagues and tournaments** - seasons, rosters, brackets, and results
+- **Receive webhooks** - get a request at your own URL when something happens
 
-### Two-Tier Access
-
-A developer account is one of exactly two types - `general` or `game`. Both are subject to staff review.
-
-<CardGroup cols={2}>
-  <Card title="General Developer" icon="key">
-    `type: "general"`. Access webhook events and basic match data. Apply through Settings > Developer tab.
-  </Card>
-  <Card title="Game Developer" icon="gamepad">
-    `type: "game"`. Submit scores, manage match lifecycle, and receive game-specific events. Requires approval for each game.
-  </Card>
-</CardGroup>
-
-### What You Can Do
-
-- **Submit Scores** - Game servers can automatically submit match scores via API
-- **Manage Match Lifecycle** - Query match details, rosters, and status
-- **Receive Webhooks** - Get real-time notifications for match events, score submissions, and roster changes
-- **Monitor Usage** - Per-key request volume, error rates, latency, and rate-limit pressure on the metrics page
-- **Integrate Connections** - Access linked platform data (Discord, Twitch, GitHub, Battle.net)
-
-## Getting Started
+## Get started
 
 <Steps>
-  <Step title="Apply for Developer Access">
-    Go to [Settings > Developer](https://teambattles.gg/settings/developer) and submit an application. Choose "General Developer" (`type: "general"`) for webhook and match-data access, or "Game Developer" (`type: "game"`) for score submission and match lifecycle. There are no other account types.
+  <Step title="Create an API key">
+    Go to [Settings > Developer](https://teambattles.gg/settings/developer) and select **Create API Key**. You can create a personal key right away. See [Authentication](/developers/authentication#creating-an-api-key).
+  </Step>
+  <Step title="Apply for game access, if you need it">
+    To submit verified scores or run matches for a game, apply as a **Game Developer** on the same page and choose your game. Our staff review each application and notify you.
 
-    Building for a game we don't support yet? In the Game Developer flow, pick **"Other / my game isn't listed"** and tell us about it - game name, platforms, community size, expected API volume, and your integration use case. The more detail you give, the faster we can evaluate adding your game.
+    If your game isn't in the list, choose **Other / my game isn't listed** and tell us about it. The more detail you give, the faster we can review it.
+
+    The form also has a **General Developer** option for apps and bots that aren't tied to one game. You don't need it to create a personal key.
   </Step>
-  <Step title="Wait for Approval">
-    Staff will review your application. You will be notified when it is approved.
-  </Step>
-  <Step title="Create an API Key">
-    Once approved, create an API key with the four-step wizard (Template, Identity, Permissions, Review). The key is shown only once on the Review step - copy it immediately. See [Authentication](/developers/authentication#creating-an-api-key) for the full flow.
-  </Step>
-  <Step title="Start Building">
-    Use your API key to authenticate requests. See the [Authentication](/developers/authentication) guide for details.
+  <Step title="Send your first request">
+    Send your key in the `Authorization` header, as in the example below.
   </Step>
 </Steps>
 
 ## Base URL
 
-All API requests use the following base URL:
-
-```
+```text
 https://teambattles.gg/api/v1
 ```
 
 ## Plans
 
-API capability is sold on three developer plans - **Free**, **Pro**, and **Studio**.
-Your plan governs write access, your developer-app key and webhook endpoint limits, and
-your rate-limit ceiling. Personal key count is separate: it scales with your consumer
-account subscription, not your developer plan. See
-[Authentication](/developers/authentication#plans-and-feature-gates) for the full
-entitlement matrix.
+Reading data is free. To create or change anything, or to use webhooks, you need a **Pro** or **Studio** developer plan. See [what each plan includes](/developers/authentication#plans-and-feature-gates).
 
-## Rate Limits
+## Example request
 
-The API meters requests with token buckets, and the per-key ceiling scales with your
-developer plan (Free 1/sec burst 60, Pro 10/sec burst 300, Studio 30/sec burst 1000). See
-the [Rate Limits](/developers/rate-limits) guide for the per-key, per-IP, and batch
-limits, the `429` codes, and the response headers.
-
-## Usage Metrics
-
-Once your integration is live, the
-[metrics page](https://teambattles.gg/settings/developer/metrics) shows per-key request
-volume, error rates (down to individual recent requests), latency, rate-limit pressure,
-and webhook delivery health. See [Monitoring Your API Usage](/developers/metrics).
-
-## OpenAPI Specification
-
-The full API schema is available as an OpenAPI 3.1 JSON file. Use it to generate client libraries, import into tools like Postman, or build your own integrations.
-
-<Card title="Download OpenAPI Spec" icon="file-code" href="/api-reference/openapi.json">
-	OpenAPI 3.1 JSON - compatible with Postman, Swagger, and other API tools
-</Card>
-
-## Idempotency
-
-Safely retry writes with the `Idempotency-Key` header - see the
-[Idempotency](/developers/idempotency) guide.
-
-## SDKs & Libraries
-
-We publish official, auto-generated SDKs for eight languages (Python, C#, Go, Java, PHP, TypeScript, Ruby, and Dart). They are generated from the OpenAPI spec above, so they never drift from the live API.
-
-<Card title="Browse the SDKs" icon="cubes" href="/sdks">
-	Install commands and authenticated first-call snippets for all eight languages.
-</Card>
-
-Prefer a raw HTTP client? The API is straightforward to use directly:
+This lists your matches that aren't finished or cancelled. The key needs the `matches.user_matches: read` scope.
 
 <CodeGroup>
+```bash cURL
+curl -X POST https://teambattles.gg/api/v1/user/matches \
+  -H "Authorization: Bearer tb_your_api_key" \
+  -H "Content-Type: application/json" \
+  -d '{"numItems": 25, "excludeStatuses": ["COMPLETED", "CANCELLED"]}'
+```
+
 ```javascript JavaScript (fetch)
 const response = await fetch('https://teambattles.gg/api/v1/user/matches', {
   method: 'POST',
@@ -116,12 +65,8 @@ const response = await fetch('https://teambattles.gg/api/v1/user/matches', {
 });
 
 const data = await response.json();
-console.log(`Found ${data.page.length} matches (isDone: ${data.isDone})`);
-if (!data.isDone) {
-  console.log(`Next page cursor: ${data.continueCursor}`);
-}
-
-````
+console.log(`Found ${data.page.length} matches`);
+```
 
 ```python Python (requests)
 import requests
@@ -133,27 +78,36 @@ response = requests.post(
 )
 
 data = response.json()
-print(f"Found {len(data['page'])} matches (isDone: {data['isDone']})")
-if not data['isDone']:
-    print(f"Next page cursor: {data['continueCursor']}")
-````
-
-```bash cURL
-curl -X POST https://teambattles.gg/api/v1/user/matches \
-  -H "Authorization: Bearer tb_your_api_key" \
-  -H "Content-Type: application/json" \
-  -d '{"numItems": 25, "excludeStatuses": ["COMPLETED", "CANCELLED"]}'
+print(f"Found {len(data['page'])} matches")
 ```
 
 </CodeGroup>
 
-## Need Help?
+If you'd rather not write requests by hand, use one of our [SDKs](/sdks).
+
+## Next steps
 
 <CardGroup cols={2}>
-	<Card title="Support" icon="headset" href="https://teambattles.gg/support">
-		Contact our support team
+	<Card title="Keys and permissions" icon="key" href="/developers/authentication">
+		What your key can read and change
 	</Card>
-	<Card title="Discord" icon="discord" href="https://teambattles.gg/discord">
-		Join our Discord community
+	<Card title="Rate limits" icon="gauge" href="/developers/rate-limits">
+		How many requests you can send
+	</Card>
+	<Card title="Webhooks" icon="webhook" href="/developers/webhooks">
+		Get events as they happen
+	</Card>
+	<Card title="Error codes" icon="triangle-exclamation" href="/developers/error-codes">
+		What each error means and how to fix it
+	</Card>
+	<Card title="OpenAPI file" icon="file-code" href="/api-reference/openapi.json">
+		Import the API into Postman or generate your own client
+	</Card>
+	<Card title="Usage metrics" icon="chart-column" href="/developers/metrics">
+		See your requests, errors, and limits
 	</Card>
 </CardGroup>
+
+## Need help?
+
+Contact [support](https://teambattles.gg/support) or ask in our [Discord](https://teambattles.gg/discord).

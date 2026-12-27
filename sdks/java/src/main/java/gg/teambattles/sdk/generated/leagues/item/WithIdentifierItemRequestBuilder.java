@@ -234,7 +234,7 @@ public class WithIdentifierItemRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/leagues/{identifier}", rawUrl);
     }
     /**
-     * Returns the public profile for a single league, resolved by slug or Convex ID. Requires the leagues.league_public:read permission.
+     * Returns the public profile for a single league, resolved by slug or league ID. Requires the leagues.league_public:read permission.
      * @return a {@link LeagueProfileResponse}
      * @throws Error When receiving a 401 status code
      * @throws Error When receiving a 403 status code
@@ -245,7 +245,7 @@ public class WithIdentifierItemRequestBuilder extends BaseRequestBuilder {
         return post(null);
     }
     /**
-     * Returns the public profile for a single league, resolved by slug or Convex ID. Requires the leagues.league_public:read permission.
+     * Returns the public profile for a single league, resolved by slug or league ID. Requires the leagues.league_public:read permission.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link LeagueProfileResponse}
      * @throws Error When receiving a 401 status code
@@ -262,7 +262,7 @@ public class WithIdentifierItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, LeagueProfileResponse::createFromDiscriminatorValue);
     }
     /**
-     * Returns the public profile for a single league, resolved by slug or Convex ID. Requires the leagues.league_public:read permission.
+     * Returns the public profile for a single league, resolved by slug or league ID. Requires the leagues.league_public:read permission.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -270,7 +270,7 @@ public class WithIdentifierItemRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(null);
     }
     /**
-     * Returns the public profile for a single league, resolved by slug or Convex ID. Requires the leagues.league_public:read permission.
+     * Returns the public profile for a single league, resolved by slug or league ID. Requires the leagues.league_public:read permission.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

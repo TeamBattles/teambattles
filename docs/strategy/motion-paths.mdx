@@ -1,20 +1,10 @@
 ---
 title: "Motion paths"
-description: "Shape exactly how a token travels from one stage to the next"
+description: "Choose the route a token takes from one stage to the next"
 ---
 
-When a token moves between stages, you decide how it gets there. Motion paths show up in the editor
-as curves and play out smoothly when you press play or export an animation.
-
-## Moving between levels
-
-When two neighboring stages use different levels of the same built-in map, the destination level's
-background and drawings cut in at the start of the transition. There is no map crossfade. A token
-eligible on both levels keeps its authored position, rotation, scale, type transition, and motion
-path. A token only on the source level disappears at the cut; one only on the destination level
-appears at the cut.
-
-The same rule applies in animated exports, previews, and read-only playback.
+When a token is in a different spot in the next stage, it travels there during playback. You can
+choose the route.
 
 <Frame>
 	<img
@@ -23,57 +13,20 @@ The same rule applies in animated exports, previews, and read-only playback.
 	/>
 </Frame>
 
-## Three ways to make one
+## Set the route
 
-### Drag it (the default)
+Go to the next stage and drag the token to its new spot. It follows the same route you dragged.
 
-Drag a token on a new stage and the route your cursor takes becomes the path. Whatever you trace is
-what the token follows.
+To change the route, select the token and choose an option under **Path** in **Properties**:
 
-### Draw it by hand
+- **Linear** - a straight line. Use this to start again.
+- **Automatic** - a smooth curve. **Curvature** sets how far it bends.
+- **Manual** - shape it yourself. Double-click the path to add a point, drag a point to bend the path,
+  and right-click a point to remove it.
 
-Switch to **Manual** in the **Motion path** section of the Properties panel and the path becomes
-editable on the board:
+If you move the token later, the route stretches to fit.
 
-- **Double-click the path** to add a point where you clicked.
-- **Drag a point** to bend the curve.
-- **Right-click a point** to remove it.
+## Which way players face
 
-You can have up to 32 points on one path.
-
-### Let it curve for you
-
-Switch to **Automatic** and the path bows out into a curve on its own. The **Curvature** slider
-controls how far it bows - all the way down is a straight line.
-
-## Moving a token afterwards
-
-A path is tied to where the token starts and where it ends. Move either end later and the path
-stretches to match, so you do not have to draw it again.
-
-## Starting over
-
-Choose **Linear** in the Properties panel to clear the path and go back to a straight line.
-
-## Which way the token faces
-
-Draw a path on a **player token** and the editor turns the token to face the way it is going - along
-the path at the start, and along the path at the end. Your player is looking where they are running
-rather than staying frozen facing the wrong way.
-
-This happens however you made the path: by dragging, by editing points, or by using the curvature
-slider.
-
-<Note>
-	Only player tokens turn to follow their path. Equipment, objectives, and other markers keep
-	whatever rotation you gave them.
-</Note>
-
-### One thing to watch
-
-Drawing a new path on a player token **replaces** any rotation you set by hand at either end. If you
-want a particular facing, set it after you draw the path - it will stay that way until you redraw
-the path.
-
-A future version will let you turn off the automatic turning so hand-set rotations survive. For now,
-draw the path first and set the facing second.
+Player tokens turn to face the way they are moving. To choose the direction yourself, rotate the token
+**after** you set its route. Changing the route again resets it.

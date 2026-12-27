@@ -23,7 +23,7 @@ import java.util.Objects;
 public class MembersRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the gg.teambattles.sdk.generated.orgs.item.members.item collection
-     * @param userId Convex user ID of the member to remove.
+     * @param userId User ID of the member to remove.
      * @return a {@link WithUserItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

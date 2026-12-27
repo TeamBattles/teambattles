@@ -53,7 +53,7 @@ namespace TeamBattles.Sdk.Leagues.Item.Games
         {
         }
         /// <summary>
-        /// Returns games configured for a league resolved by slug or Convex ID. Requires leagues.league_public:read.
+        /// Returns games configured for a league resolved by slug or league ID. Requires leagues.league_public:read.
         /// </summary>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Models.LeagueGames"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -84,7 +84,7 @@ namespace TeamBattles.Sdk.Leagues.Item.Games
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.LeagueGames>(requestInfo, global::TeamBattles.Sdk.Models.LeagueGames.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns games configured for a league resolved by slug or Convex ID. Requires leagues.league_public:read.
+        /// Returns games configured for a league resolved by slug or league ID. Requires leagues.league_public:read.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

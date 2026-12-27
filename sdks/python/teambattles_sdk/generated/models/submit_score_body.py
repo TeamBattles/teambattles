@@ -20,7 +20,7 @@ class SubmitScoreBody(AdditionalDataHolder, Parsable):
     map_index: Optional[int] = None
     # Accepted/opponent team score (integer, 0-1000).
     opponent_team_score: Optional[int] = None
-    # Optional Convex storage ids from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+    # Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
     screenshot_storage_ids: Optional[list[str]] = None
     # Optional external screenshot URLs (validated as public https server-side, max 10). Prefer screenshotStorageIds for validated blobs.
     screenshot_urls: Optional[list[str]] = None

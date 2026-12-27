@@ -17,7 +17,7 @@ class AddOrgMemberBody(AdditionalDataHolder, Parsable):
 
     # The role to assign to the new member. Ownership is set on creation.
     role: Optional[AddOrgMemberBody_role] = None
-    # Convex user ID of the member to add.
+    # User ID of the member to add.
     target_user_id: Optional[str] = None
     
     @staticmethod

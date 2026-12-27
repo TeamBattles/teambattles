@@ -1,11 +1,9 @@
 ---
 title: "Scores & Disputes"
-description: "Submit scores and resolve disagreements"
+description: "Report the result, and what to do if you disagree"
 ---
 
-After playing, submit scores and confirm results.
-
-## Submitting Scores
+## Submit a score
 
 {/*
 IMAGE NEEDED: Score submission form
@@ -14,74 +12,37 @@ Shows: Score entry with screenshot upload
 Notes: Show map-by-map entry
 */}
 
-<Steps>
-	<Step title="Go to Match Page">Open the match you played</Step>
-	<Step title="Click Submit Score">
-		Only team captains can submit, whether they play in the match or not
-	</Step>
-	<Step title="Pick the Map">Each map has its own tab</Step>
-	<Step title="Upload a Screenshot">
-		Required for every map: the score fields appear once you add one. You can add up to 10, 2 MB each
-	</Step>
-	<Step title="Enter the Score">Input both teams' scores for that map</Step>
-	<Step title="Submit">Send it for opponent confirmation, then do the same for the next map</Step>
-</Steps>
+On the website, only the two **Captains** can submit and confirm scores. With the [Battles Bot](/tools/bot/commands#matchmaking), Co-Captains and the owner of the organization can do it too.
 
-## Score Confirmation
+1. Open the match and click **Submit Score**
+2. Choose the map
+3. Upload a screenshot of the result. The score fields appear once you do
+4. Enter both teams' scores and submit
+5. Do the same for the next map
 
-After you submit a map, the opposing captain opens the same window and reviews your score and screenshots:
+You can add up to 10 screenshots, 2 MB each.
 
-1. If the score is right, they click **Confirm Score**
-2. If it is wrong, they correct it and click **Change Score**. The new score then needs your confirmation
-3. Once enough maps are confirmed to decide the series, the match is completed and stats are updated
+## Confirm a score
 
-<Warning>
-	Only the **captains** of the two teams can submit, confirm, or change scores. Other signed-in
-	users see **View Scores** instead.
-</Warning>
+The other Captain opens the same window and either:
 
-<Note>
-	When a team overwrites the opposing team's score submission, a dispute notification is
-	automatically posted in the match chat.
-</Note>
+- clicks **Confirm Score** if it is right, or
+- corrects it and clicks **Change Score**. The first Captain then has to confirm the new score
 
-## Filing a Dispute
+Once enough maps are confirmed to decide the winner, the match is complete and everyone's stats update.
 
-If you and the other captain cannot agree on a score, or something else went wrong, open a support ticket about the match. Any current member of either team can do this:
+## If you can't agree
 
-<Steps>
-	<Step title="Open Support">Choose **Support** in your user menu, then click **Create Ticket**</Step>
-	<Step title="Pick the Match">
-		Choose **Match**, then one of your recent matches, or paste the match's link. Decide here who else can see the ticket
-	</Step>
-	<Step title="Keep the Match Dispute Category">It is already selected for you</Step>
-	<Step title="Describe the Issue">Explain what went wrong and attach your screenshots</Step>
-	<Step title="Create the Ticket">It goes to TeamBattles staff for review</Step>
-</Steps>
+Open a support ticket. Any player from either team can do this.
 
-See [Match Dispute Tickets](/support/create#match-dispute-tickets) for who can be added to the ticket.
+1. Open **Support** from your user menu and click **Create Ticket**
+2. Choose **Match** and pick the match
+3. Explain what happened and add your screenshots
 
-## Dispute Resolution
+Our staff look into it and answer in the ticket. The match stays as it is until then. See [Match disputes](/support/create#match-disputes).
 
-Staff review what you sent and answer on the ticket, where you can add more details. Filing a ticket does not change the match itself: its status and scores stay as they are while staff look into it.
+## Problems submitting a score
 
-## Screenshot Limits
-
-| Setting                    | Limit    |
-| -------------------------- | -------- |
-| Screenshots per submission | 10 max   |
-| Size per screenshot        | 2 MB max |
-
-<Note>All screenshots are automatically scanned for NSFW content before uploading.</Note>
-
-## Troubleshooting
-
-**"I can't submit scores"**
-
-- Only team captains can submit
-- The match must be **Ready** or **In Progress**. An accepted match becomes Ready once its [lobby code is set](/matches/accepting#getting-ready-to-play)
-- Add a screenshot first: the score fields stay hidden until you do
-
-**"I can't start the match"**
-
-- There is no start button on the website. A match starts with its first submitted score
+- Only Captains can submit on the website
+- The match must be **Ready** or **In Progress**. If it says **Accepted**, [set the lobby code](/matches/accepting#getting-ready-to-play) first
+- Add a screenshot first. The score fields stay hidden until you do

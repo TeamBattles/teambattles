@@ -19,7 +19,7 @@ namespace TeamBattles.Sdk.Leaderboards.Organizations
     public partial class OrganizationsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the TeamBattles.Sdk.leaderboards.organizations.item collection</summary>
-        /// <param name="position">Organization slug or Convex organization ID.</param>
+        /// <param name="position">Organization slug or organization ID.</param>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Leaderboards.Organizations.Item.WithIdentifierItemRequestBuilder"/></returns>
         public global::TeamBattles.Sdk.Leaderboards.Organizations.Item.WithIdentifierItemRequestBuilder this[string position]
         {

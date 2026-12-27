@@ -20,7 +20,7 @@ public class ApiGameCatalogEntry implements Parsable {
      */
     private String category;
     /**
-     * Active Convex games-table ID, when available for match APIs.
+     * ID of the game to use with the match, league, and tournament endpoints, when available.
      */
     private String convexId;
     /**
@@ -106,7 +106,7 @@ public class ApiGameCatalogEntry implements Parsable {
         return this.category;
     }
     /**
-     * Gets the convexId property value. Active Convex games-table ID, when available for match APIs.
+     * Gets the convexId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -290,7 +290,7 @@ public class ApiGameCatalogEntry implements Parsable {
         this.category = value;
     }
     /**
-     * Sets the convexId property value. Active Convex games-table ID, when available for match APIs.
+     * Sets the convexId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
      * @param value Value to set for the convexId property.
      */
     public void setConvexId(@jakarta.annotation.Nullable final String value) {

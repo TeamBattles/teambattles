@@ -1,9 +1,9 @@
 ---
 title: Go SDK
-description: Install and use the official TeamBattles Go SDK to call the developer API.
+description: Install the TeamBattles Go SDK and make your first request.
 ---
 
-The Go SDK is consumed via its module path `github.com/teambattles/sdk-go`. Go has no central package registry - the module is fetched directly from its VCS path at a version tag. It is generated from the [OpenAPI spec](/developers/api-reference) with [Microsoft Kiota](https://learn.microsoft.com/en-us/openapi/kiota/) and regenerates on every API change.
+The Go SDK is the module `github.com/teambattles/sdk-go`.
 
 ## Install
 
@@ -11,7 +11,9 @@ The Go SDK is consumed via its module path `github.com/teambattles/sdk-go`. Go h
 go get github.com/teambattles/sdk-go
 ```
 
-## Authenticated first call
+## List your matches
+
+Your [API key](/developers/authentication) needs the `matches.user_matches: read` scope.
 
 ```go
 import (
@@ -29,7 +31,6 @@ if err != nil {
     log.Fatal(err)
 }
 
-// List the authenticated user's matches (requires matches.user_matches: read)
 body := models.NewMatchesRequestBody()
 numItems := int32(25)
 body.SetNumItems(&numItems)
@@ -42,6 +43,4 @@ for _, match := range result.GetPage() {
 }
 ```
 
-## Authentication
-
-The factory wires an `Authorization: Bearer tb_<your-key>` header on every request. Create keys at [Settings > Developer](https://teambattles.gg/settings/developer) and review scopes in the [authentication guide](/developers/authentication). Treat the `error` machine code in error responses - not the `details` message - as the stable programmatic contract.
+For other endpoints, see the [API overview](/developers). If a request fails, see [Error codes](/developers/error-codes).

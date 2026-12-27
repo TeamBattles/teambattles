@@ -24,7 +24,7 @@ import java.util.Objects;
 public class OrganizationsRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the gg.teambattles.sdk.generated.leaderboards.organizations.item collection
-     * @param identifier Organization slug or Convex organization ID.
+     * @param identifier Organization slug or organization ID.
      * @return a {@link WithIdentifierItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

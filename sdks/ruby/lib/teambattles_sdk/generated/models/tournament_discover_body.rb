@@ -16,7 +16,7 @@ module TeamBattlesSdk
                 # Filter by bracket format.
                 @format
                 ## 
-                # Filter to a single game by Convex ID.
+                # Filter to a single game by its ID.
                 @game_id
                 ## 
                 # Page size, 1-50.
@@ -79,14 +79,14 @@ module TeamBattlesSdk
                     @format = value
                 end
                 ## 
-                ## Gets the gameId property value. Filter to a single game by Convex ID.
+                ## Gets the gameId property value. Filter to a single game by its ID.
                 ## @return a string
                 ## 
                 def game_id
                     return @game_id
                 end
                 ## 
-                ## Sets the gameId property value. Filter to a single game by Convex ID.
+                ## Sets the gameId property value. Filter to a single game by its ID.
                 ## @param value Value to set for the gameId property.
                 ## @return a void
                 ## 

@@ -50,7 +50,7 @@ func NewItemGamesRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee2633
     urlParams["request-raw-url"] = rawUrl
     return NewItemGamesRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Post returns games configured for a league resolved by slug or Convex ID. Requires leagues.league_public:read.
+// Post returns games configured for a league resolved by slug or league ID. Requires leagues.league_public:read.
 // returns a LeagueGamesable when successful
 // returns a ErrorEscaped error when the service returns a 401 status code
 // returns a ErrorEscaped error when the service returns a 403 status code
@@ -78,7 +78,7 @@ func (m *ItemGamesRequestBuilder) Post(ctx context.Context, requestConfiguration
     }
     return res.(i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.LeagueGamesable), nil
 }
-// ToPostRequestInformation returns games configured for a league resolved by slug or Convex ID. Requires leagues.league_public:read.
+// ToPostRequestInformation returns games configured for a league resolved by slug or league ID. Requires leagues.league_public:read.
 // returns a *RequestInformation when successful
 func (m *ItemGamesRequestBuilder) ToPostRequestInformation(ctx context.Context, requestConfiguration *ItemGamesRequestBuilderPostRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

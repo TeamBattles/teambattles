@@ -36,7 +36,7 @@ class LeaguesRequestBuilder(BaseRequestBuilder):
     def by_identifier(self,identifier: str) -> WithIdentifierItemRequestBuilder:
         """
         Gets an item from the teambattles_sdk.generated.leagues.item collection
-        param identifier: League slug or Convex league ID.
+        param identifier: League slug or league ID.
         Returns: WithIdentifierItemRequestBuilder
         """
         if identifier is None:

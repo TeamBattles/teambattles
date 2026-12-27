@@ -17,7 +17,7 @@ public class TransferOrgOwnershipBody implements AdditionalDataHolder, Parsable 
      */
     private Map<String, Object> additionalData;
     /**
-     * Convex user ID of the active organization member to promote to owner.
+     * User ID of the active organization member to promote to owner.
      */
     private String newOwnerId;
     /**
@@ -55,7 +55,7 @@ public class TransferOrgOwnershipBody implements AdditionalDataHolder, Parsable 
         return deserializerMap;
     }
     /**
-     * Gets the newOwnerId property value. Convex user ID of the active organization member to promote to owner.
+     * Gets the newOwnerId property value. User ID of the active organization member to promote to owner.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -79,7 +79,7 @@ public class TransferOrgOwnershipBody implements AdditionalDataHolder, Parsable 
         this.additionalData = value;
     }
     /**
-     * Sets the newOwnerId property value. Convex user ID of the active organization member to promote to owner.
+     * Sets the newOwnerId property value. User ID of the active organization member to promote to owner.
      * @param value Value to set for the newOwnerId property.
      */
     public void setNewOwnerId(@jakarta.annotation.Nullable final String value) {

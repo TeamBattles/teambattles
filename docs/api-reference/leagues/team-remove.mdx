@@ -1,31 +1,20 @@
 ---
 title: "Remove League Team"
-description: "Remove an approved team from a league."
+description: "Remove a team from the league."
 openapi: "POST /leagues/{identifier}/teams/{leagueTeamId}/remove"
 ---
 
-## Permission Required
+Matches of the team in this league change too:
 
-This endpoint requires a personal or developer API key whose owner is currently a league **ADMIN** of the league in the path, with the `teams` capability set to `write` on the key. League API access is gated at api_pro on the **league owner's** plan.
+- Pending matches are cancelled.
+- Accepted and ready matches are forfeited, and the other team wins.
+- Matches in progress carry on.
 
-## Membership Required
+Use the team's `id` from [Get League Standings](/api-reference/leagues/standings) as `leagueTeamId`. The team's captain is notified and sees your `reason`.
 
-The API key owner must have a **MANAGER or higher** role in the league, or be a TeamBattles staff member.
+## Access
 
-## League Identifier
-
-The `{identifier}` path parameter accepts a league slug or Convex league ID.
-
-## League Team ID
-
-The `{leagueTeamId}` path parameter is the approved `leagueTeams` record to remove.
-
-## Request Body
-
-| Parameter | Type   | Required | Description                                       |
-| --------- | ------ | -------- | ------------------------------------------------- |
-| `reason`  | string | No       | Optional removal reason, up to 500 characters.    |
-
-## Behavior
-
-Removing a team marks it as `REMOVED`, cancels pending matches, forfeits accepted or ready matches for the removed team, notifies the team captain, and writes a league activity entry. In-progress matches are left unchanged.
+- **Permission:** `leagues.capabilities.teams:write`
+- **Who:** the key's owner must be an admin or the owner of the league
+- **Plan:** the league owner needs Pro or higher
+- **League:** put the league's slug in the path, not its ID

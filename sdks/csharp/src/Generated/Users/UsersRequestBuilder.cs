@@ -16,7 +16,7 @@ namespace TeamBattles.Sdk.Users
     public partial class UsersRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the TeamBattles.Sdk.users.item collection</summary>
-        /// <param name="position">Username or Convex user ID.</param>
+        /// <param name="position">Username or user ID.</param>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Users.Item.WithIdentifierItemRequestBuilder"/></returns>
         public global::TeamBattles.Sdk.Users.Item.WithIdentifierItemRequestBuilder this[string position]
         {

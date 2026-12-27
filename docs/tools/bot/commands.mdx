@@ -1,244 +1,141 @@
 ---
 title: "Bot Commands"
-description: "Reference for the Battles Bot slash commands on Discord and Telegram: /link, /help, /profile, /setup, /match, /league, /team, /org, /settings, and /tools"
+description: "Everything you can type to Battles Bot on Discord and Telegram, and what each command does"
 ---
 
-The Battles Bot uses Discord slash commands. Type `/` in any channel where the bot is enabled to see them.
+Type `/` in Discord or Telegram and pick a command.
 
-<Note>
-	Every reply is **private** (ephemeral) - only the person who ran the command sees it. Nothing the
-	bot sends is posted publicly in the channel.
-</Note>
+| Command | What it does |
+| --- | --- |
+| `/link` | [Links your TeamBattles account](/tools/bot#link-your-account) |
+| `/help` | Lists every command. Pick one to see how it works or run it |
+| `/match` | [Finds, creates, and manages matches](#matchmaking) |
+| `/league` | [Shows league standings, schedule, and your team](#leagues) (not available yet) |
+| `/profile` | [Shows and edits your profile](#profile) |
+| `/team` | [Shows and manages your teams](#team) |
+| `/org` | [Shows and manages your organizations](#organization) |
+| `/tools` | [Shows your overlays, strategies, and boards](#tools) |
+| `/settings` | [Changes your own alerts](#settings) |
+| `/setup` | Opens the [bot settings](/tools/bot/settings) for this server. Works only in a server or group |
+| `/notifyhere` | Sends a Telegram group's [alerts to one topic](/tools/bot/telegram#alerts-in-a-group). Telegram groups only |
 
-<Note>
-	The registered command **names and descriptions** (what you see in the slash-command picker) are
-	English only - they are not translated across the TeamBattles UI locales. The bot's in-chat
-	replies and image cards are localized.
-</Note>
+Every command except `/link` and `/help` needs a linked account.
 
-## Command reference
-
-| Command    | What it does                                                                                            |
-| ---------- | ------------------------------------------------------------------------------------------------------- |
-| `/link`    | Link your TeamBattles account. Replies with a button to the link page where you connect Discord and complete one-time human verification. |
-| `/help`    | An interactive command guide. Shows a grouped overview of every command, then lets you pick a command to see how it works (usage, sub-actions, example, scope) and run it straight from chat. See [How /help works](#how-help-works) below. |
-| `/profile` | View your TeamBattles profile - your username and level, with a button to open the full profile online.  |
-| `/setup`   | Open this server's bot settings. Owners and managers get a private link to the settings page; if the bot was added without a linked owner, the first linked member to run it claims ownership. See [Set up the bot in a server](#set-up-the-bot-in-a-server) below. |
-| `/match`   | Browse open matches, view your own matches, and open match details as image cards, plus create, accept, score, and manage matches (lobby code, ready, start, forfeit, cancel, attendance) through interactive menus. `action`: `browse`, `my-matches`, `create`, `accept`. See [Matchmaking](#matchmaking) below. |
-| `/league`  | Browse the leagues attached to this channel - standings, schedule, your team's stats and next fixture, and report a league fixture's score - all as private image cards, plus league staff actions (announce, applications, bans, penalties, seasons, ownership transfer) for managers and above. Guild-only. `action`: `hub`, `standings`, `schedule`, `my-team`, `report-score`, `manage`. See [Leagues](#leagues) below. |
-| `/team`    | View and manage your teams - view your teams as image cards, create a team, edit core fields, leave, transfer captaincy, kick members, promote / demote co-captains, and disband, all in chat (destructive actions use a two-step in-chat confirm). `action`: `view`, `create`. See [Account and entity commands](#account-and-entity-commands) below. |
-| `/org`     | View and manage your organizations - view, create, edit core fields, add members / change roles / remove members, transfer ownership, and delete, in chat with a two-step confirm on destructive actions. `action`: `view`, `create`. See [Account and entity commands](#account-and-entity-commands) below. |
-| `/settings`| Manage your TeamBattles notification settings - turn the bot DM master switch on or off and mute individual notification types. (Per-user; distinct from the per-server `/setup`.) |
-| `/tools`   | View your overlays, strategies, boards, and tools as image summary cards, with deep-link buttons into teambattles.gg to create / edit / use them (no editor in the bot). `action`: `overlays`, `strategies`, `boards`, `replay`, `record`. See [Tools](#tools) below. |
-
-<Info>
-	Every command except `/link` and `/help` requires a **linked and human-verified** account to do
-	anything - both reads and writes. Until you finish the one-time human verification on the link
-	page, the bot replies with a verify/link prompt and the command never runs. `/team`, `/org`, and
-	`/profile` edits additionally re-check verification at the moment you press a write button, and
-	`/settings` shows an in-flow verify button instead of blocking. If you have not linked yet, run
-	`/link` first. See [Link your account](/tools/bot#link-your-account).
-</Info>
-
-## How /help works
-
-`/help` is an interactive command guide, not a static list. It works **without linking** (it is identity-exempt) and its replies stay private (ephemeral), so you can explore the commands before you connect your account.
-
-- **Grouped overview** - the bot's commands grouped into **Account**, **Compete**, **Tools**, and **Server**. The overview is generated from the same shared command catalog the bot registers from, so it never drifts from the commands you actually have.
-- **Command picker** - on **Discord** a dropdown lists every command; on **Telegram** (which has no dropdown) you get one button per command. Pick a command to open its detail view.
-- **Per-command detail** - a localized view of what the command does, its **usage** syntax (e.g. `/match [action: browse | my-matches | create | accept]`), each sub-action explained, an **example**, and a scope or permission **note** where it applies (e.g. "Server only", "Needs a linked account"), plus an **Open on web** link where one exists.
-- **Launch buttons** - the detail view's buttons run the command (or a specific sub-action) straight from chat. Launching re-applies the normal access gate, so an unlinked member who taps a launch button gets the link prompt, and a command disabled in a server is still rejected.
-
-## Set up the bot in a server
-
-Run `/setup` in any server where the bot is installed to manage it from the web.
-
-- **Owner or manager** - you get a private link to that server's [bot settings](/tools/bot/settings), where you enable plugins and commands and manage who can configure the bot.
-- **Linked member, not yet a manager** - the bot tells you to ask the server's owner or a manager to add you.
-- **No owner set yet** (the bot was added through a raw invite link) - the first linked TeamBattles member to run `/setup` becomes the owner of the bot's settings for that server.
-- **Not linked** - run `/link` first, then `/setup` again.
-
-<Info>
-	`/setup` only configures the **bot**, not your Discord server. It never changes Discord roles,
-	channels, or permissions.
-</Info>
+<Tip>
+	On Discord, some commands have an `action` option that skips the menu. For example, choose
+	**Browse** with `/match` to go straight to the match search.
+</Tip>
 
 ## Matchmaking
 
-`/match` is the matchmaking surface. Run it on its own for a menu of actions, or jump straight to one with the `action` option.
+In a server, `/match` works only after someone who manages the bot [turns on **Matchmaking**](/tools/bot/settings#turn-features-on). It always works in a direct message with the bot.
 
-### Browse and view
+### Find a match
 
-- **Browse** (`/match action:browse`) - choose a game (required), then optionally narrow by platform, region, and scheduling window. You get back paginated image cards of open matches that can still be played, with **Prev**/**Next** to page through them and a **Details** button on each result. Browse shows public open matches only. The game picker lists up to **25 games** (a Discord menu limit); games beyond the first 25 are not selectable yet.
-- **My matches** (`/match action:my-matches`) - your own matches as paginated image cards, each with a **Details** button.
-- **Details** - opens a rich match card (the teams, game, mode, best-of, schedule, status, and scores) with a **View on web** link to open the match on teambattles.gg and a **Back** button to return to your results. The detail card is also where you reach the write actions below - **Accept this match**, **Review acceptances**, **Enter scores**, and **Confirm scores** - plus the [management actions](#manage-a-match), whenever you are eligible.
+- **Browse matches** - pick a game, add filters if you like, then press **Show results**.
+- **My matches** - see the matches you are part of.
+
+Press **Details** on a match to see its teams, format, start time, and scores. The buttons for everything you can do in that match are there too.
 
 ### Create a match
 
-`/match action:create` opens a five-step wizard. Each step edits the same private message, so you stay in one place the whole way:
+You need to be a team captain.
 
-1. **Team** - pick one of your captain teams. You must be the team's captain to create a match.
-2. **Game** - pick the game. Your choice sets which modes, maps, and team sizes are available.
-3. **Format** - choose the game mode, team size, and series length (best-of).
-4. **Map options** - choose the map selection type and map preference, and optionally a platform and region.
-5. **Schedule** - pick **now**, **+1 hour**, **tonight** (approximate - about 6 hours out), or leave it unscheduled, then press **Create**.
+1. Press **Create match** and pick your team and the game.
+2. Choose the game mode, team size, and series length.
+3. Choose how maps are picked. Platform and region are optional.
+4. Pick a start time, or press **Set custom time** to type your own.
+5. Press **Create match**. It is published right away.
 
-The match publishes straight away, and your roster is filled automatically from your team's active members (up to the team size you chose).
+The bot fills your lineup from your team's roster. On Discord you can press **Choose lineup** to pick the players yourself.
 
-<Note>
-	In this release the bot creates **XP-only** matches - wager matches are created on
-	[teambattles.gg](https://teambattles.gg). There is no per-map picker or screenshot step in the bot.
-</Note>
+### Accept a match or challenge
 
-### Accept matches and challenges
+Only team captains can accept matches and challenges.
 
-`/match action:accept` shows your **challenge inbox**, and an open match's detail card carries an **Accept this match** button. All three accept flows require you to be a team captain:
-
-- **Propose acceptance** on an open match - choose the team you are accepting with, and your proposal is sent to the match creator.
-- **Review acceptances** on a match you created - use the **Review acceptances** button on your match's detail card to approve or decline the acceptances you have received.
-- **Accept or refuse a direct challenge** sent to your team, straight from the challenge inbox.
+- **Open match** - open its details and press **Accept this match**. The team that created it then approves or declines you.
+- **Your own match** - press **Review acceptances** in its details to approve or decline teams.
+- **Challenge sent to your team** - press **Accept challenge** in the `/match` menu to see your open challenges, then accept or refuse.
 
 ### Enter and confirm scores
 
-When a match is **READY** or **IN PROGRESS**, its detail card shows the scoring actions for the two captains:
+When the match is ready or in progress, open its details.
 
-- **Enter scores** opens a short form with two number inputs - your team's score and your opponent's.
-- The other team's captain then taps **Confirm scores** to confirm the result.
+1. Press **Enter scores** and type both teams' scores for the map. Repeat for each map.
+2. The other team presses **Confirm scores**.
 
-<Note>
-	Scores are entered as numbers - the bot has no screenshot upload in this release, so screenshot
-	evidence stays on [teambattles.gg](https://teambattles.gg).
-</Note>
+Screenshots can only be added on the website.
 
 ### Manage a match
 
-A match's detail card (reached from **Browse** or **My matches** -> **Details**) also carries the lifecycle management actions, alongside the accept and score buttons. Each action only appears when it would actually apply to that match's state and your role, and every reply is private (ephemeral):
+Open the match's details. You only see the buttons you can use at that moment.
 
-- **Set lobby code** - opens a short form where a captain of either team enters the lobby/room code (1 to 50 characters) while the match is **ACCEPTED** or **READY**. The current code is shown above the card.
-- **Mark ready** - a captain marks their own team ready on an **ACCEPTED** match. When both teams are ready the match advances to **READY**. If you captain both teams you get a separate ready button per side.
-- **Start match** - a captain of either team (or an admin) starts a **READY** match, moving it to **IN PROGRESS**.
-- **Forfeit** - a captain of either team forfeits an **ACCEPTED**, **READY**, or **IN PROGRESS** match (their team takes the loss). It opens a form with an optional reason.
-- **Cancel match** - a captain of either team, or a staff/management/admin, cancels a **PENDING**, **ACCEPTED**, or **READY** match. It opens a form with an optional reason. For a **league** match cancelled after the scheduled grace period, the cancellation may be recorded as a forfeit - the form title and hint call this out. Cancelling a **pending challenge** works exactly like the website: inside the grace window (24 hours by default, which a league can override per game) the cancel is free, but past the window it is recorded as a **forfeit** - the challenging team takes the loss and the challenged team wins by default - and the result reply tells you. If the [league has changed its rules](/challenges#when-a-league-changes-its-rules) so that the challenge can't be accepted anymore, cancelling it stays free. Only the challenging team's captain, co-captain, or organization owner can cancel their own outgoing challenge.
-- **Set your attendance** - any player on the match roster sets their attendance (**Attending**, **Not attending**, or **Tentative**) from a dropdown while the match is **PENDING**, **ACCEPTED**, or **READY**.
+Captains, co-captains, and organization owners can use:
 
-<Note>
-	`/match` replies are private (ephemeral) in this release, like every other command. Creating,
-	accepting, scoring, and managing matches (lobby code, ready, start, forfeit, cancel) all require you
-	to be a team **captain** - cancel additionally allows staff/management/admins, start additionally
-	allows admins, and attendance is open to any rostered player. Shareable public match cards are
-	planned for a later phase.
-</Note>
+| Button | When |
+| --- | --- |
+| **Set lobby code** | After the match is accepted, until it starts |
+| **Mark ready** | After the match is accepted. Both teams have to be ready before it can start |
+| **Start match** | When both teams are ready |
+| **Forfeit** | After the match is accepted, until it ends. Your team takes the loss |
+| **Cancel match** | Until the match starts |
 
-<Info>
-	Matchmaking is enabled per server and is **off by default**. A server admin turns it on from the
-	in-app [bot settings](/tools/bot/settings) before `/match` will list matches in that server.
-	Running `/match` in a direct message always works.
-</Info>
+Every player in the lineup can also set their attendance until the match starts.
+
+<Warning>
+	Cancelling a challenge or a league match late can count as a forfeit. See
+	[Challenges](/challenges) for how long you can cancel for free.
+</Warning>
 
 ## Leagues
 
-`/league` is the league member surface. Run it on its own for a menu of actions, or jump straight to one with the `action` option. It is **guild-only** (it cannot run in a DM) because it needs a server to resolve which league(s) you are working with, and every reply is **private** (ephemeral).
-
-<Info>
-	`/league` works in a channel a server owner or manager has **attached a league to** (from the
-	[bot settings](/tools/bot/settings) page). In a thread, the bot checks the thread's parent channel
-	too. If no attached league covers the channel you run it in, the bot tells you there is no league
-	here. When more than one league is attached, the bot first asks you to pick one.
-</Info>
-
-### Hub
-
-`/league` on its own (or `/league action:hub`) opens the league hub: the league's name plus buttons for **Standings**, **Schedule**, **My team**, and **Report score**. Pick a league first if the channel has more than one attached.
-
-### Standings
-
-`/league action:standings` - if the league runs more than one game you first pick the **game**, then the **season** (including pre-season where it applies). Press **Show standings** to get a ranked image card - `# | Team | W-L-D | Pts | Streak` - **10 teams per page**, with **Prev**/**Next** to page through. The standings are a snapshot, so paging never reshuffles the ranking under you. Standings page through the **top 100** teams; in a larger league the page label reads "of top N (M teams)".
-
-### Schedule
-
-`/league action:schedule` - a league-wide image card of fixtures, **6 per page**. It opens on **Upcoming** (sorted by scheduled time); a **Recent results** button switches to completed fixtures (with scores and the result), and **Upcoming** switches back. **Prev**/**Next** page through the active view.
-
-### My team
-
-`/league action:my-team` - your team's standing in this league as a single image card: placement, full record (wins, losses, draws, points), streaks, challenge record, forfeits, point deductions, and your **next fixture**. If you are on teams in more than one of the league's games, the bot asks you to pick the game first. You see this for any team you are a roster member of - you do not have to be the captain.
-
-### Report score
-
-`/league action:report-score` - pick one of your league fixtures that is **READY** or **IN PROGRESS**, then use the same score form as `/match`: **Enter scores** opens a modal with two number inputs (your team's score and the opponent's), and the other team's captain taps **Confirm scores** to confirm. Reporting a score is **captain-only** - the picker only lists fixtures for teams you are the **active captain** of.
-
 <Note>
-	`/league` replies are private (ephemeral), like every other command. Browsing standings, the
-	schedule, and your team is open to any rostered member; **reporting a score is captain-only**.
-	The **Leagues** plugin is enabled per server and is **off by default**, so a server owner or
-	manager must turn it on in the [bot settings](/tools/bot/settings) before `/league` works there.
-	Shareable public league cards are planned for a later phase.
+	`/league` is not available yet. The **Leagues** feature shows **Coming soon** in bot settings and
+	cannot be turned on. You can already [post league alerts](/tools/bot/settings#league-attachments) in
+	your server.
 </Note>
 
-### Manage (staff)
+When it opens, `/league` will work in servers that have a league attached:
 
-`/league action:manage` (or the **Manage league** button on the hub, shown to
-managers and above) opens a private staff hub for the attached league. You only
-see the actions your league role allows - everything is re-checked on the server,
-so a button you should not have never does anything:
+- **Players** can see standings, the schedule, and their own team. Captains can report scores.
+- **League staff** can send announcements, review applications, ban or penalize teams, manage seasons, and transfer ownership, depending on their league role.
 
-- **Announce** (manager and above) - post a title + message to the league's team
-  captains as an in-app announcement.
-- **Applications** (manager and above) - review pending team applications and
-  **Approve** or **Deny** each (deny takes an optional reason).
-- **Ban a team** (manager and above) - ban a league team **permanently** or for
-  **7 / 30 / 90 days**, with a reason. Lift a ban from the web.
-- **Penalty** (manager and above) - apply a **point deduction**, **forfeit**, or
-  **warning** to a team, with a reason (point deductions take a value).
-- **Seasons** (admin and above) - **create** a season (name + start/end dates) or
-  **activate / complete** an existing one. Removing a season stays on the web.
-- **Transfer ownership** (owner only) - hand the league to another member. Pick
-  them from a Discord member menu, or **enter their TeamBattles username** if they
-  have not linked Discord. You confirm before it applies; you are demoted to admin
-  and it cannot be undone.
-- **Manage points on web** - a link to the league admin page (the points engine is
-  configured on the web, not in the bot).
+Until then, use the league's page on the website.
 
-<Note>
-	Staff actions only work on **public** (approved, enabled) leagues, and only in a
-	channel the league is attached to. Managing a not-yet-public league stays on the
-	web. The member who you transfer ownership to must be an active league member who
-	has linked their TeamBattles account.
-</Note>
+## Your account, teams, and organizations
 
-## Account and entity commands
+### Profile
 
-These commands manage your own TeamBattles account and the teams and organizations you belong to, entirely in chat. They require a linked and human-verified account to view or change anything; write actions are additionally re-checked for verification at the moment you confirm. Destructive actions (leave, kick, disband, remove member, delete) use a two-step in-chat confirm, and a subscription upsell button appears only at a real entitlement wall (it never gates the free competitive core).
+Shows your profile card. You can change your bio, pronouns, country, display name, visibility, and game ranks.
 
-### /profile
+### Team
 
-`/profile` shows your username and level as an image card with a button to open your full profile online. From the same reply you can edit your core profile fields, rename your display name, set your profile visibility (**public**, **limited**, or **private**), and manage your per-game ranks (add, edit, and remove ranks), and reach a deep link to manage your connected accounts on the web.
+Shows your teams. Pick one to manage it.
 
-### /team
+- **Everyone** can create a team or leave one. To create a team you need to own or be an admin of an organization.
+- **Co-captains** can also kick members.
+- **Captains** can also edit the team, change its visibility, promote and demote co-captains, transfer captaincy, and disband the team. A captain has to transfer captaincy or disband the team instead of leaving.
 
-`/team` (or `/team action:view`) lists the teams you are on as image cards. `/team action:create` walks you through creating a team - it starts by picking one of your **organizations** (you must own or administer one first), then the game and playlist, then a name and tag. On a team you manage you can edit its core fields, set its visibility (public / limited / private), leave, transfer captaincy, kick a member, promote or demote a co-captain, and disband the team. Captains cannot leave or be removed without transferring captaincy first; destructive actions take a two-step confirm.
+### Organization
 
-### /org
+Shows your organizations. Pick one to manage it, or create a new one.
 
-`/org` (or `/org action:view`) lists your organizations as image cards. `/org action:create` creates one. On an org you own or administer you can edit core fields, add members, change member roles, remove members, transfer ownership, and delete the org. Organizations have **two independent visibility axes** that are edited from separate selects (not collapsed into one toggle): a public/listed switch (the paid discovery gate) and a profile-visibility select (public / limited / private). The owner cannot be removed or self-leave without transferring ownership first; destructive actions take a two-step confirm.
+- **Admins and owners** can edit the organization, choose whether it shows up in Discover, change its visibility, and add members.
+- **Owners** can also change roles, transfer ownership, and delete the organization.
+- **Admins** can remove members. If you are the owner, remove members on the website.
+- **To leave**, press **Remove member** and pick yourself. Owners have to transfer ownership first.
 
-### /settings
+<Warning>
+	**Leave team**, **Kick member**, and **Remove member** happen as soon as you press the button or pick
+	the person. The bot does not ask you to confirm. Transferring, disbanding, and deleting do ask first.
+</Warning>
 
-`/settings` manages your personal TeamBattles notification settings from chat: the bot **DM master switch** (opt-in, off by default) and per-type mutes for individual notification categories. It is per-user and is separate from the per-server `/setup` that configures the bot for a whole server. For how bot DMs are delivered and which events route to you, see [Notifications & event routing](/tools/bot/notifications).
+On Discord you choose people from a list. They must have linked their Discord account to TeamBattles. On Telegram, [managing members is not available](/tools/bot/telegram#what-works-differently).
+
+### Settings
+
+Changes your own alerts. It does not affect the server. Press **Notifications** to turn [direct messages](/tools/bot/notifications#direct-messages-bot-dms) on or off, or **Connections** to see your linked accounts.
 
 ## Tools
 
-`/tools` is a read-only hub for your overlays, strategies, strategy boards, and the TeamBattles desktop tools. Every reply is a private image summary card with deep-link buttons into teambattles.gg - the bot never edits your tools, it points you to the web app to create, edit, or use them.
-
-- **Overlays** (`/tools action:overlays`) - your overlay configs as summary cards, with buttons to open or edit each in the web overlay editor and to copy the OBS render URL.
-- **Strategies** (`/tools action:strategies`) - your strategies as summary cards (game, map, stages, visibility, votes), with buttons to open or edit them on the web.
-- **Boards** (`/tools action:boards`) - your strategy boards and the strategies they contain, with buttons to open them on the web.
-- **Battles Replay** (`/tools action:replay`) and **Battles Record** (`/tools action:record`) - static info cards for the two desktop tools, with learn-more and download links.
-
-<Note>
-	`/tools` is view-only in the bot: it has no editor and makes no changes. Creating, editing, and
-	using your overlays, strategies, and boards all happen in the web app via the deep-link buttons.
-</Note>
-
-## More commands
-
-The bot ships ten slash commands: `/link`, `/help`, `/profile`, `/setup`, `/match` (browse, my matches, details, create, accept, scores, and match management - lobby code, ready, start, forfeit, cancel, attendance), `/league` (member: hub, standings, schedule, my team, report score; staff: announce, applications, bans, penalties, seasons, ownership transfer), `/team`, `/org`, `/settings`, and `/tools`. All ten come from a single shared command catalog, so Discord and Telegram cannot drift. Discord registers all ten (with per-command DM permissions); Telegram's registered set splits by chat type - **8 commands** register to private chats (`/link`, `/help`, `/profile`, `/match`, `/team`, `/org`, `/settings`, `/tools`) and **all ten** register to group chats (those 8 plus the two group-only commands, `/setup` and `/league`). Telegram resolves a chat's `/` menu from a single scope without merging across scopes, so the group set has to include the universal commands too or they would be missing from a group's autocomplete. See the [Telegram](/tools/bot/telegram) page for the Telegram link flow, group install, and the documented platform differences.
+`/tools` shows your overlays, strategies, and boards, plus download links for Battles Replay and Battles Record. To create or change anything, use the buttons to open it on the website.

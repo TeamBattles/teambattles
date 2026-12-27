@@ -1,211 +1,15 @@
 ---
 title: "Battles Replay"
-description: "Save VODs, record live streams, and watch chat alongside them, from Twitch, Kick, and 1000+ sites"
+description: "Save past broadcasts, clip live streams, and watch chat alongside them, from Twitch and Kick"
 ---
 
-Battles Replay is a browser extension for Twitch and Kick. Save a past broadcast, record a live one
-as it happens, and read the chat back in sync with the video, or watch up to six streams and
-videos side by side with Multi. Connect it to the
-[Battles Record](/tools/battles-record) desktop app and you can also save from YouTube, Instagram,
-TikTok, and over a thousand other sites.
+Battles Replay is a browser extension for Twitch and Kick. Save a past broadcast, clip a stream while it is
+live, read the chat in time with the video, or watch up to six streams and videos side by side.
 
-Everything happens on your own computer. Nothing you save is uploaded anywhere.
+Connect it to the [Battles Record](/tools/battles-record) desktop app and you can also save from YouTube,
+Instagram, TikTok, and over a thousand other sites.
 
-## What it does
-
-<Note>Everything here works on both **Twitch** and **Kick** unless a feature says otherwise.</Note>
-
-### Saving past broadcasts
-
-- **Save a whole VOD** in one click
-- **Save just a section** by setting a start and end time. Sections of 30 seconds or less are cut
-  exactly; longer ones are cut without re-encoding, so they may start or end slightly off your markers
-- **Find unlisted broadcasts** a streamer has not published yet, from the TeamBattles stream index.
-  Twitch history runs from November 17, 2026. Kick videos Kick no longer lists show from the last
-  30 days, starting with streams from December 12, 2026
-- **Watch subscriber-only videos** - they carry a **Subscribers only** badge. Some play without a
-  Kick account: ones the stream index saved while the stream was live, for about 30 days after the
-  stream. The others need a Kick account that can watch them, with **Anonymous** off _(Kick only)_
-- **Choose a file type** - MP4, MKV, TS, or MP3 for audio on its own
-- **Choose a quality** - Source, 1080p, 720p, 480p, 360p, or audio only
-- **Queue several at once** and watch them progress from the **Downloads** button at the top of
-  the window, which shows once you have a download
-- **Control each one** - pause, resume, cancel, retry, or push one to the front of the queue
-- **Control all of them** - pause, resume, or cancel every download in the filter you are viewing,
-  and clear finished ones, covering both your own downloads and any running through Battles Record
-- **Pick up where it left off** after you close your browser or restart your computer
-
-### Recording live streams
-
-- **Keep recent history** of a live stream ready to save, from 1 to 120 minutes. It keeps links to
-  the video rather than the video itself, so save while Twitch or Kick still serves it
-- **Clip a moment** out of what has been kept, up to 30 minutes long
-- **Save automatically** each time the kept history reaches its limit, if you turn it on
-- **May avoid ads on some channels** by playing Twitch's own recording of the broadcast instead of
-  the live feed. It runs a little behind, and drops back to the live feed if it will not play
-  _(Twitch only)_
-- **Quality that adjusts itself** to your connection, with the current choice shown in the player
-- **Pick a quality yourself** from the gear icon in the player controls
-- **Light on memory**, so a long recording does not slow your computer down
-- **Chat from before you arrived** - up to 100 recent messages on Twitch, or the latest 25 on Kick,
-  load when you open it
-
-### Proxies
-
-- **Bring your own proxy** - add up to 20 from the shield button beside Discord, or Settings >
-  **Proxy**, as `host:port` or `user:password@host:port`. None are built in
-- **May avoid ads on some channels** - Twitch decides whether a stream carries ads from the address
-  that asks for it, so a stream requested through a proxy may come without them. It depends on the
-  proxy and the channel, and it is not guaranteed
-- **Two modes** - **Ad** sends only the requests that decide ads through the proxy. **All** sends
-  every stream request through it. The video itself always downloads directly
-- **Anonymous** - on by default, so you watch as if you were logged out. Turn it off to use your
-  Twitch login on twitch.tv, so subscriber and Turbo benefits apply, and your Kick login for Kick
-  videos only subscribers can watch
-- **Never stops a stream** - if the proxy fails, the stream plays without it, and the shield button
-  shows Inactive with the reason and a **Retry** button
-- **Explained in the app** - the **?** button covers each setting and the downsides of using a
-  proxy, such as slower starts and the proxy's owner seeing your address
-
-<Note>
-	Proxies apply to live Twitch streams in Battles Replay's own player. They do not change past
-	broadcasts, Kick, or the player on twitch.tv. Chrome and Edge cannot sign in to a SOCKS proxy, so
-	a SOCKS proxy there must be one without a username and password. If a VPN or another extension
-	already sets your browser's proxy, Battles Replay leaves it alone and tells you.
-</Note>
-
-### Chat replay
-
-- **Chat in sync with the video**, message by message, as it was sent
-- **A floating window** you can drag, resize, and keep on screen in fullscreen
-- **Your own look** - colors, transparency, text size, and how many messages to keep. It follows
-  your theme until you pick your own colors
-- **Works with Twitch's and Kick's own players**, not just ours. The chat button in their player
-  opens it over the page, or in its own window if you set **Chat mode** to Window
-
-### Live chat
-
-- **Messages as they arrive** by default, or turn on **Follow video** in the chat settings to hold
-  chat to the video when you pause or rewind
-- **Send messages** without leaving the overlay
-- **Emote picker** for channel, global, and subscriber emotes, with search
-- **@ someone** and their name completes from recent chat
-- **Follow** a channel straight from a followers-only chat notice
-- **See the rules** - slow mode, subscriber-only, followers-only, and emote-only are all shown
-
-### Mini player
-
-- **Keep watching in a small floating window** while you browse
-- **Or give it a window of its own** that stays on top of your other tabs and apps - set **Mini
-  player mode** to Window. Turn on chat and it docks beside or below the video
-- **See what is playing** - the channel badge and title sit in the corner and fade with the controls
-- **Drag and resize** it anywhere on screen
-- **It stays put** as you move around the site
-- **Audio visualizer** when you are listening rather than watching
-
-### Multi
-
-- **Watch up to six at once** - live streams or videos from Twitch or Kick, side by side in their
-  own browser tab, each with its own chat
-- **Four layouts** - chat beside each video, chat under each video, a video grid with tabbed chat,
-  or Spotlight with one big video. Drag the edges to resize, and drag a video by its name onto
-  another to swap them
-- **See who is on** - each video shows the channel, the title, and whether they are live or
-  offline. **Switch** changes it to another stream or video. An offline channel is checked again
-  every minute and starts playing when it goes live
-- **Chat for each video** - docked in the layout, floating over the video, or off. A video with no
-  chat replay starts with its chat off
-- **Type in chat** - Twitch chat uses the Twitch account you connected. Kick chat works only while a
-  kick.com tab is open, because the message is sent through that tab with the Kick account you are
-  logged in to there
-- **Sync** - line up videos of the same game, such as two streamers' views of one match, to the
-  same moment, with one timeline for play, pause, scrubbing and speed. Unlink a video, nudge it by
-  1 or 10 seconds, or type an exact offset. Live streams are not part of Sync, and Kick videos may
-  need a nudge
-- **Multi settings** - mute, pause, or lower the quality of the videos you are not using, and pause
-  their chat. A small label shows when Multi did it
-- **Fullscreen all** fills your screen with every video
-- **Picks up where you left off** - Multi remembers your videos, layout and sizes, and they wait for
-  you to press **Start** when you come back
-
-<Note>
-	Multi plays Twitch streams without your Twitch login, so subscriber-only Twitch streams do not
-	play there. In Firefox, allow Battles Replay's site access in the extension settings so Multi can
-	load video.
-</Note>
-
-### Make it yours
-
-Find these under Settings > **Appearance**. New users also see them in the welcome tour.
-
-- **Theme** - Onyx, Navy, Graphite, Bone, or System to follow your device's light or dark setting
-- **Accent** - Red, Amber, Cyan, or Lime for buttons, toggles, and progress
-- **Corners** - Sharp, Soft, or Rounded
-- **Density** - Comfortable, or Compact to fit more on screen
-- **High contrast** and **Reduce motion** if you need them
-- **View mode** - **Docked** opens Battles Replay over the page. **Floating** is a window you move
-  and resize while you keep using the page. **Window** opens it in a separate window that stays on
-  top when you switch tabs, windows, or apps
-- **Chat mode** and **Mini player mode** - Floating over the page, or Window for their own
-  always-on-top window
-- **Floating trigger** - Swaps the Battles button beside the search field for one you can drag
-  anywhere on the page
-
-<Note>
-	The Window choices need Chrome or Edge 116 or later, or Firefox 151 or later, on a computer.
-	Browsers only open these windows when you click, so if Battles Replay opens some other way, a
-	small card asks you to click.
-</Note>
-
-### Audio visualizer
-
-Six styles - Frequency Bars, Smooth Wave, Mirrored Wave, Mountain, Circular, and Dot Matrix. When
-you switch to audio only, the visualizer takes the place of the video. The button in the top-right
-of the player opens the full set, with a preview as you hover each one.
-
-### Keyboard shortcuts
-
-- **Over 50 shortcuts** across the main window, the browse view, the players, and the mini player
-- **The bindings you already know** - `Space` or `K` to play and pause, `J` and `L` to skip, `M` to
-  mute, `F` for fullscreen
-- **Get around** with `1`, `2`, `3` for Browse, Multi, and Settings, `D` for Downloads, and `/` to
-  jump to search
-- **Press `?`** to see every shortcut available where you are
-- **Change any of them** in Settings, add extras, or turn shortcuts off entirely
-- **Playback speed** from 0.25x to 2x with `Shift+,` and `Shift+.`, remembered next time
-
-### Working with Battles Record
-
-- **Save from 1000+ sites** including YouTube, Instagram, and TikTok, handled by the
-  [Battles Record](/tools/battles-record) desktop app
-- **Connect by approval** - select **Connect** in the extension settings and allow it in Battles
-  Record on the same computer, with no code to copy
-- **Choose a format** - resolution, file size, or audio only
-- **Unpublished Twitch streams too**, in Source quality, named after the stream and its date
-- **Sign-in when you allow it** - turn on Twitch or Instagram account access so subscriber-only or
-  private videos save; everything else downloads as a public visitor
-- **See the connection** at a glance in the extension header
-- **Send a channel to Battles Record** to be recorded automatically, straight from the player
-- **Everything stays in step** across every browser connected to the same Battles Record
-- **Errors in plain words** - when a download or library install fails in Battles Record, the
-  extension says why
-
-### Browsing beyond Twitch and Kick
-
-- **Switch site** with the dropdown - Twitch, Kick, or Other
-- **Play from anywhere** - open the extension from any page and video still plays
-- **See where each download came from** at a glance
-- **Filter your downloads** by All, your own, or ones running through Battles Record
-
-### Following and Discover
-
-- **Star a channel** from any channel card to add it to your list
-- **Discover** shows your followed channels, who is live now, and their recent VODs in one place
-- **Live channels stand out** with a red ring, a LIVE badge, the game they are playing, and a spot at
-  the top of the grid
-- **Follow from a search result** without opening the channel
-- **Bring your follows across** from Twitch and Kick in one click from Settings
-- **Get told when someone goes live**, if you want it - it is off by default
+Everything works on both Twitch and Kick unless this page says otherwise.
 
 ## Install it
 
@@ -216,8 +20,10 @@ of the player opens the full set, with a preview as you hover each one.
 				Go to the [Battles Replay
 				listing](https://chromewebstore.google.com/detail/battles-replay/nflmjobnbnoheaideapdmlcpiecckeoa)
 			</Step>
-			<Step title="Select Add to Chrome">Install it and accept the permissions it asks for</Step>
-			<Step title="Open Twitch or Kick">Go to any channel or past broadcast</Step>
+			<Step title="Select Add to Chrome">Accept the permissions it asks for</Step>
+			<Step title="Open Twitch or Kick">
+				Select the Battles button beside the search field to open Battles Replay
+			</Step>
 		</Steps>
 	</Tab>
 	<Tab title="Firefox">
@@ -226,859 +32,377 @@ of the player opens the full set, with a preview as you hover each one.
 				Go to the [Battles Replay
 				listing](https://addons.mozilla.org/en-US/firefox/addon/battles-replay/)
 			</Step>
-			<Step title="Select Add to Firefox">Install it and accept the permissions it asks for</Step>
-			<Step title="Open Twitch or Kick">Go to any channel or past broadcast</Step>
+			<Step title="Select Add to Firefox">Accept the permissions it asks for</Step>
+			<Step title="Open Twitch or Kick">
+				Select the Battles button beside the search field to open Battles Replay
+			</Step>
 		</Steps>
 	</Tab>
 </Tabs>
 
-You need Chrome 121 or later, or Firefox 140 or later (Firefox for Android 142 or later).
-
-## How to use it
-
-### Save a past broadcast
+## Save a past broadcast
 
 <Steps>
-	<Step title="Open a channel">Go to any channel or past broadcast on Twitch or Kick</Step>
-	<Step title="Select the Battles button">
-		You will find it beside the search field in the page header, or wherever you dragged it if you
-		turned on **Floating trigger**
+	<Step title="Find the video">
+		Open Battles Replay on Twitch or Kick, search for a channel, and pick one of its past broadcasts
 	</Step>
-	<Step title="Find the broadcast">
-		Search, or browse the channel's past broadcasts. Unlisted Kick videos appear in the channel's
-		list too, marked **Unlisted**. To look up a Kick video by its id, search `vod:channel/video-id`
+	<Step title="Open Download Options">
+		You will find it under the player. Pick a quality and a file type. To save only part of the video, set
+		a start and end time
 	</Step>
-	<Step title="Choose your options">
-		Pick a quality and file type, and set a time range if you only want part of it
+	<Step title="Start the download">
+		Follow it from the **Downloads** button at the top of the window. You can pause, resume, cancel, or
+		move a download to the front of the queue
 	</Step>
-	<Step title="Save it">Select download and let it finish</Step>
 </Steps>
 
-### Record a live stream
+If you close your browser or restart your computer, downloads carry on the next time you open the browser. If
+your internet drops, they wait and carry on when it is back.
+
+**Videos the channel page does not show.** Videos marked **Unpublished** (Twitch) or **Unlisted** (Kick) come
+from the TeamBattles stream index, which keeps a list of past streams. Twitch videos go back to November 17,
+2026. Kick videos go back 30 days, and no further than December 12, 2026.
+
+**Subscriber-only Kick videos** have a **Subscribers only** badge. Some play for everyone, for about 30 days
+after the stream. For the rest, you need a Kick account that can watch them. See
+[If a video will not play](#if-a-video-will-not-play).
+
+### Which file type to pick
+
+| Type    | Best for                                 |
+| ------- | ---------------------------------------- |
+| **MP4** | Most things. It plays everywhere         |
+| **MKV** | Videos longer than 12 hours, as one file |
+| **TS**  | Playing in VLC                           |
+| **MP3** | Sound only                               |
+
+### Long videos
+
+- **One file** - a video is saved as one file, however long it is. Only MP4 files are split, once every
+  12 hours
+- **Free space** - a download needs about twice its size on your disk until it is saved
+- **Firefox** - very large videos can be too big for Firefox. The download panel tells you before you start.
+  Firefox for Android cannot save files
+
+Do you get several files instead? Update Battles Replay. Before version 3.6.0, long videos were saved in parts.
+
+## Clip a live stream
 
 <Steps>
-	<Step title="Open a live channel">Go to a channel that is streaming now</Step>
-	<Step title="Open Battles Replay">It picks up the live stream on its own</Step>
-	<Step title="Let it run">
-		It keeps the last stretch of the stream ready in the background - you choose how long in
-		Settings
+	<Step title="Open a live channel">
+		Battles Replay starts keeping the last 30 minutes of the stream while you watch
 	</Step>
-	<Step title="Clip or save">Clip a specific moment, or save everything it has kept</Step>
+	<Step title="Open the panel under the player">
+		Select **Download recent history** to save everything it has kept, or **Clip** to save a moment of up to
+		30 minutes
+	</Step>
 </Steps>
 
-### Watch several at once
+Save soon after a moment happens, because older parts can expire. In Settings you can keep between 1 and 120
+minutes, or save automatically each time that limit is reached.
+
+To record whole streams without watching them, use [Battles Record](/tools/battles-record). Once it is
+connected, select **Add Channel** in the same panel.
+
+## Watch several at once
+
+Multi plays up to six streams or videos side by side in its own browser tab, each with its own chat.
 
 <Steps>
-	<Step title="Open the Multi tab">
-		In Battles Replay, select **Multi** or press `2`, then **Open Multi**. It opens in its own
-		browser tab
-	</Step>
-	<Step title="Add a session">
-		Select **Add session** and find a channel or video on Twitch or Kick, the same way as in Browse.
-		Repeat for up to six
+	<Step title="Open Multi">Select the **Multi** tab, then **Open Multi**</Step>
+	<Step title="Add your videos">
+		Select **Add session** and find a channel or video. Repeat for up to six
 	</Step>
 	<Step title="Arrange them">
-		Pick a layout from **Layout**, drag the edges to resize, and drag a video by its name onto
-		another to swap them
+		Pick a **Layout**, drag the edges to resize, or drag a video by its name onto another to swap them.
+		**Fullscreen all** fills your screen
 	</Step>
 	<Step title="Line them up">
-		Watching videos of the same game? Turn on **Sync** to play them from the same moment
+		Watching videos of the same game? Turn on **Sync** to play them from the same moment. If one is a little
+		off, nudge it by 1 or 10 seconds. Sync does not work with live streams
 	</Step>
 </Steps>
 
-### Save from other sites
+Multi remembers your videos. Select **Start** when you come back to it. If a channel is offline, it starts
+playing when the channel goes live.
+
+<Note>
+	Subscriber-only Twitch streams do not play in Multi. To chat on Kick from Multi, keep a kick.com tab open.
+	In Firefox, allow site access for Battles Replay in Firefox's extension settings so Multi can load videos.
+</Note>
+
+## Save from other sites
+
+This needs the [Battles Record](/tools/battles-record) desktop app, version 2.0.0 or later, open on the same
+computer.
 
 <Steps>
-	<Step title="Install Battles Record">
-		Download the [Battles Record](/tools/battles-record) desktop app
-	</Step>
 	<Step title="Connect the two">
-		With Battles Record open on the same computer, select **Open secure settings** in the
-		extension's Settings tab, then **Connect** under Battles Record, and approve the request in the
-		desktop app. Battles Record on another computer is not supported
+		In the **Settings** tab, select **Open secure settings**, then **Connect** under Battles Record. Approve
+		the request in the desktop app
 	</Step>
-	<Step title="Go to the video">
-		Use the site dropdown to pick Twitch, Kick, or Other, or just open the extension on any
-		supported page
-	</Step>
-	<Step title="Pick a format">Choose a resolution, a file size, or audio only</Step>
-	<Step title="Save it">
-		Battles Record handles it on your desktop. Track it from the **Downloads** button at the top of
-		the window
+	<Step title="Go to the video">Open Battles Replay on the page with the video</Step>
+	<Step title="Pick a format and save">
+		The download runs in Battles Record. You can follow it from the **Downloads** button
 	</Step>
 </Steps>
 
-## Connect your Twitch or Kick account
+Downloads use no account unless you allow it. To save private Instagram posts or subscriber-only Twitch
+videos, select **Enable account access** for that site in the secure settings.
 
-Connecting an account lets you take part in chat rather than just read it.
+## Chat
+
+Select the chat button in the player to open it. It also works with Twitch's and Kick's own players. You can
+drag the chat anywhere, resize it, and keep it open in fullscreen.
+
+- **Past broadcasts** - chat plays back in time with the video. This works for published videos only,
+  because Twitch and Kick do not keep the chat of unpublished or unlisted ones
+- **Live streams** - messages appear as they arrive. Turn on **Follow video** in the chat settings to hold
+  them back when you pause or rewind
+
+Select the gear icon in the chat to change how it looks:
+
+| Setting            | What it does                                                          | Default |
+| ------------------ | --------------------------------------------------------------------- | ------- |
+| **Timestamps**     | Shows when each message was sent                                      | Off     |
+| **Badges**         | Shows subscriber and moderator badges                                 | On      |
+| **Fade when idle** | Hides the controls until you point at the chat                        | Off     |
+| **Background**     | The color behind the chat                                             | Theme   |
+| **Text color**     | The color of the messages                                             | Theme   |
+| **Opacity**        | How see-through the chat is                                           | 100%    |
+| **Font size**      | The size of the messages                                              | 14px    |
+| **Max messages**   | How many messages stay on screen                                      | 200     |
+
+### Connect your account to chat
+
+You only need this to send messages, use emotes, and bring over the channels you follow. You can connect both
+accounts at once.
 
 <Tabs>
 	<Tab title="Twitch">
 		<Steps>
-			<Step title="Open the extension settings">
-				In the extension's Settings tab, select **Open secure settings**. It opens in its own browser
-				tab
+			<Step title="Open the secure settings">
+				In the **Settings** tab, select **Open secure settings**
 			</Step>
 			<Step title="Select Connect Twitch">Sign in and approve the request on Twitch</Step>
-			<Step title="Start chatting">Live chat is now available on Twitch streams</Step>
 		</Steps>
+		This also shows real subscriber and moderator badges in chat.
 	</Tab>
 	<Tab title="Kick">
 		<Steps>
-			<Step title="Sign in on kick.com">
-				Keep kick.com open in a tab. The extension reads your account from it
+			<Step title="Sign in on kick.com">Keep kick.com open in a tab</Step>
+			<Step title="Open the secure settings">
+				In the **Settings** tab, select **Open secure settings**
 			</Step>
-			<Step title="Open the extension settings">
-				In the extension's Settings tab, select **Open secure settings**
-			</Step>
-			<Step title="Select Connect Kick">Your Kick account appears as connected</Step>
-			<Step title="Start chatting">Live chat is now available on Kick streams</Step>
+			<Step title="Select Connect Kick">Your Kick account shows as connected</Step>
 		</Steps>
 	</Tab>
 </Tabs>
 
-### What connecting unlocks
+Your sign-in is kept inside the extension on your own computer and is never sent anywhere else.
 
-| Feature             | What it does                          |
-| ------------------- | ------------------------------------- |
-| **Send messages**   | Chat in live streams from the overlay |
-| **Emote picker**    | Use channel and global emotes         |
-| **Follow channels** | Follow from a followers-only notice   |
-| **@Mentions**       | Complete usernames as you type @      |
+<Accordion title="Show Twitch badges without connecting Twitch">
+If Twitch is connected to your TeamBattles account, you can use a TeamBattles key instead. Create one in
+[Settings > Developer](https://teambattles.gg/settings/developer) with the **Battles Replay** preset, then
+paste it under **Optional API Credentials** in the secure settings. The key is shown only once, so copy it
+right away.
+</Accordion>
 
-<Note>
-	Your sign-in is kept inside the extension on your own computer and is never sent anywhere else.
-	You can connect Twitch and Kick at the same time.
-</Note>
+## Follow channels
 
-## Optional extras in Settings
+- **Add a channel** - select the star on any channel card
+- **Bring over the channels you follow** - [connect your account](#connect-your-account-to-chat), then sync your
+  follows in **Settings > Following**
+- **See who is live** - pick **Discover** from the site menu to see your channels and their new videos
+- **Get told when a starred channel goes live** - turn on **Live notifications** in **Settings > Following**
 
-<Info>None of this is required. Battles Replay works fully without it.</Info>
+## Mini player and audio
 
-**Twitch badges.** Connecting your Twitch account (above) makes chat replay show real subscriber and
-moderator badges instead of letter abbreviations.
+- **Mini player** - keeps the video in a small window while you browse. Drag it anywhere, or give it its own
+  window that stays on top of your other apps
+- **Audio only** - pick it from the quality menu to only listen. The button in the top right of the player
+  changes the animation
 
-**TeamBattles account.** You can link a TeamBattles key to bring your own match data into the
-extension. Create one from
-[Settings > Developer](https://teambattles.gg/settings/developer) with the **Battles Replay** preset,
-which sets the right permissions in one click, then paste it under **Optional API Credentials** in the extension settings (Settings > **Open
-secure settings**). Copy the key when it is shown - it is not shown again. Full details are in the
-[developer documentation](/developers/authentication).
+## Proxies
 
-## Which file type to pick
+Twitch decides whether to show ads partly by where you are watching from. A proxy is another computer that asks
+Twitch for the stream for you, so it may avoid ads on some channels. This is not guaranteed.
 
-| Type    | Best for    | Why                                                  |
-| ------- | ----------- | ---------------------------------------------------- |
-| **MP4** | Most things | Plays everywhere                                     |
-| **MKV** | Keeping     | Holds more information about the video, same picture |
-| **TS**  | Fast saves  | No conversion, plays in VLC                          |
-| **MP3** | Audio only  | Just the sound                                       |
+<Steps>
+	<Step title="Open the proxy settings">Select the shield button at the top of Battles Replay</Step>
+	<Step title="Add your proxy">
+		Enter it as `host:port` or `user:password@host:port`. None are included, and you can save up to 20
+	</Step>
+	<Step title="Turn on Use proxy">
+		Start with the **Ad** mode. If ads still show, try **All**
+	</Step>
+</Steps>
 
-<Tip>
-	Want a long video as one file? Use [Battles Record](/tools/battles-record). The browser saves long
-	videos in parts.
-</Tip>
+- It works only for live Twitch streams in Battles Replay's own player
+- If the proxy fails, the stream plays without it. The shield button shows why, with a **Retry** button
+- Whoever runs the proxy can see your internet address and when you watch Twitch, so only add one you trust
+- In Chrome and Edge, a SOCKS proxy only works without a username and password
+- If a VPN or another extension already controls your browser's connection, Battles Replay leaves it alone and
+  tells you
 
-## Long videos
+**Anonymous** is on by default, with or without a proxy, so you watch as if you were logged out. Turn it off to
+use your own Twitch account on twitch.tv, for example if you have Turbo or subscribe to the channel.
 
-The browser works through a download in parts, so it never holds the whole video in memory at once.
-When a download is estimated at over 64 MB, you are asked which format you want, and it is saved as
-several files that play in VLC and most media players.
+## Make it yours
 
-- **Part size** - each part takes up to 64 MB of video to begin with. Change it in Settings, anywhere
-  from 16 to 128 MB. Larger parts use more memory
-- **One file** - use [Battles Record](/tools/battles-record) for a long video as a single file
+Go to **Settings > Appearance** to change the theme, color, corners, and spacing, or to turn on **High
+contrast** and **Reduce motion**. You can also choose how Battles Replay opens:
 
-Anything over 30 GB is refused.
+- **Docked** - over the page
+- **Floating** - a window you can move while you keep using the page
+- **Window** - a separate window that stays on top of your other tabs and apps
 
-## Chat replay
+**Chat mode** and **Mini player mode** have the same Floating and Window choices. **Floating trigger** swaps the
+Battles button for one you can drag anywhere on the page.
 
-Chat replay plays the chat back in time with the video.
+### Keyboard shortcuts
 
-- **Drag it** anywhere on screen
-- **Resize it** to suit your layout
-- **It scrolls itself** as new messages arrive
-- **It stays visible** in fullscreen
+Press `?` to see every shortcut you can use where you are. You can change them, or turn them off, in Settings.
 
-Open the gear icon in the chat header to change how it looks:
-
-| Setting          | What it does                                                                     | Default |
-| ---------------- | -------------------------------------------------------------------------------- | ------- |
-| Timestamps       | Show how far into the video each message was, or in live chat when it was sent  | Off     |
-| Badges           | Show subscriber and moderator badges                                             | On      |
-| Fade when idle   | Hide the controls until you hover                                                | Off     |
-| Background color | The chat window's background                                                     | Theme   |
-| Text color       | The message text                                                                 | Theme   |
-| Opacity          | How see-through the window is                                                    | 100%    |
-| Font size        | Message text size                                                                | 14px    |
-| Max messages     | How many messages to keep on screen                                              | 200     |
-
-### What chat replay cannot do
-
-- It only works for **published broadcasts**. Twitch does not keep chat for deleted or unlisted ones,
-  and Kick videos Kick no longer lists have no chat replay either.
-- You can only **send** messages in a live stream. Chat replay is read-only.
+| Key                    | What it does                       |
+| ---------------------- | ---------------------------------- |
+| `Space` or `K`         | Play or pause                      |
+| `J` and `L`            | Skip 10 seconds back or forward    |
+| `M`                    | Mute                               |
+| `F`                    | Fullscreen                         |
+| `Shift+,` and `Shift+.` | Slower or faster                  |
+| `1`, `2`, and `3`      | Browse, Multi, and Settings        |
+| `D`                    | Downloads                          |
+| `/`                    | Search                             |
 
 ## Settings
 
-| Setting                 | What it does                                                                      | Default       |
-| ----------------------- | --------------------------------------------------------------------------------- | ------------- |
-| Appearance              | Theme, accent, corners, density, and where Battles Replay, chat and the mini player open | Onyx, Red, Docked |
-| Auto mini player        | Switch to the mini player when you close the main window                          | Off           |
-| Part size               | How much video each part of a long download takes (16 to 128 MB)                  | 64 MB         |
-| Recent source history   | How many minutes of a live stream are kept ready to save (1 to 120)               | 30 min        |
-| Auto-download           | Save the kept history each time it reaches its limit                              | Off           |
-| Use recorded source     | Play Twitch live streams from Twitch's own recording                              | On            |
-| Use proxy               | Send live Twitch stream requests through a proxy you added                        | Off           |
-| Proxy mode              | Ad sends only the requests that decide ads through the proxy, All sends them all  | Ad            |
-| Anonymous               | Watch as if logged out. Off uses your Twitch login for live streams and your Kick login for subscriber-only Kick videos Battles Replay can't play from a saved copy | On |
-| Player button           | Add the chat button to Twitch's own player                                        | On            |
-| Twitch connection       | Connect Twitch for live chat                                                      | Not connected |
-| Kick connection         | Connect Kick for live chat                                                        | Not connected |
-| Battles Record          | Connect the Battles Record desktop app on this computer                           | Not connected |
-| Download filter         | Which downloads to show                                                           | All           |
-| Keyboard shortcuts      | Change, add, or turn off shortcuts                                                | Enabled       |
-| Live notifications      | Tell me when a followed channel goes live                                         | Off           |
-| Multi                   | Mute, pause, or lower the quality of the Multi videos you are not using, and pause their chat | Mute others in fullscreen only |
-| Index streamers I watch | Send channels you watch, follow or favorite to the stream index (Twitch from 3.0.0, Kick from 3.4.0) | On |
-| Don't show What's New   | Skip the update notes after each update. **View latest changes** opens them any time | Off       |
+| Setting                                          | What it does                                                                                   | Default                        |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------- | ------------------------------ |
+| **Appearance**                                   | Theme, colors, and where Battles Replay, chat, and the mini player open                        | Onyx, Red, Docked              |
+| **Auto mini player on close**                    | Switches to the mini player when you close the main window                                     | Off                            |
+| **Recent source history**                        | How many minutes of a live stream are kept ready to save (1 to 120)                            | 30 min                         |
+| **Auto-download when history reaches its limit** | Saves the kept part of the stream each time it is full                                         | Off                            |
+| **Use recorded source**                          | Plays Twitch's own recording of a live stream. It may avoid ads, but runs a little behind      | On                             |
+| **Use proxy**                                    | Sends live Twitch stream requests through a proxy you added                                    | Off                            |
+| **Mode**                                         | **Ad** sends only the requests that decide ads through the proxy. **All** sends all of them, but never the video itself | Ad    |
+| **Anonymous**                                    | Watches as if you were logged out. Turn it off to use your Twitch account for live streams, and your Kick account for subscriber-only videos | On |
+| **Show Twitch player button**                    | Adds the chat button to Twitch's own player                                                    | On                             |
+| **Multi**                                        | Mutes, pauses, or lowers the quality of the videos you are not using, and pauses their chat    | Mute others in fullscreen only |
+| **Index streamers I watch**                      | Sends the channels you watch, follow, or favorite to the stream index                          | On                             |
+| **Keyboard shortcuts**                           | Change, add, or turn off shortcuts                                                             | On                             |
+| **VOD feed refresh**                             | How often Battles Replay looks for new videos from the channels you follow                     | 30 min                         |
+| **Live notifications**                           | Tells you when a starred channel goes live                                                     | Off                            |
+| **Don't show What's New after updates**          | Skips the update notes. **View latest changes** opens them any time                            | Off                            |
 
 ## If a video will not play
 
-When a live stream or video fails to load, the error screen offers **Retry playback**, and under it
-**Discord** and **Support** to ask for help, plus **Copy details**. **Support** opens a new support
-request with Battles Replay already picked. Copy details puts a short
-plain-text summary on your clipboard to paste into your message: the extension version, the error,
-the platform, the channel and video, the title, the site you were on (not the full page address),
-your browser, and the time. Nothing is sent anywhere until you paste it yourself.
+Select **Retry playback** on the error screen first.
 
-A Kick video only subscribers can watch first plays from the copy the stream index saved while the
-stream was live, if there is one, with no login and even with **Anonymous** on. When Battles Replay
-can't find one, the player says so and offers **Turn off Anonymous** instead. With Anonymous off, it
-plays if you are signed in to kick.com in another tab with an account that can watch it. Otherwise
-the player tells you which of those is missing. Turn Anonymous back on any time with the shield
-button at the top, or in Settings > **Proxy**.
+**If it is a subscriber-only Kick video**, select **Turn off Anonymous**. Then sign in to kick.com in another
+tab, with an account that can watch the video. If something is still missing, the player tells you what. You
+can turn Anonymous back on with the shield button at the top.
 
-A Kick video that Kick no longer has also plays from a saved copy if the stream index has one. When
-there is no saved copy, the player says so, and if the stream index could not be reached to look for
-one, **Retry playback** tries again.
+**If Kick has deleted the video**, it plays only if the stream index saved a copy. The player tells you when
+there is no copy.
+
+**If it still does not work**, select **Discord** or **Support** under the error to ask for help. Select **Copy
+details** first, and paste the result into your message. It includes the extension version, the error, the
+platform, the channel and video, the title, the site you were on (not the full page address), your browser, and
+the time. Nothing is sent anywhere until you paste it yourself.
 
 ## Privacy
 
-Video is processed on your own computer and saved straight to your device. From version 3.0.0, the
-extension asks teambattles.gg for the history of channels you open in it and, while **Index streamers
-I watch** is on, sends it the Twitch ids of channels you watch, follow or favorite. From version
-3.4.0 it also asks about Kick channels, by channel name, when you open one or play a Kick video that
-Kick won't play. While **Index streamers I watch** is on, it sends the names of Kick channels you
-watch, follow or favorite too, but only once you have seen the 3.4.0 update notes (or, on a new
-install, the welcome screen). Live streams you watch in Multi count the same way, with nothing new
-sent. It never sends your account or cookies.
+Video is processed on your own computer and saved straight to your device.
 
-Proxies you add stay in the extension on your computer and are used only to connect to that proxy.
-Nothing about them is sent to TeamBattles. The proxy's owner can see your address and that you are
-connecting to Twitch.
+- **Channels you open** - from version 3.0.0, the extension asks teambattles.gg for the history of channels you
+  open in it. From version 3.4.0 it also asks about Kick channels, by channel name, when you open one or play a
+  Kick video that Kick won't play
+- **Channels you watch, follow, or favorite** - while **Index streamers I watch** is on, it sends teambattles.gg
+  the Twitch ids of these channels and, from version 3.4.0, the names of the Kick ones. Kick names are only sent
+  once you have seen the 3.4.0 update notes or, on a new install, the welcome screen. Live streams you watch in
+  Multi count the same way, with nothing new sent
+- **Your account** - it never sends your account or cookies
+- **Proxies** - the ones you add stay in the extension on your computer and are used only to connect to that
+  proxy. Nothing about them is sent to TeamBattles. The proxy's owner can see your address and that you are
+  connecting to Twitch
 
 [Read the privacy policy](https://teambattles.gg/tools/battles-replay/privacy)
 
 ## What you need
 
 - Chrome 121 or later, or Firefox 140 or later (Firefox for Android 142 or later)
-- For the Window choices in Appearance, Chrome or Edge 116 or later, or Firefox 151 or later, on a
-  computer
-- An internet connection
+- For the **Window** choices in Appearance, Chrome or Edge 116 or later, or Firefox 151 or later, on a computer
 - Enough free disk space for what you save
-- For a long video as one file, the [Battles Record](/tools/battles-record) desktop app
+- To save from sites other than Twitch and Kick, the [Battles Record](/tools/battles-record) desktop app
 
 ## Changelog
+
+<Accordion title="v3.6.0 - December 26, 2026">
+### Added
+
+- **One File** - A whole video is now saved as one file, even one of many hours. Only MP4 files are split, once every 12 hours
+- **Free Space** - For large downloads you can see how big the file will be and how much room it needs. That is about twice its size until it is saved
+- **Missing Parts** - If Twitch or Kick no longer has a short part of a video, you still get the rest and are told what is missing. If more than two minutes are gone, you are asked first
+- **Live Quality** - Live Twitch streams on the recorded source now come in more qualities than Source, when Twitch has them. Auto picks one your connection can handle, so a stream may start a little less sharp
+
+### Changed
+
+- **Download Queue** - An open save window no longer holds up the next download. Finished files wait under **Ready to save**
+- **After a Restart** - Downloads carry on by themselves when you open your browser again. The ones you paused stay paused
+- **Videos Start by Themselves** - A video plays as soon as you open it, as live streams do
+- **Faster and Lighter** - Twitch channels open sooner, short MP4 clips are ready almost at once, and the mini player and Multi use much less data
+- **Closing the Window** - A closed window stops loading. Open it again and it carries on where you were, or goes back to live
+- **Following** - New VODs shows the 24 newest videos first, with **Show more** for older ones
+
+### Removed
+
+- **Part Size** - The part size setting, the Large Download window, and the 30 GB limit are gone
+
+### Fixed
+
+- **Lost Connections** - A short internet drop no longer ends your downloads. They wait and carry on when you are back online
+- **Interrupted Streams** - Videos and clips in which the streamer dropped out for a moment, and whole Twitch highlights, can be saved in one go
+- **Frozen Picture** - On a slow connection, a live stream no longer gets stuck on a still picture while the sound goes on
+- **Unpublished Streams** - Some unpublished Twitch streams showed "Failed to load video". They now play, and you can choose their quality
+- **Chat Replay** - Chat works again on Twitch videos with a busy chat, and on videos of a stream that is still live
+- **Live Chat** - Live chat keeps up in fast channels, and you can scroll up to read back
+- **New VODs and Live Now** - Both now keep themselves up to date while you browse. Before, the checks often did not run
+- **Multi** - All player buttons fit in small videos, and "Lower the quality of other videos" only ever lowers it
+</Accordion>
 
 <Accordion title="v3.5.0 - December 13, 2026">
 ### Added
 
-- **Multi** - Watch up to 6 Twitch or Kick live streams or videos side by side in their own browser tab, each with its own chat. Open it from the new **Multi** tab (press `2`). Pick one of four layouts, drag the edges to resize, drag a video by its name onto another to swap them, and use **Fullscreen all** to fill your screen. Each video shows whose it is, its title, and whether they are live or offline, and **Switch** changes it to another stream or video. An offline channel is checked again every minute and starts playing when it goes live. Multi remembers your videos, and they wait for you to press **Start** when you come back. Multi plays Twitch streams without your Twitch login, so subscriber-only Twitch streams do not play there. In Firefox, Multi needs Battles Replay's site access allowed in the extension settings to load video
-- **Sync** - Line up videos of the same game, such as two streamers' views of one match, to the same moment. One timeline has play, pause, a scrubber and speed, and pausing or skipping in any synced video moves them all. Each video can be unlinked, nudged by 1 or 10 seconds, or given an exact offset. Live streams are not part of Sync. Kick start times are less certain, so Kick videos may need a nudge
-- **Multi Settings** - Mute, pause or lower the quality of the videos you are not using, or pause their chat. Muting the others while one video is fullscreen is on by default; the rest are off. Find them on the Multi page, in the Multi tab and in Settings. A small label shows when Multi muted or paused a video
-- **Chat in Multi** - Each video's chat can be docked in the layout, float over the video, or be turned off, and a video with no chat replay starts with its chat off. Twitch chat uses the Twitch account you connected to Battles Replay. Kick chat works only while a kick.com tab is open, because the message is sent through that tab with the Kick account you are logged in to there
+- **Multi** - Watch up to 6 Twitch or Kick streams or videos side by side in their own browser tab. Open it from the new **Multi** tab
+- **Sync** - Line up videos of the same game in Multi, so they play, pause, and skip together. Each video can be moved a little or taken out of Sync. Live streams cannot be synced
+- **Multi Settings** - Choose whether Multi mutes, pauses, or lowers the quality of the videos you are not using
+- **Chat in Multi** - Each video has its own chat, which you can place in the layout, float over the video, or turn off. To chat on Kick, keep a kick.com tab open
 
 ### Changed
 
-- **Downloads Button** - Downloads is no longer a tab. Its button sits at the top of the window, next to the Proxy button, and shows up once you have a download. Press `D` to open it. The number keys are now `1` for Browse, `2` for Multi and `3` for Settings. Shortcuts you changed yourself stay as you set them
-- **Faster Search** - Looking up a channel or video no longer waits behind live streams that are still starting up, so results show sooner when several are loading, such as right after opening Multi
-- **Index Streamers I Watch** - Live streams you watch in Multi count too, just like ones you watch in Battles Replay. The same switch in Settings turns it off, and no new information is sent
+- **Downloads Button** - Downloads moved from a tab to a button at the top of the window, which appears once you have a download. The number keys are now `1` for Browse, `2` for Multi, and `3` for Settings
+- **Faster Search** - Results show sooner while several streams are loading
+- **Index Streamers I Watch** - Live streams you watch in Multi now count too. No new information is sent
 
 ### Fixed
 
-- **Quality Menu in a Small Player** - When the quality menu fits neither above nor below its button, as in a very small mini player, it no longer runs off the edge. It opens on the side with more room and scrolls
+- **Quality Menu in a Small Player** - The quality menu no longer runs off the edge of a small player
 </Accordion>
 
 <Accordion title="v3.4.0 - December 12, 2026">
 ### Added
 
-- **Kick Stream History** - Kick videos that Kick no longer lists can appear in a channel's videos, from the last 30 days (Kick deletes older recordings), starting with streams from December 12, 2026. Opening a Kick channel, or a Kick video that Kick won't play, asks the stream index about that channel and adds the channel if it is new, even with Index streamers I watch off
+- **Kick Stream History** - A channel's list can show Kick videos that Kick no longer lists, from the last 30 days, starting with streams from December 12, 2026. Opening a Kick channel, or a Kick video that Kick won't play, asks the stream index about that channel and adds it if it is new, even with Index streamers I watch off
 
 ### Changed
 
-- **Index Streamers I Watch** - It now also tells the stream index which Kick channels you follow, favorite, or watch live for a minute, in Battles Replay or on kick.com, by channel name. No Kick follows, favorites or watches were sent before you saw this. You can turn it off in Settings
-- **Kick Subscriber Videos** - Some subscriber-only Kick videos now play and download in your browser without a Kick account, if the stream index saved them while the stream was live. They stay available for about 30 days after the stream. For the others you still need a subscribed Kick account: press Turn off Anonymous and stay logged in on kick.com
+- **Kick Subscriber Videos** - Some subscriber-only Kick videos now play and download without a Kick account, for about 30 days after the stream. For the others you still need a subscribed account
+- **Index Streamers I Watch** - It now also sends the names of Kick channels you follow, favorite, or watch live for a minute, in Battles Replay or on kick.com. None were sent before you saw this. You can turn it off in Settings
 
 ### Fixed
 
-- **New VODs** - Cards show their thumbnail, length and category
-- **Kick Downloads** - Downloading a Kick video no longer fails when you start it a while after the video began playing
-- **Floating Trigger** - The floating Battles Replay button no longer covers a fullscreen video. It hides while a video is fullscreen and comes back when you leave fullscreen
-</Accordion>
-
-<Accordion title="v3.3.2 - December 9, 2026">
-### Added
-
-- **Kick Subscriber Videos** - Kick videos that only subscribers can watch show a **Subscribers only** badge in the corner of the thumbnail. They used to stop with "VOD playback not available". With **Anonymous** on, the default, opening one says it is for the channel's subscribers and offers **Turn off Anonymous**. With Anonymous off, a subscriber signed in to kick.com in another tab can watch it here with their Kick login. If there is no kick.com tab, you are signed out, or your account cannot watch it, the player says which
-- **Turn Off What's New** - A **Don't show What's New after updates** switch sits on the first slide of the update notes and in a new **Settings > Updates** card. A new user's welcome tour still shows. **View latest changes** in Settings > Updates opens the notes any time, listing every release since the last notes you saw
-
-### Changed
-
-- **Support From the Error Screen** - **Support** on the playback error screen opens a new support request with Battles Replay already picked, instead of your list of tickets. Signed-out visitors still sign in first
-- **Themed Filters** - The Game and date filters on a channel's past broadcasts match your theme instead of using the browser's own pickers. Pick a date range on one calendar, or type the dates. A start or end date on its own still works. Long game lists scroll, and typing the first letters of a game jumps to it
-- **Clear Filters** - Sits at the end of the filter row, and the row of filter chips above the fields is gone, so the page no longer jumps when you set a filter. In a narrow window it shrinks to an icon
-
-### Fixed
-
-- **Unpublished Streams With Muted Music** - Unpublished Twitch streams where Twitch muted music now play and download all the way through, with those parts silent, as on Twitch. They used to stop with "Failed to load video (fragLoadError)" at the first muted part. Sending one to Battles Record is not covered by this fix yet
-</Accordion>
-
-<Accordion title="v3.3.1 - December 7, 2026">
-### Added
-
-- **Report a Problem** - When a live stream or video will not load, the error screen in the player and the mini player has **Discord** and **Support** buttons under **Retry playback**, plus **Copy details**. Copy details puts a plain-text summary on your clipboard to paste into your report: the extension version, the error, the platform, the channel and video, the title, the site you were on (not the full page address), your browser and the time. Nothing is sent anywhere. In the smallest mini player the buttons show just their icons
-
-### Changed
-
-- **Tidier Settings** - Live Streams, Proxy and Following start folded up in Settings, like Appearance and Keyboard Shortcuts, each with a one-line summary of what it holds. Click the arrow, or the section's name in the row at the top, to open one. Settings opens with them folded each time. The Proxy popover in the window header is unchanged
-- **Kick Channels and Live Status** - Load the way kick.com's own pages load them, so they keep working as Kick updates its site. If a live Kick channel's viewer count fails to load, it shows 0 and the channel stays live
-
-### Fixed
-
-- **Live Chat Timestamps** - With Timestamps turned on, live chat shows the time each message was sent, in hours and minutes, the way Twitch's own chat does. It used to show 0:00 on every message. Messages that were already in the chat when you opened it show the time you opened it. Chat replay still shows how far into the video each message was
-- **Repeated Chat Messages** - Live chat no longer shows recent messages a second time after it reconnects, for example when you come back to the player from Settings or switch between the mini player and the full player
-- **Kick Live Chat** - Opens with the latest 25 messages again, each showing when it was sent, instead of starting empty
-- **Kick Videos** - Past Kick streams play again, with their chat replay. They had stopped with "Kick request failed (HTTP 405)" after Kick changed how it serves videos. Opening a Kick video by link and the Kick videos in Following work again too, and archive cards show each recording's own thumbnail. Kick videos you already opened from New VODs may show as new one more time
-- **Kick Chat Button** - The chat button in the Kick player stays put after you use it. It used to disappear for good once the player controls hid
-- **Kick Chat Panel** - Opening chat from the Kick player folds Kick's own chat away with Kick's collapse button and brings it back when you close the chat, instead of leaving an empty space where Kick's chat was
-</Accordion>
-
-<Accordion title="v3.3.0 - November 24, 2026">
-### Added
-
-- **Proxies** - Add your own proxies and Battles Replay can send a live Twitch stream's requests through one. Twitch decides whether a stream carries ads from the address that asks for it, so this may avoid ads on some channels. It depends on the proxy and the channel, and it is not guaranteed. Open the new shield button beside Discord, or Settings > Proxy, add a proxy and turn on Use proxy. It covers live Twitch streams in Battles Replay's own player only, not past broadcasts, Kick or the player on twitch.tv
-- **Saved Proxies** - Add up to 20 as `host:port`, `user:password@host:port`, or with `http://`, `https://`, `socks5://` or `socks4://` in front. None are built in. A proxy's password stays in the extension and the list shows only the address and username. Chrome and Edge cannot sign in to a SOCKS proxy, so a SOCKS proxy there must be one without a username and password
-- **Mode** - **Ad**, the default, sends only the requests that decide ads through the proxy. **All** sends every stream request through it. The video itself always downloads directly, in both modes
-- **Anonymous** - On by default, which is what earlier versions always did: live streams are requested as if you were logged out. Turn it off to use your Twitch login on twitch.tv, so subscriber and Turbo benefits apply. Your login goes only to Twitch, with that one request, and is never stored. With Anonymous off and the All mode, the login travels through the proxy: the proxy cannot read it, but Twitch sees your account coming from the proxy's address
-- **Proxy Status** - The shield button's color and tooltip show whether the proxy is off, ready, in use, inactive or needs attention. A proxy that stops working shows Inactive with the reason (could not connect, too slow, wrong username or password, or refused by Twitch) and a Retry button. If ads still show through a proxy, the Proxy settings say so
-- **Never Stops a Stream** - A proxied request that fails or takes longer than 4 seconds is sent again directly, so a bad proxy cannot stop playback
-- **Proxy Help** - The ? button explains each setting and lists the downsides of using a proxy: no guarantee, slower starts, the proxy's owner sees your address, free proxies fail often, Twitch refuses some proxies, and Twitch sees your login coming from the proxy's location
-- **Ad Tip** - The first time an ad shows on a live Twitch stream while Use proxy is off, a one-time tip points you to the Proxy settings
-
-### Changed
-
-- **Proxy Comes First** - With Use proxy on and the proxy working, a live Twitch stream plays the live feed through the proxy, whatever Use recorded source says. If that does not start, the earlier order applies
-- **Changes Apply at Once** - Changing a proxy setting while a live Twitch stream is playing restarts the stream so the change takes effect
-- **Connect to Battles Record by Approval** - No more pair code. Open Battles Record on this computer, select Connect in the Battles Record settings and approve the request in the app. If Battles Record's local service is stopped, the app offers to start it. If the app says no, or nobody answers within about two minutes, the reason is shown with a Try again button. Connecting a new browser needs Battles Record 2.0.0 or later; a browser already paired with an older version keeps working
-- **Battles Record Errors in Plain Words** - Failed downloads and library installs from Battles Record say why in plain words, with Battles Record's own detail on a second line. Library installs no longer time out with an error while they are still running
-- **Download Errors** - Failed downloads, and pauses or cancels that did not go through, show on a card that matches the rest of Battles Replay instead of plain red text
-- **Narrow Window** - The Discord and Support buttons show just their icons whenever the Battles Replay window is 720 px wide or less, not only on a small screen
-- **Removing a Channel from Recording** - Works in the player for a channel that was already in Battles Record's list
-
-### Removed
-
-- **Pair Codes and Remote Servers** - Battles Record on another computer is no longer supported. A saved remote address and its pairing are cleared on update. The Port field stays for a non-standard setup
-
-### Fixed
-
-- **Unpublished Streams in Battles Record** - Download via Battles Record works for unpublished Twitch streams instead of stopping at "Failed to extract video information". They download in Source quality and are named after the stream and its date. Needs Battles Record 2.0.0 or later
-- **Battles Record Downloads List** - A download sent to Battles Record shows its title and a Twitch badge in Downloads straight away, instead of Untitled Stream and Other until you reloaded the page, and names its quality once, as you picked it
-- **Battles Record Download Options** - Follow the video you switch to, instead of keeping the first video's title and formats
-
-### Permissions
-
-- **Chrome and Edge** - Ask you to approve a new permission after the update and keep Battles Replay turned off until you do. It is used only to send Twitch's stream requests through your proxy and to answer the proxy's own sign-in
-- **Firefox** - Asks once, from the extension's settings page, the first time you need a proxy (Allow in settings)
-- **Shared Routing in Chrome and Edge** - Chrome can only route by site, so while a stream is starting through the proxy, other Twitch requests from your browser may briefly use the proxy too, and other sites skip a proxy set in your computer's settings. With the All mode this lasts for as long as the stream plays. If a VPN or another extension already sets your browser's proxy, Battles Replay leaves it alone and says so
-- **Nothing New Sent to TeamBattles** - The only new party is the proxy you add
-</Accordion>
-
-<Accordion title="v3.2.0 - November 23, 2026">
-### Added
-
-- **View Mode** - Appearance has a View mode in place of the Draggable window switch. **Docked** is the dialog over the page (the default). **Floating** is a window you move by its top edge and resize from the corner while you keep using the page; if you had Draggable window on, Floating is chosen for you. **Window** opens Battles Replay in a separate always-on-top window that stays visible when you switch tabs, windows or apps. Browsing, downloads, settings, the tour, the player, chat and shortcuts all work there, and closing that window closes Battles Replay. It needs Chrome or Edge 116 or later, or Firefox 151 or later, on a computer; elsewhere the choice is disabled and says why
-- **Chat Mode** - Chooses where the chat you open from the Twitch or Kick player button shows. **Floating**, the default, floats it over the page as before. **Window** gives it its own always-on-top window that stays visible over a fullscreen player and outside the tab. Fade when idle is not available there, and a chat in a window does not reopen by itself when a page loads
-- **Mini Player Mode** - **Floating**, the default, is the mini player over the page as before. **Window** opens it in its own always-on-top window: move and resize the window itself, turn on chat to dock it beside or below the video, and close it with the window's close button. Expand takes you back to the full player in the tab. If your browser will not open the window, the mini player floats instead
-- **One Window per Tab** - While View mode is Window, chat stays Floating and the mini player takes over Battles Replay's window. Your own choices come back when you leave the Window view
-- **Click to Open** - Browsers only open these windows when you click. When Battles Replay opens some other way, such as from a notification or from the toolbar button in Firefox, a small card in the page asks you to click. If the browser still refuses, View mode switches to Floating and tells you
-
-### Changed
-
-- **Floating Trigger** - The Draggable trigger switch is now called Floating trigger. It works as before
-- **Live Volume** - A live stream starts at the volume the Twitch or Kick player on that page is set to, so it is not suddenly louder or quieter. Mute is not copied, and you change the volume as before
-- **Fullscreen in a Window** - In a window, the player's fullscreen button fills the window with the video, because browsers do not allow fullscreen there
-- **Toolbar Button** - In Chrome and Edge, the toolbar button can open Battles Replay in its own window on any site
-- **Back to Tab** - The browser's own back-to-tab control is hidden on these windows. Use Battles Replay's Expand button to return to the tab
-- **Shortcut Reset** - Reset all to defaults in Keyboard Shortcuts asks you to click again to confirm, instead of opening a browser dialog
-- **Download Options** - The hint about time formats and arrow keys under the start and end times is gone. A message appears there only when a time is invalid
-- **Reset Appearance** - Also forgets the sizes of these windows and where you placed the floating mini player
-- **Background Tabs** - Closing Battles Replay from its own window while the page's tab is in the background no longer starts the Twitch or Kick player in that hidden tab
-
-### Fixed
-
-- **Cancelled Saves** - Cancelling the save dialog when a download finishes no longer stops the queue. The next download starts, and the cancelled one waits as Save cancelled until you press its Save button, which brings the dialog back without downloading it again. In Firefox a cancelled save no longer counts as a failed download
-- **Live Stream in Search** - Switching the platform menu away and back to Twitch brings back the live stream at the top of your results, not just the videos
-- **Chat Button** - The chat button in the Twitch and Kick player opens the chat while Battles Replay is on Browse, Downloads or Settings. It used to do nothing until you opened a video
-- **Expanding the Mini Player** - After you expand the mini player, the Battles button closes the window on the first click, and the page's own player stays paused underneath
-- **Edit Shortcuts** - The Edit shortcuts link in the shortcuts help works while the mini player is showing
-- **Background Countdowns** - The live chat's slow-mode countdown and the Battles Record pairing countdown keep real time while the tab is in the background
-- **Copy Buttons** - Copy M3U8 URL and the connection log's copy button say when copying failed
-- **Emote Picker** - Shrinks to fit a short chat instead of being cut off at the top
-- **Chat in a Smaller Window** - The chat on Battles Replay's own player stays in reach when you make the window smaller
-</Accordion>
-
-<Accordion title="v3.1.1 - November 21, 2026">
-### Changed
-
-- **Themed Notices** - Warnings and errors across the extension use one card that follows your theme and corners, instead of fixed colors that were hard to read on Bone
-- **Search Errors** - Say what was searched for: Channel not found, Video not found, or Search failed with the reason
-- **Empty Chat** - A chat icon sits above the message when there is nothing to show, and "Waiting for new arrivals" now reads "Waiting for messages". With Fade when idle on, the message fades with the chat header
-
-### Fixed
-
-- **Your Chat Messages** - Messages you send from live chat show your badges and name color for that channel, as in Twitch's own chat
-- **Emote Picker** - Screen readers announce it as a dialog named Emotes
-- **Dragging the Tour** - With Draggable window on, the welcome and What's New tour can be dragged from anywhere along its top
-</Accordion>
-
-<Accordion title="v3.1.0 - November 20, 2026">
-### Added
-
-- **Appearance** - A new Settings card with the teambattles.gg looks: Onyx, Navy, Graphite, Bone or System themes, a Red, Amber, Cyan or Lime accent, High contrast, Reduce motion, Comfortable or Compact density, and Sharp, Soft or Rounded corners. The chat, mini player, player controls, notifications, the extension settings page and the audio visualizer follow along. Reset appearance restores every default
-- **Themed Chat** - The live and replay chat use your theme's colors and are fully opaque, unless you pick your own color or lower the opacity. Theme beside each color returns it to the theme
-- **Draggable Trigger** - Swaps the button beside the Twitch and Kick search field for a floating one you can drag anywhere. It stays above the page, even over a fullscreen player
-- **Draggable Window** - Opens Battles Replay as a window you drag by its top bar and resize from the corner while you keep using the page. Clicking outside no longer closes it
-- **Make It Yours** - The tour gains a step with every Appearance option, shown to new users and to everyone updating from an earlier version
-
-### Changed
-
-- **What's New Catches Up** - After an update, What's New lists every release since the version you last saw, not just the newest one
-- **Platform Menu** - Opens a themed list with each platform's icon and a check on the current one, and works from the keyboard
-- **Emote Picker Tabs** - Use the same tab style as the rest of the extension
-- **Chat Panels** - The message count and status line at the bottom is gone; the dot beside Live Chat still shows the connection. The emote picker opens right above the message bar
-- **Chat Near the Edge** - The floating chat can go as close to the screen edge as the main window
-
-### Fixed
-
-- **Cancelled Save Queue** - Cancelling a download whose save you had cancelled no longer leaves later downloads stuck on "Waiting for the previous file to be saved"
-- **Unpublished Stream Downloads** - No longer fail with "Failed to queue download: Invalid action payload"
-- **Unplayable Live Streams** - A live stream in a video format your browser cannot play no longer sits on "Initializing stream". It falls back to the normal live source straight away, and says so if that cannot play either
-- **Escape in Menus** - Escape closes an open menu, such as the platform menu, instead of the whole window
-- **Button Sizes** - Chat header and player control buttons are one size again, follow your Corners setting, and use your accent instead of Twitch purple
-- **Battles Record Banner** - Its feature descriptions use the main text color, so they read clearly on every theme
-- **What's New Ripple** - The red ripple behind the welcome screen sweeps outward again instead of blinking
-</Accordion>
-
-<Accordion title="v3.0.1 - November 19, 2026">
-Version 3.0.0 was withdrawn from Firefox Add-ons, which never accepts a version number twice, so this release ships as 3.0.1.
-
-### Added
-
-- **Stream History from TeamBattles** - Unlisted Twitch broadcasts now come from the TeamBattles stream index instead of SullyGnome. The index records streams while they are live, so history starts November 17, 2026, and streams only SullyGnome listed no longer appear. Cards show each stream's title, and a recording the index has already found opens straight away instead of being searched for
-- **Index Streamers I Watch** - A new setting, on by default. It sends the stream index the Twitch channel ids of streamers you follow, favorite or watch live for a minute (in the extension or on twitch.tv), so their streams are recorded too. No account, user id or cookies are sent, and nothing is sent until you have seen What's New. Turn it off in Settings. On Firefox this is declared as browsing-activity data, so the update asks you to approve it
-- **Removed by Twitch** - Recordings the index knows Twitch removed are marked that way, and the player says when it happened
-- **Clearer History Notices** - The archive notice explains a channel the index has just started recording, rate limits and outages. When a channel has no archives, its history start date is part of the No archives found message
-- **Title in the Mini Player** - The mini player shows the channel badge with the stream or video title beside it once it is wide enough, and fullscreen shows the title too. Both fade with the controls, and the mini player's controls grow with its size
-
-### Changed
-
-- **Firefox 140 or Later** - Firefox now needs version 140 or later (Firefox for Android 142 or later), the first with Firefox's own consent prompt for add-on data, so every Firefox user approves Index streamers I watch through it. Older Firefox versions stay on 2.6.1
-- **Secure Extension Settings** - Account connections, API credentials and Battles Record pairing open in their own extension settings tab, laid out like teambattles.gg. The player's Settings tab shows their status at a glance, with an Open secure settings button and jump links to each section
-- **Battles Record Connections** - Remote Battles Record servers need an encrypted (WSS) connection with a trusted certificate. Pair again after this update or after changing servers. Desktop downloads are public by default; Twitch and Instagram account access are separate opt-ins that each ask for browser permission before sign-in cookies are shared
-- **Live Chat Timing** - Live chat shows messages as they arrive. Turn on Follow video in the chat settings to hold chat to the video through pauses and rewinds, using the chat received while you were watching
-- **Search Row** - The channel card sits beside the search field on larger screens, with a Follow star inside it, and every control on the row shares one height. The platform menu shows each platform's icon
-- **Source History** - Keeps 1 to 120 minutes of links and timing, not footage, so Save and Clip fetch the video while Twitch still serves it
-- **Exports** - Every file type can split into parts, sized by a 64 MiB input budget per part by default (adjustable from 16 to 128 MiB). Sections of 30 seconds or less are re-encoded for an exact cut; longer ones are copied without re-encoding, so they may start or end slightly off your markers. Long downloads used to re-encode the whole selection, which made them very slow
-- **Download Controls** - Pause, Resume and Cancel for the filter you are viewing sit beside the filter buttons on wider windows. A download waiting on a request says so in its status instead of in a separate line
-- **Following Alerts** - Following errors, such as a failed favorite, appear in the alert at the bottom of the window that downloads use
-- **Lighter Page Launch** - The Battles button loads the interface when you open it and keeps it ready afterwards
-
-### Removed
-
-- **SullyGnome** - No longer used, and its site permission is gone
-- **Export Precision Setting** - Short sections are always cut exactly and long ones are always copied, so there is nothing to choose
-- **Following Status Line** - The line above Live Now about live checks and the archive limit. Live status still refreshes every minute
-
-### Fixed
-
-- **Connect Kick** - Works again with kick.com open in a tab. It had been asking Kick for your account at an address Kick no longer serves
-- **Sync Kick Follows** - Works again. Every signed-in account was told it was not signed in to Kick. It now reads your whole follow list
-- **Kick Videos** - Videos opened from kick.com video pages play again instead of reporting that they were deleted. Kick now links videos by a newer id that needs the channel, so to search one yourself use `vod:channel/video-id`. Chat replay works on those pages too
-- **Kick Chat** - Live chat connects and chat replay shows messages again, after Kick changed both services. Sending from a kick.com tab includes the sign-in Kick now requires
-- **Kick Archives and Live Streams** - Archives list each video once, live streams show their thumbnails again, and dates and live start times are no longer shifted by your timezone
-- **Kick Battles Button** - Sits beside kick.com's search field again instead of above it
-- **Favorites in Following** - Starring a channel in Following no longer fails with "Invalid action payload"
-- **Sign-in Errors** - Twitch and Kick sign-in say why they failed instead of reporting every failure as cancelled or not logged in
-- **Following Live Status** - Works again when you follow more than 15 Twitch channels
-- **Pause and Latest Available** - Pausing a live stream keeps your place, and Latest available jumps to the newest point the source can play
-- **Player Controls** - Moving the pointer brings hidden controls back, including in fullscreen. A click inside the player no longer keeps them on screen: they hide once the pointer leaves the mini player, or when the main player goes idle
-- **Quality and Volume Menus** - The quality menu opens when you hover the gear, like volume. Neither covers its own button, and in a small player they open downwards instead of being cut off
-- **Reopening Keeps Your Place** - Reopening the extension on the same channel or video page keeps your own search instead of searching that channel again
-- **Download Options on Short Windows** - The options scroll, so the Download button stays reachable
-- **Twitch Archive Search** - No longer reports incomplete data on channels whose last page of archives has no further pages
-- **Safer Requests** - Sign-in, playback, export and settings requests are checked more strictly, and connection logs show text exactly as received
-</Accordion>
-
-<Accordion title="v2.6.1 - August 29, 2026">
-### Changed
-
-- **New extension icon** - Battles Replay has a new mark: a red replay ring around a play button, replacing the crossed-swords-and-replay-arrow line icon. You will see it on the toolbar button, in your browser's list of extensions, on the button the extension adds to the Twitch page header, and in the What's New panel. The header button still takes its colour from the page navigation around it
-
-### Notes
-
-- Nothing else changed in this release. Everything from 2.6.0 - playing live streams from Twitch's own recording, finding recordings on more channels, and the live playback fixes - works exactly as it did
-</Accordion>
-
-<Accordion title="v2.6.0 - July 26, 2026">
-### Added
-- **Recorded Source for Live** - Twitch live streams can play from a recorded source (Twitch's own in-progress recording of the broadcast) that may avoid ads on some channels. A "Use recorded source" toggle in Settings controls it, on by default. The recorded source runs behind the live broadcast, so the player tag reads DELAYED and live chat runs ahead of the picture; turn the setting off to watch the channel's live stream instead
-
-### Changed
-
-- **Source Chosen When the Stream Opens** - The live source now follows your setting, either the recorded source or the normal live stream, instead of being resolved automatically. The player only changes source mid-stream if the one you chose turns out to be unplayable, in which case it falls back to the normal live stream
-- **Steadier Live Buffer** - Latency and buffering targets scale with the stream's own segment length instead of a fixed number of seconds, and the forward buffer is deeper so one slow segment no longer drains it
-- **Live Tag** - Reads DELAYED in amber with a static dot while a live stream plays from the recorded source, and LIVE in red otherwise; hover it for a short explanation. The tag appears in both the main player and the mini player, and the duplicate LIVE pill next to the stream title has been removed
-- **Quality Menu Without HEVC** - On browsers without HEVC support, the recorded source's Source quality is left out of the live quality menu when other qualities are available, so playback picks one that decodes
-
-### Removed
-
-- **Live Ad Filtering** - Earlier versions tried to strip ad segments out of the live playlist, but Twitch inserts live ads into the stream itself and the filter could not reliably remove them. Live streams playing from the normal live source now show ads as Twitch delivers them; the recorded source, on by default, may avoid ads on some channels
-
-### Fixed
-
-- **Recordings Found on More Channels** - The recorded source and unpublished stream discovery now check every Twitch content server. Channels served by the ones that were being missed reported no recorded source and turned up no unpublished streams even when a recording existed; in a sample of 330 live channels, a little over half were on a server the extension was not checking
-- **Unknown Content Servers Recovered** - When every known server comes up empty, the extension works out where the channel records to from its own most recent past broadcast and remembers it, so later streams and searches find it directly. This runs in the background and never delays playback
-- **Live Autoplay and Resume** - Opening a live stream from a channel page starts playing instead of sitting paused, and reopening the extension on a loaded live stream picks it back up at the live edge. VODs still reopen paused where you left off
-- **Channel Switching** - Switching to a different channel and reopening the extension discards the previous stream and loads the new channel's
-- **Play Returns to the Live Edge** - Pressing play on a paused live stream jumps to the live edge instead of resuming minutes behind it; a deliberate rewind into the buffered part still keeps your position
-- **Jump to Live in Audio-Only** - The "Jump to live" button now works in audio-only mode
-- **No Catch-Up Speed-Up** - Live playback no longer speeds up to 1.1x to chase the stream, which shifted audio pitch and made motion look uneven
-- **Recorded Source Stutter** - Live playback from the recorded source no longer freezes for a moment every few seconds
-- **Large Segments and Source Lookup** - Large live segments no longer time out on slower connections, and looking up a live source can no longer hang
-- **Black Screen at Startup** - The player keeps the loading spinner up until video is actually rendering, and falls back to the normal live stream if the recorded source cannot be decoded
-</Accordion>
-
-<Accordion title="v2.5.2 - July 12, 2026">
-### Changed
-- **Store Listing** - Extension name updated to "Battles Replay: Twitch & Kick VOD Downloader"; store descriptions now mention clip downloads
-- **Chat Replay Memory** - VOD chat replay no longer keeps the entire stream's chat in memory during long sessions and renders more efficiently, reducing memory growth and jank
-- **Resume Memory** - Resuming a large or partially-downloaded VOD no longer loads every saved segment into memory at once, avoiding memory spikes that could crash the download
-- **Pipeline Overhead** - Lower memory and CPU use across the download and merge pipeline, live playback, background progress updates, and page-navigation detection
-
-### Fixed
-
-- **Live Ad Filtering** - Ad filtering stays active after switching between audio-only and video; previously the switch disabled it until the stream was reloaded
-</Accordion>
-
-<Accordion title="v2.5.1 - May 20, 2026">
-### Added
-- **Follow Button on Search Results** - The channel row returned by a streamer search now has a Follow / Following button to add or remove the channel from your Discover feed
-- **Live Indicator on Followed Channels** - Red ring, pulsing dot, LIVE badge, and current game name when a followed channel is streaming; live channels sort to the top of the grid
-
-### Changed
-
-- **Discover Tab** - The "All" platform option is now named Discover so its purpose is clearer
-- **Duration Format** - Live and VOD durations share one human-readable format (e.g. `4h 28m 15s`); the "Live for" prefix is gone since the LIVE badge already signals it
-- **Date Filters** - Range filters show "Start Date" / "End Date" hints instead of the browser-default `mm/dd/yyyy`
-- **Reduced Red** - Quieter active-tab highlight plus neutral game tags and platform dots, so the LIVE indicator stands out again
-- **Default Search Platform** - Searching a channel name from Discover defaults to Twitch instead of failing with an unknown-platform error; switch the dropdown to Kick for a Kick search
-- **Followed Channels Cards** - Larger cards with design-system colors, a platform dot on the avatar, a dedicated unfollow button, and follower count when known
-- **Live Now Cards** - Bigger 16:9 thumbnails, animated hover play indicator, viewer count and live duration pills, and a star marker on favorites
-- **Starred Channel Sorting** - Favorites float to the top of both Live Now and Followed Channels within their current status group
-
-### Fixed
-
-- **Non-Video Site Landing** - Opening the extension on a non-video site (google.com, etc.) lands on Discover instead of an empty "Other" URL extractor
-- **First-Click Open** - The toolbar icon opens the modal on the first click on non-Twitch/Kick sites; previously a race dispatched the modal-show event before the listener was registered
-- **Immediate Live Status** - Newly followed channels refresh their live status on follow instead of waiting up to 5 minutes for the next scheduled poll
-- **Follower Counts** - Starring from a search result stores follower count and partner / affiliate flags, so cards show the real number instead of "0 followers"
-- **Empty Following View** - Reads "No followed channels yet" and is properly centered in the modal
-- **Discover Scrollbar** - The empty state no longer produces a stray scrollbar
-- **Following Settings** - The Following section under Settings matches the look of every other settings card
-- **Search Bar Cleanup** - Removed the orphaned "Never refreshed" label and unlabeled refresh button
-- **Avatar Placeholder** - Channels with a missing or broken profile image show a letter avatar instead of an empty circle
-- **Live Twitch from Non-Twitch Pages** - Live streams now play when the extension is opened from any page; fixed loader selection keying off the stream platform instead of the host page, HLS.js `lowLatencyMode` silently replacing the background-proxy loader, unfetchable blob-URL playlists, the ad-filter secondary stream's direct fetch, and Chrome MV3 stripping binary data during service-worker messaging (fragments now transit as base64)
-</Accordion>
-
-<Accordion title="v2.5.0 - May 15, 2026">
-	### Added - **Following Home** - A landing view in Browse showing your starred channels, who is
-	live now, and recent VODs from all your favorites in one feed - **Star a Channel** - Every channel
-	card has a star button to add the channel to your Following list - **Follow Sync** - Pull your
-	existing Twitch and Kick follows in from Settings in one click - **Live Notifications** - Optional
-	browser notifications when a starred channel goes live (off by default)
-</Accordion>
-
-<Accordion title="v2.4.0 - April 30, 2026">
-### Changed
-- **Resume on Reopen** - Closing the modal or mini player and reopening it resumes playback from where you left off
-
-### Fixed
-
-- **Player Switching** - Switching between the modal player and the mini player no longer reloads the stream
-- **Audio-Only Mode** - Shows the visualizer instead of a black screen, and player controls stay responsive when toggling
-- **Live Auto-Open** - Opening the extension on a live channel page goes straight to the live player again instead of the empty Browse tab
-</Accordion>
-
-<Accordion title="v2.3.0 - April 29, 2026">
-### Added
-- **Keyboard Shortcuts** - 50+ customizable shortcuts across the modal, browse view, VOD player, live player, and mini player, including YouTube/Twitch-style controls (`Space`/`K` play-pause, `J`/`L` seek, `M` mute, `F` fullscreen), tab switching (`1`/`2`/`3`), search focus (`/`), and bulk download actions
-- **Help Overlay** - Press `?` to view all shortcuts for the current context
-- **Rebinding** - A "Keyboard Shortcuts" section in Settings to rebind any action, add multiple bindings per action, or disable shortcuts entirely
-- **Playback Rate Control** - VOD playback speed via `Shift+,` / `Shift+.` in steps from 0.25x to 2x; persists across sessions
-
-### Fixed
-
-- **Help Overlay Gating** - The `?` shortcut only opens when the extension overlay or mini player is open; previously it opened from any host page and could show stale player keybinds
-- **Live Stream Mini Player** - Opening the mini player on a live stream no longer hangs on a loading spinner
-</Accordion>
-
-<Accordion title="v2.2.2 - March 31, 2026">
-	### Other - **Uninstall Survey** - Opening a feedback page when the extension is uninstalled
-</Accordion>
-
-<Accordion title="v2.2.1 - March 29, 2026">
-### Added
-- **Non-Native Site Playback** - VODs and live streams now play when the extension is opened from any page (e.g. toolbar button on google.com) via background service worker proxy to bypass CORS
-
-### Changed
-
-- **Live Buffer Memory** - Buffer stores URL metadata instead of full binary segment data, reducing RAM usage by ~1.8 GB at Source quality
-- **Platform Resolution** - VodPlayer uses user-selected platform instead of relying solely on site detection; live chat and ad filtering work on non-native sites
-
-### Fixed
-
-- **HLS Error Recovery** - Network and media errors now retry with limits (3 network, 2 media) instead of looping infinitely
-- **CDN Bypass Cleanup** - Old HLS instance and blob URL properly destroyed before falling back to video-weaver
-- **Seeking Listener Leak** - Previous seeking listener removed before attaching new one on stream reload
-- **Downloads Tab Bulk Actions** - Clear All, Resume All, and Pause All now work correctly with Battles Record remote downloads
-- **Remote Download Tracking** - Progress events from other devices now add unknown downloads to the list instead of silently dropping them
-</Accordion>
-
-<Accordion title="v2.2.0 - March 26, 2026">
-### Added
-- **Auto Quality with Adaptive Bitrate** - Live streams default to Auto quality; HLS.js selects optimal quality based on bandwidth with dynamic indicator (e.g. "Auto (720p60)")
-- **In-Player Quality Selector** - Gear icon in player controls opens a popover with all available qualities plus Auto option
-- **Add/Remove Channel on Battles Record** - Add the current channel to Battles Record's recording list directly from the live player
-- **Channel State Sync** - Recording channel list syncs automatically across all connected Battles Record clients
-- **Custom Connection Address** - IP and port fields in Battles Record settings for connecting to an instance on another machine
-- **What's New Page** - Interactive 3-slide carousel shown on first install and after updates
-- **New Extension Icon** - Crossed swords and replay arrow design
-
-### Changed
-
-- **~50% Live Stream Bandwidth Reduction** - HLS.js FRAG_LOADED event captures segments at zero extra network cost, replacing the live-poller that independently downloaded every segment
-- **Smoother Ad Break Transitions** - Secondary ad-free stream awaits readiness before switching
-- **Gradual Catch-up** - Playback speeds up to 1.1x instead of hard-seeking when falling behind live edge
-- **Ad-Free Playback** - CDN bypass now matches selected quality and recovers mid-break
-- **FFmpeg Version** - Battles Record settings panel shows the installed FFmpeg version when connected
-</Accordion>
-
-<Accordion title="v2.1.4 - March 24, 2026">
-### Added
-- **Battles Record Integration** - WebSocket connection to the Battles Record desktop app for remote downloads
-- **Cross-Platform Browsing** - Website dropdown (Twitch/Kick/Other) for browsing content from any supported site
-- **Remote Downloads via yt-dlp** - Download from YouTube, Instagram, TikTok, and 1000+ sites through Battles Record
-- **Format Picker** - Resolution, codec, file size, and audio-only options when downloading via Battles Record
-- **Remote Download Tracking** - Remote downloads appear in the Downloads tab with platform badges
-- **Download Filter Bar** - Filter downloads by type (All, Local, Remote)
-- **Connection Badge** - Real-time Battles Record connection status indicator in the extension header
-- **VodPlayer BR Toggle** - "Download via Battles Record" option for Twitch/Kick VODs
-- **OTP Pairing Flow** - Secure 6-digit one-time password to pair with Battles Record
-- **Library Management** - Install and update yt-dlp and FFmpeg from extension settings
-- **WebSocket Connection Log** - Debug log for Battles Record connection troubleshooting
-- **Cookie Forwarding** - Authenticated downloads using browser session cookies
-- **Auto-Extract Video Info** - Automatic metadata extraction on supported sites
-- **Platform Badges** - Download items display platform-specific badges
-
-### Changed
-
-- **Settings Page** - New Battles Record section with pairing, library management, and connection log
-- **Downloads Tab** - Supports mixed local and remote downloads with a filter bar
-- **Browse Tab** - Website dropdown for cross-platform content browsing
-</Accordion>
-
-<Accordion title="v2.1.3 - March 13, 2026">
-### Added
-- **Toolbar Icon Toggle** - Click the extension icon to toggle the modal
-- **Badge Image Scraping** - Badge images scraped from platform DOM with API fallback
-- **Battles Record Promo Banner** - Buffer warning with Battles Record feature highlights
-- **CDN Bypass Module** - Ad-free live stream URL detection with CDN URL construction
-- **Ad-Free Live Stream Playback** - Auto-skip commercials during Twitch live streams
-- **Chat History Backfill** - Live chat loads up to 100 recent messages when opened
-- **Download Queue Persistence** - Download queue survives browser and service worker restarts
-- **FFmpeg Loading Timeout** - 30-second timeout to prevent indefinite FFmpeg loading hangs
-- **Live Buffer Memory Tracking** - Monitor memory usage with 1 GB warning threshold
-- **Bundled Fonts** - Inter and Bebas Neue loaded locally instead of Google Fonts
-- **MiniPlayer Snap-to-Edge** - Mini player snaps to nearest screen edge on drag release
-
-### Changed
-
-- **Buffer Duration Slider** - Changed to discrete steps (1, 2, 3, 5, 10, 15, 20, 30, 45, 60, 70, 80, 90, 100, 110, 120 min)
-- **WhatsNew Page** - Rendered as an embedded page instead of a floating dialog
-
-### Fixed
-
-- Modal reopen tab state no longer triggers unwanted live stream search
-- Various stability improvements for chat, downloads, and live buffer
-</Accordion>
-
-<Accordion title="v2.1.2 - January 29, 2026">
-### Changed
-- **Audio-Only Large Downloads** - Improved handling when audio downloads exceed 30 GB threshold
-  - Shows "Large Download Detected" modal instead of blocking error
-  - MP4 option disabled with explanation when it exceeds limit
-  - MP3 automatically selected as the recommended format
-
-### Fixed
-
-- **MP3 Size Estimation** - MP3 downloads now show correct size estimate (~1.25 GB instead of ~26 GB for long VODs)
-</Accordion>
-
-<Accordion title="v2.1.1 - January 29, 2026">
-### Fixed
-
-- **Keyboard Input Hijacking** - Kick and other host pages can no longer capture keyboard events from extension input fields
-</Accordion>
-
-<Accordion title="v2.1.0 - January 29, 2026">
-### Added
-- **Kick Platform Support** - Full support for the Kick streaming platform
-  - VOD browsing with thumbnails, durations, and categories
-  - VOD playback with quality selection
-  - Live stream playback with ad-free viewing
-  - Time range selection for partial VOD downloads
-  - Download queue integration (same features as Twitch)
-  - Live chat overlay with real-time messages
-  - VOD chat replay with emote rendering
-  - OAuth authentication for sending chat messages
-  - Picture-in-Picture support
-  - Audio visualizer for audio-only streams
-- **Platform Abstraction Layer** - New architecture for multi-platform support
-
-### Changed
-
-- Extension now works on both Twitch and Kick domains
-- Settings include separate connection options for each platform
-
-### Notes
-
-- Unpublished VOD recovery remains Twitch-only (requires SullyGnome integration)
-</Accordion>
-
-<Accordion title="v2.0.0 - January 24, 2026">
-### Added
-- **Twitch OAuth Authentication** - Connect with Twitch for authenticated features
-- **Live Chat Sending** - Send messages in live chat overlays with room state indicators
-- **Emote Picker** - Browse channel, global, and subscriber emotes with search
-- **@Mention Autocomplete** - Type @ to autocomplete usernames from recent chat
-- **Follow Button** - Follow channels directly from follower-only chat notices
-
-### Changed
-
-- Updated extension description to better reflect full feature set
-- Follower-only chat indicator now clearer and more compact
-
-### Fixed
-
-- Firefox OAuth authentication now works correctly
-- Badge API 401 errors when authenticated via OAuth
-</Accordion>
-
-<Accordion title="v1.9.0 - January 23, 2026">
-### Added
-- **Badge Images** - Displays actual Twitch badge images when API credentials configured
-- **Live Stream Recording** - Rolling buffer (5-120 min), clips, buffer save, stream end detection
-- **Native Chat Overlay** - Live chat on native Twitch player for fullscreen/theater mode
-- Reply indicators and action message styling in live chat
-- Authorization settings for optional API keys
-
-### Fixed
-
-- Standalone and modal chat overlays no longer overlap
-- Channel and subscriber emotes now render in live chat
-- Live buffer save handles fMP4 segments correctly
-</Accordion>
-
-<Accordion title="v1.8.0 - January 22, 2026">
-### Added
-- **IndexedDB Segment Storage** - Crash recovery with 48-hour auto-cleanup
-- **Large File Support (up to 30 GB)** - Format selection, chunked downloads
-- **TS Format Option** - Fast binary concatenation, minimal memory
-- **Configurable Chunk Size** - 500 MB to 1.7 GB
-
-### Changed
-
-- Segments persist to disk instead of RAM
-- Dramatically reduced memory usage
-</Accordion>
-
-<Accordion title="v1.7.0 - January 22, 2026">
-### Added
-- **Memory Usage Display** - Global and per-download indicators with color coding
-
-### Changed
-
-- Reduced peak memory usage during merge by ~50%
-- Merge progress shows percentage
-</Accordion>
-
-<Accordion title="v1.6.0 - January 21, 2026">
-	### Added - **Standalone Chat Overlay** - Use with Twitch's native player - Text color setting for
-	chat overlay - Fullscreen support for standalone chat
-</Accordion>
-
-<Accordion title="v1.5.0 - January 21, 2026">
-	### Added - **Chat Replay Overlay** - Synchronized, draggable, resizable - **Inline Chat
-	Settings** - Timestamps, badges, colors, opacity, font size - Pre-fetches messages 30 seconds
-	ahead
-</Accordion>
-
-<Accordion title="v1.4.0 - January 21, 2026">
-	### Added - **Picture-in-Picture Mini Player** - Floating player that persists across navigation -
-	Vertical volume slider - Settings tab with auto-PiP toggle - Volume persistence across sessions
-</Accordion>
-
-<Accordion title="v1.3.0 - January 20, 2026">
-	### Added - **Firefox Browser Support** (MV3) - Separate builds for Chrome and Firefox
-</Accordion>
-
-<Accordion title="v1.2.0 - January 20, 2026">
-	### Added - Support button linking to Ko-fi - Compact channel card with follower count and join
-	date
-</Accordion>
-
-<Accordion title="v1.1.0 - January 20, 2026">
-### Added
-- **Audio Visualizer** - 6 types: Bars, Wave, Mirrored, Mountain, Circular, Dots
-
-### Fixed
-
-- Audio Only quality now appears in dropdown
-- Modal close pauses playback
-</Accordion>
-
-<Accordion title="v1.0.0 - January 20, 2026">
-Initial release of Battles Replay.
-
-### Core Features
-
-- Channel search with smart input detection
-- VOD browsing with thumbnail grid and pagination
-- Unpublished VOD discovery via SullyGnome
-- HLS player with quality selection
-- Time range selection for partial downloads
-- Download queue with pause/resume/prioritize
-- FFmpeg.wasm for MP4 remuxing
-- Copy M3U8 URL for external players
+- **New VODs** - Videos show their picture, length, and category
+- **Kick Downloads** - Downloading a Kick video no longer fails if you have been watching it for a while
+- **Floating Trigger** - The floating button no longer covers a fullscreen video
 </Accordion>

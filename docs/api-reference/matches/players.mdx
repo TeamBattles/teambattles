@@ -1,13 +1,11 @@
 ---
 title: "Get Match Players"
-description: "Read participant-gated match player rows and attendance state."
+description: "List everyone in a match's line-up, with their attendance and check-in."
 openapi: "GET /matches/{matchId}/players"
 ---
 
-## Permission Required
+You can read the players of every match you can read with [Get Match Detail](/api-reference/matches/detail).
 
-This endpoint requires one of `matches.user_matches`, `matches.team_matches`, or `matches.org_matches` with `read` access.
+## Access
 
-## What's Returned
-
-Returns player rows with user and team IDs, roster type, check-in state, and attendance state. It does not return raw match player documents.
+- **Permission:** any one of `matches.user_matches:read`, `matches.team_matches:read`, or `matches.org_matches:read`

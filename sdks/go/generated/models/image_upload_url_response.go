@@ -7,7 +7,7 @@ import (
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-// ImageUploadUrlResponse a freshly minted Convex storage upload URL. POST the image to it to receive a storageId for use on a downstream write.
+// ImageUploadUrlResponse a new image upload URL. POST the image to it to receive a storageId for use on a downstream write.
 type ImageUploadUrlResponse struct {
     // Short-lived, single-use URL to POST the image bytes to.
     uploadUrl *string

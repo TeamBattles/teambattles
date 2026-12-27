@@ -32,13 +32,16 @@
 							"account/profile",
 							"account/connections",
 							"account/livestream",
-							"account/xp"
+							"account/xp",
+							"achievements/index",
+							"referrals/index"
 						]
 					},
 					{
 						"group": "Organizations",
 						"pages": [
 							"organizations/index",
+							"discovery/index",
 							"organizations/create",
 							"organizations/members",
 							"organizations/invites"
@@ -57,188 +60,167 @@
 						"group": "Matches",
 						"pages": [
 							"matches/index",
-							"matches/create",
-							"matches/settings",
 							"matches/accepting",
+							"matches/create",
+							"challenges",
+							"matches/settings",
 							"matches/scores",
-							"challenges"
-						]
-					},
-					{
-						"group": "Match Chat",
-						"pages": [
-							"chat/index",
-							"chat/messages",
-							"chat/settings"
+							"chat/index"
 						]
 					},
 					{
 						"group": "Leagues",
 						"pages": [
 							"leagues/index",
-							"leagues/discover",
-							"leagues/joining",
-							"leagues/profiles",
-							"leagues/leaderboards",
-							"leagues/rules",
-							"leagues/admin",
-							"leagues/seasons"
+							{
+								"group": "Playing in a league",
+								"pages": [
+									"leagues/discover",
+									"leagues/joining",
+									"leagues/leaderboards",
+									"leagues/rules"
+								]
+							},
+							{
+								"group": "Running a league",
+								"pages": [
+									"leagues/admin",
+									"leagues/seasons"
+								]
+							}
 						]
 					},
 					{
 						"group": "Tournaments",
 						"pages": [
 							"tournaments/index",
-							"tournaments/create",
-							"tournaments/formats",
 							"tournaments/free-agents",
-							"tournaments/admin"
-						]
-					},
-					{
-						"group": "Discovery",
-						"pages": [
-							"discovery/index",
-							"discovery/matches"
-						]
-					},
-					{
-						"group": "Notifications",
-						"pages": [
-							"notifications/index",
-							"notifications/subscriptions"
-						]
-					},
-					{
-						"group": "Achievements",
-						"pages": [
-							"achievements/index",
-							"achievements/categories",
-							"achievements/onboarding"
-						]
-					},
-					{
-						"group": "Referrals",
-						"pages": [
-							"referrals/index"
-						]
-					},
-					{
-						"group": "Settings",
-						"pages": [
-							"settings/index",
-							"settings/appearance",
-							"settings/connections",
-							"settings/notifications",
-							"settings/game-stats"
-						]
-					},
-					{
-						"group": "Subscriptions & Billing",
-						"pages": [
-							"subscriptions/index",
-							"subscriptions/billing",
-							"subscriptions/organization"
-						]
-					},
-					{
-						"group": "Tools",
-						"pages": [
-							"tools/index",
-							"tools/battles-replay",
-							"tools/brackets",
 							{
-								"group": "Battles Scheduler",
+								"group": "Running a tournament",
 								"pages": [
-									"tools/scheduler",
-									"tools/scheduler/build",
-									"tools/scheduler/lineups",
-									"tools/scheduler/exports"
-								]
-							},
-							{
-								"group": "Battles Record",
-								"pages": [
-									"tools/battles-record/index",
-									"tools/battles-record/installation",
-									"tools/battles-record/platforms",
-									"tools/battles-record/recordings",
-									"tools/battles-record/post-processing",
-									"tools/battles-record/storage",
-									"tools/battles-record/schedules",
-									"tools/battles-record/jellyfin",
-									"tools/battles-record/notifications",
-									"tools/battles-record/users",
-									"tools/battles-record/api",
-									"tools/battles-record/kick-oauth",
-									"tools/battles-record/troubleshooting"
-								]
-							},
-							{
-								"group": "Battles Overlay",
-								"pages": [
-									"tools/battles-overlay/index",
-									"tools/battles-overlay/simple",
-									"tools/battles-overlay/dock",
-									"tools/battles-overlay/setup",
-									"tools/battles-overlay/widgets",
-									"tools/battles-overlay/editor",
-									"tools/battles-overlay/visibility",
-									"tools/battles-overlay/troubleshooting"
-								]
-							},
-							{
-								"group": "Battles Strategy",
-								"pages": [
-									"strategy/managing-strategies",
-									"strategy/managing-boards",
-									"strategy/collab",
-									"strategy/custom-maps",
-									"strategy/motion-paths",
-									"strategy/embedding",
-									"strategy/keybinds",
-									"strategy/drawing-tool-styles"
-								]
-							},
-							{
-								"group": "Battles Bot",
-								"pages": [
-									"tools/bot/index",
-									"tools/bot/commands",
-									"tools/bot/settings",
-									"tools/bot/notifications",
-									"tools/bot/telegram"
+									"tournaments/create",
+									"tournaments/formats",
+									"tournaments/admin"
 								]
 							}
-						]
-					},
-					{
-						"group": "Support",
-						"pages": [
-							"support/index",
-							"support/create",
-							"support/manage"
 						]
 					},
 					{
 						"group": "Games",
 						"pages": [
 							"games/index",
-							"games/cod-bo6",
-							"games/cod-bo7",
 							"games/cod-mw4",
+							"games/cod-bo7",
+							"games/cod-bo6",
 							"games/cs2",
+							"games/valorant",
 							"games/league-of-legends",
-							"games/rainbow-six-siege",
-							"games/valorant"
+							"games/rainbow-six-siege"
 						]
 					},
 					{
-						"group": "Reference",
+						"group": "Settings & Plans",
 						"pages": [
-							"reference/index",
-							"reference/glossary",
-							"reference/troubleshooting"
+							"settings/index",
+							"settings/appearance",
+							"notifications/index",
+							"settings/game-stats",
+							"subscriptions/index",
+							"subscriptions/billing",
+							"subscriptions/organization"
+						]
+					},
+					{
+						"group": "Help",
+						"pages": [
+							"support/index",
+							"support/create",
+							"reference/troubleshooting",
+							"reference/glossary"
+						]
+					}
+				]
+			},
+			{
+				"tab": "Tools",
+				"groups": [
+					{
+						"group": "Tools",
+						"pages": [
+							"tools/index"
+						]
+					},
+					{
+						"group": "Battles Overlay",
+						"pages": [
+							"tools/battles-overlay/index",
+							"tools/battles-overlay/simple",
+							"tools/battles-overlay/setup",
+							"tools/battles-overlay/widgets",
+							"tools/battles-overlay/editor",
+							"tools/battles-overlay/dock",
+							"tools/battles-overlay/visibility",
+							"tools/battles-overlay/troubleshooting"
+						]
+					},
+					{
+						"group": "Battles Strategy",
+						"pages": [
+							"strategy/managing-strategies",
+							"strategy/managing-boards",
+							"strategy/motion-paths",
+							"strategy/collab",
+							"strategy/custom-maps",
+							"strategy/embedding",
+							"strategy/keybinds"
+						]
+					},
+					{
+						"group": "Battles Brackets",
+						"pages": [
+							"tools/brackets"
+						]
+					},
+					{
+						"group": "Battles Scheduler",
+						"pages": [
+							"tools/scheduler",
+							"tools/scheduler/build",
+							"tools/scheduler/lineups",
+							"tools/scheduler/exports"
+						]
+					},
+					{
+						"group": "Battles Bot",
+						"pages": [
+							"tools/bot/index",
+							"tools/bot/commands",
+							"tools/bot/settings",
+							"tools/bot/notifications",
+							"tools/bot/telegram"
+						]
+					},
+					{
+						"group": "Battles Replay",
+						"pages": [
+							"tools/battles-replay"
+						]
+					},
+					{
+						"group": "Battles Record",
+						"pages": [
+							"tools/battles-record/index",
+							"tools/battles-record/installation",
+							"tools/battles-record/platforms",
+							"tools/battles-record/recordings",
+							"tools/battles-record/post-processing",
+							"tools/battles-record/storage",
+							"tools/battles-record/schedules",
+							"tools/battles-record/notifications",
+							"tools/battles-record/jellyfin",
+							"tools/battles-record/users",
+							"tools/battles-record/advanced",
+							"tools/battles-record/troubleshooting"
 						]
 					}
 				]
@@ -257,7 +239,6 @@
 						"group": "Guides",
 						"pages": [
 							"developers/score-submission",
-							"developers/match-lifecycle",
 							"developers/webhooks",
 							"developers/rate-limits",
 							"developers/metrics",
@@ -769,6 +750,70 @@
 		{
 			"source": "/api-reference/introduction",
 			"destination": "/developers"
+		},
+		{
+			"source": "/achievements/categories",
+			"destination": "/achievements"
+		},
+		{
+			"source": "/achievements/onboarding",
+			"destination": "/dashboard"
+		},
+		{
+			"source": "/chat/messages",
+			"destination": "/chat"
+		},
+		{
+			"source": "/chat/settings",
+			"destination": "/chat"
+		},
+		{
+			"source": "/discovery/matches",
+			"destination": "/matches/accepting"
+		},
+		{
+			"source": "/leagues/profiles",
+			"destination": "/leagues/discover"
+		},
+		{
+			"source": "/notifications/subscriptions",
+			"destination": "/notifications"
+		},
+		{
+			"source": "/settings/connections",
+			"destination": "/account/connections"
+		},
+		{
+			"source": "/settings/notifications",
+			"destination": "/notifications"
+		},
+		{
+			"source": "/support/manage",
+			"destination": "/support"
+		},
+		{
+			"source": "/reference",
+			"destination": "/subscriptions"
+		},
+		{
+			"source": "/reference/index",
+			"destination": "/subscriptions"
+		},
+		{
+			"source": "/strategy/drawing-tool-styles",
+			"destination": "/strategy/managing-strategies#drawing-tools"
+		},
+		{
+			"source": "/tools/battles-record/api",
+			"destination": "/tools/battles-record"
+		},
+		{
+			"source": "/tools/battles-record/kick-oauth",
+			"destination": "/tools/battles-record/platforms"
+		},
+		{
+			"source": "/developers/match-lifecycle",
+			"destination": "/developers/game-developer-api"
 		}
 	],
 	"logo": {

@@ -25,7 +25,7 @@ namespace TeamBattles.Sdk.Orgs
             get => new global::TeamBattles.Sdk.Orgs.Discover.DiscoverRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the TeamBattles.Sdk.orgs.item collection</summary>
-        /// <param name="position">Organization slug or Convex organization ID.</param>
+        /// <param name="position">Organization slug or organization ID.</param>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Orgs.Item.WithIdentifierItemRequestBuilder"/></returns>
         public global::TeamBattles.Sdk.Orgs.Item.WithIdentifierItemRequestBuilder this[string position]
         {

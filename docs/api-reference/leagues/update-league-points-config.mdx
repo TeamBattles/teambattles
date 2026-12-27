@@ -1,103 +1,47 @@
 ---
 title: "Update League Points Config"
-description: "Create or update the points configuration for a league game."
+description: "Set how teams earn and lose points in a league game."
 openapi: "POST /leagues/{identifier}/points/update"
 ---
 
-## Permission Required
+## Access
 
-This endpoint requires a personal or developer API key whose owner is currently a league **ADMIN** of the league in the path, with the `points` league capability set to `write` on the key. League API access is gated at api_pro on the **league owner's** plan; when the owner's plan lacks it, the request receives `403 error_api_feature_required`.
+- **Permission:** `leagues.capabilities.points:write`
+- **Who:** the key's owner must be an admin or the owner of the league
+- **Plan:** the league owner needs Pro or higher
+- **League:** put the league's slug in the path, not its ID
 
-## Access / Membership Rules
+## Fields
 
-You must have a **MANAGER or higher** role in the league (or be a TeamBattles staff member) to manage the points config. If you lack the required access, you'll receive a `403` error.
+Only `gameId` is required. Fields you leave out keep their value. The game must be turned on in the league. `gameId` is the `convexId` of the game in [List Games](/api-reference/games/list).
 
-The `{identifier}` path parameter is the league **slug** - the URL-friendly league name (e.g., `my-league`).
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `unitLabel` | string | What points are called: `POINTS` or `EXPERIENCE` |
+| `baseWin` | number | Points for a win, 0 to 1000 |
+| `baseLoss` | number | Points taken for a loss, 0 to 1000. Send a positive number |
+| `baseDraw` | number | Points for a draw, 0 to 1000 |
+| `allowNegative` | boolean | A team's points can go below zero |
+| `streakBonusEnabled` | boolean | Give a bonus for win streaks |
+| `streakBreakpoints` | array | Streak bonuses as `{ count, bonus }`, lowest `count` first |
+| `challengerWinBonus` | number | Bonus when the challenging team wins |
+| `challengedWinBonus` | number | Bonus when the challenged team wins |
+| `forfeitPenalty` | number | Points taken for a forfeit |
+| `challengeRefuseAdditionalPenalty` | number | Points taken on top of `forfeitPenalty` for refusing a challenge |
+| `challengeCancelGracePeriodHours` | number | Hours in which a challenge or an accepted match can be cancelled without a forfeit, 0 to 168 |
+| `matchupCooldownHours` | number | Hours before the same two teams can play for points again, 0 to 168 |
+| `scrimmageAwardsPoints` | boolean | Give points while no season is active |
 
-## What's Returned
+All bonuses are a share of the points for the win: `0.5` adds 50%, and `1` doubles them.
 
-Creates or updates the points configuration for one of the league's games. On success the response is `{ "success": true, "configId": "<id>", "timestamp": "<ISO 8601>" }`.
+## Example body
 
-## Request Body
-
-Only `gameId` is required. Every other field is optional - omitted fields keep their current value.
-
-| Parameter                          | Type    | Required | Description                                                        |
-| ---------------------------------- | ------- | -------- | ------------------------------------------------------------------ |
-| `gameId`                           | string  | Yes      | Game ID whose points config should change.                         |
-| `unitLabel`                        | string  | No       | Scoring unit label: `POINTS` or `EXPERIENCE`.                       |
-| `baseWin`                          | number  | No       | Base points awarded for a win.                                     |
-| `baseLoss`                         | number  | No       | Base points awarded (or deducted) for a loss.                      |
-| `baseDraw`                         | number  | No       | Base points awarded for a draw.                                    |
-| `allowNegative`                    | boolean | No       | Whether team totals may go below zero.                             |
-| `streakBonusEnabled`               | boolean | No       | Whether win-streak bonuses are applied.                            |
-| `streakBreakpoints`                | array   | No       | Streak bonus tiers as `{ count, bonus }` pairs.                    |
-| `challengerWinBonus`               | number  | No       | Extra points when the challenger wins.                             |
-| `challengedWinBonus`               | number  | No       | Extra points when the challenged team wins.                        |
-| `forfeitPenalty`                   | number  | No       | Points penalty applied on a forfeit.                               |
-| `challengeRefuseAdditionalPenalty` | number  | No       | Additional penalty for refusing a challenge.                       |
-| `challengeCancelGracePeriodHours`  | number  | No       | Grace period (hours) before a cancelled challenge is penalized.    |
-| `matchupCooldownHours`             | number  | No       | Cooldown (hours) between point-bearing matchups for the same pair. |
-| `scrimmageAwardsPoints`            | boolean | No       | Whether scrimmage matches award points.                            |
-
-<RequestExample>
-
-```bash cURL
-curl -X POST https://teambattles.gg/api/v1/leagues/my-league/points/update \
-  -H "Authorization: Bearer tb_your_api_key" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "gameId": "jh7game123",
-    "unitLabel": "POINTS",
-    "baseWin": 3,
-    "baseLoss": 0,
-    "streakBonusEnabled": true,
-    "streakBreakpoints": [{ "count": 3, "bonus": 1 }]
-  }'
+```json
+{
+	"gameId": "j97game123",
+	"baseWin": 3,
+	"baseLoss": 1,
+	"streakBonusEnabled": true,
+	"streakBreakpoints": [{ "count": 3, "bonus": 0.5 }]
+}
 ```
-
-```javascript JavaScript
-const leagueSlug = "my-league";
-
-const response = await fetch(`https://teambattles.gg/api/v1/leagues/${leagueSlug}/points/update`, {
-	method: "POST",
-	headers: {
-		Authorization: "Bearer tb_your_api_key",
-		"Content-Type": "application/json"
-	},
-	body: JSON.stringify({
-		gameId: "jh7game123",
-		unitLabel: "POINTS",
-		baseWin: 3,
-		baseLoss: 0,
-		streakBonusEnabled: true,
-		streakBreakpoints: [{ count: 3, bonus: 1 }]
-	})
-});
-
-const { success, configId, timestamp } = await response.json();
-console.log(success, configId, timestamp);
-```
-
-```python Python
-import requests
-
-league_slug = 'my-league'
-
-response = requests.post(
-    f'https://teambattles.gg/api/v1/leagues/{league_slug}/points/update',
-    headers={'Authorization': 'Bearer tb_your_api_key'},
-    json={
-        'gameId': 'jh7game123',
-        'unitLabel': 'POINTS',
-        'baseWin': 3,
-        'baseLoss': 0,
-        'streakBonusEnabled': True,
-        'streakBreakpoints': [{'count': 3, 'bonus': 1}]
-    }
-)
-
-print(response.json())
-```
-
-</RequestExample>

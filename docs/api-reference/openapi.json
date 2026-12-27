@@ -1791,7 +1791,7 @@
           "Leaderboards"
         ],
         "summary": "Get an organization's leaderboard rank",
-        "description": "Returns an organization's 1-based rank for the requested leaderboard filters, or null when the organization is unranked (no qualifying match activity for the filter). Resolve the org by slug or Convex organization ID. sortBy defaults to wins (also winRate, experience). Pass gameSlug to rank by that game's stats only; omit it for the global all-games rank. Organization stats are aggregated from the org's active, enabled, non-private teams. Ranking counts only public, active, non-disabled organizations with at least one match. Requires orgs.profile:read.",
+        "description": "Returns an organization's 1-based rank for the requested leaderboard filters, or null when the organization is unranked (no qualifying match activity for the filter). Resolve the org by slug or organization ID. sortBy defaults to wins (also winRate, experience). Pass gameSlug to rank by that game's stats only; omit it for the global all-games rank. Organization stats are aggregated from the org's active, enabled, non-private teams. Ranking counts only public, active, non-disabled organizations with at least one match. Requires orgs.profile:read.",
         "security": [
           {
             "ApiKeyAuth": []
@@ -1803,10 +1803,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Organization slug or Convex organization ID."
+              "description": "Organization slug or organization ID."
             },
             "required": true,
-            "description": "Organization slug or Convex organization ID."
+            "description": "Organization slug or organization ID."
           },
           {
             "in": "query",
@@ -2209,10 +2209,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Team slug or Convex team ID."
+              "description": "Team slug or team ID."
             },
             "required": true,
-            "description": "Team slug or Convex team ID."
+            "description": "Team slug or team ID."
           },
           {
             "in": "query",
@@ -2431,7 +2431,7 @@
           "League Discovery"
         ],
         "summary": "Get a league profile",
-        "description": "Returns the public profile for a single league, resolved by slug or Convex ID. Requires the leagues.league_public:read permission.",
+        "description": "Returns the public profile for a single league, resolved by slug or league ID. Requires the leagues.league_public:read permission.",
         "security": [
           {
             "ApiKeyAuth": []
@@ -2443,10 +2443,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug or league ID."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug or league ID."
           }
         ],
         "responses": {
@@ -2512,10 +2512,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "requestBody": {
@@ -2620,10 +2620,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "requestBody": {
@@ -2728,10 +2728,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug or league ID."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug or league ID."
           }
         ],
         "requestBody": {
@@ -2924,10 +2924,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           },
           {
             "in": "path",
@@ -3042,10 +3042,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "requestBody": {
@@ -3150,10 +3150,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "requestBody": {
@@ -3268,10 +3268,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           },
           {
             "in": "path",
@@ -3377,10 +3377,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "requestBody": {
@@ -3495,10 +3495,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "requestBody": {
@@ -3603,10 +3603,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "responses": {
@@ -3692,10 +3692,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug or league ID."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug or league ID."
           }
         ],
         "requestBody": {
@@ -3800,10 +3800,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           },
           {
             "in": "path",
@@ -3909,10 +3909,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "requestBody": {
@@ -4017,10 +4017,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "requestBody": {
@@ -4123,7 +4123,7 @@
           "League Discovery"
         ],
         "summary": "Get league games",
-        "description": "Returns games configured for a league resolved by slug or Convex ID. Requires leagues.league_public:read.",
+        "description": "Returns games configured for a league resolved by slug or league ID. Requires leagues.league_public:read.",
         "security": [
           {
             "ApiKeyAuth": []
@@ -4135,10 +4135,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug or league ID."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug or league ID."
           }
         ],
         "responses": {
@@ -4224,10 +4224,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           },
           {
             "in": "path",
@@ -4343,10 +4343,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           },
           {
             "in": "path",
@@ -4471,10 +4471,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "requestBody": {
@@ -5228,10 +5228,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           },
           {
             "in": "path",
@@ -5338,10 +5338,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           },
           {
             "in": "path",
@@ -5457,10 +5457,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "requestBody": {
@@ -5553,7 +5553,7 @@
           "League: Membership & Teams"
         ],
         "summary": "Transfer league ownership",
-        "description": "Transfers league ownership to another staff member. Requires a personal or developer API key whose owner is currently a league ADMIN of the league in the path, with leagues.league_admin:read-write access on the key; Convex re-checks current OWNER authority. League API access is gated at api_pro on the league owner's plan.",
+        "description": "Transfers league ownership to another staff member. Requires a personal or developer API key whose owner currently owns the league in the path, with leagues.league_admin:read-write access on the key. League API access is gated at api_pro on the league owner's plan.",
         "security": [
           {
             "ApiKeyAuth": []
@@ -5565,10 +5565,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "requestBody": {
@@ -5771,10 +5771,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "requestBody": {
@@ -5879,10 +5879,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "requestBody": {
@@ -6085,10 +6085,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "requestBody": {
@@ -6203,10 +6203,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "requestBody": {
@@ -6321,10 +6321,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug or league ID."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug or league ID."
           }
         ],
         "requestBody": {
@@ -6517,10 +6517,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug. The league ID works too when you read a season."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug. The league ID works too when you read a season."
           },
           {
             "in": "path",
@@ -6624,10 +6624,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug. The league ID works too when you read a season."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug. The league ID works too when you read a season."
           },
           {
             "in": "path",
@@ -7059,10 +7059,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "responses": {
@@ -7136,7 +7136,7 @@
           "League: Rules & Config"
         ],
         "summary": "Set league enabled state",
-        "description": "Enables or disables a league. Requires a personal or developer API key whose owner is currently a league ADMIN of the league in the path, with leagues.league_admin:read-write access on the key; Convex re-checks current OWNER authority. League API access is gated at api_pro on the league owner's plan.",
+        "description": "Enables or disables a league. Requires a personal or developer API key whose owner currently owns the league in the path, with leagues.league_admin:read-write access on the key. League API access is gated at api_pro on the league owner's plan.",
         "security": [
           {
             "ApiKeyAuth": []
@@ -7148,10 +7148,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "requestBody": {
@@ -7244,7 +7244,7 @@
           "League: Rules & Config"
         ],
         "summary": "Request league shutdown",
-        "description": "Requests TeamBattles staff review for league shutdown. Requires a personal or developer API key whose owner is currently a league ADMIN of the league in the path, with leagues.league_admin:read-write access on the key; Convex re-checks current OWNER authority. Staff-only shutdown execution is not exposed by the public API. League API access is gated at api_pro on the league owner's plan.",
+        "description": "Requests TeamBattles staff review for league shutdown. Requires a personal or developer API key whose owner currently owns the league in the path, with leagues.league_admin:read-write access on the key. Staff-only shutdown execution is not exposed by the public API. League API access is gated at api_pro on the league owner's plan.",
         "security": [
           {
             "ApiKeyAuth": []
@@ -7256,10 +7256,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "responses": {
@@ -7443,10 +7443,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           },
           {
             "in": "path",
@@ -7563,10 +7563,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           },
           {
             "in": "path",
@@ -7682,10 +7682,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           },
           {
             "in": "path",
@@ -7811,10 +7811,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           },
           {
             "in": "path",
@@ -7929,10 +7929,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           },
           {
             "in": "path",
@@ -8057,10 +8057,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           },
           {
             "in": "path",
@@ -8175,10 +8175,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "League slug or Convex league ID."
+              "description": "League slug."
             },
             "required": true,
-            "description": "League slug or Convex league ID."
+            "description": "League slug."
           }
         ],
         "requestBody": {
@@ -10754,10 +10754,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Organization slug or Convex organization ID."
+              "description": "Organization slug or organization ID."
             },
             "required": true,
-            "description": "Organization slug or Convex organization ID."
+            "description": "Organization slug or organization ID."
           }
         ],
         "responses": {
@@ -10841,10 +10841,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Organization slug or Convex organization ID."
+              "description": "Organization slug or organization ID."
             },
             "required": true,
-            "description": "Organization slug or Convex organization ID."
+            "description": "Organization slug or organization ID."
           }
         ],
         "responses": {
@@ -10943,10 +10943,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Organization slug or Convex organization ID."
+              "description": "Organization slug or organization ID."
             },
             "required": true,
-            "description": "Organization slug or Convex organization ID."
+            "description": "Organization slug or organization ID."
           }
         ],
         "requestBody": {
@@ -11159,10 +11159,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Organization slug or Convex organization ID."
+              "description": "Organization slug or organization ID."
             },
             "required": true,
-            "description": "Organization slug or Convex organization ID."
+            "description": "Organization slug or organization ID."
           }
         ],
         "responses": {
@@ -11270,10 +11270,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Organization slug or Convex organization ID."
+              "description": "Organization slug or organization ID."
             },
             "required": true,
-            "description": "Organization slug or Convex organization ID."
+            "description": "Organization slug or organization ID."
           }
         ],
         "requestBody": {
@@ -11388,20 +11388,20 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Organization slug or Convex organization ID."
+              "description": "Organization slug or organization ID."
             },
             "required": true,
-            "description": "Organization slug or Convex organization ID."
+            "description": "Organization slug or organization ID."
           },
           {
             "in": "path",
             "name": "userId",
             "schema": {
               "type": "string",
-              "description": "Convex user ID of the member to remove."
+              "description": "User ID of the member to remove."
             },
             "required": true,
-            "description": "Convex user ID of the member to remove."
+            "description": "User ID of the member to remove."
           }
         ],
         "responses": {
@@ -11487,20 +11487,20 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Organization slug or Convex organization ID."
+              "description": "Organization slug or organization ID."
             },
             "required": true,
-            "description": "Organization slug or Convex organization ID."
+            "description": "Organization slug or organization ID."
           },
           {
             "in": "path",
             "name": "userId",
             "schema": {
               "type": "string",
-              "description": "Convex user ID of the member whose role is changing."
+              "description": "User ID of the member whose role is changing."
             },
             "required": true,
-            "description": "Convex user ID of the member whose role is changing."
+            "description": "User ID of the member whose role is changing."
           }
         ],
         "requestBody": {
@@ -11605,10 +11605,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Organization slug or Convex organization ID."
+              "description": "Organization slug or organization ID."
             },
             "required": true,
-            "description": "Organization slug or Convex organization ID."
+            "description": "Organization slug or organization ID."
           }
         ],
         "requestBody": {
@@ -11713,10 +11713,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Organization slug or Convex organization ID."
+              "description": "Organization slug or organization ID."
             },
             "required": true,
-            "description": "Organization slug or Convex organization ID."
+            "description": "Organization slug or organization ID."
           }
         ],
         "responses": {
@@ -11817,10 +11817,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Organization slug or Convex organization ID."
+              "description": "Organization slug or organization ID."
             },
             "required": true,
-            "description": "Organization slug or Convex organization ID."
+            "description": "Organization slug or organization ID."
           }
         ],
         "responses": {
@@ -12217,7 +12217,7 @@
           "Streaming"
         ],
         "summary": "Batch live-stream status lookup",
-        "description": "Filtered read returning compact live status for a batch of users (POST is used only to carry the id list; no data is written). Send a body of 1 - 50 Convex user IDs; duplicates are ignored and over-50 is rejected. Each response row is { id, isLive, platforms } and does not include the primaryStream detail returned by GET /users/{identifier}/stream. Users that do not exist, are banned, or whose profile hides stream status from the caller are omitted from the response (the batch never reveals which case applied or that a hidden user exists), so count may be less than the number of IDs sent. Unlike the single-user stream endpoint, IDs are matched by user ID only; usernames are not resolved. No pagination and no guaranteed ordering. Requires stream.read.",
+        "description": "Filtered read returning compact live status for a batch of users (POST is used only to carry the id list; no data is written). Send a body of 1 - 50 user IDs; duplicates are ignored and over-50 is rejected. Each response row is { id, isLive, platforms } and does not include the primaryStream detail returned by GET /users/{identifier}/stream. Users that do not exist, are banned, or whose profile hides stream status from the caller are omitted from the response (the batch never reveals which case applied or that a hidden user exists), so count may be less than the number of IDs sent. Unlike the single-user stream endpoint, IDs are matched by user ID only; usernames are not resolved. No pagination and no guaranteed ordering. Requires stream.read.",
         "security": [
           {
             "ApiKeyAuth": []
@@ -12411,10 +12411,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Team slug or Convex team ID."
+              "description": "Team slug or team ID."
             },
             "required": true,
-            "description": "Team slug or Convex team ID."
+            "description": "Team slug or team ID."
           }
         ],
         "responses": {
@@ -12498,10 +12498,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Team slug or Convex team ID."
+              "description": "Team slug or team ID."
             },
             "required": true,
-            "description": "Team slug or Convex team ID."
+            "description": "Team slug or team ID."
           }
         ],
         "responses": {
@@ -12600,10 +12600,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Team slug or Convex team ID."
+              "description": "Team slug or team ID."
             },
             "required": true,
-            "description": "Team slug or Convex team ID."
+            "description": "Team slug or team ID."
           }
         ],
         "requestBody": {
@@ -12708,10 +12708,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Team slug or Convex team ID."
+              "description": "Team slug or team ID."
             },
             "required": true,
-            "description": "Team slug or Convex team ID."
+            "description": "Team slug or team ID."
           }
         ],
         "requestBody": {
@@ -12912,7 +12912,7 @@
           "Teams"
         ],
         "summary": "List active team members",
-        "description": "Returns the full active roster when the team is public or the API key owner is an active team member; otherwise responds 403. The team is resolved by slug or Convex team ID and must be active, returning 404 if not found. Rows are sorted by role - captains first, then co-captains, then members - and each row's id is the membership row ID, not the user ID. Not paginated: every active member is returned in one response with a count, and there is no limit, cursor, or page token. Requires teams.roster:read.",
+        "description": "Returns the full active roster when the team is public or the API key owner is an active team member; otherwise responds 403. The team is resolved by slug or team ID and must be active, returning 404 if not found. Rows are sorted by role - captains first, then co-captains, then members - and each row's id is the membership row ID, not the user ID. Not paginated: every active member is returned in one response with a count, and there is no limit, cursor, or page token. Requires teams.roster:read.",
         "security": [
           {
             "ApiKeyAuth": []
@@ -12924,10 +12924,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Team slug or Convex team ID."
+              "description": "Team slug or team ID."
             },
             "required": true,
-            "description": "Team slug or Convex team ID."
+            "description": "Team slug or team ID."
           }
         ],
         "responses": {
@@ -13037,20 +13037,20 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Team slug or Convex team ID."
+              "description": "Team slug or team ID."
             },
             "required": true,
-            "description": "Team slug or Convex team ID."
+            "description": "Team slug or team ID."
           },
           {
             "in": "path",
             "name": "userId",
             "schema": {
               "type": "string",
-              "description": "Convex user ID of the member to remove."
+              "description": "User ID of the member to remove."
             },
             "required": true,
-            "description": "Convex user ID of the member to remove."
+            "description": "User ID of the member to remove."
           }
         ],
         "responses": {
@@ -13146,20 +13146,20 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Team slug or Convex team ID."
+              "description": "Team slug or team ID."
             },
             "required": true,
-            "description": "Team slug or Convex team ID."
+            "description": "Team slug or team ID."
           },
           {
             "in": "path",
             "name": "userId",
             "schema": {
               "type": "string",
-              "description": "Convex user ID of the member whose role is changing."
+              "description": "User ID of the member whose role is changing."
             },
             "required": true,
-            "description": "Convex user ID of the member whose role is changing."
+            "description": "User ID of the member whose role is changing."
           }
         ],
         "requestBody": {
@@ -18866,7 +18866,7 @@
           "Uploads"
         ],
         "summary": "Mint an image upload URL",
-        "description": "Returns a short-lived, single-use Convex storage upload URL for the API key owner. POST the image bytes to the returned URL to receive a storageId, then supply that storageId on a downstream write (e.g. a score-ingest screenshotStorageIds). The owner is always derived from the API key. Requires uploads.upload:read-write and the writes feature (api_pro).",
+        "description": "Returns a short-lived, single-use image upload URL for the API key owner. POST the image bytes to the returned URL to receive a storageId, then supply that storageId on a downstream write (e.g. a score-ingest screenshotStorageIds). The owner is always derived from the API key. Requires uploads.upload:read-write and the writes feature (api_pro).",
         "security": [
           {
             "ApiKeyAuth": []
@@ -19893,10 +19893,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Username or Convex user ID."
+              "description": "Username or user ID."
             },
             "required": true,
-            "description": "Username or Convex user ID."
+            "description": "Username or user ID."
           }
         ],
         "responses": {
@@ -19997,10 +19997,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Username or Convex user ID."
+              "description": "Username or user ID."
             },
             "required": true,
-            "description": "Username or Convex user ID."
+            "description": "Username or user ID."
           }
         ],
         "responses": {
@@ -20098,7 +20098,7 @@
           "Players"
         ],
         "summary": "List a user's organization affiliations",
-        "description": "Returns the target user's active organization memberships, each as an API-safe organization summary plus the membership role and joinedAt. The identifier is a username or Convex user ID. Requires the users.profile:read scope. Readable only for public or limited profiles (or the API key owner's own profile); a private profile returns 403, and an unknown or banned user returns 404. For anyone other than the profile owner, only organizations whose profile visibility is public are returned; the owner sees all of their memberships (regardless of profile visibility or discovery). Note this gates on the organization's profile-visibility axis, not the separate paid public-discovery flag. Not paginated - the full set is returned with a count, in no guaranteed order (not sorted by name or joinedAt).",
+        "description": "Returns the target user's active organization memberships, each as an API-safe organization summary plus the membership role and joinedAt. The identifier is a username or user ID. Requires the users.profile:read scope. Readable only for public or limited profiles (or the API key owner's own profile); a private profile returns 403, and an unknown or banned user returns 404. For anyone other than the profile owner, only organizations whose profile visibility is public are returned; the owner sees all of their memberships (regardless of profile visibility or discovery). Note this gates on the organization's profile-visibility axis, not the separate paid public-discovery flag. Not paginated - the full set is returned with a count, in no guaranteed order (not sorted by name or joinedAt).",
         "security": [
           {
             "ApiKeyAuth": []
@@ -20110,10 +20110,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Username or Convex user ID."
+              "description": "Username or user ID."
             },
             "required": true,
-            "description": "Username or Convex user ID."
+            "description": "Username or user ID."
           }
         ],
         "responses": {
@@ -20223,10 +20223,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Username or Convex user ID."
+              "description": "Username or user ID."
             },
             "required": true,
-            "description": "Username or Convex user ID."
+            "description": "Username or user ID."
           }
         ],
         "responses": {
@@ -20315,7 +20315,7 @@
           "Streaming"
         ],
         "summary": "Get a user's live-stream status",
-        "description": "Returns whether a user is live, the platforms they are live on, and their primary (highest-viewer) stream details. The {identifier} may be a username or a Convex user ID. Visible for public or limited profiles, plus self; a private non-self profile returns 403. Unknown or currently-banned users return 404 (a banned user's existence is not leaked). When offline, isLive is false, platforms is empty, and primaryStream is null. Requires stream.read.",
+        "description": "Returns whether a user is live, the platforms they are live on, and their primary (highest-viewer) stream details. The {identifier} may be a username or a user ID. Visible for public or limited profiles, plus self; a private non-self profile returns 403. Unknown or currently-banned users return 404 (a banned user's existence is not leaked). When offline, isLive is false, platforms is empty, and primaryStream is null. Requires stream.read.",
         "security": [
           {
             "ApiKeyAuth": []
@@ -20327,10 +20327,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Username or Convex user ID."
+              "description": "Username or user ID."
             },
             "required": true,
-            "description": "Username or Convex user ID."
+            "description": "Username or user ID."
           }
         ],
         "responses": {
@@ -20404,7 +20404,7 @@
           "Players"
         ],
         "summary": "List user team affiliations",
-        "description": "Returns the user's active team memberships as a non-paginated list with a count and response timestamp - there is no cursor, limit, or sort parameter, and rows come back in storage order. Each row is an API-safe team summary plus the membership role, joinedAt, and the team's parent organization (null when the team has no organization). Only active memberships are included. Requires the target profile to be public or limited (a private profile returns 403); the requester always sees their own affiliations regardless of visibility. For any profile other than your own, only teams that belong to an organization with a public profile are returned - teams in a non-public-profile or organization-less context are omitted. Banned or unknown identifiers return 404. The identifier may be a username or a Convex user ID. Requires the users.profile:read scope.",
+        "description": "Returns the user's active team memberships as a non-paginated list with a count and response timestamp - there is no cursor, limit, or sort parameter, and rows come back in storage order. Each row is an API-safe team summary plus the membership role, joinedAt, and the team's parent organization (null when the team has no organization). Only active memberships are included. Requires the target profile to be public or limited (a private profile returns 403); the requester always sees their own affiliations regardless of visibility. For any profile other than your own, only teams that belong to an organization with a public profile are returned - teams in a non-public-profile or organization-less context are omitted. Banned or unknown identifiers return 404. The identifier may be a username or a user ID. Requires the users.profile:read scope.",
         "security": [
           {
             "ApiKeyAuth": []
@@ -20416,10 +20416,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Username or Convex user ID."
+              "description": "Username or user ID."
             },
             "required": true,
-            "description": "Username or Convex user ID."
+            "description": "Username or user ID."
           }
         ],
         "responses": {
@@ -20517,7 +20517,7 @@
           "Players"
         ],
         "summary": "List user trophies",
-        "description": "Returns every trophy awarded to the user, sorted newest first by awardedAt, as an unpaginated list with a count (no cursor or limit). The identifier is a username or Convex user ID. Visible only when the target profile is effectively public, or when the profile belongs to the API key owner (self-view is always treated as public); a non-self limited or private profile returns 403. An unknown or banned user returns 404. Event linkage fields such as matchId and tournamentId are omitted. Requires users.profile:read.",
+        "description": "Returns every trophy awarded to the user, sorted newest first by awardedAt, as an unpaginated list with a count (no cursor or limit). The identifier is a username or user ID. Visible only when the target profile is effectively public, or when the profile belongs to the API key owner (self-view is always treated as public); a non-self limited or private profile returns 403. An unknown or banned user returns 404. Event linkage fields such as matchId and tournamentId are omitted. Requires users.profile:read.",
         "security": [
           {
             "ApiKeyAuth": []
@@ -20529,10 +20529,10 @@
             "name": "identifier",
             "schema": {
               "type": "string",
-              "description": "Username or Convex user ID."
+              "description": "Username or user ID."
             },
             "required": true,
-            "description": "Username or Convex user ID."
+            "description": "Username or user ID."
           }
         ],
         "responses": {
@@ -26259,12 +26259,12 @@
             "maxLength": 500
           },
           "avatarStorageId": {
-            "description": "Convex storage ID for the league avatar.",
+            "description": "Storage ID of the league avatar.",
             "type": "string",
             "minLength": 1
           },
           "bannerStorageId": {
-            "description": "Convex storage ID for the league banner.",
+            "description": "Storage ID of the league banner.",
             "type": "string",
             "minLength": 1
           },
@@ -27446,7 +27446,7 @@
             }
           },
           "screenshotStorageIds": {
-            "description": "Optional Convex storage ids from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).",
+            "description": "Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).",
             "maxItems": 10,
             "type": "array",
             "items": {
@@ -27860,7 +27860,7 @@
           "targetUserId": {
             "type": "string",
             "minLength": 1,
-            "description": "Convex user ID of the member to add."
+            "description": "User ID of the member to add."
           },
           "role": {
             "type": "string",
@@ -27901,7 +27901,7 @@
           "newOwnerId": {
             "type": "string",
             "minLength": 1,
-            "description": "Convex user ID of the active organization member to promote to owner."
+            "description": "User ID of the active organization member to promote to owner."
           }
         },
         "required": [
@@ -28031,7 +28031,7 @@
           "newCaptainId": {
             "type": "string",
             "minLength": 1,
-            "description": "Convex user ID of the active team member to promote to captain."
+            "description": "User ID of the active team member to promote to captain."
           }
         },
         "required": [
@@ -28153,10 +28153,10 @@
           },
           "gameId": {
             "type": "string",
-            "description": "Convex game id."
+            "description": "Game ID."
           },
           "playlistId": {
-            "description": "Convex game playlist id.",
+            "description": "Game playlist ID.",
             "type": "string"
           },
           "teamSize": {
@@ -28257,11 +28257,11 @@
             "maxLength": 2000
           },
           "bannerStorageId": {
-            "description": "Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.",
+            "description": "Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.",
             "type": "string"
           },
           "logoStorageId": {
-            "description": "Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.",
+            "description": "Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.",
             "type": "string"
           },
           "socialLinks": {
@@ -28580,7 +28580,7 @@
             "type": "string"
           },
           "logoStorageId": {
-            "description": "Convex storage id for the sponsor logo, from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url is rejected with 400 error_image_blob_unbound. On an update, re-send the id already stored on each sponsor row you are not changing.",
+            "description": "Storage ID of the sponsor logo, from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url is rejected with 400 error_image_blob_unbound. On an update, re-send the id already stored on each sponsor row you are not changing.",
             "type": "string"
           }
         },
@@ -28942,11 +28942,11 @@
             "maxLength": 20000
           },
           "gameId": {
-            "description": "Convex game id.",
+            "description": "Game ID.",
             "type": "string"
           },
           "playlistId": {
-            "description": "Convex game playlist id.",
+            "description": "Game playlist ID.",
             "type": "string"
           },
           "teamSize": {
@@ -29036,11 +29036,11 @@
             "maxLength": 2000
           },
           "bannerStorageId": {
-            "description": "Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.",
+            "description": "Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.",
             "type": "string"
           },
           "logoStorageId": {
-            "description": "Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.",
+            "description": "Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.",
             "type": "string"
           },
           "socialLinks": {
@@ -29070,7 +29070,7 @@
             "type": "string"
           },
           "gameId": {
-            "description": "Filter to a single game by Convex ID.",
+            "description": "Filter to a single game by its ID.",
             "type": "string"
           },
           "format": {
@@ -33044,7 +33044,7 @@
             "description": "Static public game ID/slug."
           },
           "convexId": {
-            "description": "Active Convex games-table ID, when available for match APIs.",
+            "description": "ID of the game to use with the match, league, and tournament endpoints, when available.",
             "type": [
               "string",
               "null"
@@ -39549,14 +39549,14 @@
           "uploadUrl"
         ],
         "additionalProperties": false,
-        "description": "A freshly minted Convex storage upload URL. POST the image to it to receive a storageId for use on a downstream write."
+        "description": "A new image upload URL. POST the image to it to receive a storageId for use on a downstream write."
       },
       "BoundImageUploadResponse": {
         "type": "object",
         "properties": {
           "storageId": {
             "type": "string",
-            "description": "Convex storage id, already bound to the API key owner. Use it on a write."
+            "description": "Storage ID, already bound to the API key owner. Use it on a write."
           },
           "url": {
             "type": "string",

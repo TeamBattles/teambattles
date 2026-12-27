@@ -12,7 +12,7 @@ class ApiGameCatalogEntry implements Parsable {
     String? bannerImage;
     ///  The category property
     String? category;
-    ///  Active Convex games-table ID, when available for match APIs.
+    ///  ID of the game to use with the match, league, and tournament endpoints, when available.
     String? convexId;
     ///  The coverImage property
     String? coverImage;

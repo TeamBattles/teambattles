@@ -1,70 +1,52 @@
 ---
-title: "Submit Or Update Player Stats For A Map"
-description: "Set per-player stats on an existing map score for one of your game's matches."
+title: "Set Player Stats"
+description: "Set the player stats of a map that already has a score."
 openapi: "POST /game/matches/{matchId}/player-stats"
 ---
 
-## Permission Required
+## Access
 
-This endpoint requires the `game.scores` permission with `write` access. (`game.scores` is a write-level permission - its levels are `none` or `write`, not `read-write`.) Your API key must be a **game-developer key bound to a game**. The binding asserts the match belongs to your bound game before the handler runs: a key bound to a different game, or a non-developer key, receives a `403 error_game_scope_mismatch`.
+- **Permission:** `game.scores:write`
+- **Key:** a game-developer key. It only works on matches of its own game; any other match answers `403 error_game_scope_mismatch`.
 
-## Access / Membership Rules
+## Stats format
 
-The map score for the given `mapIndex` must already exist - submit the score first via the scores endpoints, then attach player stats here. `mapIndex` must be a non-negative integer. An unknown match returns `404 error_match_not_found`.
+`playerStats` is an object with one entry for each player, keyed by user ID. Every field is optional:
 
-## Idempotency
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `oddsEliminations` | number | Eliminations |
+| `oddsDeaths` | number | Deaths |
+| `oddsAssists` | number | Assists |
+| `oddsDamage` | number | Damage |
+| `oddsRevives` | number | Revives |
+| `oddsOther` | object | Any other stats, as names with a text, number, or true/false value |
 
-Supply an optional `Idempotency-Key` request header to make retries safe: an identical key + body replays the original response, while the same key with a different body returns `409 error_idempotency_key_conflict`. The idempotency identity is scoped per match, so reusing the same key on a different match is treated as a fresh request.
+Other field names are refused. Put them in `oddsOther`.
 
-## What's Returned
+## Good to know
 
-Returns `{ "success": true, mapIndex, action }`, where `action` is always `updated` on success.
+- Each call replaces all stats stored for that map.
+- Send an [`Idempotency-Key`](/developers/idempotency) header to retry safely.
 
-## Request Body
+## Errors
 
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `mapIndex` | number | Yes | Zero-based index of the map whose stats are being set. |
-| `playerStats` | object | Yes | Per-player stats keyed by user ID. The map score must already exist. |
+| Response | When |
+| --- | --- |
+| `404 error_score_not_found` | The map has no score yet |
+| `400 error_invalid_player_stats` | A user ID does not belong to a player in the match |
 
-<RequestExample>
+## Example body
 
-```bash cURL
-curl -X POST https://teambattles.gg/api/v1/game/matches/match_abc/player-stats \
-  -H "Authorization: Bearer tb_your_api_key" \
-  -H "Content-Type: application/json" \
-  -d '{"mapIndex":0,"playerStats":{"user_123":{"kills":24,"deaths":11}}}'
-```
-
-```javascript JavaScript
-const matchId = "match_abc";
-const res = await fetch(
-	`https://teambattles.gg/api/v1/game/matches/${matchId}/player-stats`,
-	{
-		method: "POST",
-		headers: {
-			Authorization: "Bearer tb_your_api_key",
-			"Content-Type": "application/json"
-		},
-		body: JSON.stringify({
-			mapIndex: 0,
-			playerStats: { user_123: { kills: 24, deaths: 11 } }
-		})
+```json
+{
+	"mapIndex": 0,
+	"playerStats": {
+		"jd7user123": {
+			"oddsEliminations": 24,
+			"oddsDeaths": 11,
+			"oddsOther": { "hillTime": 62 }
+		}
 	}
-);
-const { action } = await res.json();
+}
 ```
-
-```python Python
-import requests
-
-match_id = "match_abc"
-res = requests.post(
-    f"https://teambattles.gg/api/v1/game/matches/{match_id}/player-stats",
-    headers={"Authorization": "Bearer tb_your_api_key"},
-    json={"mapIndex": 0, "playerStats": {"user_123": {"kills": 24, "deaths": 11}}},
-)
-print(res.json()["action"])
-```
-
-</RequestExample>

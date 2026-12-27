@@ -207,7 +207,7 @@ class WithIdentifierItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns the public profile for a single league, resolved by slug or Convex ID. Requires the leagues.league_public:read permission.
+     * Returns the public profile for a single league, resolved by slug or league ID. Requires the leagues.league_public:read permission.
      * @param WithIdentifierItemRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<LeagueProfileResponse|null>
      * @throws Exception
@@ -223,7 +223,7 @@ class WithIdentifierItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns the public profile for a single league, resolved by slug or Convex ID. Requires the leagues.league_public:read permission.
+     * Returns the public profile for a single league, resolved by slug or league ID. Requires the leagues.league_public:read permission.
      * @param WithIdentifierItemRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

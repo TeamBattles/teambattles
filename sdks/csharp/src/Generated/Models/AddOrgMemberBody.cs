@@ -17,7 +17,7 @@ namespace TeamBattles.Sdk.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The role to assign to the new member. Ownership is set on creation.</summary>
         public global::TeamBattles.Sdk.Models.AddOrgMemberBody_role? Role { get; set; }
-        /// <summary>Convex user ID of the member to add.</summary>
+        /// <summary>User ID of the member to add.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TargetUserId { get; set; }

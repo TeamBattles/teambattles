@@ -1,37 +1,16 @@
 ---
 title: League Admin API
-description: Run a league programmatically - membership, seasons, rules, scores, moderation, and tickets.
+description: Run your league with the API - teams, seasons, rules, scores, moderation, and tickets.
 ---
 
-The **League Admin API** performs league-admin actions: membership and teams, seasons,
-rules and config, scores, moderation, tickets, and dashboard reads. There is no separate
-league key type. You call it with a **personal or developer** API key whose owner is
-currently a league **ADMIN** of the league named in the request path.
+You need:
 
-## What you need
+- A personal or game developer key whose owner is a **current admin of the league**. If they stop being an admin, the key stops working for that league.
+- The right scopes. To read, use `leagues.league_admin: read`, or `leagues.settings_read: read` for settings. To make changes, turn on the [league capability](/developers/authentication#league-capabilities) for that area, such as `seasons` or `bans`.
+- To make changes, a Pro or Studio [developer plan](/developers/authentication#plans-and-feature-gates) on the **league owner's** account. One plan covers every league they own. Reading works on any plan.
 
-- A personal or developer API key whose owner is a **current league ADMIN** of the league
-  in the URL path. Admin status is resolved from your league membership on every request,
-  so losing the role revokes access immediately.
-- **Read** routes need `leagues.league_admin:read` (or `leagues.settings_read:read` for the
-  settings read) access on the key. **Write** routes additionally need the relevant
-  [league capability](/developers/authentication#league-capabilities) set to `write` on the
-  key (for example, `scores`, `seasons`, or `bans`).
-- **Write** routes require the **league owner's** developer plan to include the
-  `leagueOperatorApi` feature (**api_pro** or higher), billed to the league owner rather than
-  the calling key's owner, so one owner purchase covers every league that owner runs. The six
-  admin **read** routes (membership, bans, penalties, dashboard stats, activity feed, settings)
-  do **not** require a paid plan - they are authority-gated (current league ADMIN) and, like
-  every league route, rate-limited by the league owner's plan.
+Only the league's owner can transfer the league, turn it on or off, or ask to close it. These need `leagues.league_admin: read-write` instead of a capability.
 
-See [Plans and feature gates](/developers/authentication#plans-and-feature-gates) and
-[Principal types](/developers/authentication#principal-types).
+Put the league's **slug** in the URL. That's the name in the league's web address.
 
-## Errors on league routes
-
-| Code                          | HTTP | When                                                                                       |
-| ----------------------------- | ---- | ------------------------------------------------------------------------------------------ |
-| `error_league_not_found`      | 404  | The league slug in the path does not exist. Returned before any token is consumed.         |
-| `error_league_admin_required` | 403  | Your key's owner is not currently a league ADMIN of that league.                           |
-| `error_api_feature_required`  | 403  | On a **write** route: the league owner's plan does not include the League Admin API feature. Admin reads are not gated on this feature. |
-| `error_league_scope_mismatch` | 403  | On the match write routes: the `matchId` does not belong to the league in the path.        |
+If something is refused, see [Error codes](/developers/error-codes#keys-and-permissions).

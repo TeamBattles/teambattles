@@ -25,7 +25,7 @@ module TeamBattlesSdk
                 # Accepted/opponent team score (integer, 0-1000).
                 @opponent_team_score
                 ## 
-                # Optional Convex storage ids from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+                # Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
                 @screenshot_storage_ids
                 ## 
                 # Optional external screenshot URLs (validated as public https server-side, max 10). Prefer screenshotStorageIds for validated blobs.
@@ -136,14 +136,14 @@ module TeamBattlesSdk
                     @opponent_team_score = value
                 end
                 ## 
-                ## Gets the screenshotStorageIds property value. Optional Convex storage ids from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+                ## Gets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
                 ## @return a string
                 ## 
                 def screenshot_storage_ids
                     return @screenshot_storage_ids
                 end
                 ## 
-                ## Sets the screenshotStorageIds property value. Optional Convex storage ids from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+                ## Sets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
                 ## @param value Value to set for the screenshotStorageIds property.
                 ## @return a void
                 ## 

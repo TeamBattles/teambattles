@@ -7,7 +7,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * A freshly minted Convex storage upload URL. POST the image to it to receive a storageId for use on a downstream write.
+ * A new image upload URL. POST the image to it to receive a storageId for use on a downstream write.
 */
 class ImageUploadUrlResponse implements Parsable 
 {

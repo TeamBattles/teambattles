@@ -43,7 +43,7 @@ module TeamBattlesSdk
                             super(path_parameters, request_adapter, "{+baseurl}/leagues/{identifier}/games")
                         end
                         ## 
-                        ## Returns games configured for a league resolved by slug or Convex ID. Requires leagues.league_public:read.
+                        ## Returns games configured for a league resolved by slug or league ID. Requires leagues.league_public:read.
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                         ## @return a Fiber of league_games
                         ## 
@@ -60,7 +60,7 @@ module TeamBattlesSdk
                             return @request_adapter.send_async(request_info, lambda {|pn| TeamBattlesSdk::Generated::Models::LeagueGames.create_from_discriminator_value(pn) }, error_mapping)
                         end
                         ## 
-                        ## Returns games configured for a league resolved by slug or Convex ID. Requires leagues.league_public:read.
+                        ## Returns games configured for a league resolved by slug or league ID. Requires leagues.league_public:read.
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                         ## @return a request_information
                         ## 

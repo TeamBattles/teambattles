@@ -16,7 +16,7 @@ module TeamBattlesSdk
                 # The role to assign to the new member. Ownership is set on creation.
                 @role
                 ## 
-                # Convex user ID of the member to add.
+                # User ID of the member to add.
                 @target_user_id
                 ## 
                 ## Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -86,14 +86,14 @@ module TeamBattlesSdk
                     writer.write_additional_data(@additional_data)
                 end
                 ## 
-                ## Gets the targetUserId property value. Convex user ID of the member to add.
+                ## Gets the targetUserId property value. User ID of the member to add.
                 ## @return a string
                 ## 
                 def target_user_id
                     return @target_user_id
                 end
                 ## 
-                ## Sets the targetUserId property value. Convex user ID of the member to add.
+                ## Sets the targetUserId property value. User ID of the member to add.
                 ## @param value Value to set for the targetUserId property.
                 ## @return a void
                 ## 

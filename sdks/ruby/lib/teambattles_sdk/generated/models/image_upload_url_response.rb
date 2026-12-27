@@ -6,7 +6,7 @@ module TeamBattlesSdk
     module Generated
         module Models
             ## 
-            # A freshly minted Convex storage upload URL. POST the image to it to receive a storageId for use on a downstream write.
+            # A new image upload URL. POST the image to it to receive a storageId for use on a downstream write.
             class ImageUploadUrlResponse
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 

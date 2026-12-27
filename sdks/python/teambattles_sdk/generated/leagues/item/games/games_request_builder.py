@@ -48,7 +48,7 @@ class GamesRequestBuilder(BaseRequestBuilder):
     
     async def post(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[LeagueGames]:
         """
-        Returns games configured for a league resolved by slug or Convex ID. Requires leagues.league_public:read.
+        Returns games configured for a league resolved by slug or league ID. Requires leagues.league_public:read.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[LeagueGames]
         """
@@ -72,7 +72,7 @@ class GamesRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Returns games configured for a league resolved by slug or Convex ID. Requires leagues.league_public:read.
+        Returns games configured for a league resolved by slug or league ID. Requires leagues.league_public:read.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

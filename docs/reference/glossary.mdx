@@ -1,86 +1,62 @@
 ---
 title: "Glossary"
-description: "Terms and definitions"
+description: "What the words on TeamBattles mean"
 ---
 
-| Term                     | Definition                                                                                  |
-| ------------------------ | ------------------------------------------------------------------------------------------- |
-| **Account Bracket**      | A bracket saved to your TeamBattles account: it counts towards your plan's limit, opens on any device, can be shared with a link, and can be moved back to one device to free a slot |
-| **Achievement**          | Milestone unlocked by completing specific actions                                           |
-| **Achievement Tier**     | Level within a tiered achievement (Bronze, Silver, Gold, Platinum)                          |
-| **Active Roster**        | Players selected to participate in a specific match                                         |
-| **Anti-farming**         | Matchup cooldown mechanism that prevents teams from repeatedly playing each other to manipulate league points |
-| **API Error Code**       | A stable, machine-readable `error_*` string returned in the `error` field of a failed API response; the programmatic contract to branch on (not the human-readable `details` message) |
-| **API Key**              | Authentication token for external applications to access your data                          |
-| **API Key Preset**       | One-click permission configuration for common use cases                                     |
-| **Apply-to-join**        | The league team application flow with eligibility check, team picker, and optional message |
-| **Bench**                | Backup players with priority ordering who can substitute in                                 |
-| **Benefit action**       | A tier-gated action whose cooldown frequency scales with your subscription tier (rename, reset stats, custom URL, remove D&B, feature org) |
-| **Best Of (BO)**         | Series format (e.g., BO3 = first to win 2 maps)                                             |
-| **Board**                | A folder (collection) of strategies in the Battles Strategy editor                          |
-| **Bracket Node**         | A single slot in a tournament bracket - one match between two entrants (or a bye), which advances a winner to the next node |
-| **Bracket Reset**        | A double-elimination grand-final option: if the losers-bracket team wins the first grand final, a second grand final is played to decide the champion |
-| **Bracket Visibility**   | Whether a saved bracket's share link opens for anyone else: **Private** (only you) or **Anyone with the link** (a read-only public view). Set in the Battles Brackets Save dialog; the link itself exists either way |
-| **Browser Source**       | A URL loaded as a video source in streaming software (OBS, Streamlabs, XSplit) for overlays |
-| **Buchholz**             | The standard Swiss tiebreaker - the sum of a team's opponents' scores - used to rank teams on equal records |
-| **Captain**              | Team leader with full management permissions                                                |
-| **Challenge Match**      | A match where one team directly challenges a specific opponent                              |
-| **Challenger Badge**     | Planned profile badge for teams that challenge every other league team in a season (the data model is in place; the badge is not yet earnable while the writer is being implemented) |
-| **Chat Room**            | Real-time messaging space for an active match                                               |
-| **Co-Captain**           | Secondary team leader without delete permission                                             |
-| **Competitive Pool**     | Curated tournament-standard maps                                                            |
-| **Custom Map**           | An uploaded map image used in the Battles Strategy editor (Premium feature; up to 50 per user) |
-| **Developer Account**    | An approved developer account (General or Game) that unlocks webhook and API access         |
-| **Device Bracket**       | A bracket kept only on the computer you built it on, logos and all: it does not count towards your plan's limit and works signed out, but clearing that browser's data deletes it |
-| **Disqualification (DQ)** | Removes a team from a live tournament, by the host or staff, or by itself when the team is disbanded; the team is eliminated and its opponents are awarded walkovers |
-| **Experience**           | Points earned from matches and objectives                                                   |
-| **Flex Pool**            | All available maps including casual                                                         |
-| **Forfeit**              | Voluntarily conceding a match, awarding the win to the opponent                             |
-| **Free Agent**           | A solo player in a tournament's free-agent pool who can be drafted onto a participating team's roster |
-| **Grand-final Advantage** | The edge granted to the undefeated winners-bracket finalist in a double-elimination grand final: none, a win head start, map selection, or bracket reset |
-| **Host**                 | Team that controls the match lobby for a map                                                |
-| **Last Match widget**    | A Battles Overlay widget for Deadlock that shows your most recent ranked or unranked standard match: hero, result, kills, deaths, assists, souls, and length |
-| **League**               | An organized competitive group with standings, rules, and seasons managed by league staff   |
-| **League Admin Panel**   | Dashboard for league owners and staff to manage competition settings, teams, and support    |
-| **League Application**   | A request submitted by a user to create a new league, reviewed by TB staff                  |
-| **League Capability**    | A write-only API permission under `leagues.capabilities` (scores, seasons, teams, members, bans, penalties, cooldowns, rules, points, branding, games, display_rules, tickets) that grants its league action only when set to `write` |
-| **League Points**        | Configurable score awarded to teams based on match outcomes within a league, separate from XP |
-| **League Staff**         | Users with Owner, Admin, or Manager roles who manage a league                               |
-| **League Team**          | Teams for organized league play; XP displayed as "points"                                   |
-| **Manual Map Selection** | Map preference mode where teams directly pick the exact maps to play                        |
-| **Motion Path**          | The route a token takes between stages when a strategy plays through                        |
-| **Move to device**       | Turning an account bracket back into a device bracket: it and its logos are copied to this computer and the account copy is deleted, which frees a slot and stops its share link working |
-| **Onboarding Tasks**     | Checklist to help new users learn the platform                                              |
-| **Orphaned League**      | A league whose owner has been banned, with no active owner until TB staff reassigns         |
-| **Overlay**              | A transparent web page displaying live stats on a stream via browser source                 |
-| **Pinned Chat**          | Floating chat window that stays on top (desktop)                                            |
-| **Preseason**            | The period before or between active seasons where stats are tracked separately              |
-| **Preferred Mode**       | Map selection where teams pick wanted maps                                                  |
-| **Project File (`.tbbrac`)** | The Battles Brackets download format: the whole bracket plus any logos still only in your browser, so it travels complete between computers. Opening one brings those logos back, each checked the same way as an upload. The older bracket download format does not carry logos |
-| **Rarity**               | Percentage of users who have an achievement                                                 |
-| **Refuse Penalty**       | XP deduction applied to a league team that refuses a challenge                              |
-| **Referral trial**       | 7 Premium trial days granted to a referrer when a referred user plays 5 matches; stacks to 90 days, frozen while the referrer is subscribed |
-| **Regular Team**         | Standard competitive teams; XP displayed as "XP"                                            |
-| **Scrimmage**            | A league challenge with no active season; awards 0 XP                                       |
-| **Season**               | Admin-controlled period that scopes league challenge tracking                               |
-| **Seed**                 | An entrant's ranking position that sets its starting slot in a bracket; assigned manually, randomly, or by registration order |
-| **Session widget**       | A Battles Overlay widget for Deadlock that shows your record for today and for the current ranked season |
-| **Strategy**             | A single play drawn out in the Battles Strategy editor                                      |
-| **Swiss**                | A tournament format where teams are paired each round against opponents with a similar record and no one is eliminated mid-event |
-| **System Message**       | Automated chat notification for match events                                                |
-| **Tag**                  | Short identifier (2-6 chars for orgs, 2-5 for teams)                                        |
-| **Token rail**           | The panel on the right of the Battles Strategy editor holding the tokens you can place      |
-| **Tool**                 | Official TeamBattles utility or extension                                                   |
-| **Tournament**           | A hosted, bracketed competition (single elim, double elim, round robin, or Swiss) with automated match generation and result advancement |
-| **Tournament Actor Scope** | A competitor-side API permission under `tournaments.actor` (`entry`, `roster`, `check_in`, `free_agency`) that lets a key act on behalf of teams its owner leads. A separate consent decision from the organizer capabilities - neither grants the other |
-| **Tournament Authority Floor** | The standing an API key's owner must hold on the tournament in the URL, checked independently of the key's scopes. MANAGER admits a tournament `MODERATOR`; ADMIN does not |
-| **Tournament Capability** | An organizer-side write-only API permission under `tournaments.capabilities` (`lifecycle`, `registration`, `bracket`, `free_agents`, `staff`, `invites`, `regenerate`) that grants its action only when set to `write`. `regenerate` is deliberately separate from `lifecycle` |
-| **Tournament Host Owner** | The user whose developer plan pays for and rate-limits every organizer API request on a tournament: the hosting user, the organization's owner, or the league's owner. Bound at creation time and not changeable afterwards |
-| **Tournament Pending Changes** | Material edits made to an already-approved tournament. They are staged rather than applied, flipping the tournament to `AWAITING_APPROVAL` and off the public listing until staff re-approve. Reported by the API as `applied: "pending"` |
-| **Veto Mode**            | Map selection where teams ban unwanted maps                                                 |
-| **Walkover**             | An automatic advancement awarded when a team cannot play its match - for example when its opponent is disqualified or a bye is present |
-| **Webhook**              | An HTTP callback that delivers real-time event notifications to external applications       |
-| **Webhook Event Catalog** | The set of event names a webhook can subscribe to - 93 events across families such as `match.*`, `score.*`, `team.*`, `organization.*`, `league.*`, and `tournament.*` (plus a `test.ping` test event). See the [Webhooks guide](/developers/webhooks) for the full catalog. |
-| **Welcome overlay**      | The screen the Battles Strategy editor opens on, showing your recent boards and a way to start a new one |
-| **Widget**               | One of the stat panels you can place on a stream overlay                                    |
-| **XP**                   | Experience points; can be decimal                                                           |
+## Teams and people
+
+| Word | Meaning |
+| --- | --- |
+| **Active roster** | The players who play a match |
+| **Bench** | Backup players who step in when someone can't play |
+| **Captain** | The leader of a team. The only one who can submit scores and change roles |
+| **Co-Captain** | Helps run the team and its matches |
+| **Free agent** | A player without a team who wants to play in a tournament |
+| **Organization** | A club or community that teams belong to |
+| **Tag** | The short name of a team or organization |
+
+## Matches
+
+| Word | Meaning |
+| --- | --- |
+| **Best of 3 (BO3)** | The first team to win 2 maps wins the match. Best of 1, 5, and 7 work the same way |
+| **Challenge** | A match invitation for one particular team |
+| **Competitive maps** | Only the maps used in serious competition |
+| **Flex maps** | Every map in the game |
+| **Forfeit** | Giving up a match. The other team wins |
+| **Host** | The team that sets up the lobby in the game |
+| **Lobby code** | The code you enter in the game to join the match |
+| **Veto** | Removing a map you don't want to play |
+| **XP** | Experience you earn by playing. See [XP & Stats](/account/xp) |
+
+## Leagues
+
+| Word | Meaning |
+| --- | --- |
+| **League points** | Points for the standings of one league. Not the same as XP |
+| **Preseason** | The time when no season is running |
+| **Season** | A period with its own standings |
+| **Waiting time (cooldown)** | How long you wait before joining another team in the same league |
+
+## Tournaments
+
+| Word | Meaning |
+| --- | --- |
+| **Bracket** | The plan that shows who plays whom |
+| **Bye** | Skipping a round because there is no opponent |
+| **Check-in** | Confirming shortly before the start that your team is there |
+| **Disqualified** | Taken out of the tournament for breaking the rules |
+| **Seed** | Your starting place in the bracket |
+| **Swiss** | A format where you play teams with a similar record and nobody is knocked out |
+| **Walkover** | Winning because the other team can't play |
+
+## Tools
+
+| Word | Meaning |
+| --- | --- |
+| **Board** | A folder for your strategies |
+| **Browser source** | A web page you add to your streaming software, such as an overlay |
+| **Overlay** | Your stats shown on top of your stream |
+| **Strategy** | A play drawn on a map |
+| **Token** | A player, ability, or item you place on a strategy map |
+| **Widget** | One part of an overlay, such as your rank |

@@ -18,7 +18,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $bannerStorageId Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+     * @var string|null $bannerStorageId Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
     */
     private ?string $bannerStorageId = null;
     
@@ -53,12 +53,12 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     private ?TournamentFormatConfig $formatConfig = null;
     
     /**
-     * @var string|null $gameId Convex game id.
+     * @var string|null $gameId Game ID.
     */
     private ?string $gameId = null;
     
     /**
-     * @var string|null $logoStorageId Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+     * @var string|null $logoStorageId Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
     */
     private ?string $logoStorageId = null;
     
@@ -78,7 +78,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     private ?string $name = null;
     
     /**
-     * @var string|null $playlistId Convex game playlist id.
+     * @var string|null $playlistId Game playlist ID.
     */
     private ?string $playlistId = null;
     
@@ -172,7 +172,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the bannerStorageId property value. Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+     * Gets the bannerStorageId property value. Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
      * @return string|null
     */
     public function getBannerStorageId(): ?string {
@@ -264,7 +264,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the gameId property value. Convex game id.
+     * Gets the gameId property value. Game ID.
      * @return string|null
     */
     public function getGameId(): ?string {
@@ -272,7 +272,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the logoStorageId property value. Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+     * Gets the logoStorageId property value. Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
      * @return string|null
     */
     public function getLogoStorageId(): ?string {
@@ -304,7 +304,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the playlistId property value. Convex game playlist id.
+     * Gets the playlistId property value. Game playlist ID.
      * @return string|null
     */
     public function getPlaylistId(): ?string {
@@ -458,7 +458,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the bannerStorageId property value. Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+     * Sets the bannerStorageId property value. Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
      * @param string|null $value Value to set for the bannerStorageId property.
     */
     public function setBannerStorageId(?string $value): void {
@@ -514,7 +514,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the gameId property value. Convex game id.
+     * Sets the gameId property value. Game ID.
      * @param string|null $value Value to set for the gameId property.
     */
     public function setGameId(?string $value): void {
@@ -522,7 +522,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the logoStorageId property value. Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+     * Sets the logoStorageId property value. Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
      * @param string|null $value Value to set for the logoStorageId property.
     */
     public function setLogoStorageId(?string $value): void {
@@ -554,7 +554,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the playlistId property value. Convex game playlist id.
+     * Sets the playlistId property value. Game playlist ID.
      * @param string|null $value Value to set for the playlistId property.
     */
     public function setPlaylistId(?string $value): void {

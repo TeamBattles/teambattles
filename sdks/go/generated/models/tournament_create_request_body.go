@@ -11,7 +11,7 @@ import (
 type TournamentCreateRequestBody struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+    // Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
     bannerStorageId *string
     // The checkInOpensMinutesBefore property
     checkInOpensMinutesBefore *int32
@@ -29,7 +29,7 @@ type TournamentCreateRequestBody struct {
     formatConfig TournamentFormatConfigable
     // Whether unaffiliated players may join a free-agent pool. NOT editable afterwards through the update endpoint.
     freeAgentsEnabled *bool
-    // Convex game id.
+    // Game ID.
     gameId *string
     // Your own user id when hostType is `user`; the organization id when `org`; the league id when `league`. You must genuinely hold that authority - see the endpoint description.
     hostId *string
@@ -39,7 +39,7 @@ type TournamentCreateRequestBody struct {
     leaguePointsByPlacement []TournamentPlacementPointsEntryable
     // LEAGUE HOSTS ONLY. Sending it with a user or org host is a 400.
     leaguePointsEnabled *bool
-    // Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+    // Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
     logoStorageId *string
     // Entrant cap. Also bounded by the format ceiling (SINGLE_ELIMINATION and DOUBLE_ELIMINATION 128, SWISS 64, ROUND_ROBIN 32) and by the host plan's participant limit, both checked server-side.
     maxParticipants *int32
@@ -47,7 +47,7 @@ type TournamentCreateRequestBody struct {
     minParticipants *int32
     // Tournament name, 3-80 characters after trimming.
     name *string
-    // Convex game playlist id.
+    // Game playlist ID.
     playlistId *string
     // The prizeBreakdown property
     prizeBreakdown []TournamentPrizeBreakdownEntryable
@@ -95,7 +95,7 @@ func CreateTournamentCreateRequestBodyFromDiscriminatorValue(parseNode i878a80d2
 func (m *TournamentCreateRequestBody) GetAdditionalData()(map[string]any) {
     return m.additionalData
 }
-// GetBannerStorageId gets the bannerStorageId property value. Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+// GetBannerStorageId gets the bannerStorageId property value. Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
 // returns a *string when successful
 func (m *TournamentCreateRequestBody) GetBannerStorageId()(*string) {
     return m.bannerStorageId
@@ -494,7 +494,7 @@ func (m *TournamentCreateRequestBody) GetFormatConfig()(TournamentFormatConfigab
 func (m *TournamentCreateRequestBody) GetFreeAgentsEnabled()(*bool) {
     return m.freeAgentsEnabled
 }
-// GetGameId gets the gameId property value. Convex game id.
+// GetGameId gets the gameId property value. Game ID.
 // returns a *string when successful
 func (m *TournamentCreateRequestBody) GetGameId()(*string) {
     return m.gameId
@@ -519,7 +519,7 @@ func (m *TournamentCreateRequestBody) GetLeaguePointsByPlacement()([]TournamentP
 func (m *TournamentCreateRequestBody) GetLeaguePointsEnabled()(*bool) {
     return m.leaguePointsEnabled
 }
-// GetLogoStorageId gets the logoStorageId property value. Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+// GetLogoStorageId gets the logoStorageId property value. Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
 // returns a *string when successful
 func (m *TournamentCreateRequestBody) GetLogoStorageId()(*string) {
     return m.logoStorageId
@@ -539,7 +539,7 @@ func (m *TournamentCreateRequestBody) GetMinParticipants()(*int32) {
 func (m *TournamentCreateRequestBody) GetName()(*string) {
     return m.name
 }
-// GetPlaylistId gets the playlistId property value. Convex game playlist id.
+// GetPlaylistId gets the playlistId property value. Game playlist ID.
 // returns a *string when successful
 func (m *TournamentCreateRequestBody) GetPlaylistId()(*string) {
     return m.playlistId
@@ -849,7 +849,7 @@ func (m *TournamentCreateRequestBody) Serialize(writer i878a80d2330e89d26896388a
 func (m *TournamentCreateRequestBody) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetBannerStorageId sets the bannerStorageId property value. Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+// SetBannerStorageId sets the bannerStorageId property value. Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
 func (m *TournamentCreateRequestBody) SetBannerStorageId(value *string)() {
     m.bannerStorageId = value
 }
@@ -885,7 +885,7 @@ func (m *TournamentCreateRequestBody) SetFormatConfig(value TournamentFormatConf
 func (m *TournamentCreateRequestBody) SetFreeAgentsEnabled(value *bool)() {
     m.freeAgentsEnabled = value
 }
-// SetGameId sets the gameId property value. Convex game id.
+// SetGameId sets the gameId property value. Game ID.
 func (m *TournamentCreateRequestBody) SetGameId(value *string)() {
     m.gameId = value
 }
@@ -905,7 +905,7 @@ func (m *TournamentCreateRequestBody) SetLeaguePointsByPlacement(value []Tournam
 func (m *TournamentCreateRequestBody) SetLeaguePointsEnabled(value *bool)() {
     m.leaguePointsEnabled = value
 }
-// SetLogoStorageId sets the logoStorageId property value. Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+// SetLogoStorageId sets the logoStorageId property value. Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
 func (m *TournamentCreateRequestBody) SetLogoStorageId(value *string)() {
     m.logoStorageId = value
 }
@@ -921,7 +921,7 @@ func (m *TournamentCreateRequestBody) SetMinParticipants(value *int32)() {
 func (m *TournamentCreateRequestBody) SetName(value *string)() {
     m.name = value
 }
-// SetPlaylistId sets the playlistId property value. Convex game playlist id.
+// SetPlaylistId sets the playlistId property value. Game playlist ID.
 func (m *TournamentCreateRequestBody) SetPlaylistId(value *string)() {
     m.playlistId = value
 }

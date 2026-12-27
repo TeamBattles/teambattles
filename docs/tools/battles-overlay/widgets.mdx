@@ -3,188 +3,52 @@ title: "Widgets"
 description: "What each Battles Overlay widget shows on stream"
 ---
 
-Battles Overlay has seven widgets, plus game widgets for the games you play. Turn on the ones you
-want in the editor and arrange them however you like.
+Turn widgets on in the [overlay editor](/tools/battles-overlay/editor). If one is empty on stream, see
+[Visibility and Privacy](/tools/battles-overlay/visibility).
 
-Every widget fills in from your public profile, so nothing here needs a password or a key. If one
-appears empty on stream, check [Visibility and Privacy](/tools/battles-overlay/visibility).
+## TeamBattles widgets
 
-## At a glance
+| Widget            | What it shows                                                        | Size      |
+| ----------------- | -------------------------------------------------------------------- | --------- |
+| **User Stats**    | Your wins, losses, win rate, streak, and XP                          | 350 x 140 |
+| **Team Stats**    | A team's name, logo, game, wins, losses, win rate, and streak        | 350 x 140 |
+| **Org Stats**     | An organization's name, logo, members, wins, losses, and win rate    | 320 x 120 |
+| **Active Match**  | Both teams, the live score, the match type, and the current map      | 450 x 170 |
+| **Your Rank**     | Your place on the TeamBattles leaderboard, your win rate, and XP     | 250 x 100 |
+| **Top Players**   | The top three players on the leaderboard                             | 300 x 220 |
+| **Referral Code** | Your [referral code](/referrals) and how many people used it         | 250 x 100 |
 
-| Widget              | Shows                             | Source size |
-| ------------------- | --------------------------------- | ----------- |
-| User Stats          | Your own record                   | 350 x 140   |
-| Team Stats          | A team you are on                 | 350 x 140   |
-| Organization Stats  | An organization you belong to     | 320 x 120   |
-| Active Match        | Your live match and its score     | 450 x 170   |
-| Leaderboard Rank    | Where you sit on the leaderboard  | 250 x 100   |
-| Top 3 Players       | The current top three             | 300 x 220   |
-| Referral Code       | Your referral code and total      | 250 x 100   |
-| Game Rank           | Your rank in a specific game      | 480 x 200   |
-| Deadlock Session    | Your record today and this season | 480 x 200   |
-| Deadlock Last Match | Your most recent Deadlock match   | 480 x 200   |
+You only need the size if you add widgets to your streaming app one at a time. Game widgets are
+480 x 200.
 
-The source size is the OBS browser-source size each widget gets when it is added to your stream as
-its own source, which is what the [OBS dock](/tools/battles-overlay/dock) does. The **Size** slider
-in the editor scales these sizes. You only need them if you add widgets as separate sources rather
-than using the full overlay link.
+**Active Match** is hidden when you have no match, so you can leave it on. Leaderboard places update
+about every 15 minutes.
 
-## User Stats
+## Game ranks
 
-Your own competitive record.
+Each ranked mode of a game has its own widget. It shows your rank badge, tier, and points, and your
+progress to the next rank where the game has it.
 
-- Wins and losses
-- Win rate
-- Current win or loss streak
-- XP
+To set one up:
 
-## Team Stats
-
-Stats for one of your teams. Pick which team in the editor.
-
-- Team name, tag, and logo
-- The game the team plays
-- Wins and losses
-- Win rate
-- Current streak
-
-The team's profile has to be public for this to fill in.
-
-## Organization Stats
-
-Stats for one of your organizations. Pick which one in the editor.
-
-- Organization name and logo
-- Number of members
-- Wins and losses
-- Win rate
-
-The organization has to be public for this to fill in.
-
-## Active Match
-
-Your current match, laid out as two teams facing off. It appears when a match starts and disappears
-when you have none, so you can leave it on permanently.
-
-- Both teams' logos and names
-- The live score
-- Match type and series length, such as "Best of 3"
-- The current map, where the game has one
-- A status label: **UPCOMING**, **READY**, or **LIVE**, with a pulsing dot once play begins
-
-<Note>
-	An empty screen where this widget sits is normal - it means you have no match on. It comes back on
-	its own when one is scheduled or starts.
-</Note>
-
-## Leaderboard Rank
-
-Where you place on the global leaderboard.
-
-- Your position, such as "#12"
-- How many players are ranked
-- Win rate
-- XP
-
-Your position is updated about every 15 minutes. If you have just played your first match, it appears
-with the next update.
-
-## Top 3 Players
-
-The three players at the top of the global leaderboard, each with their placing, name, avatar, and
-win rate. This one always works, whatever your own settings are.
-
-## Referral Code
-
-Your referral code and how many people have used it - handy if you want viewers to sign up with it.
-
-<Note>
-	You need a referral code before this shows anything. Get yours on the [Referrals](/referrals)
-	page.
-</Note>
-
-## Game Rank
-
-A rank badge for a specific game, found under **Game widgets** in the editor.
-
-- The game's rank badge
-- Your tier or division
-- Your SR
-- Progress towards the next rank, where the game has it
-
-A game can have more than one ranked mode, such as Ranked Play and Warzone Ranked. Turn each on
-separately and they appear as separate widgets.
-
-<Note>
-	For Black Ops 7, enter your SR in
-	[Settings > Game Stats](https://teambattles.gg/settings/game-stats). For Valorant and League of
-	Legends, link your Riot account in Settings > Connections, then sync your rank from Game Stats
-	once; after that the overlay refreshes it by itself about every 15 minutes while it is open.
-	For Deadlock, add your Steam ID in
-	[Settings > Connections](https://teambattles.gg/settings/connections) - there is nothing to sync.
-</Note>
-
-Game rank widgets have two extras in the editor's Style step. Both switches appear only once a rank
-widget is turned on:
-
-- **Animation** - effects such as the winstreak flame, which you can switch off
-- **Orientation** - stand the widget upright instead of laying it out sideways
+- **Black Ops 7** - enter your SR in [Settings > Game Stats](https://teambattles.gg/settings/game-stats),
+  and change it there when your rank changes.
+- **Valorant and League of Legends** - connect your Riot account in
+  [Settings > Connections](https://teambattles.gg/settings/connections), then sync your rank once in Game
+  Stats. After that it updates by itself.
+- **Deadlock** - add your Steam ID in
+  [Settings > Connections](https://teambattles.gg/settings/connections).
 
 ## Deadlock
 
-Deadlock has three widgets, found under **Deadlock** in the editor's **Game widgets** group:
-**Ranked**, **Session**, and **Last Match**. They read the Steam ID on your Steam connection in
-[Settings > Connections](https://teambattles.gg/settings/connections), and their numbers come from
-[deadlock-api.com](https://deadlock-api.com), a third-party Deadlock stats service. TeamBattles
-keeps each answer for about two minutes, so the widgets refresh at most that often.
+Deadlock has three widgets:
 
-Each one you turn on starts in its own spot beside the others, and you can drag them anywhere in
-the editor's Arrange step. Only the Ranked widget uses the Orientation option above; Session and
-Last Match have one layout, and Animation only drives the Ranked widget's winstreak flame.
+- **Ranked** - your rank, your progress to the next one, and a flame when you win three or more ranked
+  matches in a row. It says **Unranked** until your placement matches are done.
+- **Session** - **TODAY** shows your wins, losses, and win rate since midnight, in ranked and unranked
+  matches. **SEASON** shows your ranked record this season, your K/D, and your most played hero.
+- **Last Match** - your most recent ranked or unranked match: your hero, the result, your kills, deaths,
+  and assists, your souls, and how long it lasted.
 
-### Deadlock Ranked
-
-Your rank card.
-
-- The rank badge
-- Your tier and subrank, such as "Oracle 5". Tiers run from Initiate up to Eternus, with six
-  subranks in each
-- Your name
-- Your progress through the current subrank, such as `250 / 1,000`. Unranked, Eternus, and any rank
-  whose progress is not available show none
-- A winstreak flame once you win three ranked matches in a row. Only ranked matches count:
-  unranked matches and private lobbies neither add to the streak nor end it
-
-Players without a rank yet, including anyone still in their placement matches, show as **Unranked**.
-Only ranked matches change your rank.
-
-### Deadlock Session
-
-Your record for the day and for the season, on two lines.
-
-- **TODAY** - wins and losses, plus your win rate once you have played a match today. It counts your
-  ranked and unranked standard matches since midnight in the time zone of the computer running your
-  stream. A stream left running past midnight moves on to the new day by itself. With no matches
-  yet it reads `0W - 0L`
-- **SEASON** - wins, losses, win rate, K/D (kills divided by deaths), and the hero you have played
-  most, with their portrait. It counts ranked matches in the current ranked season only. Before
-  your first ranked match of the season it reads just `0 - 0`, and the line is left out when there
-  is no ranked season running
-
-### Deadlock Last Match
-
-Your most recent ranked or unranked standard match.
-
-- The hero you played, with their portrait
-- **WIN** or **LOSS**
-- Your rank progress change, such as `+350`, on ranked matches
-- Kills, deaths, and assists
-- Souls, such as `45.5k`
-- How long the match lasted, such as `35:07`
-- How long ago it started, such as `2h ago`
-
-<Note>
-	Private-lobby matches never count towards Session or Last Match. New matches can take a few
-	minutes to show up after they finish. If a Deadlock widget is empty or looks wrong, see
-	[Troubleshooting](/tools/battles-overlay/troubleshooting).
-</Note>
+Private lobby matches don't count. A new match can take a few minutes to show up. The stats come from
+[deadlock-api.com](https://deadlock-api.com), a separate service.

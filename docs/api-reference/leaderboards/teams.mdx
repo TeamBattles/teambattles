@@ -1,13 +1,11 @@
 ---
 title: "List Team Leaderboard"
-description: "Read public team leaderboard entries and team rank lookups."
+description: "Rank teams by wins, win rate, or experience."
 openapi: "GET /leaderboards/teams"
 ---
 
-## Permission Required
+Private teams are left out. To get one team's rank, call `GET /leaderboards/teams/{identifier}/rank`.
 
-Team leaderboard reads require `teams.profile`.
+## Access
 
-## Related Endpoint
-
-Use `GET /leaderboards/teams/{identifier}/rank` to get a team's rank. Private teams are excluded from API leaderboard rows.
+- **Permission:** `teams.profile:read`

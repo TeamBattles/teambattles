@@ -21,7 +21,7 @@ module TeamBattlesSdk
                 end
                 ## 
                 ## Gets an item from the TeamBattlesSdk::Generated.orgs.item collection
-                ## @param identifier Organization slug or Convex organization ID.
+                ## @param identifier Organization slug or organization ID.
                 ## @return a with_identifier_item_request_builder
                 ## 
                 def by_identifier(identifier)

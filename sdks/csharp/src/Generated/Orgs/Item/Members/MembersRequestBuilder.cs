@@ -19,7 +19,7 @@ namespace TeamBattles.Sdk.Orgs.Item.Members
     public partial class MembersRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the TeamBattles.Sdk.orgs.item.members.item collection</summary>
-        /// <param name="position">Convex user ID of the member to remove.</param>
+        /// <param name="position">User ID of the member to remove.</param>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Orgs.Item.Members.Item.WithUserItemRequestBuilder"/></returns>
         public global::TeamBattles.Sdk.Orgs.Item.Members.Item.WithUserItemRequestBuilder this[string position]
         {

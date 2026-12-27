@@ -15,7 +15,7 @@ namespace TeamBattles.Sdk.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.</summary>
+        /// <summary>Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BannerStorageId { get; set; }
@@ -57,7 +57,7 @@ namespace TeamBattles.Sdk.Models
 #endif
         /// <summary>Whether unaffiliated players may join a free-agent pool. NOT editable afterwards through the update endpoint.</summary>
         public bool? FreeAgentsEnabled { get; set; }
-        /// <summary>Convex game id.</summary>
+        /// <summary>Game ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? GameId { get; set; }
@@ -85,7 +85,7 @@ namespace TeamBattles.Sdk.Models
 #endif
         /// <summary>LEAGUE HOSTS ONLY. Sending it with a user or org host is a 400.</summary>
         public bool? LeaguePointsEnabled { get; set; }
-        /// <summary>Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.</summary>
+        /// <summary>Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LogoStorageId { get; set; }
@@ -105,7 +105,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Convex game playlist id.</summary>
+        /// <summary>Game playlist ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PlaylistId { get; set; }

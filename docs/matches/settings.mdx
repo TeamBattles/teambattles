@@ -1,20 +1,16 @@
 ---
-title: "Match Settings"
-description: "Maps, series length, and hosting"
+title: "Maps, Hosting & Line-up"
+description: "What the match options mean"
 ---
 
-Configure your match with various settings for competitive play.
+## Which maps can come up
 
-## Series Length
+- **Competitive** - only the maps used in serious competition for that mode
+- **Flex** - every map in the game
 
-| Option    | Maps to Win | Use Case             |
-| --------- | ----------- | -------------------- |
-| Best of 1 | 1           | Quick matches        |
-| Best of 3 | 2           | Standard competitive |
-| Best of 5 | 3           | Extended series      |
-| Best of 7 | 4           | Tournament finals    |
+In a league, only the maps that league allows can come up. League of Legends has no map choice, because the mode decides the map.
 
-## Map Selection
+## How maps are chosen
 
 {/*
 IMAGE NEEDED: Map selection interface
@@ -23,84 +19,26 @@ Shows: Map veto/preference interface
 Notes: Show both teams' selections
 */}
 
-### Selection Type
+| Option | How it works |
+| --- | --- |
+| **Veto** | Each team removes a map it doesn't want. The rest are drawn at random |
+| **Preferred** | Each team picks maps it likes. Those are more likely to be drawn |
+| **Manual** | The creator picks the exact maps. Not available in league matches |
 
-| Type            | Description                         |
-| --------------- | ----------------------------------- |
-| **Competitive** | Tournament-standard maps only       |
-| **Flex**        | All available maps including casual |
-
-### Preference Mode
-
-| Mode               | How It Works                           |
-| ------------------ | -------------------------------------- |
-| **Veto** (Default) | Teams ban maps they don't want         |
-| **Preferred**      | Teams select maps they want to play    |
-| **Manual**         | Directly select the exact maps to play |
-
-<Note>
-	Manual mode requires exactly ceil(bestOf / 2) maps. For example: BO1 needs 1 map, BO3 needs 2, BO5
-	needs 3, BO7 needs 4. Manual mode is not available in league matches.
-</Note>
-
-### How Map Pools Are Calculated
-
-The maps are picked when the match is accepted, or when a tournament creates the match:
-
-1. Maps come from the match's pool: the game mode's competitive maps for Competitive, or every released map for Flex. League matches only use the maps the league allows
-2. With **Manual**, the match creator's (or tournament organizer's) maps are played in the order they were picked
-3. With **Veto** or **Preferred**, maps are drawn at random, weighted by both teams' picks:
-   - A map either team prefers is more likely to be drawn
-   - A vetoed map is left out. If the other team prefers it, it can still be drawn, but less often than other maps
-   - Maps preferred by both teams are the most likely
-4. If the pool has fewer maps than the series needs, maps repeat in the order they were drawn, so every map is played once before any map is played again
+The maps are drawn once both teams are set. If one team removes a map that the other team likes, it can still come up, but less often. If there are fewer maps than the series needs, maps repeat.
 
 ## Hosting
 
-The host team controls the lobby for each map:
+The host team sets up the lobby. The host usually changes after each map. A Captain can hand it to the other team with **Pass Host**.
 
-- Sets lobby code for opponents to join
-- Can pass hosting to opponent using "Pass Host"
-- Hosting typically alternates between maps
+The Captain and Co-Captains of either team can set or change the lobby code. Only players of the two teams can see it.
 
-### Setting a Lobby Code
+## Your line-up
 
-After a match is accepted:
+When you create or accept a match, pick your **active** players and, if you like, a **bench** of backups. The other team sees your line-up once the match has an opponent.
 
-1. Go to the match page
-2. Enter lobby code in the designated field
-3. Opponent sees the code and joins
+Everyone needs to have linked the [account the game needs](/games#what-you-need-to-play).
 
-Only current members of the two teams can see the code on the match page.
+## Can you make it?
 
-<Note>
-	The captain and co-captains of either team can set or change the lobby code. The first code moves
-	the match from **Accepted** to **Ready**, so that scores can be submitted.
-</Note>
-
-## Roster Selection
-
-When creating a match:
-
-1. Select **Active Roster** players (minimum 1)
-2. Select **Bench** players as backups (optional)
-3. Set bench priority
-
-On the website, other teams see your roster only once the match has an opponent. A team you challenge can already read it through the [API](/api-reference/matches/players).
-
-<Warning>
-	Players must have required gaming connections linked (e.g., Activision for CoD, Riot Games for
-	Valorant).
-</Warning>
-
-## Attendance Status
-
-Players can set their availability:
-
-| Status            | Meaning            |
-| ----------------- | ------------------ |
-| **Attending**     | Confirmed to play  |
-| **Not Attending** | Cannot participate |
-| **Tentative**     | Might be available |
-
-When a player sets "Not Attending," the highest priority bench player is automatically promoted.
+On the match page, each player can say whether they are **Attending** or **Not Attending**. If an active player can't make it, the first player on the bench takes their place automatically.

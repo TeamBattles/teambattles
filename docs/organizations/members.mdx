@@ -1,6 +1,6 @@
 ---
 title: "Members & Roles"
-description: "Manage organization members and permissions"
+description: "Who can do what in your organization, and how to manage members"
 ---
 
 {/*
@@ -10,84 +10,45 @@ Shows: Member list with roles and actions
 Notes: Show different role badges
 */}
 
-Organizations have four member roles with different permissions.
-
 ## Roles
 
-| Role        | Description                                         |
-| ----------- | --------------------------------------------------- |
-| **Owner**   | Full control, can transfer ownership and delete org |
-| **Admin**   | Manage members, teams, and settings                 |
-| **Manager** | Same permissions as a Member                        |
-| **Member**  | Basic access, can join teams                        |
+| Action | Owner | Admin | Manager | Member |
+| --- | :-: | :-: | :-: | :-: |
+| Join teams | ✓ | ✓ | ✓ | ✓ |
+| Invite and remove members | ✓ | ✓ | | |
+| Answer join requests | ✓ | ✓ | | |
+| Ban people | ✓ | ✓ | | |
+| Create teams | ✓ | ✓ | | |
+| Change roles | ✓ | | | |
+| Transfer ownership | ✓ | | | |
+| Disable or delete the organization | ✓ | | | |
 
-## Permission Matrix
+A Manager can currently do the same as a Member.
 
-| Action                | Owner | Admin | Manager | Member |
-| --------------------- | :---: | :---: | :-----: | :----: |
-| Delete organization   |   ✓   |       |         |        |
-| Transfer ownership    |   ✓   |       |         |        |
-| Disable/enable org    |   ✓   |       |         |        |
-| Change member roles   |   ✓   |       |         |        |
-| Create teams          |   ✓   |   ✓   |         |        |
-| Invite members        |   ✓   |   ✓   |         |        |
-| Remove members        |   ✓   |   ✓   |         |        |
-| Approve join requests |   ✓   |   ✓   |         |        |
-| Ban users             |   ✓   |   ✓   |         |        |
-| View members          |   ✓   |   ✓   |    ✓    |   ✓    |
+You manage everyone on the organization's **Members** tab. Open the menu next to a person to change their role, remove them, or ban them.
 
-## Managing Members
+## Remove a member
 
-### Change a Member's Role
+They leave the organization and all its teams. They can come back with a new invite, or with an [invite link](/organizations/invites#invite-links) that still works. To keep them out, revoke the link or ban them.
 
-1. Go to your organization's **Members** tab
-2. Find the member
-3. Click the role dropdown
-4. Select the new role
+If they were a team's Captain, the Owner [chooses a new one](/teams/roles#when-a-team-has-no-captain).
 
-<Note>Only the Owner can change roles.</Note>
+## Ban a user
 
-### Remove a Member
+A banned person is removed and can't rejoin, ask to join, or be invited. Choose **Permanent** or set how long it lasts. You can add a reason, and lift the ban later.
 
-1. Go to **Members** tab
-2. Find the member
-3. Click **Remove**
+## Leave the organization
 
-The member will be removed from the organization and all its teams. If they were the Captain of a team, the Owner [names a new one](/teams/roles#when-a-team-has-no-captain). They can come back with a new invite, or with an [invite link](/organizations/invites#invite-links) that still works. To keep them out, revoke the link or [ban them](#ban-a-user).
+Click **Leave** on the **Members** tab. You have to leave your teams there first. The window lists them for you.
 
-### Leave the Organization
+You can't leave a team while it is playing a league match, so you have to wait until that match ends.
 
-Any member can leave from the **Members** tab. Before you can leave, you must first leave or transfer any teams you belong to within the organization, or [disband them](/teams/roles#when-the-captain-wants-to-leave) if you are the only member. The leave dialog lists the teams blocking you, with links to each team's roster, where you can [leave the team](/teams/roster#leave-the-team).
+The Owner can't leave. Transfer ownership first.
 
-<Note>
-	If a team is locked in an active league match, you can't leave it (and therefore can't leave the
-	organization) until the match ends.
-</Note>
+## Transfer ownership
 
-### Ban a User
+1. Open the **Members** tab
+2. Open the menu next to the new owner and choose **Transfer Ownership**
+3. Confirm
 
-Prevent a user from rejoining:
-
-1. Go to **Members** tab
-2. Find the member (or search for a former member)
-3. Click **Ban**
-4. Enter a reason if you like, up to 500 characters
-5. Choose ban type:
-   - **Temporary** - Set duration (hours, days, weeks)
-   - **Permanent** - User can never rejoin
-
-**What happens when banned:**
-
-- User is removed from the organization
-- User cannot rejoin or be re-invited
-- User cannot request to join
-- Ban can be lifted by admins
-
-### Transfer Ownership
-
-1. Go to organization **Settings**
-2. Click **Transfer Ownership**
-3. Select the new owner (must be an Admin)
-4. Confirm the transfer
-
-<Warning>This action cannot be undone. You will become an Admin after transferring.</Warning>
+The new owner can be any member. You become an Admin, and only the new owner can give it back.

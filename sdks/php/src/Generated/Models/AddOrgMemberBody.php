@@ -23,7 +23,7 @@ class AddOrgMemberBody implements AdditionalDataHolder, Parsable
     private ?AddOrgMemberBody_role $role = null;
     
     /**
-     * @var string|null $targetUserId Convex user ID of the member to add.
+     * @var string|null $targetUserId User ID of the member to add.
     */
     private ?string $targetUserId = null;
     
@@ -72,7 +72,7 @@ class AddOrgMemberBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the targetUserId property value. Convex user ID of the member to add.
+     * Gets the targetUserId property value. User ID of the member to add.
      * @return string|null
     */
     public function getTargetUserId(): ?string {
@@ -106,7 +106,7 @@ class AddOrgMemberBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the targetUserId property value. Convex user ID of the member to add.
+     * Sets the targetUserId property value. User ID of the member to add.
      * @param string|null $value Value to set for the targetUserId property.
     */
     public function setTargetUserId(?string $value): void {

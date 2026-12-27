@@ -13,7 +13,7 @@ type TournamentDiscoverBody struct {
     additionalData map[string]any
     // Filter by bracket format.
     format *TournamentFormat
-    // Filter to a single game by Convex ID.
+    // Filter to a single game by its ID.
     gameId *string
     // Page size, 1-50.
     limit *int32
@@ -116,7 +116,7 @@ func (m *TournamentDiscoverBody) GetFieldDeserializers()(map[string]func(i878a80
 func (m *TournamentDiscoverBody) GetFormat()(*TournamentFormat) {
     return m.format
 }
-// GetGameId gets the gameId property value. Filter to a single game by Convex ID.
+// GetGameId gets the gameId property value. Filter to a single game by its ID.
 // returns a *string when successful
 func (m *TournamentDiscoverBody) GetGameId()(*string) {
     return m.gameId
@@ -197,7 +197,7 @@ func (m *TournamentDiscoverBody) SetAdditionalData(value map[string]any)() {
 func (m *TournamentDiscoverBody) SetFormat(value *TournamentFormat)() {
     m.format = value
 }
-// SetGameId sets the gameId property value. Filter to a single game by Convex ID.
+// SetGameId sets the gameId property value. Filter to a single game by its ID.
 func (m *TournamentDiscoverBody) SetGameId(value *string)() {
     m.gameId = value
 }

@@ -14,7 +14,7 @@ import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type 
 export interface TeamsRequestBuilder extends BaseRequestBuilder<TeamsRequestBuilder> {
     /**
      * Gets an item from the teambattles.leaderboards.teams.item collection
-     * @param identifier Team slug or Convex team ID.
+     * @param identifier Team slug or team ID.
      * @returns {WithIdentifierItemRequestBuilder}
      */
      byIdentifier(identifier: string) : WithIdentifierItemRequestBuilder;

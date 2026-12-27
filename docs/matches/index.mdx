@@ -1,78 +1,41 @@
 ---
 title: "Matches"
-description: "Create challenges, accept opponents, and compete"
+description: "How a match works, from finding an opponent to the final score"
 ---
 
-Matches are the core of TeamBattles. Challenge other teams and prove your skill.
+1. One team [creates a match](/matches/create)
+2. Other teams ask to play it, and the creator picks one
+3. Someone sets the lobby code, and both teams play
+4. The captains [submit and confirm the scores](/matches/scores)
 
-## Match Lifecycle
-
-| Status          | Meaning                      | What Happens Next              |
-| --------------- | ---------------------------- | ------------------------------ |
-| **Draft**       | Created but not published    | Publish to make visible        |
-| **Pending**     | Published, awaiting opponent | Teams send acceptance requests |
-| **Accepted**    | Both teams confirmed         | [Set the lobby code](/matches/accepting#getting-ready-to-play) |
-| **Ready**       | Lobby code is set            | Play and submit the first score |
-| **In Progress** | Match being played           | Submit scores when done        |
-| **Completed**   | Finished, scores confirmed   | Stats updated                  |
-| **Cancelled**   | Cancelled, or not accepted in time | No stats recorded              |
-| **Forfeited**   | Team forfeited               | Win awarded to other team      |
-
-## Match Flow
-
-```mermaid
-graph LR
-    A[Draft] --> B[Pending]
-    B --> C[Accepted]
-    C --> D[Ready]
-    D --> E[In Progress]
-    E --> F[Completed]
-    B --> G[Cancelled]
-    E --> H[Forfeited]
-```
-
-## Limits
-
-| Setting        | Limit                        |
-| -------------- | ---------------------------- |
-| Series Length  | Best of 1, 3, 5, or 7        |
-| Schedule (min) | 1 hour from now              |
-| Schedule (max) | 7 days from now              |
-| Active Roster  | Minimum 1 player             |
-| Screenshots    | Max 10 per score (2 MB each) |
-
-## Team Size by Game
-
-| Game                       | Default          | Matchmaking            |
-| -------------------------- | ---------------- | ---------------------- |
-| Call of Duty: Modern Warfare 4 | 6 (4 competitive) | Available          |
-| Call of Duty: Black Ops 7  | 6 (4 competitive) | Available              |
-| Call of Duty: Black Ops 6  | 6 (4 competitive) | Available              |
-| Valorant                   | 5       | Available              |
-| League of Legends          | 5       | Available              |
-| Counter-Strike 2           | 5       | Available              |
-| Rocket League              | 3       | Coming soon            |
-| Apex Legends               | 3       | Coming soon            |
-| Fortnite                   | 4       | Coming soon            |
-| Marvel Rivals              | 6       | Coming soon            |
-| Battlefield 6              | 4       | Coming soon            |
-| Old School RuneScape       | 1       | Coming soon            |
-
-<Note>
-	Games marked **Coming soon** are visible across the platform but cannot currently host matchmaking
-	or accept challenges. **Counter-Strike 2** supports 5v5 match creation, challenges, leagues, and
-	the [Strategy editor](/strategy/managing-strategies); rank tracking is not wired up yet. **Call of
-	Duty: Black Ops 6** supports match creation, challenges, leagues, and the Strategy editor too; it
-	has no ranked ladder yet.
-</Note>
-
-## Next Steps
+To play one particular team, send them a [challenge](/challenges) instead.
 
 <CardGroup cols={2}>
-	<Card title="Create a Match" icon="plus" href="/matches/create">
-		Challenge other teams
+	<Card title="Find a match" icon="magnifying-glass" href="/matches/accepting">
+		Play a match another team has posted
 	</Card>
-	<Card title="Match Settings" icon="gear" href="/matches/settings">
-		Maps, series, and more
+	<Card title="Create a match" icon="plus" href="/matches/create">
+		Post your own and pick an opponent
+	</Card>
+	<Card title="Maps, hosting, and line-up" icon="gear" href="/matches/settings">
+		How the options work
+	</Card>
+	<Card title="Scores and disputes" icon="check" href="/matches/scores">
+		Report the result
 	</Card>
 </CardGroup>
+
+## What each status means
+
+| Status | Meaning |
+| --- | --- |
+| **Draft** | Saved, but only your team can see it |
+| **Pending** | Waiting for an opponent |
+| **Accepted** | Both teams are set. Next, [set the lobby code](/matches/accepting#getting-ready-to-play) |
+| **Ready** | The lobby code is set. Play, then submit the scores |
+| **In Progress** | The first score is in |
+| **Completed** | The scores are confirmed and your stats are updated |
+| **Cancelled** | Called off. No result is recorded |
+| **Forfeited** | One team gave up, and the other team gets the win |
+
+There is no reminder before a match starts, so check your [calendar](/calendar).

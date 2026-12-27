@@ -1,77 +1,46 @@
 ---
-title: "Build the lineups"
-description: "Set your fairness rules, run it, and understand what you get back"
+title: "Make the lineups"
+description: "Choose how games are shared, make the lineups, and change them"
 ---
 
-Battles Scheduler builds lineups from the players, availability, and pairings already on your Board
-or Grid.
+## Check the settings
 
-## Set the rules first
+Open **Settings** in the side panel first:
 
-Open **Settings** and check these before your first run:
+- **Default seats per time slot** - how many players start each match.
+- **Minimum separation (minutes)** - matches closer together than this count as overlapping. Nobody
+  starts two overlapping matches.
+- **When a player is caught in two time slots** - keep them as a substitute in the other match, or
+  remove them from it.
+- **Fairness** - how to share the games:
+  - **Even number of time slots** - everyone gets about the same number of games.
+  - **Even share of time slots** - everyone gets a fair share of the games they are free for. Choose
+    this when some players are free much less often than others.
 
-- **Players per match** - the usual lineup size. Individual matches can override it.
-- **Minimum gap** - stops one player being put in matches that overlap or start too close together.
-- **Overlapping matches** - when a player loses an overlap, decides whether they stay listed as a
-  substitute or come off that match entirely.
-- **Fairness** - how you want game time shared:
-  - **Same number of matches** gives everyone a similar number of starts.
-  - **Same share of chances** compares each player against the matches they were actually free for.
-    Use this when some players are around far less than others.
+## Make the lineups
 
-## Run it
-
-<Steps>
-	<Step title="Choose how to watch">
-		**Animated** plays the decisions out so you can follow them. **Instant** just applies the
-		result.
-	</Step>
-	<Step title="Select Simulate">
-		The lineups are built and applied. There is no confirmation step.
-	</Step>
-	<Step title="Read the result">
-		Open the decision list, **Fairness**, or **Notes** to see short-handed matches, overlaps, Must
-		play marks it had to break, and duties it could not fill.
-	</Step>
-	<Step title="Deal with anything blocking it">
-		**Blockers** lists inputs that contradict each other, with fixes. Sort them out and run it
-		again.
-	</Step>
-</Steps>
+Select **Simulate**. Choose **Animated** first if you want to watch each pick, or **Instant** to go
+straight to the result.
 
 ![A completed Battles Scheduler simulation showing starters, substitutes, Host and IGL duties, and participation totals](../../images/scheduler/scheduler-run-panel.png)
 
-## What it cares about, in order
+Then check:
 
-1. Not leaving an available player with no games at all.
-2. Not using players marked Maybe.
-3. Filling as many seats as possible.
-4. Making the split fair, by whichever measure you chose.
-5. Honoring together and apart pairings.
+- **Fairness** - how many games each player has.
+- **Notes** - empty seats, players without a game, and links that were not followed.
+- **Blockers** - choices that can't both be true, such as a player who must play two matches at the same
+  time. Each one comes with a way to fix it.
 
-Each one beats everything below it. That is why a seat can be left open when the only way to fill it
-was a Maybe player.
+A seat can stay empty even when a **Maybe** player is free. To fill it, change their mark to
+**Can play** and select **Simulate** again, or move them in yourself.
 
-## Change it or try again
+## Change the lineups
 
-- **Run again** produces a different valid set of lineups, and keeps what you already have if the
-  new attempt is worse.
-- **Reset** clears the lineups but keeps your players, availability, duties, and pairings.
-- **Undo** reverses the whole run in one go, including players it took off overlapping matches.
-- **Move players yourself** any time - the final call is yours.
+- **Move players yourself** at any time.
+- **Simulate** again to look for a different set. Your current lineups stay if the new ones are worse.
+- **Reset** clears the lineups. Your players, marks, and links stay.
+- **Undo** takes back the last change, including a whole simulation.
 
-Change an input after a run and the lineup on screen is marked **out of date**. You can still share
-it as it is, but select **Re-run** when you want the lineups to reflect your latest changes.
+If you change a player or a time after making the lineups, select **Re-run** to update them.
 
-## Two tabs, or a small screen
-
-A schedule can only be edited in one browser tab at a time. Open it in a second tab and you get a
-read-only view - select **Take over** there to load the latest version and move editing across.
-
-Phones and small tablets also get the read-only view. You can look through the lineups and open
-Fairness, Blockers, and the sharing options, but you need a laptop or desktop to change or rebuild
-the schedule.
-
-## Next
-
-Once the lineups look right, [share them or back them up](./exports).
+When you're happy, [share them](/tools/scheduler/exports).

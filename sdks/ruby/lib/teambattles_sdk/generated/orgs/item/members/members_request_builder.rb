@@ -19,7 +19,7 @@ module TeamBattlesSdk
                         
                         ## 
                         ## Gets an item from the TeamBattlesSdk::Generated.orgs.item.members.item collection
-                        ## @param user_id Convex user ID of the member to remove.
+                        ## @param user_id User ID of the member to remove.
                         ## @return a with_user_item_request_builder
                         ## 
                         def by_user_id(user_id)

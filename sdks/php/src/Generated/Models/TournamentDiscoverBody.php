@@ -23,7 +23,7 @@ class TournamentDiscoverBody implements AdditionalDataHolder, Parsable
     private ?TournamentFormat $format = null;
     
     /**
-     * @var string|null $gameId Filter to a single game by Convex ID.
+     * @var string|null $gameId Filter to a single game by its ID.
     */
     private ?string $gameId = null;
     
@@ -98,7 +98,7 @@ class TournamentDiscoverBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the gameId property value. Filter to a single game by Convex ID.
+     * Gets the gameId property value. Filter to a single game by its ID.
      * @return string|null
     */
     public function getGameId(): ?string {
@@ -168,7 +168,7 @@ class TournamentDiscoverBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the gameId property value. Filter to a single game by Convex ID.
+     * Sets the gameId property value. Filter to a single game by its ID.
      * @param string|null $value Value to set for the gameId property.
     */
     public function setGameId(?string $value): void {

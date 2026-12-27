@@ -20,7 +20,7 @@ module TeamBattlesSdk
                 end
                 ## 
                 ## Gets an item from the TeamBattlesSdk::Generated.leagues.item collection
-                ## @param identifier League slug or Convex league ID.
+                ## @param identifier League slug or league ID.
                 ## @return a with_identifier_item_request_builder
                 ## 
                 def by_identifier(identifier)

@@ -22,7 +22,7 @@ class ApiGameCatalogEntry implements Parsable
     private ?string $category = null;
     
     /**
-     * @var string|null $convexId Active Convex games-table ID, when available for match APIs.
+     * @var string|null $convexId ID of the game to use with the match, league, and tournament endpoints, when available.
     */
     private ?string $convexId = null;
     
@@ -122,7 +122,7 @@ class ApiGameCatalogEntry implements Parsable
     }
 
     /**
-     * Gets the convexId property value. Active Convex games-table ID, when available for match APIs.
+     * Gets the convexId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
      * @return string|null
     */
     public function getConvexId(): ?string {
@@ -309,7 +309,7 @@ class ApiGameCatalogEntry implements Parsable
     }
 
     /**
-     * Sets the convexId property value. Active Convex games-table ID, when available for match APIs.
+     * Sets the convexId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
      * @param string|null $value Value to set for the convexId property.
     */
     public function setConvexId(?string $value): void {

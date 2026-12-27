@@ -1,144 +1,67 @@
 ---
 title: "Setup Guide"
-description: "Get your Battles Overlay onto your stream in OBS, Streamlabs, XSplit, and more"
+description: "Add your Battles Overlay to OBS, Streamlabs, XSplit, and other streaming apps"
 ---
-
-This guide takes you from an empty editor to a working overlay on your stream. Your overlay link is
-public and holds no password, so all you need to move it into your streaming software is the link
-itself.
 
 ## Before you start
 
-- A [TeamBattles](https://teambattles.gg) account
-- [OBS Studio](https://obsproject.com/) or another streaming app that can add a web page as a source
-- A profile that is not set to Private, so your stats can appear. See
+- Build and save an overlay in the [overlay editor](https://teambattles.gg/overlay/editor). The
+  [Editor Guide](/tools/battles-overlay/editor) explains each step.
+- Check that your profile is not set to **Private**, or your stats won't show. See
   [Visibility and Privacy](/tools/battles-overlay/visibility).
 
-## Build and add your overlay
+In the editor's **Go Live** step, copy your **Overlay URL**. Then follow the steps for your streaming
+app.
 
-<Steps>
-	<Step title="Open the editor">
-		Go to [teambattles.gg/overlay/editor](https://teambattles.gg/overlay/editor). You get a live
-		preview of your stream next to four steps: **Widgets**, **Style**, **Arrange**, and **Go Live**.
-		Later steps unlock as your overlay takes shape, and you sign in when you are ready to save.
-	</Step>
-	<Step title="Step 1 - Widgets">
-		Turn on the widgets you want from the **TeamBattles** and **Game widgets** groups. Choosing Team
-		Stats or Org Stats opens a picker underneath so you can say which team or organization to show.
+## OBS Studio
 
-    	The [Widgets](/tools/battles-overlay/widgets) page describes each one.
-    </Step>
-    <Step title="Step 2 - Style">
-    	Set the look of the whole overlay:
+1. Under **Sources**, select **+** and choose **Browser**.
+2. Give it a name, such as "Battles Overlay", and select **OK**.
+3. Paste your overlay link into **URL**.
+4. Set **Width** to `1920` and **Height** to `1080`.
+5. Tick **Use custom frame rate** and set **FPS** to `30`.
+6. Select **OK**.
 
-    	- **Theme** - light or dark
-    	- **Layout** - Rounded, Angular, or Minimal, with the option to give individual widgets their own
-    	- **Colors** - an accent color, plus text, border, and background if you want them
-    	- **Transparency** and **Size**
-    </Step>
-    <Step title="Step 3 - Arrange">
-    	Drag widgets around the preview until they sit where you want them:
+You can now move and resize the overlay like any other source.
 
-    	- **Click** a widget to select it, then **drag** it into place
-    	- Turn on **Grid** for alignment lines
-    	- Turn on **Snap** so widgets line up with each other and with the centre of the screen
-    	- On a free account, choose which widget carries the teambattles.gg watermark
-    </Step>
-    <Step title="Step 4 - Go Live">
-    	Name your overlay, choose how often it should refresh (every 30 to 300 seconds), and select
-    	**Save**. You need to be signed in, and you can keep up to five overlays. Your link then appears
-    	with a copy button.
-
-    	<Tip>
-    		Go Live also gives you a separate link for each widget, so you can place them individually in
-    		your streaming software instead of as one full-screen layer.
-    	</Tip>
-    </Step>
-    <Step title="Add it to OBS">
-    	In OBS Studio:
-
-    	1. Select **+** in the **Sources** panel
-    	2. Choose **Browser**
-    	3. Name it something like "Battles Overlay"
-    	4. Paste your overlay link
-    	5. Set **Width** to `1920` and **Height** to `1080`
-    	6. Tick **Use custom frame rate** and leave **FPS** at `30`. Without the tick OBS ignores the
-    	   number and draws the overlay as often as the rest of your scene, which costs more for no gain
-    	7. In the **Custom CSS** box, enter:
-
-    	```css
-    	body { background: transparent; }
-    	```
-
-    	8. Select **OK**
-    </Step>
-
-</Steps>
-
-## Other streaming software
+## Other streaming apps
 
 <AccordionGroup>
 	<Accordion title="Streamlabs Desktop">
-		1. Select **+** in the **Sources** panel
-		2. Choose **Browser Source**
-		3. Name it something like "Battles Overlay"
-		4. Paste your overlay link into the **URL** box
-		5. Set **Width** to `1920` and **Height** to `1080`
-		6. Make sure **Custom CSS** contains:
-
-    	```css
-    	body { background: transparent; }
-    	```
-
-    	7. Select **Done**
-
-    	<Tip>
-    		Streamlabs Desktop is built on OBS, so everything behaves the same way.
-    	</Tip>
-    </Accordion>
-    <Accordion title="XSplit Broadcaster">
-    	1. Select **Add Source** in the scene editor
-    	2. Choose **Webpage URL**
-    	3. Paste your overlay link
-    	4. Set the size to `1920 x 1080`
-    	5. Turn on the **Transparent** background option if you see one
-    </Accordion>
-    <Accordion title="Meld Studio">
-    	1. Select **+** in the **Scene Layers** sidebar
-    	2. Choose **Browser**
-    	3. Paste your overlay link
-    	4. Set the size to `1920 x 1080`
-    </Accordion>
-    <Accordion title="Prism Live Studio">
-    	1. Select **Add Source**
-    	2. Choose **Browser**
-    	3. Paste your overlay link
-    	4. Set the size to `1920 x 1080`
-    </Accordion>
-    <Accordion title="TikTok LIVE Studio">
-    	1. Select **+** beside **Sources**
-    	2. Choose **Link**
-    	3. Paste your overlay link
-    	4. Drag it to the size and position you want
-    </Accordion>
-
+		1. Under **Sources**, select **+** and choose **Browser Source**.
+		2. Paste your overlay link into **URL**.
+		3. Set **Width** to `1920` and **Height** to `1080`.
+		4. Select **Done**.
+	</Accordion>
+	<Accordion title="XSplit Broadcaster">
+		1. Select **Add Source** and choose **Webpage URL**.
+		2. Paste your overlay link.
+		3. Set the size to `1920 x 1080`.
+		4. Turn on the **Transparent** background option if you see one.
+	</Accordion>
+	<Accordion title="Meld Studio">
+		1. Under **Scene Layers**, select **+** and choose **Browser**.
+		2. Paste your overlay link.
+		3. Set the size to `1920 x 1080`.
+	</Accordion>
+	<Accordion title="Prism Live Studio">
+		1. Select **Add Source** and choose **Browser**.
+		2. Paste your overlay link.
+		3. Set the size to `1920 x 1080`.
+	</Accordion>
+	<Accordion title="TikTok LIVE Studio">
+		1. Select **+** next to **Sources** and choose **Link**.
+		2. Paste your overlay link.
+		3. Drag it to the size and position you want.
+	</Accordion>
 </AccordionGroup>
 
-## Tips
+## Add widgets one at a time
 
-<Tip>
-	**How often it refreshes.** Match scores, your stats, and changes you save in the editor show up
-	within seconds. The refresh setting in the Go Live step is for Deadlock, Valorant and League of
-	Legends stats, which come from other services. Sixty seconds suits most streams.
-</Tip>
+To place each widget yourself, copy its own link from **Widget URLs** in the **Go Live** step. Add each
+link the same way, using the size from the [Widgets](/tools/battles-overlay/widgets) page.
 
-<Tip>
-	**Fine-tuning in OBS.** Once the source is added, you can still move and resize it in OBS. The
-	overlay is designed for a 1920 x 1080 screen but scales to others.
-</Tip>
+## Change your overlay later
 
-<Note>
-	Widgets showing your own stats stay empty while your profile is set to Private, and team or
-	organization widgets stay empty while that team or organization is private. See
-	[Visibility and Privacy](/tools/battles-overlay/visibility).
-</Note>
+Edit it in the overlay editor and save. Your stream updates within seconds, and you don't need to paste
+the link again.

@@ -1,136 +1,78 @@
 ---
-title: "Team Roles"
-description: "Understand team permissions and captaincy"
+title: "Team Roles & Invites"
+description: "What captains and co-captains can do, and how to add players"
 ---
-
-Teams have three member roles with different permissions.
 
 ## Roles
 
-| Role           | Description                           |
-| -------------- | ------------------------------------- |
-| **Captain**    | Full control of team, can delete team |
-| **Co-Captain** | Most management except deletion       |
-| **Member**     | Participate in matches                |
+| Action | Captain | Co-Captain | Member |
+| --- | :-: | :-: | :-: |
+| Play in matches | ✓ | ✓ | ✓ |
+| Manage the roster and invite players | ✓ | ✓ | |
+| Create, edit, and accept matches | ✓ | ✓ | |
+| Answer challenges and match requests | ✓ | ✓ | |
+| Set the lobby code | ✓ | ✓ | |
+| Submit and confirm scores on the website | ✓ | | |
+| Pass the host | ✓ | | |
+| Edit the team's settings | ✓ | | |
+| Change roles | ✓ | | |
+| Disband the team | ✓ | | |
+
+A Co-Captain can remove Members, but not other Co-Captains.
+
+The owner of the organization can also manage the roster and the team's matches without being on the team.
+
+## Change a role
+
+1. Open **Team Roster**
+2. Open the menu next to the player and choose **Change Role**
+3. Pick the new role
+
+A team has one Captain. If you make someone else Captain, you become a Co-Captain, and only the new Captain can change that back.
+
+## When the Captain wants to leave
+
+A team always needs a Captain. Make someone else Captain first, then [leave the team](/teams/roster#leave-the-team). If you're the only player, disband the team instead.
+
+## Disband a team
+
+<Warning>This can't be undone.</Warning>
+
+1. Open the team's **Settings** tab
+2. Under **Danger Zone**, click **Disband Team**
+3. Type the team's name and confirm
+
+Everyone is taken off the team. It leaves its leagues and [tournaments](/tournaments/admin#when-a-team-closes), its open matches are called off, and league matches it had already accepted count as a loss. Finished matches stay in the history.
+
+**Only taking a break?** Use **Disable Team** in the same place. Everyone stays on the team and you can enable it again. It still leaves its leagues, and tournament opponents win by default while it is disabled.
+
+## When a team has no Captain
+
+This happens when the Captain is banned or removed from the organization. The organization's owner picks a new one:
+
+1. Open **Team Roster**
+2. Open the menu next to a player, choose **Change Role**, then **Captain**
+
+To become Captain yourself, join the team first.
+
+## Inviting members
+
+The Captain, Co-Captains, and the organization's owner can invite players.
+
+1. Open **Team Roster** and click **Invite Member**
+2. Choose **Direct Invite** to search for a member of the organization, or **Invite Link** to create a link you can share
+
+For a link, choose how many people can use it (1 to 100) and when it expires (30 minutes to never). To cancel it, open **Invites** under **Invites & Requests** and click **Revoke**.
 
 <Warning>
-	Each team can have only **one Captain**. Promoting someone to Captain automatically demotes you to
-	Co-Captain.
+	Removing a player doesn't close your links. They can come back with any link that still works.
 </Warning>
 
-## Permission Matrix
+### Players outside the organization
 
-| Action                 | Captain | Co-Captain | Member |
-| ---------------------- | :-----: | :--------: | :----: |
-| Delete team            |   Yes   |            |        |
-| Edit team settings     |   Yes   |            |        |
-| Manage roster          |   Yes   |    Yes     |        |
-| Invite members         |   Yes   |    Yes     |        |
-| Remove members         |   Yes   |    Yes     |        |
-| Approve join requests  |   Yes   |    Yes     |        |
-| Create matches         |   Yes   |    Yes     |        |
-| Edit matches           |   Yes   |    Yes     |        |
-| Accept matches         |   Yes   |    Yes     |        |
-| Answer match requests  |   Yes   |    Yes     |        |
-| Answer challenges      |   Yes   |    Yes     |        |
-| Set lobby codes        |   Yes   |    Yes     |        |
-| Submit scores          |   Yes   |            |        |
-| Confirm scores         |   Yes   |            |        |
-| Pass host              |   Yes   |            |        |
-| Participate in matches |   Yes   |    Yes     |  Yes   |
-
-On the roster, a Co-Captain can remove Members, but not other Co-Captains.
-
-The owner of the team's organization can also remove members, create, edit, and accept matches for the team, and answer its match requests and challenges, without being on the team. The Matches page lists the matches of all their teams under **My Teams' Matches**.
-
-## Managing Roles
-
-### Promote a Member
-
-1. Go to your team's **Team Roster** tab
-2. Find the member
-3. Click the role dropdown
-4. Select the new role
-
-<Note>Only the Captain can change roles.</Note>
-
-### Promote to Captain
-
-<Warning>
-	When you promote someone to Captain, you become a Co-Captain. This cannot be undone except by the
-	new Captain.
-</Warning>
-
-### When the Captain Wants to Leave
-
-A team always needs a Captain, so the Captain can't leave it. This also applies when you own the organization. To leave your team:
-
-1. Promote another member to Captain. You become a Co-Captain
-2. [Leave the team](/teams/roster#leave-the-team)
-
-If you are the only member, there is nobody to promote. [Disband the team](#disband-a-team) instead. Disabling the team in its settings is not enough. You stay on a disabled team, and you can't leave the organization while you are on one of its teams.
-
-### Disband a Team
-
-Only the Captain can disband a team.
-
-<Warning>Disbanding a team can't be undone.</Warning>
-
-1. Go to your team's **Settings** tab
-2. Scroll to **Danger Zone** and click **Disband Team**
-3. Type the name of the team and click **Disband Team** again
-
-You can also run `/team` with the [TeamBattles bot](/tools/bot/commands), open the team, and select **Disband team**.
-
-When a team is disbanded:
-
-- Everyone is taken off the team
-- The team leaves its leagues and forfeits league matches that were already accepted
-- Its other open matches and challenges are called off, and the other team is told
-- The team [drops out of its tournaments](/tournaments/admin#when-a-team-closes)
-- Matches it has played stay in the history
-
-To take a break instead, use **Disable Team** in the same place. Everyone stays on the team, and you can enable it again. The team leaves its leagues in both cases. In a tournament it stays entered, but its opponents get a walkover for every match that comes up while it is disabled.
-
-### When a Team Has No Captain
-
-A Captain who is banned from the team, or removed or banned from the organization, leaves the team without a Captain. Until there is a new one, nobody can edit the team, change roles, or disband it. The owner of the organization names one:
-
-1. Go to the team's **Team Roster** tab
-2. Open the menu next to a member. To take over yourself, join the team first and use the menu in your own row
-3. Click **Change Role**, then **Captain**, and confirm
-
-## Inviting Members
-
-Captains, Co-Captains, and the owner of the organization can invite players. Only members of the team's organization can join a team.
-
-1. Go to your team's **Team Roster** tab
-2. Click **Invite Member**
-3. Choose how you want to invite:
-   - **Direct Invite** - Search for a member of the organization and send them an invite
-   - **Invite Link** - Set the limits, click **Create Invite Link**, then **Copy Link**, and share it with your players
-
-| Link setting | Options                                              | Default |
-| ------------ | ---------------------------------------------------- | ------- |
-| Max uses     | 1, 5, 10, 25, 50, or 100                             | 10      |
-| Expires      | 30 minutes, 1 hour, 1 day, 7 days, 30 days, or never | 7 days  |
-
-Everyone who joins with a link joins as a **Member**. To see or revoke your links, open **Invites** under **Invites & Requests** on the same tab.
-
-<Warning>
-	Removing a player from the team doesn't close your links. They can come back with any link that
-	still works. To keep them out, revoke the link or [have them banned
-	instead](/teams/roster#remove-a-player).
-</Warning>
-
-### Players Outside the Organization
-
-A team link doesn't add anyone to the organization. A player who isn't a member yet and opens the link sees which organization the team belongs to, and can request to join it right there.
-
-Once an Owner or Admin of the organization approves the request, the same link lets the player join the team. Someone without an account can sign up from the link first and comes back to it afterwards.
+A team link doesn't add anyone to the organization. New players can ask to join the organization from the link. Once an Owner or Admin approves them, the same link lets them join the team.
 
 <Tip>
-	If most of your players are new, send them an [organization invite
-	link](/organizations/invites#invite-links) first. They join without waiting for approval, and can
-	then use the team link.
+	If most of your players are new, send an [organization invite
+	link](/organizations/invites#invite-links) first. They get in without waiting for approval.
 </Tip>

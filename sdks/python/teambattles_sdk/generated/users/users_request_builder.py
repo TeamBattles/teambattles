@@ -24,7 +24,7 @@ class UsersRequestBuilder(BaseRequestBuilder):
     def by_identifier(self,identifier: str) -> WithIdentifierItemRequestBuilder:
         """
         Gets an item from the teambattles_sdk.generated.users.item collection
-        param identifier: Username or Convex user ID.
+        param identifier: Username or user ID.
         Returns: WithIdentifierItemRequestBuilder
         """
         if identifier is None:

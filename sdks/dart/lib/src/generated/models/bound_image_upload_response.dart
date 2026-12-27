@@ -4,7 +4,7 @@ import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
 /// auto generated
 /// A stored, NSFW-scanned image bound to the API key owner.
 class BoundImageUploadResponse implements Parsable {
-    ///  Convex storage id, already bound to the API key owner. Use it on a write.
+    ///  Storage ID, already bound to the API key owner. Use it on a write.
     String? storageId;
     ///  Public CDN URL for the stored image.
     String? url;

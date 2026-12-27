@@ -12,7 +12,7 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class BoundImageUploadResponse implements Parsable {
     /**
-     * Convex storage id, already bound to the API key owner. Use it on a write.
+     * Storage ID, already bound to the API key owner. Use it on a write.
      */
     private String storageId;
     /**
@@ -41,7 +41,7 @@ public class BoundImageUploadResponse implements Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the storageId property value. Convex storage id, already bound to the API key owner. Use it on a write.
+     * Gets the storageId property value. Storage ID, already bound to the API key owner. Use it on a write.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -66,7 +66,7 @@ public class BoundImageUploadResponse implements Parsable {
         writer.writeStringValue("url", this.getUrl());
     }
     /**
-     * Sets the storageId property value. Convex storage id, already bound to the API key owner. Use it on a write.
+     * Sets the storageId property value. Storage ID, already bound to the API key owner. Use it on a write.
      * @param value Value to set for the storageId property.
      */
     public void setStorageId(@jakarta.annotation.Nullable final String value) {

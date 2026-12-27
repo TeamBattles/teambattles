@@ -1,269 +1,147 @@
 ---
 title: Webhooks
-description: Receive real-time event notifications from TeamBattles via webhook endpoints.
+description: Get a request at your own URL when something happens on TeamBattles.
 ---
 
-## Overview
+A webhook is a request that TeamBattles sends to your server when something happens, such as a match starting or a score being confirmed. You choose the URL and the events.
 
-Webhooks allow your application to receive real-time HTTP POST notifications when events occur on TeamBattles. Instead of polling the API, you register an endpoint URL and select which events to receive.
+Webhooks need a **Pro** or **Studio** developer plan. See [how many endpoints each plan includes](/developers/authentication#plans-and-feature-gates).
 
-## Plan limits
+## Set up an endpoint
 
-Webhooks require a paid developer plan. The number of endpoints you can register scales
-with your developer plan:
+<Tabs>
+  <Tab title="In settings">
+    This works for games you're approved for.
 
-| Plan       | Webhook endpoints |
-| ---------- | ----------------- |
-| **Free**   | 0                 |
-| **Pro**    | 20                |
-| **Studio** | 100               |
+    1. Go to [Settings > Developer](https://teambattles.gg/settings/developer).
+    2. In **Webhooks**, select **Add Endpoint**.
+    3. Enter your URL, choose the game, and pick your events.
+    4. Copy the signing secret.
+  </Tab>
+  <Tab title="With the API">
+    Your key needs the `webhooks.manage` scope. The type of key decides [which events you get](#which-events-you-get). This example uses a game developer key.
 
-On the Free plan webhooks are unavailable; calls to the Webhooks API return
-`403 error_api_feature_required`. Creating an endpoint past your plan's limit is rejected.
+    ```bash
+    curl -X POST https://teambattles.gg/api/v1/webhooks \
+      -H "Authorization: Bearer tb_your_api_key" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "url": "https://your-server.com/webhooks/teambattles",
+        "events": ["match.started", "match.completed", "score.*"],
+        "label": "Production server"
+      }'
+    ```
 
-## Setup
+    The response has the signing secret in `signingSecret`.
+  </Tab>
+</Tabs>
 
-### Register an Endpoint
-
-Go to [Settings > Developer](https://teambattles.gg/settings/developer) and click "Add Endpoint" in the Webhooks section, or use the API:
-
-```bash
-POST /api/v1/webhooks
-```
-
-**Body:**
-
-```json
-{
-	"url": "https://your-server.com/webhooks/teambattles",
-	"events": ["match.started", "match.completed", "league.*"],
-	"label": "Production Server"
-}
-```
-
-When you create an endpoint you also select which **game** it is scoped to, so a game
-server only receives the events for the game it operates.
-
-### Webhook Secret
-
-When you create an endpoint, a signing secret is generated. This secret is used to verify that webhook deliveries are from TeamBattles.
+Your URL must start with `https://` and be reachable from the internet.
 
 <Warning>
-	The webhook secret is shown only once when the endpoint is created. Store it securely.
+	The signing secret is shown only once. Store it securely. You need it to [check that a request really came from us](#signature-verification).
 </Warning>
 
-### Managing an Endpoint
+### Which events you get
 
-After creation you can manage each endpoint from the dashboard or the API:
+An endpoint only gets events about the game, account, or league it was made for:
 
-- **Pause / resume** - temporarily stop deliveries to an endpoint without deleting it,
-  then resume when your server is ready again. A paused endpoint keeps its configuration
-  and signing secret.
-- **Regenerate the signing secret** - rotate the secret if it may be compromised. The new
-  secret is shown only once. During a short rotation grace window both the new and previous
-  secret sign each delivery, so accept any valid signature while you roll the secret out
-  (see [Signature Verification](#signature-verification)).
+| How you create it                     | What it hears about                                                                                     |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| In settings, or with a game developer key | Matches, scores, and players in that game                                                           |
+| With a personal key                   | Your own account: ranks, streams, payments, support tickets, trophies, your organization memberships, and tournaments you host yourself. Not your matches or teams |
+| With a `leagueId` in the request      | That league, its matches, and its tournaments. You must be a league admin, and the league owner's plan must include webhooks |
+
+### Manage an endpoint
+
+You can edit, pause, or delete an endpoint in settings or with the API.
+
+If your signing secret leaks, select **Regenerate signing secret**. For the next 24 hours we sign each request with both the old and the new secret, so you have time to switch.
 
 ## Events
 
-<Note>
-	The catalog lists every subscribable event name. Some lower-priority families are cataloged
-	before their runtime emitters are wired; those events start delivering once the owning
-	product surface emits them.
-</Note>
+List the events you want in `events`. To get a whole group, including events we add to it later, use a wildcard such as `match.*`.
 
-### Family wildcards
-
-Instead of listing every event in a family, you can subscribe to a **family wildcard**
-`<family>.*` to receive all current and future events in that family. For example,
-`league.*` delivers every `league.` event, and `match.*` delivers every `match.` event.
-Wildcards future-proof a subscription: events added to the family later are delivered
-automatically without changing your endpoint. You can mix wildcards and individual event
-names in the same `events` list.
+The [OpenAPI file](/api-reference/openapi.json) lists the fields each event sends.
 
 ### Match
 
-| Event             | Description                                      |
-| ----------------- | ------------------------------------------------ |
-| `match.accepted`  | An opponent accepted the match                   |
-| `match.cancelled` | Match was cancelled, or nobody accepted it in time |
-| `match.completed` | Match finished with a result                     |
-| `match.created`   | A new match was created                          |
-| `match.forfeited` | A team forfeited the match                       |
-| `match.published` | Match was published and visible to opponents     |
-| `match.ready`     | First lobby code set, or both teams marked ready |
-| `match.started`   | Match began                                      |
+| Event             | When it's sent                                          |
+| ----------------- | ------------------------------------------------------- |
+| `match.created`   | A match was created                                     |
+| `match.published` | A match became visible to other teams                   |
+| `match.accepted`  | The match has an opponent                               |
+| `match.ready`     | The lobby code was first set, or both teams are ready   |
+| `match.started`   | The match began                                         |
+| `match.completed` | The match finished with a result                        |
+| `match.forfeited` | A team forfeited                                        |
+| `match.cancelled` | The match was cancelled, or nobody accepted it in time  |
 
-<Note>
-	The endpoints of a game or a league hear about a match once it is public. A match saved as a
-	draft sends them no `match.created`, only `match.published` when it is published, and no
-	`match.cancelled` if it is called off before that. Until the match has an opponent they get no
-	`roster.updated` or `player.checked_in` either, because its line-up is not public yet.
-</Note>
+A draft match sends nothing until it's published, so you can get `match.published` without `match.created`. Accepting or refusing a challenge doesn't send an event.
 
 ### Score
 
-| Event                    | Description                           |
-| ------------------------ | ------------------------------------- |
-| `score.confirmed`        | A score was confirmed by the opponent |
-| `score.dispute_resolved` | A score dispute was resolved          |
-| `score.disputed`         | A submitted score was disputed        |
-| `score.submitted`        | A score was submitted                 |
+| Event                    | When it's sent                       |
+| ------------------------ | ------------------------------------ |
+| `score.submitted`        | A score was submitted                |
+| `score.confirmed`        | The score was confirmed              |
+| `score.disputed`         | A team disputed the score            |
+| `score.dispute_resolved` | The dispute was settled              |
 
-### Roster / Player
+### Players
 
-| Event                  | Description                       |
-| ---------------------- | --------------------------------- |
-| `roster.updated`       | Match roster was changed          |
-| `player.checked_in`    | A player checked in for the match |
-| `player.stats_updated` | Player stats changed              |
-
-### Team
-
-| Event                      | Description                                                   |
-| -------------------------- | ------------------------------------------------------------- |
-| `team.banned`              | A team was banned from a league. Carries `leagueId`, `reason` |
-| `team.created`             | A team was created                                            |
-| `team.disbanded`           | A team was disbanded                                          |
-| `team.joined`              | A player joined a team. Carries `userId`                      |
-| `team.left`                | A player left or was removed from a team. Carries `userId`    |
-| `team.member_role_changed` | A team member role changed                                    |
-| `team.updated`             | Team details were updated                                     |
-
-<Note>
-	A league ban sends `team.banned` to the banned team's own endpoints (and its organization's),
-	while `league.team_banned` goes to the league's endpoints. Removing a player from a team does
-	not send `team.banned`.
-</Note>
-
-### Organization
-
-| Event                                     | Description                          |
-| ----------------------------------------- | ------------------------------------ |
-| `organization.created`                    | An organization was created          |
-| `organization.disabled`                   | An organization was disabled         |
-| `organization.enabled`                    | An organization was enabled          |
-| `organization.member_added`               | An organization member was added     |
-| `organization.member_removed`             | An organization member was removed   |
-| `organization.member_role_changed`        | An organization member role changed  |
-| `organization.ownership_transferred`      | Organization ownership changed       |
-| `organization.removed`                    | An organization was removed          |
-| `organization.unbanned`                   | An organization user ban was revoked |
-| `organization.updated`                    | Organization details were updated    |
-| `organization.user_banned`                | A user was banned from an org        |
+| Event                  | When it's sent                                                    |
+| ---------------------- | ----------------------------------------------------------------- |
+| `roster.updated`       | A match roster changed. Sent once the match has an opponent       |
+| `player.checked_in`    | A player checked in. Sent once the match has an opponent          |
+| `player.stats_updated` | A player's match stats changed                                    |
 
 ### League
 
-| Event                            | Description                             |
-| -------------------------------- | --------------------------------------- |
-| `league.ban_revoked`             | A league ban was revoked                |
-| `league.cooldown_cleared`        | A league cooldown was cleared           |
-| `league.cooldown_issued`         | A league cooldown was issued            |
-| `league.created`                 | A league was created                    |
-| `league.display_rules_updated`   | League display rules changed            |
-| `league.featured`                | A league was featured                   |
-| `league.game_added`              | A game was added to a league            |
-| `league.game_removed`            | A game was removed from a league        |
-| `league.game_toggled`            | A league game was toggled               |
-| `league.ownership_transferred`   | League ownership changed                |
-| `league.penalty_issued`          | A league penalty was issued             |
-| `league.points_updated`          | League points configuration changed     |
-| `league.rules_updated`           | League rules changed                    |
-| `league.season_activated`        | A league season was activated           |
-| `league.season_completed`        | A league season was completed           |
-| `league.season_created`          | A league season was created             |
-| `league.season_removed`          | A league season was removed             |
-| `league.settings_updated`        | League settings changed                 |
-| `league.shutdown`                | A league was shut down                  |
-| `league.shutdown_requested`      | League shutdown was requested           |
-| `league.staff_invited`           | League staff was invited                |
-| `league.staff_removed`           | League staff was removed                |
-| `league.staff_role_changed`      | A league staff role changed             |
-| `league.standings_updated`       | Reserved - not sent yet                 |
-| `league.suspended`               | A league was suspended                  |
-| `league.team_approved`           | A league team application was approved  |
-| `league.team_banned`             | A league team was banned                |
-| `league.team_denied`             | A league team application was denied    |
-| `league.team_removed`            | A league team was removed               |
-| `league.unfeatured`              | A league was unfeatured                 |
-| `league.unsuspended`             | A league was unsuspended                |
-| `league.verified`                | A league was verified                   |
-| `league.announcement`            | A league announcement was published     |
+- **League** - `league.created`, `league.settings_updated`, `league.ownership_transferred`, `league.announcement`, `league.verified`, `league.featured`, `league.unfeatured`, `league.suspended`, `league.unsuspended`, `league.shutdown_requested`, `league.shutdown`
+- **Games and rules** - `league.game_added`, `league.game_removed`, `league.game_toggled`, `league.rules_updated`, `league.display_rules_updated`, `league.points_updated`
+- **Seasons** - `league.season_created`, `league.season_activated`, `league.season_completed`, `league.season_removed`
+- **Teams** - `league.team_approved`, `league.team_denied`, `league.team_removed`, `league.team_banned`
+- **Staff** - `league.staff_invited`, `league.staff_removed`, `league.staff_role_changed`
+- **Moderation** - `league.penalty_issued`, `league.ban_revoked`, `league.cooldown_issued`, `league.cooldown_cleared`
 
-<Note>
-	League activity events (the ones whose `data` carries an `action`, such as `league.team_approved`
-	or `league.penalty_issued`) include `actedAsStaff: true` when a TeamBattles platform staff member
-	performed the action through [staff elevation](/developers/authentication#platform-staff-elevation).
-	The field is absent otherwise, never `false`, and `actorId` still identifies the staff account.
-</Note>
+If an event has `actedAsStaff: true`, TeamBattles staff made the change.
 
 ### Tournament
 
-| Event                             | Description                                                                            |
-| --------------------------------- | -------------------------------------------------------------------------------------- |
-| `tournament.approved`             | A tournament was approved by platform staff                                            |
-| `tournament.registration_opened`  | Tournament registration opened                                                         |
-| `tournament.participant_approved` | A tournament participant was approved                                                  |
-| `tournament.started`              | A tournament started. Matches are generated asynchronously **after** this event         |
-| `tournament.round_completed`      | A tournament round completed. Carries `roundKey`                                       |
-| `tournament.completed`            | A tournament completed. Carries `championParticipantId`, `championName`, `placements`  |
-| `tournament.cancelled`            | A tournament was cancelled. Carries an optional `reason`                               |
-| `tournament.featured`             | A tournament was featured. Carries `featuredUntil` and `actorId`                       |
-| `tournament.unfeatured`           | A tournament was unfeatured                                                            |
+| Event                             | When it's sent                                                                    |
+| --------------------------------- | --------------------------------------------------------------------------------- |
+| `tournament.approved`             | Our staff approved the tournament                                                 |
+| `tournament.registration_opened`  | Teams can join                                                                    |
+| `tournament.participant_approved` | A team was approved                                                               |
+| `tournament.started`              | The tournament started. Its matches don't exist yet, so [check the bracket](/developers/tournament-api#start-a-tournament) before you use them |
+| `tournament.round_completed`      | A round finished. Has `roundKey`                                                  |
+| `tournament.completed`            | The tournament finished. Has `championParticipantId`, `championName`, and `placements` |
+| `tournament.cancelled`            | The tournament was cancelled. Can have a `reason`                                 |
+| `tournament.featured`             | The tournament was featured. Has `featuredUntil`                                  |
+| `tournament.unfeatured`           | The tournament is no longer featured                                              |
 
-<Note>
-	`tournament.started` fires when the bracket structure is created, which is **before** any match
-	exists - the same asynchronous contract as `POST /tournaments/{identifier}/start`. Do not treat it
-	as a signal that matches are ready; read `GET /tournaments/{identifier}/bracket` instead. See the
-	[Tournament API guide](/developers/tournament-api).
-</Note>
+Tournaments hosted by an organization don't send events to webhooks yet.
 
-### Rank / Stream
+### Your account
 
-| Event            | Description          |
-| ---------------- | -------------------- |
-| `rank.updated`   | A user rank changed  |
-| `stream.offline` | A stream went offline |
-| `stream.online`  | A stream went online |
+- **Organization memberships** - `organization.member_added`, `organization.member_removed`, `organization.member_role_changed`, `organization.ownership_transferred`, `organization.user_banned`, `organization.unbanned`
+- **Ranks and streams** - `rank.updated`, `stream.online`, `stream.offline`
+- **Subscriptions and payments** - `subscription.created`, `subscription.updated`, `subscription.cancelled`, `payment.succeeded`, `payment.refunded`
+- **Support and reports** - `ticket.created`, `ticket.updated`, `ticket.closed`, `ticket.reopened`, `chat.message_reported`
+- **Everything else** - `custommap.scan_completed`, `achievement.unlocked`, `referral.milestone`, `trophy.awarded`
 
-### Subscription / Payment
+### Not sent yet
 
-| Event                    | Description                  |
-| ------------------------ | ---------------------------- |
-| `subscription.cancelled` | A subscription was cancelled |
-| `subscription.created`   | A subscription was created   |
-| `subscription.updated`   | A subscription changed       |
-| `payment.failed`         | Reserved - not sent yet      |
-| `payment.refunded`       | A payment was refunded       |
-| `payment.succeeded`      | A payment succeeded          |
+You can pick these events, but nothing is sent for them yet:
 
-<Note>
-	Reserved events (`payment.failed`, `league.standings_updated`) are part of the catalog, so you
-	can subscribe to them now, but TeamBattles does not send them yet.
-</Note>
+- Every `team.*` event
+- `organization.created`, `organization.updated`, `organization.removed`, `organization.disabled`, and `organization.enabled`
+- `payment.failed` and `league.standings_updated`
 
-### Ticket / Moderation
+## Payload format
 
-| Event                   | Description                 |
-| ----------------------- | --------------------------- |
-| `ticket.closed`         | A support ticket was closed |
-| `ticket.created`        | A support ticket was created |
-| `ticket.reopened`       | A support ticket was reopened |
-| `ticket.updated`        | A support ticket changed    |
-| `chat.message_reported` | A chat message was reported |
-
-### Assets / Rewards
-
-| Event                      | Description                                                            |
-| -------------------------- | ---------------------------------------------------------------------- |
-| `custommap.scan_completed` | A custom map scan completed                                            |
-| `achievement.unlocked`     | A user unlocked an achievement                                         |
-| `referral.milestone`       | A referral milestone was reached                                       |
-| `trophy.awarded`           | A trophy was awarded, such as a tournament win. Carries `tournamentId` |
-
-## Payload Format
-
-Every delivery uses the same envelope. The `data` object is event-specific and is documented in the OpenAPI `webhooks` section with a named payload component for each event.
+Every request has the same outer fields. What's in `data` depends on the event.
 
 ```json
 {
@@ -279,17 +157,21 @@ Every delivery uses the same envelope. The `data` object is event-specific and i
 }
 ```
 
-## Signature Verification
+The event name is also in the `X-TeamBattles-Event` header.
 
-Every delivery is signed using the [Standard Webhooks](https://www.standardwebhooks.com/) scheme via three headers:
+## Signature verification
 
-| Header              | Description                                                                                                                                                       |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `webhook-id`        | The stable delivery id (also the envelope `id`), reused across retries. Use it to process events idempotently.                                                   |
-| `webhook-timestamp` | Unix timestamp (seconds) of this attempt. Reject deliveries outside a tolerance window (e.g. 5 minutes) for replay protection.                                    |
-| `webhook-signature` | One or more space-separated `v1,<base64>` signatures. During a signing-secret rotation grace window both the new and previous secret sign, so accept ANY of them. |
+Check the signature on every request before you trust it. We follow the [Standard Webhooks](https://www.standardwebhooks.com/) format and send three headers:
 
-The signed content is `${webhook-id}.${webhook-timestamp}.${rawBody}`, HMAC-SHA256 with your endpoint's signing secret, base64-encoded. The `X-TeamBattles-Event` header carries the event name for convenience.
+| Header              | What it is                                                                                                       |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `webhook-id`        | The delivery's ID, the same as `id` in the body. It stays the same when we try again                             |
+| `webhook-timestamp` | When we sent this request, as Unix time in seconds. Reject anything more than 5 minutes off, so an old request can't be sent to you again |
+| `webhook-signature` | One or more signatures, separated by spaces, each written as `v1,<base64>`. Accept the request if any of them matches |
+
+To make the signature yourself, join `webhook-id`, `webhook-timestamp`, and the raw request body with dots, as in `id.timestamp.body`. Sign that with HMAC-SHA256 and your signing secret, then encode it as base64.
+
+Use the body exactly as it arrived. If you parse it and turn it back into text, the signature won't match.
 
 ### Verifying in Node.js
 
@@ -307,7 +189,7 @@ function verifyWebhookSignature(headers, rawBody, secret) {
 	const signedContent = `${id}.${timestamp}.${rawBody}`;
 	const expected = crypto.createHmac("sha256", secret).update(signedContent, "utf8").digest("base64");
 
-	// Accept if ANY provided v1 signature matches (covers the rotation grace window).
+	// Accept the request if any of the signatures matches.
 	return sigHeader.split(" ").some((token) => {
 		const [version, sig] = token.split(",");
 		return (
@@ -352,27 +234,20 @@ def verify_signature(headers, raw_body: bytes, secret: str) -> bool:
 
 ## Delivery
 
-Deliveries use **at-least-once** semantics with automatic retries. Every attempt carries a stable `webhook-id` (the envelope `id`) reused across retries, so process events idempotently (dedupe on `webhook-id`).
+- Respond with a `2xx` status within **10 seconds**. Save the event, respond, and do the slow work afterwards. Redirects count as failures.
+- The same event can arrive more than once. Remember each `webhook-id` and skip the ones you've already handled.
+- Events arrive oldest first, up to 10 at a time. In a big burst, you get about 2 per second after the first 120.
 
-- Webhooks are delivered within seconds of the event. Your endpoint must respond with a `2xx` status within a 10-second timeout.
-- Requests are sent with `redirect: 'manual'`; any `3xx` response counts as a failed attempt.
-- Deliveries to one endpoint go out oldest first, up to 10 at the same time. The next ones follow when all of these have been answered or have timed out, so a slow answer delays your own next deliveries. Store the event, respond, and do the work afterwards.
-- When your endpoint answers no request in time, twice in a row, TeamBattles waits 20 seconds before it contacts it again. No delivery is dropped because of this wait.
-- **Retries:** a transient failure (network error, timeout, `5xx`, or `429`) is retried with growing waits (20s, 40s, 80s, 160s, then 320s) for up to **6 attempts**. A non-retriable `4xx` (other than `429`) fails immediately.
-- **Dead-letter:** once retries are exhausted (or on a permanent failure) the delivery is marked `dead_lettered`. You can replay a dead-lettered delivery from the API once your endpoint is healthy.
-- After **50 consecutive dead-lettered deliveries**, the endpoint is automatically disabled and you receive an in-app notification.
+### Retries
 
-<Note>
-	A successful delivery resets the consecutive-failure counter. Re-enable a disabled endpoint from
-	Settings &gt; Developer (or via the API) once your server is healthy again.
-</Note>
+If your server can't be reached, takes too long, or returns `429` or a `5xx`, we try again after 20, 40, 80, 160, and 320 seconds. That's **6 attempts** in all. Any other response that isn't `2xx` fails right away.
 
-The [metrics page](https://teambattles.gg/settings/developer/metrics) shows each
-endpoint's dead-letter runway (how many more consecutive dead-lettered deliveries remain
-before auto-disable), recent delivery outcomes, the last delivery's HTTP status and age,
-and a chart of delivery outcomes over time - see
-[Monitoring Your API Usage](/developers/metrics#webhook-health).
+A delivery that fails for good is marked `dead_lettered`. When your server is working again, you can [send it again](/api-reference/webhooks/replay-webhook-delivery) with the API.
+
+After **50 failed deliveries in a row**, we turn the endpoint off and notify you. One successful delivery resets the count. When your server is working, select **Resume** in settings.
+
+To see how your endpoints are doing, open [Webhook health](/developers/metrics#webhook-health).
 
 ## Testing
 
-Use the "Test" button next to any webhook endpoint in the dashboard to send a test event. This sends a `test.ping` event to verify your endpoint is working.
+Select **Test** next to an endpoint in settings to send it a `test.ping` event.

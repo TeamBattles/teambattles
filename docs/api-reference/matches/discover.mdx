@@ -1,13 +1,11 @@
 ---
 title: "Discover Matches"
-description: "Discover published pending open matches."
+description: "Find open matches that are waiting for an opponent."
 openapi: "POST /matches/discover"
 ---
 
-## Permission Required
+Send `gameId` or `gameSlug`, not both. League matches only appear when you send `leagueId`, and `leagueSeasonId` works only together with `leagueId`.
 
-This endpoint requires `matches.public_matches`.
+## Access
 
-## Filters
-
-Use `gameId` or `gameSlug`, not both. League matches are excluded unless `leagueId` is provided. If `leagueSeasonId` is provided, `leagueId` is required too.
+- **Permission:** `matches.public_matches:read`

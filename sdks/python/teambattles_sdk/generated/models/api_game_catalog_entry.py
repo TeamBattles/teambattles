@@ -19,7 +19,7 @@ class ApiGameCatalogEntry(Parsable):
     banner_image: Optional[str] = None
     # The category property
     category: Optional[str] = None
-    # Active Convex games-table ID, when available for match APIs.
+    # ID of the game to use with the match, league, and tournament endpoints, when available.
     convex_id: Optional[str] = None
     # The coverImage property
     cover_image: Optional[str] = None

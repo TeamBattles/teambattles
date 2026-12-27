@@ -1,6 +1,6 @@
 ---
 title: "Your Profile"
-description: "Customize your profile and control your visibility"
+description: "Edit your profile and choose who can see it"
 ---
 
 {/*
@@ -10,161 +10,42 @@ Shows: User profile with avatar, banner, bio, stats, and achievements
 Notes: Use dark theme
 */}
 
-Your profile represents you on TeamBattles. Customize it to stand out and control who can see your information.
+## Edit your profile
 
-## Profile Fields
+Go to **Settings > General**, change what you like, and click **Save**.
 
-### Required Fields
+| Field | Limit |
+| --- | --- |
+| Display name | 1-50 characters |
+| Username | 3-30 characters: letters, numbers, and underscores |
+| Bio | 500 characters |
+| Languages you speak | Up to 5 |
 
-| Field        | Requirements                                         |
-| ------------ | ---------------------------------------------------- |
-| Display Name | 1-50 characters, at least one of them visible        |
-| Username     | 3-30 characters (letters, numbers, underscores only) |
+Pronouns, birthday, country, and timezone are optional. To remove one again, clear the field or choose **Not specified**.
 
-### Optional Fields
+How often you can change your display name or username [depends on your plan](/subscriptions#limited-actions).
 
-| Field     | Limit             |
-| --------- | ----------------- |
-| Bio       | 500 characters    |
-| Pronouns  | 50 characters     |
-| Birthday  | Date              |
-| Country   | 2-letter code     |
-| Timezone  | Standard timezone |
-| Languages | Up to 5           |
+## Profile pictures
 
-To take a detail off your profile again, empty its field in **Settings > General** and click **Save**. In a list, choose **Not specified**; for your birthday, open the calendar and click **Remove**.
+| Image | Largest file | Best size |
+| --- | --- | --- |
+| Avatar | 1 MB | 256 x 256 pixels |
+| Banner | 2 MB | 1536 x 384 pixels |
 
-Languages you speak are chosen from the 12 supported interface languages (English, Español, Polski, Deutsch, Français, Italiano, 한국어, 中文 (简体), Português (Brasil), 日本語, Русский, Türkçe) plus an **Other** option. Your public profile displays them by name rather than as raw language codes.
+A new image replaces the old one. Images are checked automatically, and inappropriate ones are refused.
 
-## Profile Images
+## Profile visibility
 
-{/*
-IMAGE NEEDED: Image upload interface
-Type: screenshot
-Shows: Avatar and banner upload sections
-Notes: Show file size limits
-*/}
+Set **Profile Visibility** in **Settings > General**:
 
-| Image  | Size Limit | Behavior          |
-| ------ | ---------- | ----------------- |
-| Avatar | 1 MB       | Replaces previous |
-| Banner | 2 MB       | Replaces previous |
+| Level | What others see |
+| --- | --- |
+| **Public** | Everything: bio, stats, teams, achievements, and linked accounts |
+| **Limited** | Stats, organizations, and teams, but no personal details |
+| **Private** | Only your name, username, avatar, and banner |
 
-<Note>
-	When you upload a new image, the old one is automatically replaced. There's no image history.
-</Note>
+Even with a private profile, your name and avatar still show on your teams and in your matches.
 
-All uploaded images are automatically scanned for inappropriate content. If an image is flagged as NSFW, the upload is rejected. This keeps the platform safe for all users.
+## Share your profile
 
-### How avatars and banners are stored
-
-Avatars and banners are stored in TeamBattles' own file storage (Convex storage IDs), not as external links. This applies to images you upload **and** to avatars supplied by OAuth providers when you sign in or link a new login - the OAuth-provided avatar is fetched and copied into TeamBattles storage so your profile keeps working even if the upstream URL rotates.
-
-To keep that fetch safe, the server-side avatar persistence path enforces several rules before storing anything:
-
-- Only `https://` URLs are accepted - other schemes are rejected at the boundary.
-- Private, loopback, and link-local IP destinations are blocked.
-- The response must have an `image/*` content-type.
-- The image must be 5 MB or smaller.
-- The fetch times out after 10 seconds.
-
-If any check fails, the avatar persist quietly skips and your existing avatar is preserved.
-
-## Profile Visibility
-
-Control who sees your profile:
-
-| Level       | What Others See                                             |
-| ----------- | ----------------------------------------------------------- |
-| **Public**  | Full profile: bio, stats, teams, achievements               |
-| **Limited** | Stats, organizations, and teams, but no personal details    |
-| **Private** | Basic info only: name, username, avatar, and banner         |
-
-With a **Private** profile, only you see your stats, match history, trophies, achievements, connected platforms, and LIVE badge. Your name and avatar still appear on the rosters of your teams and in the matches you play, there together with your [Activision name](/account/connections#connection-visibility).
-
-To change visibility:
-
-1. Go to **Settings > General**
-2. Find **Profile Visibility**
-3. Select your preferred level
-
-## Your Statistics
-
-Your profile displays your competitive performance:
-
-- **Experience** - Earned from matches and objectives
-- **Wins / Losses / Draws** - Your match record
-- **Current Streak** - Consecutive results (positive = wins)
-- **Best Streak** - Your longest win streak
-
-## Profile URLs
-
-Share your profile with others:
-
-| Type         | URL Format            |
-| ------------ | --------------------- |
-| Your Profile | `/profile/{username}` |
-| Team Profile | `/team/{id}`          |
-| Organization | `/org/{id}`           |
-| Match        | `/matches/{id}`       |
-
-<Tip>Your username creates a clean, shareable URL like `teambattles.gg/profile/your_name`.</Tip>
-
-## Sharing Your Profile
-
-When you share your profile link on social media, messaging apps, or platforms like Discord, a rich preview card is automatically generated showing your profile information.
-
-### What's Included in the Preview
-
-The social preview card displays:
-
-- **Your avatar** - Profile picture
-- **Your banner** - Background image (if set)
-- **Display name** - Your public name
-- **Username** - Your @handle
-- **Win/Loss record** - Your match statistics
-
-### Using the Share Menu
-
-{/*
-IMAGE NEEDED: Share profile menu
-Type: screenshot
-Shows: Share menu dropdown with Copy Link and Download Image options
-Notes: Show the menu open on a profile page
-*/}
-
-To share your profile:
-
-1. Visit any profile page (yours or another user's)
-2. Click the **Share** button
-3. Choose an option:
-   - **Copy Link** - Copies the profile URL to your clipboard
-   - **Download Image** - Downloads the preview image directly
-
-### Direct OG Image URLs
-
-You can also access profile preview images directly:
-
-| Profile Type | URL Format                   |
-| ------------ | ---------------------------- |
-| User         | `/og/profile/{username}.png` |
-| Team         | `/og/team/{slug}.png`        |
-| Organization | `/og/org/{slug}.png`         |
-
-**Query Parameters:**
-
-| Parameter  | Values          | Default | Description            |
-| ---------- | --------------- | ------- | ---------------------- |
-| `theme`    | `dark`, `light` | `dark`  | Image color theme      |
-| `download` | `true`          | -       | Triggers file download |
-
-**Example:**
-
-```
-https://teambattles.gg/og/profile/your_name.png?theme=light
-```
-
-<Note>
-	Preview images are automatically cached and regenerate when you update your profile picture,
-	banner, or display name.
-</Note>
+Your profile link is `teambattles.gg/profile/` followed by your username. On any profile, click **Share** to copy the link or download a picture of the profile card. Apps such as Discord show that card when you paste the link.

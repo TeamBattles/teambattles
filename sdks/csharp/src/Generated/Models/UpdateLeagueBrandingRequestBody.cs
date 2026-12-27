@@ -15,7 +15,7 @@ namespace TeamBattles.Sdk.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Convex storage ID for the league avatar.</summary>
+        /// <summary>Storage ID of the league avatar.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AvatarStorageId { get; set; }
@@ -23,7 +23,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public string AvatarStorageId { get; set; }
 #endif
-        /// <summary>Convex storage ID for the league banner.</summary>
+        /// <summary>Storage ID of the league banner.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BannerStorageId { get; set; }

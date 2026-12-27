@@ -1,13 +1,11 @@
 ---
 title: "Get League Season Options"
-description: "List season selector options for a league game."
+description: "List the seasons of a league game for a dropdown, with a suggested default."
 openapi: "POST /leagues/{identifier}/season-options"
 ---
 
-## Permission Required
+The list can start with an entry whose ID is `preseason`. It is not a real season. To read its standings, call [Get League Standings](/api-reference/leagues/standings) with `gameId` and no `seasonId`.
 
-This endpoint requires `leagues.league_public`.
+## Access
 
-## Request Body
-
-Send the `gameId` for the league game whose season options you want.
+- **Permission:** `leagues.league_public:read`

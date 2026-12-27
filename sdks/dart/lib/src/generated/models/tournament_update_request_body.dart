@@ -14,7 +14,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable {
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
     Map<String, Object?> additionalData;
-    ///  Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+    ///  Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
     String? bannerStorageId;
     ///  The checkInOpensMinutesBefore property
     int? checkInOpensMinutesBefore;
@@ -28,9 +28,9 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable {
     TournamentUpdateRequestBodyFormat? format;
     ///  Format-specific configuration. Sent whole - it replaces the stored object rather than merging into it.
     TournamentFormatConfig? formatConfig;
-    ///  Convex game id.
+    ///  Game ID.
     String? gameId;
-    ///  Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+    ///  Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
     String? logoStorageId;
     ///  Re-checked against the format entrant ceiling AND the host plan's participant limit whenever it or `format` changes.
     int? maxParticipants;
@@ -38,7 +38,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable {
     int? minParticipants;
     ///  The name property
     String? name;
-    ///  Convex game playlist id.
+    ///  Game playlist ID.
     String? playlistId;
     ///  The prizeBreakdown property
     Iterable<TournamentPrizeBreakdownEntry>? prizeBreakdown;

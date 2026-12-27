@@ -17,7 +17,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
      */
     private Map<String, Object> additionalData;
     /**
-     * Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+     * Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
      */
     private String bannerStorageId;
     /**
@@ -53,7 +53,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
      */
     private Boolean freeAgentsEnabled;
     /**
-     * Convex game id.
+     * Game ID.
      */
     private String gameId;
     /**
@@ -73,7 +73,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
      */
     private Boolean leaguePointsEnabled;
     /**
-     * Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+     * Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
      */
     private String logoStorageId;
     /**
@@ -89,7 +89,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
      */
     private String name;
     /**
-     * Convex game playlist id.
+     * Game playlist ID.
      */
     private String playlistId;
     /**
@@ -173,7 +173,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
         return this.additionalData;
     }
     /**
-     * Gets the bannerStorageId property value. Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+     * Gets the bannerStorageId property value. Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -287,7 +287,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
         return this.freeAgentsEnabled;
     }
     /**
-     * Gets the gameId property value. Convex game id.
+     * Gets the gameId property value. Game ID.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -327,7 +327,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
         return this.leaguePointsEnabled;
     }
     /**
-     * Gets the logoStorageId property value. Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+     * Gets the logoStorageId property value. Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -359,7 +359,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
         return this.name;
     }
     /**
-     * Gets the playlistId property value. Convex game playlist id.
+     * Gets the playlistId property value. Game playlist ID.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -527,7 +527,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
         this.additionalData = value;
     }
     /**
-     * Sets the bannerStorageId property value. Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+     * Sets the bannerStorageId property value. Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
      * @param value Value to set for the bannerStorageId property.
      */
     public void setBannerStorageId(@jakarta.annotation.Nullable final String value) {
@@ -590,7 +590,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
         this.freeAgentsEnabled = value;
     }
     /**
-     * Sets the gameId property value. Convex game id.
+     * Sets the gameId property value. Game ID.
      * @param value Value to set for the gameId property.
      */
     public void setGameId(@jakarta.annotation.Nullable final String value) {
@@ -625,7 +625,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
         this.leaguePointsEnabled = value;
     }
     /**
-     * Sets the logoStorageId property value. Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+     * Sets the logoStorageId property value. Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
      * @param value Value to set for the logoStorageId property.
      */
     public void setLogoStorageId(@jakarta.annotation.Nullable final String value) {
@@ -653,7 +653,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
         this.name = value;
     }
     /**
-     * Sets the playlistId property value. Convex game playlist id.
+     * Sets the playlistId property value. Game playlist ID.
      * @param value Value to set for the playlistId property.
      */
     public void setPlaylistId(@jakarta.annotation.Nullable final String value) {

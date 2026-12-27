@@ -1,99 +1,28 @@
 ---
-title: "Submit League Match Scores In A Batch"
-description: "Submit scores for one or more maps of a league match in a single call."
+title: "Submit League Match Scores"
+description: "Submit several map scores of one league match in one call."
 openapi: "POST /leagues/{identifier}/matches/{matchId}/scores"
 ---
 
-## Permission Required
+## Access
 
-This endpoint requires a personal or developer API key whose owner is currently a league **ADMIN** of the league in the path, with the `scores` league capability set to `write` on the key. League API access is gated at api_pro on the **league owner's** plan; when the owner's plan lacks it, the request receives `403 error_api_feature_required`.
+- **Permission:** `leagues.capabilities.scores:write`
+- **Who:** the key's owner must be an admin or the owner of the league
+- **Plan:** the league owner needs Pro or higher
+- **League:** put the league's slug in the path, not its ID
 
-## Access / Membership Rules
+## Good to know
 
-You must have a **MANAGER or higher** role in the league (or be a TeamBattles staff member) to submit scores. If you lack the required access, you'll receive a `403` error.
+- Scores are confirmed right away. The other team does not have to accept them.
+- The match must belong to this league and its active season, and both teams must be approved members.
+- One map can fail while the others are saved, so check every entry in `submitted`. A failed one has an `error` code.
+- A map that already has a confirmed score is refused with `error_score_already_submitted_by_game`, so retrying is safe.
+- To attach screenshots, upload them with [Get An Image Upload URL](/api-reference/uploads/create-image-upload-url) and send the IDs as `screenshotStorageIds`.
+- `playerStats` uses the format described in [Set Player Stats](/api-reference/game/submit-game-player-stats).
 
-The `{identifier}` path parameter is the league **slug** - the URL-friendly league name (e.g., `my-league`). The match referenced by `{matchId}` must belong to the league in the path.
+## Errors
 
-## What's Returned
-
-Submits scores for every map in the `maps` array in a single transaction; league admin scores are auto-confirmed. The response is `{ "success": <boolean>, "submitted": [ ... ], "count": <number> }`, where `success` is `true` only when every map was confirmed, each `submitted` entry is `{ "mapIndex", "status", "error?" }` in submission order, and `count` is the number of confirmed maps. A failing map is reported in its own entry and does not abort the others.
-
-## Request Body
-
-| Parameter | Type  | Required | Description                                            |
-| --------- | ----- | -------- | ------------------------------------------------------ |
-| `maps`    | array | Yes      | Map scores to submit. Must contain at least one entry. |
-
-Each entry in `maps` is an object:
-
-| Field                  | Type   | Required | Description                                                                                       |
-| ---------------------- | ------ | -------- | ------------------------------------------------------------------------------------------------- |
-| `mapIndex`             | number | Yes      | Zero-based index of the map within the series.                                                    |
-| `mapId`                | string | Yes      | Identifier of the map that was played.                                                            |
-| `creatorTeamScore`     | number | Yes      | Score for the creator team (integer, 0-1000).                                                     |
-| `opponentTeamScore`    | number | Yes      | Score for the opponent (accepted) team (integer, 0-1000).                                         |
-| `screenshotUrls`       | array  | No       | External screenshot URLs supporting the score. Each must be a public https URL.                   |
-| `screenshotStorageIds` | array  | No       | Storage IDs from `POST /uploads/image-url`. Preferred over `screenshotUrls` (validated blobs).    |
-| `playerStats`          | object | No       | Per-player stats keyed by user ID.                                                                |
-
-<RequestExample>
-
-```bash cURL
-curl -X POST https://teambattles.gg/api/v1/leagues/my-league/matches/jh7match123/scores \
-  -H "Authorization: Bearer tb_your_api_key" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "maps": [
-      { "mapIndex": 0, "mapId": "skidrow", "creatorTeamScore": 6, "opponentTeamScore": 3 },
-      { "mapIndex": 1, "mapId": "raid", "creatorTeamScore": 4, "opponentTeamScore": 6 }
-    ]
-  }'
-```
-
-```javascript JavaScript
-const leagueSlug = "my-league";
-const matchId = "jh7match123";
-
-const response = await fetch(
-	`https://teambattles.gg/api/v1/leagues/${leagueSlug}/matches/${matchId}/scores`,
-	{
-		method: "POST",
-		headers: {
-			Authorization: "Bearer tb_your_api_key",
-			"Content-Type": "application/json"
-		},
-		body: JSON.stringify({
-			maps: [
-				{ mapIndex: 0, mapId: "skidrow", creatorTeamScore: 6, opponentTeamScore: 3 },
-				{ mapIndex: 1, mapId: "raid", creatorTeamScore: 4, opponentTeamScore: 6 }
-			]
-		})
-	}
-);
-
-const { success, submitted, count } = await response.json();
-console.log(success, count, submitted);
-```
-
-```python Python
-import requests
-
-league_slug = 'my-league'
-match_id = 'jh7match123'
-
-response = requests.post(
-    f'https://teambattles.gg/api/v1/leagues/{league_slug}/matches/{match_id}/scores',
-    headers={'Authorization': 'Bearer tb_your_api_key'},
-    json={
-        'maps': [
-            {'mapIndex': 0, 'mapId': 'skidrow', 'creatorTeamScore': 6, 'opponentTeamScore': 3},
-            {'mapIndex': 1, 'mapId': 'raid', 'creatorTeamScore': 4, 'opponentTeamScore': 6}
-        ]
-    }
-)
-
-data = response.json()
-print(data['success'], data['count'], data['submitted'])
-```
-
-</RequestExample>
+| Response | When |
+| --- | --- |
+| `403 error_league_scope_mismatch` | The match belongs to another league |
+| `404 error_league_season_not_found` | The match is not part of the league's active season |

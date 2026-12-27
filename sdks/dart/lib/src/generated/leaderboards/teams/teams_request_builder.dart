@@ -9,7 +9,7 @@ import './teams_request_builder_get_query_parameters.dart';
 /// Builds and executes requests for operations under \leaderboards\teams
 class TeamsRequestBuilder extends BaseRequestBuilder<TeamsRequestBuilder> {
     /// Gets an item from the teambattles.leaderboards.teams.item collection
-    ///  [identifier] Team slug or Convex team ID.
+    ///  [identifier] Team slug or team ID.
     WithIdentifierItemRequestBuilder byIdentifier(String identifier) {
         var urlTplParams = Map.of(pathParameters);
         urlTplParams.putIfAbsent('identifier', () => identifier);

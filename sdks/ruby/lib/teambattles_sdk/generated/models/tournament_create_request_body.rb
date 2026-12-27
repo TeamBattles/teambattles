@@ -13,7 +13,7 @@ module TeamBattlesSdk
                 # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
                 @additional_data
                 ## 
-                # Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+                # Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
                 @banner_storage_id
                 ## 
                 # The checkInOpensMinutesBefore property
@@ -40,7 +40,7 @@ module TeamBattlesSdk
                 # Whether unaffiliated players may join a free-agent pool. NOT editable afterwards through the update endpoint.
                 @free_agents_enabled
                 ## 
-                # Convex game id.
+                # Game ID.
                 @game_id
                 ## 
                 # Your own user id when hostType is `user`; the organization id when `org`; the league id when `league`. You must genuinely hold that authority - see the endpoint description.
@@ -55,7 +55,7 @@ module TeamBattlesSdk
                 # LEAGUE HOSTS ONLY. Sending it with a user or org host is a 400.
                 @league_points_enabled
                 ## 
-                # Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+                # Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
                 @logo_storage_id
                 ## 
                 # Entrant cap. Also bounded by the format ceiling (SINGLE_ELIMINATION and DOUBLE_ELIMINATION 128, SWISS 64, ROUND_ROBIN 32) and by the host plan's participant limit, both checked server-side.
@@ -67,7 +67,7 @@ module TeamBattlesSdk
                 # Tournament name, 3-80 characters after trimming.
                 @name
                 ## 
-                # Convex game playlist id.
+                # Game playlist ID.
                 @playlist_id
                 ## 
                 # The prizeBreakdown property
@@ -127,14 +127,14 @@ module TeamBattlesSdk
                     @additional_data = value
                 end
                 ## 
-                ## Gets the bannerStorageId property value. Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+                ## Gets the bannerStorageId property value. Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
                 ## @return a string
                 ## 
                 def banner_storage_id
                     return @banner_storage_id
                 end
                 ## 
-                ## Sets the bannerStorageId property value. Convex storage id from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+                ## Sets the bannerStorageId property value. Storage ID from POST /uploads/image with slot=banner (max 2 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
                 ## @param value Value to set for the bannerStorageId property.
                 ## @return a void
                 ## 
@@ -278,14 +278,14 @@ module TeamBattlesSdk
                     @free_agents_enabled = value
                 end
                 ## 
-                ## Gets the gameId property value. Convex game id.
+                ## Gets the gameId property value. Game ID.
                 ## @return a string
                 ## 
                 def game_id
                     return @game_id
                 end
                 ## 
-                ## Sets the gameId property value. Convex game id.
+                ## Sets the gameId property value. Game ID.
                 ## @param value Value to set for the gameId property.
                 ## @return a void
                 ## 
@@ -394,14 +394,14 @@ module TeamBattlesSdk
                     @league_points_enabled = value
                 end
                 ## 
-                ## Gets the logoStorageId property value. Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+                ## Gets the logoStorageId property value. Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
                 ## @return a string
                 ## 
                 def logo_storage_id
                     return @logo_storage_id
                 end
                 ## 
-                ## Sets the logoStorageId property value. Convex storage id from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
+                ## Sets the logoStorageId property value. Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
                 ## @param value Value to set for the logoStorageId property.
                 ## @return a void
                 ## 
@@ -454,14 +454,14 @@ module TeamBattlesSdk
                     @name = value
                 end
                 ## 
-                ## Gets the playlistId property value. Convex game playlist id.
+                ## Gets the playlistId property value. Game playlist ID.
                 ## @return a string
                 ## 
                 def playlist_id
                     return @playlist_id
                 end
                 ## 
-                ## Sets the playlistId property value. Convex game playlist id.
+                ## Sets the playlistId property value. Game playlist ID.
                 ## @param value Value to set for the playlistId property.
                 ## @return a void
                 ## 

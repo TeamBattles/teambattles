@@ -1,70 +1,23 @@
 ---
-title: "Livestream indicators"
-description: "How TeamBattles detects and displays your live status on Twitch, YouTube, and Kick"
+title: "LIVE badge"
+description: "Show others when you are streaming on Twitch, YouTube, or Kick"
 ---
 
-When you go live on a connected streaming platform, TeamBattles shows a "LIVE" badge on your profile, your avatar across the app, and your connection chips. This lets teammates and opponents discover ongoing streams without leaving the platform.
+While you stream, a **LIVE** badge shows on your profile and avatar across TeamBattles. Your profile also shows the stream's title, game, and viewer count.
 
-## What you see
+## Turn it on
 
-Live indicators appear in several places once you start streaming:
+1. Link your Twitch, YouTube, or Kick account in **Settings > Connections**
+2. Make sure the eye icon on its card is on, so it shows on your profile
 
-- **Profile hero** - A badge and a stream card with title, viewer count, game, and thumbnail
-- **Profile cards** - A live ring on avatars in friend lists, match rosters, and team pages
-- **Connection chips** - A platform-colored "LIVE" tag next to the streaming connection on your profile
+That's all. We check your stream when someone opens your profile, and every few minutes around your matches. Kick can take up to 10 minutes to update.
 
-## How detection works
+## Turn it off
 
-TeamBattles polls each streaming platform on two schedules.
+Click the eye icon to hide that account, or disconnect it. With a **Private** profile, only you see the badge.
 
-### Background polling (cron, every 2 minutes)
+## The badge isn't showing
 
-A scheduled job runs every 2 minutes and checks the live status of every player whose match has an opponent and is being played or about to be: an `ACCEPTED`, `READY`, or `IN_PROGRESS` match that has a start time ahead or in the last 12 hours, or in which something happened in the last 24 hours. This keeps the indicator current during competitive play without polling the entire user base. While your match still waits for an opponent, your status is refreshed when someone opens your profile.
-
-The cron only checks **Twitch** and **YouTube**. Kick is excluded because its public API sits behind Cloudflare and is not reliable for frequent server-side polling.
-
-### On-demand polling (profile view)
-
-Whenever someone opens your profile page, the app fires a one-off live-status check for your account. This pass covers **all three** platforms - Twitch, YouTube, and Kick - so your viewers see your current status the moment they land on your page.
-
-### Time-to-live (TTL)
-
-Each platform has a minimum re-check interval. If the cached row is fresher than the TTL, the next poll is skipped:
-
-| Platform | TTL |
-| -------- | --- |
-| Twitch | 2 minutes |
-| YouTube | 2 minutes |
-| Kick | 10 minutes |
-
-The longer Kick TTL reflects its rate-limit and Cloudflare characteristics.
-
-## Privacy and visibility
-
-Live badges only render when **Show on Profile** is enabled for the streaming connection. The toggle is per-platform and lives in **Settings > Connections**.
-
-When **Show on Profile** is off:
-
-- The connection itself does not appear in your public profile
-- The live badge does not show, even if you are actually live
-- The platform is excluded from livestream polling
-
-Disconnecting the streaming account also removes the indicator immediately.
-
-<Note>
-	You can keep a public profile while hiding a specific streaming connection. If your **Profile
-	Visibility** is **Private**, nobody but you sees your live badge, whatever the toggle says.
-</Note>
-
-## Implementation notes
-
-For those who want the technical context:
-
-- **Twitch** uses an app access token (Client Credentials grant) and the Helix `streams` endpoint. The cron batches up to 100 usernames per API call.
-- **YouTube** uses each user's own OAuth refresh token and the YouTube Data API v3. The token comes from connecting YouTube in **Settings > Connections**, which grants the `youtube.readonly` scope; signing in with Google asks only for your basic profile and does not connect YouTube. Checks are per-user because there is no app-level read token for this API.
-- **Kick** uses the public v2 channel endpoint - no auth, no per-user token. Cloudflare 403/429/503 responses are treated as "not live" so a transient block never raises an error to the user.
-
-## Related
-
-- [Connections](/account/connections) - Link, unlink, and toggle profile visibility for your streaming accounts.
-- [Settings > Connections](/settings/connections) - Manage login providers, gaming platforms, and streaming connections in one place.
+- Check that you linked the right account and that it isn't hidden
+- Check that your profile isn't private
+- Open your profile page. That checks your stream again

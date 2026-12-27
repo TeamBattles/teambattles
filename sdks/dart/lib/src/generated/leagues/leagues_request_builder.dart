@@ -14,7 +14,7 @@ class LeaguesRequestBuilder extends BaseRequestBuilder<LeaguesRequestBuilder> {
         return TemplatesRequestBuilder(pathParameters, requestAdapter);
     }
     /// Gets an item from the teambattles.leagues.item collection
-    ///  [identifier] League slug or Convex league ID.
+    ///  [identifier] League slug or league ID.
     WithIdentifierItemRequestBuilder byIdentifier(String identifier) {
         var urlTplParams = Map.of(pathParameters);
         urlTplParams.putIfAbsent('identifier', () => identifier);

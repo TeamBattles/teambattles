@@ -12,7 +12,7 @@ import java.util.Objects;
 public class UsersRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the gg.teambattles.sdk.generated.users.item collection
-     * @param identifier Username or Convex user ID.
+     * @param identifier Username or user ID.
      * @return a {@link WithIdentifierItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

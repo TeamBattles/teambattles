@@ -1,14 +1,10 @@
 ---
 title: "Get User Profile"
-description: "Read API-safe user profile resources."
+description: "Read a player's profile."
 openapi: "GET /users/{identifier}"
 ---
 
-## Permission Required
-
-This endpoint and its child resources require the `users.profile` permission on your API key.
-
-## Related Endpoints
+The same permission also covers:
 
 - `GET /users/{identifier}/stats`
 - `GET /users/{identifier}/trophies`
@@ -16,4 +12,8 @@ This endpoint and its child resources require the `users.profile` permission on 
 - `GET /users/{identifier}/teams`
 - `GET /users/{identifier}/organizations`
 
-Private profiles return the base profile envelope only. Child resources return `error_forbidden` unless the API key owner is reading their own profile.
+A private profile returns only its basic details here, and the endpoints above answer `403 error_forbidden` unless the profile is your own.
+
+## Access
+
+- **Permission:** `users.profile:read`

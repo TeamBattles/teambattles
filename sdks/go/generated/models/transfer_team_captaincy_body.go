@@ -11,7 +11,7 @@ import (
 type TransferTeamCaptaincyBody struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // Convex user ID of the active team member to promote to captain.
+    // User ID of the active team member to promote to captain.
     newCaptainId *string
 }
 // NewTransferTeamCaptaincyBody instantiates a new TransferTeamCaptaincyBody and sets the default values.
@@ -47,7 +47,7 @@ func (m *TransferTeamCaptaincyBody) GetFieldDeserializers()(map[string]func(i878
     }
     return res
 }
-// GetNewCaptainId gets the newCaptainId property value. Convex user ID of the active team member to promote to captain.
+// GetNewCaptainId gets the newCaptainId property value. User ID of the active team member to promote to captain.
 // returns a *string when successful
 func (m *TransferTeamCaptaincyBody) GetNewCaptainId()(*string) {
     return m.newCaptainId
@@ -72,7 +72,7 @@ func (m *TransferTeamCaptaincyBody) Serialize(writer i878a80d2330e89d26896388a3f
 func (m *TransferTeamCaptaincyBody) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetNewCaptainId sets the newCaptainId property value. Convex user ID of the active team member to promote to captain.
+// SetNewCaptainId sets the newCaptainId property value. User ID of the active team member to promote to captain.
 func (m *TransferTeamCaptaincyBody) SetNewCaptainId(value *string)() {
     m.newCaptainId = value
 }
