@@ -97,14 +97,14 @@ Under the hood, every connection carries an `isSelfReported` flag. Connections w
 
 ## Account login conflicts
 
-If you try to log in with an OAuth account whose verified email matches an **existing** TeamBattles account, the login does **not** silently merge into that account. Instead, the server records a short-lived conflict and refuses to authenticate the attempted session.
+If you try to log in with an OAuth account whose verified email matches an **existing** TeamBattles account, the login does **not** merge into that account. It is refused, and the login page tells you why.
 
 **How it works:**
 
 1. The OAuth callback detects that the verified email already belongs to another user.
-2. A row is written to the `authConflicts` table with a 5-minute expiry.
-3. While the conflict exists, any authenticated request for the affected user is rejected, so the attempted login cannot act on the existing account.
-4. A cleanup job runs every 5 minutes to drop expired conflict rows.
+2. The attempted login gets a session that belongs to nobody, so it cannot read or change anything.
+3. The existing account is not touched: its logins, sessions, and connections keep working the whole time.
+4. The website shows the error and removes the attempt. If you close the page first, a cleanup job removes it within about 10 minutes.
 
 **When this fires:**
 
