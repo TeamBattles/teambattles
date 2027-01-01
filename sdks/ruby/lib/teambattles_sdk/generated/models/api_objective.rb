@@ -16,7 +16,7 @@ module TeamBattlesSdk
                 # i18n key for the objective description.
                 @description_key
                 ## 
-                # Experience awarded by this objective.
+                # XP for each player in the line-up of a team that reached the objective, once the other team has confirmed it. A match that gives no XP gives none for its objectives either.
                 @exp
                 ## 
                 # Objective definition ID.
@@ -67,14 +67,14 @@ module TeamBattlesSdk
                     @description_key = value
                 end
                 ## 
-                ## Gets the exp property value. Experience awarded by this objective.
+                ## Gets the exp property value. XP for each player in the line-up of a team that reached the objective, once the other team has confirmed it. A match that gives no XP gives none for its objectives either.
                 ## @return a double
                 ## 
                 def exp
                     return @exp
                 end
                 ## 
-                ## Sets the exp property value. Experience awarded by this objective.
+                ## Sets the exp property value. XP for each player in the line-up of a team that reached the objective, once the other team has confirmed it. A match that gives no XP gives none for its objectives either.
                 ## @param value Value to set for the exp property.
                 ## @return a void
                 ## 

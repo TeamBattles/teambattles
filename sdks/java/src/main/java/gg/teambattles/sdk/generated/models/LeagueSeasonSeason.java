@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * The requested league season.
+ * The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class LeagueSeasonSeason implements AdditionalDataHolder, Parsable {

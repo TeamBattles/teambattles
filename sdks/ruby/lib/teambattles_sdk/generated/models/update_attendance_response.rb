@@ -8,6 +8,9 @@ module TeamBattlesSdk
             class UpdateAttendanceResponse
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
+                # True when the answer was saved and the captain told, but nobody was swapped because the match may have begun.
+                @line_up_stays
+                ## 
                 # The message property
                 @message
                 ## 
@@ -37,12 +40,28 @@ module TeamBattlesSdk
                 ## 
                 def get_field_deserializers()
                     return {
+                        "lineUpStays" => lambda {|n| @line_up_stays = n.get_boolean_value() },
                         "message" => lambda {|n| @message = n.get_string_value() },
                         "reclaimedSpot" => lambda {|n| @reclaimed_spot = n.get_boolean_value() },
                         "replacedBy" => lambda {|n| @replaced_by = n.get_string_value() },
                         "success" => lambda {|n| @success = n.get_boolean_value() },
                         "timestamp" => lambda {|n| @timestamp = n.get_string_value() },
                     }
+                end
+                ## 
+                ## Gets the lineUpStays property value. True when the answer was saved and the captain told, but nobody was swapped because the match may have begun.
+                ## @return a boolean
+                ## 
+                def line_up_stays
+                    return @line_up_stays
+                end
+                ## 
+                ## Sets the lineUpStays property value. True when the answer was saved and the captain told, but nobody was swapped because the match may have begun.
+                ## @param value Value to set for the lineUpStays property.
+                ## @return a void
+                ## 
+                def line_up_stays=(value)
+                    @line_up_stays = value
                 end
                 ## 
                 ## Gets the message property value. The message property
@@ -96,6 +115,7 @@ module TeamBattlesSdk
                 ## 
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
+                    writer.write_boolean_value("lineUpStays", @line_up_stays)
                     writer.write_string_value("message", @message)
                     writer.write_boolean_value("reclaimedSpot", @reclaimed_spot)
                     writer.write_string_value("replacedBy", @replaced_by)

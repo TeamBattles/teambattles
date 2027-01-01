@@ -33,7 +33,7 @@ class CreateTeamBody implements AdditionalDataHolder, Parsable
     private ?string $name = null;
     
     /**
-     * @var string|null $organizationId Owning organization ID. The owner must manage it.
+     * @var string|null $organizationId Owning organization ID. The owner must manage it, and it must not be disabled.
     */
     private ?string $organizationId = null;
     
@@ -43,7 +43,7 @@ class CreateTeamBody implements AdditionalDataHolder, Parsable
     private ?string $platform = null;
     
     /**
-     * @var string|null $playlistId Game playlist ID.
+     * @var string|null $playlistId The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. It must be a playlist of the team's game.
     */
     private ?string $playlistId = null;
     
@@ -124,7 +124,7 @@ class CreateTeamBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the organizationId property value. Owning organization ID. The owner must manage it.
+     * Gets the organizationId property value. Owning organization ID. The owner must manage it, and it must not be disabled.
      * @return string|null
     */
     public function getOrganizationId(): ?string {
@@ -140,7 +140,7 @@ class CreateTeamBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the playlistId property value. Game playlist ID.
+     * Gets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. It must be a playlist of the team's game.
      * @return string|null
     */
     public function getPlaylistId(): ?string {
@@ -212,7 +212,7 @@ class CreateTeamBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the organizationId property value. Owning organization ID. The owner must manage it.
+     * Sets the organizationId property value. Owning organization ID. The owner must manage it, and it must not be disabled.
      * @param string|null $value Value to set for the organizationId property.
     */
     public function setOrganizationId(?string $value): void {
@@ -228,7 +228,7 @@ class CreateTeamBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the playlistId property value. Game playlist ID.
+     * Sets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. It must be a playlist of the team's game.
      * @param string|null $value Value to set for the playlistId property.
     */
     public function setPlaylistId(?string $value): void {

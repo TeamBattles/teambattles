@@ -17,7 +17,7 @@ class ApiGameRank implements Parsable
     private ?string $createdAt = null;
     
     /**
-     * @var string|null $gameId Game definition ID this rank belongs to.
+     * @var string|null $gameId The game of this rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
     */
     private ?string $gameId = null;
     
@@ -32,7 +32,7 @@ class ApiGameRank implements Parsable
     private ?bool $isTop250 = null;
     
     /**
-     * @var string|null $mode Game mode / playlist the rank is tracked for.
+     * @var string|null $mode The `id` of the playlist the rank is for.
     */
     private ?string $mode = null;
     
@@ -47,9 +47,9 @@ class ApiGameRank implements Parsable
     private ?float $sr = null;
     
     /**
-     * @var ApiGameRank_top250Rank|null $top250Rank Top 250 ladder position (1-250), when applicable.
+     * @var int|null $top250Rank Top 250 ladder position (1-250), when applicable.
     */
-    private ?ApiGameRank_top250Rank $top250Rank = null;
+    private ?int $top250Rank = null;
     
     /**
      * @var string|null $updatedAt When the rank was last updated.
@@ -92,14 +92,14 @@ class ApiGameRank implements Parsable
             'mode' => fn(ParseNode $n) => $o->setMode($n->getStringValue()),
             'source' => fn(ParseNode $n) => $o->setSource($n->getEnumValue(ApiGameRank_source::class)),
             'sr' => fn(ParseNode $n) => $o->setSr($n->getFloatValue()),
-            'top250Rank' => fn(ParseNode $n) => $o->setTop250Rank($n->getObjectValue([ApiGameRank_top250Rank::class, 'createFromDiscriminatorValue'])),
+            'top250Rank' => fn(ParseNode $n) => $o->setTop250Rank($n->getIntegerValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
             'winstreak' => fn(ParseNode $n) => $o->setWinstreak($n->getIntegerValue()),
         ];
     }
 
     /**
-     * Gets the gameId property value. Game definition ID this rank belongs to.
+     * Gets the gameId property value. The game of this rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
      * @return string|null
     */
     public function getGameId(): ?string {
@@ -123,7 +123,7 @@ class ApiGameRank implements Parsable
     }
 
     /**
-     * Gets the mode property value. Game mode / playlist the rank is tracked for.
+     * Gets the mode property value. The `id` of the playlist the rank is for.
      * @return string|null
     */
     public function getMode(): ?string {
@@ -148,9 +148,9 @@ class ApiGameRank implements Parsable
 
     /**
      * Gets the top250Rank property value. Top 250 ladder position (1-250), when applicable.
-     * @return ApiGameRank_top250Rank|null
+     * @return int|null
     */
-    public function getTop250Rank(): ?ApiGameRank_top250Rank {
+    public function getTop250Rank(): ?int {
         return $this->top250Rank;
     }
 
@@ -182,7 +182,7 @@ class ApiGameRank implements Parsable
         $writer->writeStringValue('mode', $this->getMode());
         $writer->writeEnumValue('source', $this->getSource());
         $writer->writeFloatValue('sr', $this->getSr());
-        $writer->writeObjectValue('top250Rank', $this->getTop250Rank());
+        $writer->writeIntegerValue('top250Rank', $this->getTop250Rank());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
         $writer->writeIntegerValue('winstreak', $this->getWinstreak());
     }
@@ -196,7 +196,7 @@ class ApiGameRank implements Parsable
     }
 
     /**
-     * Sets the gameId property value. Game definition ID this rank belongs to.
+     * Sets the gameId property value. The game of this rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
      * @param string|null $value Value to set for the gameId property.
     */
     public function setGameId(?string $value): void {
@@ -220,7 +220,7 @@ class ApiGameRank implements Parsable
     }
 
     /**
-     * Sets the mode property value. Game mode / playlist the rank is tracked for.
+     * Sets the mode property value. The `id` of the playlist the rank is for.
      * @param string|null $value Value to set for the mode property.
     */
     public function setMode(?string $value): void {
@@ -245,9 +245,9 @@ class ApiGameRank implements Parsable
 
     /**
      * Sets the top250Rank property value. Top 250 ladder position (1-250), when applicable.
-     * @param ApiGameRank_top250Rank|null $value Value to set for the top250Rank property.
+     * @param int|null $value Value to set for the top250Rank property.
     */
-    public function setTop250Rank(?ApiGameRank_top250Rank $value): void {
+    public function setTop250Rank(?int $value): void {
         $this->top250Rank = $value;
     }
 

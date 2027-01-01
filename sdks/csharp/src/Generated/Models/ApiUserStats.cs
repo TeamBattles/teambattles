@@ -25,6 +25,14 @@ namespace TeamBattles.Sdk.Models
         public int? Losses { get; set; }
         /// <summary>The matchesPlayed property</summary>
         public int? MatchesPlayed { get; set; }
+        /// <summary>How often each match objective has earned this player XP, keyed by objective ID. Empty if none has.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::TeamBattles.Sdk.Models.ApiUserStats_objectiveCounts? ObjectiveCounts { get; set; }
+#nullable restore
+#else
+        public global::TeamBattles.Sdk.Models.ApiUserStats_objectiveCounts ObjectiveCounts { get; set; }
+#endif
         /// <summary>User ID these stats belong to.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -61,6 +69,7 @@ namespace TeamBattles.Sdk.Models
                 { "experience", n => { Experience = n.GetDoubleValue(); } },
                 { "losses", n => { Losses = n.GetIntValue(); } },
                 { "matchesPlayed", n => { MatchesPlayed = n.GetIntValue(); } },
+                { "objectiveCounts", n => { ObjectiveCounts = n.GetObjectValue<global::TeamBattles.Sdk.Models.ApiUserStats_objectiveCounts>(global::TeamBattles.Sdk.Models.ApiUserStats_objectiveCounts.CreateFromDiscriminatorValue); } },
                 { "userId", n => { UserId = n.GetStringValue(); } },
                 { "winRate", n => { WinRate = n.GetDoubleValue(); } },
                 { "wins", n => { Wins = n.GetIntValue(); } },
@@ -79,6 +88,7 @@ namespace TeamBattles.Sdk.Models
             writer.WriteDoubleValue("experience", Experience);
             writer.WriteIntValue("losses", Losses);
             writer.WriteIntValue("matchesPlayed", MatchesPlayed);
+            writer.WriteObjectValue<global::TeamBattles.Sdk.Models.ApiUserStats_objectiveCounts>("objectiveCounts", ObjectiveCounts);
             writer.WriteStringValue("userId", UserId);
             writer.WriteDoubleValue("winRate", WinRate);
             writer.WriteIntValue("wins", Wins);

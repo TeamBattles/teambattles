@@ -6,7 +6,6 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
     from .webhook_delivery_status import WebhookDelivery_status
-    from .webhook_delivery_status_code import WebhookDelivery_statusCode
 
 @dataclass
 class WebhookDelivery(Parsable):
@@ -34,7 +33,7 @@ class WebhookDelivery(Parsable):
     # Lifecycle status of one logical delivery (endpoint x idempotency id).
     status: Optional[WebhookDelivery_status] = None
     # Last HTTP response status, or null.
-    status_code: Optional[WebhookDelivery_statusCode] = None
+    status_code: Optional[int] = None
     # Last update epoch ms.
     updated_at: Optional[float] = None
     
@@ -55,10 +54,8 @@ class WebhookDelivery(Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         from .webhook_delivery_status import WebhookDelivery_status
-        from .webhook_delivery_status_code import WebhookDelivery_statusCode
 
         from .webhook_delivery_status import WebhookDelivery_status
-        from .webhook_delivery_status_code import WebhookDelivery_statusCode
 
         fields: dict[str, Callable[[Any], None]] = {
             "attemptCount": lambda n : setattr(self, 'attempt_count', n.get_int_value()),
@@ -71,7 +68,7 @@ class WebhookDelivery(Parsable):
             "isTest": lambda n : setattr(self, 'is_test', n.get_bool_value()),
             "nextAttemptAt": lambda n : setattr(self, 'next_attempt_at', n.get_float_value()),
             "status": lambda n : setattr(self, 'status', n.get_enum_value(WebhookDelivery_status)),
-            "statusCode": lambda n : setattr(self, 'status_code', n.get_object_value(WebhookDelivery_statusCode)),
+            "statusCode": lambda n : setattr(self, 'status_code', n.get_int_value()),
             "updatedAt": lambda n : setattr(self, 'updated_at', n.get_float_value()),
         }
         return fields
@@ -94,7 +91,7 @@ class WebhookDelivery(Parsable):
         writer.write_bool_value("isTest", self.is_test)
         writer.write_float_value("nextAttemptAt", self.next_attempt_at)
         writer.write_enum_value("status", self.status)
-        writer.write_object_value("statusCode", self.status_code)
+        writer.write_int_value("statusCode", self.status_code)
         writer.write_float_value("updatedAt", self.updated_at)
     
 

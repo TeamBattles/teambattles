@@ -6,7 +6,7 @@ import './billing_payment_status.dart';
 /// auto generated
 /// One payment made by the API key owner.
 class BillingPayment implements Parsable {
-    ///  Total amount as a decimal string.
+    ///  Total amount in the smallest unit of the currency, as a string: "1999" is 19.99 USD.
     String? amount;
     ///  ISO 8601 timestamp.
     String? createdAt;

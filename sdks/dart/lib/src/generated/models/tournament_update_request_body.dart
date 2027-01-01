@@ -1,5 +1,6 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
+import './tournament_clearable_field.dart';
 import './tournament_format_config.dart';
 import './tournament_prize_breakdown_entry.dart';
 import './tournament_social_links.dart';
@@ -20,6 +21,8 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable {
     int? checkInOpensMinutesBefore;
     ///  The checkInRequired property
     bool? checkInRequired;
+    ///  Fields to empty. A field that you leave out keeps its value, so name it here to remove it. Do not send a value for the same field, or the request answers 400 error_invalid_input. `startsAt` cannot be emptied while `checkInRequired` is true or once the tournament has started. To empty `prizeBreakdown`, `sponsorTags` or `socialLinks`, send an empty array or object instead.
+    Iterable<TournamentClearableField>? clear;
     ///  The description property
     String? description;
     ///  Unix ms.
@@ -28,17 +31,17 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable {
     TournamentUpdateRequestBodyFormat? format;
     ///  Format-specific configuration. Sent whole - it replaces the stored object rather than merging into it.
     TournamentFormatConfig? formatConfig;
-    ///  Game ID.
+    ///  Game ID. The match settings of the tournament cannot be changed, so another game must have its team size, game mode, map selection type, maps and options. If not, the request answers 400 with the same codes as creating a tournament, or 404 error_game_not_found if that game does not exist or is not active. A playlist belongs to one game, so the tournament loses the one it has, unless you send `playlistId` with one of the new game.
     String? gameId;
     ///  Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
     String? logoStorageId;
     ///  Re-checked against the format entrant ceiling AND the host plan's participant limit whenever it or `format` changes.
     int? maxParticipants;
-    ///  The minParticipants property
+    ///  Not above `maxParticipants`. Checked when either of the two changes, together with changes that still wait for review. Otherwise the request answers 400 error_invalid_input.
     int? minParticipants;
     ///  The name property
     String? name;
-    ///  Game playlist ID.
+    ///  The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
     String? playlistId;
     ///  The prizeBreakdown property
     Iterable<TournamentPrizeBreakdownEntry>? prizeBreakdown;
@@ -62,7 +65,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable {
     Iterable<TournamentSponsorTag>? sponsorTags;
     ///  Unix ms.
     int? startsAt;
-    ///  The teamSize property
+    ///  Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
     int? teamSize;
     ///  The visibility property
     TournamentUpdateRequestBodyVisibility? visibility;
@@ -81,6 +84,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable {
         deserializerMap['bannerStorageId'] = (node) => bannerStorageId = node.getStringValue();
         deserializerMap['checkInOpensMinutesBefore'] = (node) => checkInOpensMinutesBefore = node.getIntValue();
         deserializerMap['checkInRequired'] = (node) => checkInRequired = node.getBoolValue();
+        deserializerMap['clear'] = (node) => clear = node.getCollectionOfEnumValues<TournamentClearableField>((stringValue) => TournamentClearableField.values.where((enumVal) => enumVal.value == stringValue).firstOrNull);
         deserializerMap['description'] = (node) => description = node.getStringValue();
         deserializerMap['endsAt'] = (node) => endsAt = node.getIntValue();
         deserializerMap['format'] = (node) => format = node.getEnumValue<TournamentUpdateRequestBodyFormat>((stringValue) => TournamentUpdateRequestBodyFormat.values.where((enumVal) => enumVal.value == stringValue).firstOrNull);
@@ -113,6 +117,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable {
         writer.writeStringValue('bannerStorageId', bannerStorageId);
         writer.writeIntValue('checkInOpensMinutesBefore', checkInOpensMinutesBefore);
         writer.writeBoolValue('checkInRequired', value:checkInRequired);
+        writer.writeCollectionOfEnumValues<TournamentClearableField>('clear', clear, (e) => e?.value);
         writer.writeStringValue('description', description);
         writer.writeIntValue('endsAt', endsAt);
         writer.writeEnumValue<TournamentUpdateRequestBodyFormat>('format', format, (e) => e?.value);

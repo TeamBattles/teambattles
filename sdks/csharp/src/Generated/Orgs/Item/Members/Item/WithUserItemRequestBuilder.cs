@@ -28,7 +28,7 @@ namespace TeamBattles.Sdk.Orgs.Item.Members.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithUserItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{identifier}/members/{userId}", pathParameters)
+        public WithUserItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{identifier}/members/{userId}{?revokeInviteLinks*}", pathParameters)
         {
         }
         /// <summary>
@@ -36,15 +36,16 @@ namespace TeamBattles.Sdk.Orgs.Item.Members.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithUserItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{identifier}/members/{userId}", rawUrl)
+        public WithUserItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/orgs/{identifier}/members/{userId}{?revokeInviteLinks*}", rawUrl)
         {
         }
         /// <summary>
-        /// Removes a member from an organization. The caller (key owner) must be an organization admin. The organization owner cannot be removed this way - transfer ownership first. Requires orgs.roster:read-write.
+        /// Removes a member from an organization. The caller (key owner) must be an organization admin. The organization owner cannot be removed this way - transfer ownership first. A removed member can come back with a new invite or with an invite link that still works, unless you revoke the open links with `revokeInviteLinks=true`. Requires orgs.roster:read-write.
         /// </summary>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Models.RemoveOrgMemberResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::TeamBattles.Sdk.Models.Error">When receiving a 400 status code</exception>
         /// <exception cref="global::TeamBattles.Sdk.Models.Error">When receiving a 401 status code</exception>
         /// <exception cref="global::TeamBattles.Sdk.Models.Error">When receiving a 403 status code</exception>
         /// <exception cref="global::TeamBattles.Sdk.Models.Error">When receiving a 404 status code</exception>
@@ -52,16 +53,17 @@ namespace TeamBattles.Sdk.Orgs.Item.Members.Item
         /// <exception cref="global::TeamBattles.Sdk.Models.Error">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::TeamBattles.Sdk.Models.RemoveOrgMemberResponse?> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::TeamBattles.Sdk.Models.RemoveOrgMemberResponse?> DeleteAsync(Action<RequestConfiguration<global::TeamBattles.Sdk.Orgs.Item.Members.Item.WithUserItemRequestBuilder.WithUserItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::TeamBattles.Sdk.Models.RemoveOrgMemberResponse> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::TeamBattles.Sdk.Models.RemoveOrgMemberResponse> DeleteAsync(Action<RequestConfiguration<global::TeamBattles.Sdk.Orgs.Item.Members.Item.WithUserItemRequestBuilder.WithUserItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::TeamBattles.Sdk.Models.Error.CreateFromDiscriminatorValue },
                 { "401", global::TeamBattles.Sdk.Models.Error.CreateFromDiscriminatorValue },
                 { "403", global::TeamBattles.Sdk.Models.Error.CreateFromDiscriminatorValue },
                 { "404", global::TeamBattles.Sdk.Models.Error.CreateFromDiscriminatorValue },
@@ -71,17 +73,17 @@ namespace TeamBattles.Sdk.Orgs.Item.Members.Item
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.RemoveOrgMemberResponse>(requestInfo, global::TeamBattles.Sdk.Models.RemoveOrgMemberResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Removes a member from an organization. The caller (key owner) must be an organization admin. The organization owner cannot be removed this way - transfer ownership first. Requires orgs.roster:read-write.
+        /// Removes a member from an organization. The caller (key owner) must be an organization admin. The organization owner cannot be removed this way - transfer ownership first. A removed member can come back with a new invite or with an invite link that still works, unless you revoke the open links with `revokeInviteLinks=true`. Requires orgs.roster:read-write.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::TeamBattles.Sdk.Orgs.Item.Members.Item.WithUserItemRequestBuilder.WithUserItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::TeamBattles.Sdk.Orgs.Item.Members.Item.WithUserItemRequestBuilder.WithUserItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
@@ -99,11 +101,21 @@ namespace TeamBattles.Sdk.Orgs.Item.Members.Item
             return new global::TeamBattles.Sdk.Orgs.Item.Members.Item.WithUserItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// Removes a member from an organization. The caller (key owner) must be an organization admin. The organization owner cannot be removed this way - transfer ownership first. A removed member can come back with a new invite or with an invite link that still works, unless you revoke the open links with `revokeInviteLinks=true`. Requires orgs.roster:read-write.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithUserItemRequestBuilderDeleteQueryParameters 
+        {
+            /// <summary>Set to `true` to also revoke every open invite link of the organization. Has no effect when you remove yourself.</summary>
+            [QueryParameter("revokeInviteLinks")]
+            public bool? RevokeInviteLinks { get; set; }
+        }
+        /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
         /// </summary>
         [Obsolete("This class is deprecated. Please use the generic RequestConfiguration class generated by the generator.")]
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WithUserItemRequestBuilderDeleteRequestConfiguration : RequestConfiguration<DefaultQueryParameters>
+        public partial class WithUserItemRequestBuilderDeleteRequestConfiguration : RequestConfiguration<global::TeamBattles.Sdk.Orgs.Item.Members.Item.WithUserItemRequestBuilder.WithUserItemRequestBuilderDeleteQueryParameters>
         {
         }
     }

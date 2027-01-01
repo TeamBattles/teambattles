@@ -8,6 +8,8 @@ import (
 )
 
 type RuleWriteResponse struct {
+    // When the saved roster change window starts to count (ISO 8601). Null if it counts already. Without the Premium plan of the league's owner, other days or hours count only after the ones before have come around once more.
+    rosterChangeWindowFrom *string
     // The rulesId property
     rulesId *string
     // The success property
@@ -30,6 +32,16 @@ func CreateRuleWriteResponseFromDiscriminatorValue(parseNode i878a80d2330e89d268
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
 func (m *RuleWriteResponse) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
     res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+    res["rosterChangeWindowFrom"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetRosterChangeWindowFrom(val)
+        }
+        return nil
+    }
     res["rulesId"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetStringValue()
         if err != nil {
@@ -62,6 +74,11 @@ func (m *RuleWriteResponse) GetFieldDeserializers()(map[string]func(i878a80d2330
     }
     return res
 }
+// GetRosterChangeWindowFrom gets the rosterChangeWindowFrom property value. When the saved roster change window starts to count (ISO 8601). Null if it counts already. Without the Premium plan of the league's owner, other days or hours count only after the ones before have come around once more.
+// returns a *string when successful
+func (m *RuleWriteResponse) GetRosterChangeWindowFrom()(*string) {
+    return m.rosterChangeWindowFrom
+}
 // GetRulesId gets the rulesId property value. The rulesId property
 // returns a *string when successful
 func (m *RuleWriteResponse) GetRulesId()(*string) {
@@ -79,6 +96,12 @@ func (m *RuleWriteResponse) GetTimestamp()(*string) {
 }
 // Serialize serializes information the current object
 func (m *RuleWriteResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
+    {
+        err := writer.WriteStringValue("rosterChangeWindowFrom", m.GetRosterChangeWindowFrom())
+        if err != nil {
+            return err
+        }
+    }
     {
         err := writer.WriteStringValue("rulesId", m.GetRulesId())
         if err != nil {
@@ -99,6 +122,10 @@ func (m *RuleWriteResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27
     }
     return nil
 }
+// SetRosterChangeWindowFrom sets the rosterChangeWindowFrom property value. When the saved roster change window starts to count (ISO 8601). Null if it counts already. Without the Premium plan of the league's owner, other days or hours count only after the ones before have come around once more.
+func (m *RuleWriteResponse) SetRosterChangeWindowFrom(value *string)() {
+    m.rosterChangeWindowFrom = value
+}
 // SetRulesId sets the rulesId property value. The rulesId property
 func (m *RuleWriteResponse) SetRulesId(value *string)() {
     m.rulesId = value
@@ -113,9 +140,11 @@ func (m *RuleWriteResponse) SetTimestamp(value *string)() {
 }
 type RuleWriteResponseable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+    GetRosterChangeWindowFrom()(*string)
     GetRulesId()(*string)
     GetSuccess()(*bool)
     GetTimestamp()(*string)
+    SetRosterChangeWindowFrom(value *string)()
     SetRulesId(value *string)()
     SetSuccess(value *bool)()
     SetTimestamp(value *string)()

@@ -2,7 +2,7 @@
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
 
 /// auto generated
-/// The requested league season.
+/// The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
 class LeagueSeasonSeason implements AdditionalDataHolder, Parsable {
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override

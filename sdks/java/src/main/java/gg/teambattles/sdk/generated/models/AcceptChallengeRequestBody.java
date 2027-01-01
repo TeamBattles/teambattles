@@ -13,7 +13,7 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class AcceptChallengeRequestBody implements AdditionalDataHolder, Parsable {
     /**
-     * Active roster user IDs for the challenge response.
+     * Active roster user IDs for the challenge response. Nobody from the other team&apos;s line-up. Players beyond the match&apos;s `teamSize` are put at the end of the bench, and somebody listed twice counts once.
      */
     private java.util.List<String> activeRoster;
     /**
@@ -21,7 +21,7 @@ public class AcceptChallengeRequestBody implements AdditionalDataHolder, Parsabl
      */
     private Map<String, Object> additionalData;
     /**
-     * Optional bench roster users.
+     * Optional bench roster users. Nobody from the other team&apos;s line-up.
      */
     private java.util.List<AcceptChallengeRequestBodyBenchRoster> benchRoster;
     /**
@@ -41,7 +41,7 @@ public class AcceptChallengeRequestBody implements AdditionalDataHolder, Parsabl
         return new AcceptChallengeRequestBody();
     }
     /**
-     * Gets the activeRoster property value. Active roster user IDs for the challenge response.
+     * Gets the activeRoster property value. Active roster user IDs for the challenge response. Nobody from the other team&apos;s line-up. Players beyond the match&apos;s `teamSize` are put at the end of the bench, and somebody listed twice counts once.
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -57,7 +57,7 @@ public class AcceptChallengeRequestBody implements AdditionalDataHolder, Parsabl
         return this.additionalData;
     }
     /**
-     * Gets the benchRoster property value. Optional bench roster users.
+     * Gets the benchRoster property value. Optional bench roster users. Nobody from the other team&apos;s line-up.
      * @return a {@link java.util.List<AcceptChallengeRequestBodyBenchRoster>}
      */
     @jakarta.annotation.Nullable
@@ -86,7 +86,7 @@ public class AcceptChallengeRequestBody implements AdditionalDataHolder, Parsabl
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
-     * Sets the activeRoster property value. Active roster user IDs for the challenge response.
+     * Sets the activeRoster property value. Active roster user IDs for the challenge response. Nobody from the other team&apos;s line-up. Players beyond the match&apos;s `teamSize` are put at the end of the bench, and somebody listed twice counts once.
      * @param value Value to set for the activeRoster property.
      */
     public void setActiveRoster(@jakarta.annotation.Nullable final java.util.List<String> value) {
@@ -100,7 +100,7 @@ public class AcceptChallengeRequestBody implements AdditionalDataHolder, Parsabl
         this.additionalData = value;
     }
     /**
-     * Sets the benchRoster property value. Optional bench roster users.
+     * Sets the benchRoster property value. Optional bench roster users. Nobody from the other team&apos;s line-up.
      * @param value Value to set for the benchRoster property.
      */
     public void setBenchRoster(@jakarta.annotation.Nullable final java.util.List<AcceptChallengeRequestBodyBenchRoster> value) {

@@ -6,7 +6,7 @@ import './item/with_mode_item_request_builder.dart';
 /// Builds and executes requests for operations under \user\game-ranks\{gameId}
 class WithGameItemRequestBuilder extends BaseRequestBuilder<WithGameItemRequestBuilder> {
     /// Gets an item from the teambattles.user.gameRanks.item.item collection
-    ///  [mode] Game mode / playlist of the rank to delete.
+    ///  [mode] The `id` of the playlist the rank is for.
     WithModeItemRequestBuilder byMode(String mode) {
         var urlTplParams = Map.of(pathParameters);
         urlTplParams.putIfAbsent('mode', () => mode);

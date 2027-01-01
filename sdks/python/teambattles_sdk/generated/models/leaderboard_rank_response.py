@@ -5,7 +5,6 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .leaderboard_rank_response_rank import LeaderboardRankResponse_rank
     from .leaderboard_sort_by import LeaderboardSortBy
 
 @dataclass
@@ -18,7 +17,7 @@ class LeaderboardRankResponse(Parsable):
     # Resolved entity ID.
     id: Optional[str] = None
     # The rank property
-    rank: Optional[LeaderboardRankResponse_rank] = None
+    rank: Optional[int] = None
     # Supported leaderboard sort field.
     sort_by: Optional[LeaderboardSortBy] = None
     # The timestamp property
@@ -40,16 +39,14 @@ class LeaderboardRankResponse(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .leaderboard_rank_response_rank import LeaderboardRankResponse_rank
         from .leaderboard_sort_by import LeaderboardSortBy
 
-        from .leaderboard_rank_response_rank import LeaderboardRankResponse_rank
         from .leaderboard_sort_by import LeaderboardSortBy
 
         fields: dict[str, Callable[[Any], None]] = {
             "gameSlug": lambda n : setattr(self, 'game_slug', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
-            "rank": lambda n : setattr(self, 'rank', n.get_object_value(LeaderboardRankResponse_rank)),
+            "rank": lambda n : setattr(self, 'rank', n.get_int_value()),
             "sortBy": lambda n : setattr(self, 'sort_by', n.get_enum_value(LeaderboardSortBy)),
             "timestamp": lambda n : setattr(self, 'timestamp', n.get_str_value()),
         }
@@ -65,7 +62,7 @@ class LeaderboardRankResponse(Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_str_value("gameSlug", self.game_slug)
         writer.write_str_value("id", self.id)
-        writer.write_object_value("rank", self.rank)
+        writer.write_int_value("rank", self.rank)
         writer.write_enum_value("sortBy", self.sort_by)
         writer.write_str_value("timestamp", self.timestamp)
     

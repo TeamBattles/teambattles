@@ -15,5 +15,6 @@ openapi: "POST /tournaments/{identifier}/regenerate-matches"
 
 - Matches that already exist are never changed, so you can call this as often as you need.
 - The response comes back before the work is done. Check the result with [Get A Tournament Bracket](/api-reference/tournaments/get-tournament-bracket).
-- `queued` is the most matches this call will try to create. Some can fail again. `0` means that nothing is missing.
+- If a match is over but the bracket missed its result, this call applies it and moves the teams on. A team that waits for an opponent that can't come moves on too.
+- `queued` is the most bracket spots this call will try. Some can fail again. `0` means that nothing is missing.
 - The tournament must be in progress. Any other status answers `400`.

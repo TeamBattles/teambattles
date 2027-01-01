@@ -8,11 +8,11 @@ class GameRankUpsertBody implements AdditionalDataHolder, Parsable {
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
     Map<String, Object?> additionalData;
-    ///  Game definition ID to set the rank for (a playable game).
+    ///  The game to set the rank for: the `id` of a playable game from GET /games.
     GameRankUpsertBodyGameId? gameId;
     ///  Whether the player is in the Top 250 ladder.
     bool? isTop250;
-    ///  Game mode / playlist the rank applies to (a valid playlist ID).
+    ///  The `id` of the playlist the rank is for, from GET /games/{id}/playlists.
     String? mode;
     ///  Skill rating (integer, 0-100000).
     int? sr;

@@ -23,7 +23,7 @@ class ApiGamePlaylist implements Parsable
     private ?string $descriptionKey = null;
     
     /**
-     * @var string|null $id The id property
+     * @var string|null $id Playlist ID/slug, unique within its game.
     */
     private ?string $id = null;
     
@@ -36,6 +36,11 @@ class ApiGamePlaylist implements Parsable
      * @var string|null $nameKey The nameKey property
     */
     private ?string $nameKey = null;
+    
+    /**
+     * @var string|null $playlistId ID to send when you create a team or create or update a tournament. Null if the game has no such playlist to send.
+    */
+    private ?string $playlistId = null;
     
     /**
      * Creates a new instance of the appropriate class based on discriminator value
@@ -81,11 +86,12 @@ class ApiGamePlaylist implements Parsable
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'image' => fn(ParseNode $n) => $o->setImage($n->getStringValue()),
             'nameKey' => fn(ParseNode $n) => $o->setNameKey($n->getStringValue()),
+            'playlistId' => fn(ParseNode $n) => $o->setPlaylistId($n->getStringValue()),
         ];
     }
 
     /**
-     * Gets the id property value. The id property
+     * Gets the id property value. Playlist ID/slug, unique within its game.
      * @return string|null
     */
     public function getId(): ?string {
@@ -109,6 +115,14 @@ class ApiGamePlaylist implements Parsable
     }
 
     /**
+     * Gets the playlistId property value. ID to send when you create a team or create or update a tournament. Null if the game has no such playlist to send.
+     * @return string|null
+    */
+    public function getPlaylistId(): ?string {
+        return $this->playlistId;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -118,6 +132,7 @@ class ApiGamePlaylist implements Parsable
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('image', $this->getImage());
         $writer->writeStringValue('nameKey', $this->getNameKey());
+        $writer->writeStringValue('playlistId', $this->getPlaylistId());
     }
 
     /**
@@ -137,7 +152,7 @@ class ApiGamePlaylist implements Parsable
     }
 
     /**
-     * Sets the id property value. The id property
+     * Sets the id property value. Playlist ID/slug, unique within its game.
      * @param string|null $value Value to set for the id property.
     */
     public function setId(?string $value): void {
@@ -158,6 +173,14 @@ class ApiGamePlaylist implements Parsable
     */
     public function setNameKey(?string $value): void {
         $this->nameKey = $value;
+    }
+
+    /**
+     * Sets the playlistId property value. ID to send when you create a team or create or update a tournament. Null if the game has no such playlist to send.
+     * @param string|null $value Value to set for the playlistId property.
+    */
+    public function setPlaylistId(?string $value): void {
+        $this->playlistId = $value;
     }
 
 }

@@ -29,6 +29,10 @@ public class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsab
      */
     private Boolean checkInRequired;
     /**
+     * Fields to empty. A field that you leave out keeps its value, so name it here to remove it. Do not send a value for the same field, or the request answers 400 error_invalid_input. `startsAt` cannot be emptied while `checkInRequired` is true or once the tournament has started. To empty `prizeBreakdown`, `sponsorTags` or `socialLinks`, send an empty array or object instead.
+     */
+    private java.util.List<TournamentClearableField> clear;
+    /**
      * The description property
      */
     private String description;
@@ -45,7 +49,7 @@ public class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsab
      */
     private TournamentFormatConfig formatConfig;
     /**
-     * Game ID.
+     * Game ID. The match settings of the tournament cannot be changed, so another game must have its team size, game mode, map selection type, maps and options. If not, the request answers 400 with the same codes as creating a tournament, or 404 error_game_not_found if that game does not exist or is not active. A playlist belongs to one game, so the tournament loses the one it has, unless you send `playlistId` with one of the new game.
      */
     private String gameId;
     /**
@@ -57,7 +61,7 @@ public class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsab
      */
     private Integer maxParticipants;
     /**
-     * The minParticipants property
+     * Not above `maxParticipants`. Checked when either of the two changes, together with changes that still wait for review. Otherwise the request answers 400 error_invalid_input.
      */
     private Integer minParticipants;
     /**
@@ -65,7 +69,7 @@ public class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsab
      */
     private String name;
     /**
-     * Game playlist ID.
+     * The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
      */
     private String playlistId;
     /**
@@ -113,7 +117,7 @@ public class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsab
      */
     private Integer startsAt;
     /**
-     * The teamSize property
+     * Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
      */
     private Integer teamSize;
     /**
@@ -169,6 +173,14 @@ public class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsab
         return this.checkInRequired;
     }
     /**
+     * Gets the clear property value. Fields to empty. A field that you leave out keeps its value, so name it here to remove it. Do not send a value for the same field, or the request answers 400 error_invalid_input. `startsAt` cannot be emptied while `checkInRequired` is true or once the tournament has started. To empty `prizeBreakdown`, `sponsorTags` or `socialLinks`, send an empty array or object instead.
+     * @return a {@link java.util.List<TournamentClearableField>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<TournamentClearableField> getClear() {
+        return this.clear;
+    }
+    /**
      * Gets the description property value. The description property
      * @return a {@link String}
      */
@@ -190,10 +202,11 @@ public class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsab
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(26);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(27);
         deserializerMap.put("bannerStorageId", (n) -> { this.setBannerStorageId(n.getStringValue()); });
         deserializerMap.put("checkInOpensMinutesBefore", (n) -> { this.setCheckInOpensMinutesBefore(n.getIntegerValue()); });
         deserializerMap.put("checkInRequired", (n) -> { this.setCheckInRequired(n.getBooleanValue()); });
+        deserializerMap.put("clear", (n) -> { this.setClear(n.getCollectionOfEnumValues(TournamentClearableField::forValue)); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("endsAt", (n) -> { this.setEndsAt(n.getIntegerValue()); });
         deserializerMap.put("format", (n) -> { this.setFormat(n.getEnumValue(TournamentUpdateRequestBodyFormat::forValue)); });
@@ -236,7 +249,7 @@ public class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsab
         return this.formatConfig;
     }
     /**
-     * Gets the gameId property value. Game ID.
+     * Gets the gameId property value. Game ID. The match settings of the tournament cannot be changed, so another game must have its team size, game mode, map selection type, maps and options. If not, the request answers 400 with the same codes as creating a tournament, or 404 error_game_not_found if that game does not exist or is not active. A playlist belongs to one game, so the tournament loses the one it has, unless you send `playlistId` with one of the new game.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -260,7 +273,7 @@ public class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsab
         return this.maxParticipants;
     }
     /**
-     * Gets the minParticipants property value. The minParticipants property
+     * Gets the minParticipants property value. Not above `maxParticipants`. Checked when either of the two changes, together with changes that still wait for review. Otherwise the request answers 400 error_invalid_input.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -276,7 +289,7 @@ public class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsab
         return this.name;
     }
     /**
-     * Gets the playlistId property value. Game playlist ID.
+     * Gets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -372,7 +385,7 @@ public class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsab
         return this.startsAt;
     }
     /**
-     * Gets the teamSize property value. The teamSize property
+     * Gets the teamSize property value. Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -396,6 +409,7 @@ public class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsab
         writer.writeStringValue("bannerStorageId", this.getBannerStorageId());
         writer.writeIntegerValue("checkInOpensMinutesBefore", this.getCheckInOpensMinutesBefore());
         writer.writeBooleanValue("checkInRequired", this.getCheckInRequired());
+        writer.writeCollectionOfEnumValues("clear", this.getClear());
         writer.writeStringValue("description", this.getDescription());
         writer.writeIntegerValue("endsAt", this.getEndsAt());
         writer.writeEnumValue("format", this.getFormat());
@@ -450,6 +464,13 @@ public class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsab
         this.checkInRequired = value;
     }
     /**
+     * Sets the clear property value. Fields to empty. A field that you leave out keeps its value, so name it here to remove it. Do not send a value for the same field, or the request answers 400 error_invalid_input. `startsAt` cannot be emptied while `checkInRequired` is true or once the tournament has started. To empty `prizeBreakdown`, `sponsorTags` or `socialLinks`, send an empty array or object instead.
+     * @param value Value to set for the clear property.
+     */
+    public void setClear(@jakarta.annotation.Nullable final java.util.List<TournamentClearableField> value) {
+        this.clear = value;
+    }
+    /**
      * Sets the description property value. The description property
      * @param value Value to set for the description property.
      */
@@ -478,7 +499,7 @@ public class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsab
         this.formatConfig = value;
     }
     /**
-     * Sets the gameId property value. Game ID.
+     * Sets the gameId property value. Game ID. The match settings of the tournament cannot be changed, so another game must have its team size, game mode, map selection type, maps and options. If not, the request answers 400 with the same codes as creating a tournament, or 404 error_game_not_found if that game does not exist or is not active. A playlist belongs to one game, so the tournament loses the one it has, unless you send `playlistId` with one of the new game.
      * @param value Value to set for the gameId property.
      */
     public void setGameId(@jakarta.annotation.Nullable final String value) {
@@ -499,7 +520,7 @@ public class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsab
         this.maxParticipants = value;
     }
     /**
-     * Sets the minParticipants property value. The minParticipants property
+     * Sets the minParticipants property value. Not above `maxParticipants`. Checked when either of the two changes, together with changes that still wait for review. Otherwise the request answers 400 error_invalid_input.
      * @param value Value to set for the minParticipants property.
      */
     public void setMinParticipants(@jakarta.annotation.Nullable final Integer value) {
@@ -513,7 +534,7 @@ public class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsab
         this.name = value;
     }
     /**
-     * Sets the playlistId property value. Game playlist ID.
+     * Sets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
      * @param value Value to set for the playlistId property.
      */
     public void setPlaylistId(@jakarta.annotation.Nullable final String value) {
@@ -597,7 +618,7 @@ public class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsab
         this.startsAt = value;
     }
     /**
-     * Sets the teamSize property value. The teamSize property
+     * Sets the teamSize property value. Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
      * @param value Value to set for the teamSize property.
      */
     public void setTeamSize(@jakarta.annotation.Nullable final Integer value) {

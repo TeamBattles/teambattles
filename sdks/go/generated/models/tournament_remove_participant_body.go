@@ -11,7 +11,7 @@ import (
 type TournamentRemoveParticipantBody struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // Optional reason recorded on the activity log entry.
+    // Optional reason recorded on the activity log entry. If the tournament has started, it is also quoted to the team's captain.
     reason *string
 }
 // NewTournamentRemoveParticipantBody instantiates a new TournamentRemoveParticipantBody and sets the default values.
@@ -47,7 +47,7 @@ func (m *TournamentRemoveParticipantBody) GetFieldDeserializers()(map[string]fun
     }
     return res
 }
-// GetReason gets the reason property value. Optional reason recorded on the activity log entry.
+// GetReason gets the reason property value. Optional reason recorded on the activity log entry. If the tournament has started, it is also quoted to the team's captain.
 // returns a *string when successful
 func (m *TournamentRemoveParticipantBody) GetReason()(*string) {
     return m.reason
@@ -72,7 +72,7 @@ func (m *TournamentRemoveParticipantBody) Serialize(writer i878a80d2330e89d26896
 func (m *TournamentRemoveParticipantBody) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetReason sets the reason property value. Optional reason recorded on the activity log entry.
+// SetReason sets the reason property value. Optional reason recorded on the activity log entry. If the tournament has started, it is also quoted to the team's captain.
 func (m *TournamentRemoveParticipantBody) SetReason(value *string)() {
     m.reason = value
 }

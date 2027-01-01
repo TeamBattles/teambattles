@@ -2,7 +2,7 @@
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
 
 /// auto generated
-/// Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams); a non-participant receives 404. Requires the chat.read scope.
+/// Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
 class ChatRequestBuilderGetQueryParameters implements AbstractQueryParameters {
     ///  Opaque continuation cursor from a prior page's nextCursor.
     String? cursor;

@@ -12,7 +12,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class LeagueBans implements Parsable 
 {
     /**
-     * @var array<LeagueBans_bans>|null $bans Enriched team ban records with computed status.
+     * @var array<LeagueBans_bans>|null $bans Enriched team ban records with computed status. When TeamBattles staff banned the team or lifted the ban as Platform Staff, bannedBy or revokedBy is null and bannedAsStaff or revokedAsStaff is true.
     */
     private ?array $bans = null;
     
@@ -36,7 +36,7 @@ class LeagueBans implements Parsable
     }
 
     /**
-     * Gets the bans property value. Enriched team ban records with computed status.
+     * Gets the bans property value. Enriched team ban records with computed status. When TeamBattles staff banned the team or lifted the ban as Platform Staff, bannedBy or revokedBy is null and bannedAsStaff or revokedAsStaff is true.
      * @return array<LeagueBans_bans>|null
     */
     public function getBans(): ?array {
@@ -83,7 +83,7 @@ class LeagueBans implements Parsable
     }
 
     /**
-     * Sets the bans property value. Enriched team ban records with computed status.
+     * Sets the bans property value. Enriched team ban records with computed status. When TeamBattles staff banned the team or lifted the ban as Platform Staff, bannedBy or revokedBy is null and bannedAsStaff or revokedAsStaff is true.
      * @param array<LeagueBans_bans>|null $value Value to set for the bans property.
     */
     public function setBans(?array $value): void {

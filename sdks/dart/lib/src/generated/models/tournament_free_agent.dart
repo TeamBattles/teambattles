@@ -1,6 +1,5 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
-import './tournament_free_agent_viewer_offer_status.dart';
 
 /// auto generated
 /// An available free agent.
@@ -20,7 +19,7 @@ class TournamentFreeAgent implements Parsable {
     ///  Username.
     String? username;
     ///  PENDING when `viewerParticipantId` was supplied AND authorized AND that participant has an open offer to this agent; null otherwise. An unauthorized or stale `viewerParticipantId` fails soft to null rather than erroring.
-    TournamentFreeAgentViewerOfferStatus? viewerOfferStatus;
+    String? viewerOfferStatus;
     /// Creates a new instance of the appropriate class based on discriminator value
     ///  [parseNode] The parse node to use to read the discriminator value and create the object
     static TournamentFreeAgent createFromDiscriminatorValue(ParseNode parseNode) {
@@ -37,7 +36,7 @@ class TournamentFreeAgent implements Parsable {
         deserializerMap['note'] = (node) => note = node.getStringValue();
         deserializerMap['userId'] = (node) => userId = node.getStringValue();
         deserializerMap['username'] = (node) => username = node.getStringValue();
-        deserializerMap['viewerOfferStatus'] = (node) => viewerOfferStatus = node.getObjectValue<TournamentFreeAgentViewerOfferStatus>(TournamentFreeAgentViewerOfferStatus.createFromDiscriminatorValue);
+        deserializerMap['viewerOfferStatus'] = (node) => viewerOfferStatus = node.getStringValue();
         return deserializerMap;
     }
     /// Serializes information the current object
@@ -51,6 +50,6 @@ class TournamentFreeAgent implements Parsable {
         writer.writeStringValue('note', note);
         writer.writeStringValue('userId', userId);
         writer.writeStringValue('username', username);
-        writer.writeObjectValue<TournamentFreeAgentViewerOfferStatus>('viewerOfferStatus', viewerOfferStatus);
+        writer.writeStringValue('viewerOfferStatus', viewerOfferStatus);
     }
 }

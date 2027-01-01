@@ -17,6 +17,22 @@ namespace TeamBattles.Sdk.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Zero-based map index to confirm. Must be a non-negative integer.</summary>
         public int? MapIndex { get; set; }
+        /// <summary>Optional. The reported objectives your team agrees to, see reportedObjectives in GET /matches/{matchId}/scores. What you leave out is refused, and what was not reported is ignored. What both teams have already agreed on stays confirmed, whether you send it again or not. Without this field nothing new is confirmed.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::TeamBattles.Sdk.Models.ReachedObjectivesInput? ReachedObjectives { get; set; }
+#nullable restore
+#else
+        public global::TeamBattles.Sdk.Models.ReachedObjectivesInput ReachedObjectives { get; set; }
+#endif
+        /// <summary>Optional. The version of the score you have seen, from GET /matches/{matchId}/scores. If the other team has sent another one since, nothing is confirmed and you get 409 error_score_changed. Without this field the current score is confirmed, whatever it is.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Version { get; set; }
+#nullable restore
+#else
+        public string Version { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::TeamBattles.Sdk.Models.ConfirmScoreBody"/> and sets the default values.
         /// </summary>
@@ -43,6 +59,8 @@ namespace TeamBattles.Sdk.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "mapIndex", n => { MapIndex = n.GetIntValue(); } },
+                { "reachedObjectives", n => { ReachedObjectives = n.GetObjectValue<global::TeamBattles.Sdk.Models.ReachedObjectivesInput>(global::TeamBattles.Sdk.Models.ReachedObjectivesInput.CreateFromDiscriminatorValue); } },
+                { "version", n => { Version = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -53,6 +71,8 @@ namespace TeamBattles.Sdk.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("mapIndex", MapIndex);
+            writer.WriteObjectValue<global::TeamBattles.Sdk.Models.ReachedObjectivesInput>("reachedObjectives", ReachedObjectives);
+            writer.WriteStringValue("version", Version);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

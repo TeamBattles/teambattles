@@ -2,6 +2,7 @@
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
 
 /// auto generated
+/// Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
 class TournamentDefaultMatchConfigGameSpecificOptions implements AdditionalDataHolder, Parsable {
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override

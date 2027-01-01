@@ -1,7 +1,5 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
-import './game_match_accepted_team_score.dart';
-import './game_match_creator_team_score.dart';
 import './match_status.dart';
 import './team.dart';
 
@@ -11,8 +9,8 @@ class GameMatch implements Parsable {
     ///  The acceptedTeam property
     Team? acceptedTeam;
     ///  The acceptedTeamScore property
-    GameMatchAcceptedTeamScore? acceptedTeamScore;
-    ///  Number of maps in the series (1, 3, 5, or 7).
+    int? acceptedTeamScore;
+    ///  Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
     int? bestOf;
     ///  Completion time (ISO 8601).
     String? completedAt;
@@ -21,7 +19,7 @@ class GameMatch implements Parsable {
     ///  The creatorTeam property
     Team? creatorTeam;
     ///  The creatorTeamScore property
-    GameMatchCreatorTeamScore? creatorTeamScore;
+    int? creatorTeamScore;
     ///  Game mode identifier (from the match's gameModeId).
     String? gameMode;
     ///  The id property
@@ -42,12 +40,12 @@ class GameMatch implements Parsable {
     Map<String, void Function(ParseNode)> getFieldDeserializers() {
         var deserializerMap = <String, void Function(ParseNode)>{};
         deserializerMap['acceptedTeam'] = (node) => acceptedTeam = node.getObjectValue<Team>(Team.createFromDiscriminatorValue);
-        deserializerMap['acceptedTeamScore'] = (node) => acceptedTeamScore = node.getObjectValue<GameMatchAcceptedTeamScore>(GameMatchAcceptedTeamScore.createFromDiscriminatorValue);
+        deserializerMap['acceptedTeamScore'] = (node) => acceptedTeamScore = node.getIntValue();
         deserializerMap['bestOf'] = (node) => bestOf = node.getIntValue();
         deserializerMap['completedAt'] = (node) => completedAt = node.getStringValue();
         deserializerMap['createdAt'] = (node) => createdAt = node.getStringValue();
         deserializerMap['creatorTeam'] = (node) => creatorTeam = node.getObjectValue<Team>(Team.createFromDiscriminatorValue);
-        deserializerMap['creatorTeamScore'] = (node) => creatorTeamScore = node.getObjectValue<GameMatchCreatorTeamScore>(GameMatchCreatorTeamScore.createFromDiscriminatorValue);
+        deserializerMap['creatorTeamScore'] = (node) => creatorTeamScore = node.getIntValue();
         deserializerMap['gameMode'] = (node) => gameMode = node.getStringValue();
         deserializerMap['id'] = (node) => id = node.getStringValue();
         deserializerMap['scheduledAt'] = (node) => scheduledAt = node.getStringValue();
@@ -60,12 +58,12 @@ class GameMatch implements Parsable {
     @override
     void serialize(SerializationWriter writer) {
         writer.writeObjectValue<Team>('acceptedTeam', acceptedTeam);
-        writer.writeObjectValue<GameMatchAcceptedTeamScore>('acceptedTeamScore', acceptedTeamScore);
+        writer.writeIntValue('acceptedTeamScore', acceptedTeamScore);
         writer.writeIntValue('bestOf', bestOf);
         writer.writeStringValue('completedAt', completedAt);
         writer.writeStringValue('createdAt', createdAt);
         writer.writeObjectValue<Team>('creatorTeam', creatorTeam);
-        writer.writeObjectValue<GameMatchCreatorTeamScore>('creatorTeamScore', creatorTeamScore);
+        writer.writeIntValue('creatorTeamScore', creatorTeamScore);
         writer.writeStringValue('gameMode', gameMode);
         writer.writeStringValue('id', id);
         writer.writeStringValue('scheduledAt', scheduledAt);

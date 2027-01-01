@@ -17,9 +17,9 @@ class ApiMember implements Parsable
     private ?string $id = null;
     
     /**
-     * @var ApiMember_joinedAt|null $joinedAt The joinedAt property
+     * @var string|null $joinedAt ISO 8601 timestamp.
     */
-    private ?ApiMember_joinedAt $joinedAt = null;
+    private ?string $joinedAt = null;
     
     /**
      * @var string|null $role Role label within the team or organization.
@@ -48,7 +48,7 @@ class ApiMember implements Parsable
         $o = $this;
         return  [
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
-            'joinedAt' => fn(ParseNode $n) => $o->setJoinedAt($n->getObjectValue([ApiMember_joinedAt::class, 'createFromDiscriminatorValue'])),
+            'joinedAt' => fn(ParseNode $n) => $o->setJoinedAt($n->getStringValue()),
             'role' => fn(ParseNode $n) => $o->setRole($n->getStringValue()),
             'user' => fn(ParseNode $n) => $o->setUser($n->getObjectValue([ApiUserProfile::class, 'createFromDiscriminatorValue'])),
         ];
@@ -63,10 +63,10 @@ class ApiMember implements Parsable
     }
 
     /**
-     * Gets the joinedAt property value. The joinedAt property
-     * @return ApiMember_joinedAt|null
+     * Gets the joinedAt property value. ISO 8601 timestamp.
+     * @return string|null
     */
-    public function getJoinedAt(): ?ApiMember_joinedAt {
+    public function getJoinedAt(): ?string {
         return $this->joinedAt;
     }
 
@@ -92,7 +92,7 @@ class ApiMember implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('id', $this->getId());
-        $writer->writeObjectValue('joinedAt', $this->getJoinedAt());
+        $writer->writeStringValue('joinedAt', $this->getJoinedAt());
         $writer->writeStringValue('role', $this->getRole());
         $writer->writeObjectValue('user', $this->getUser());
     }
@@ -106,10 +106,10 @@ class ApiMember implements Parsable
     }
 
     /**
-     * Sets the joinedAt property value. The joinedAt property
-     * @param ApiMember_joinedAt|null $value Value to set for the joinedAt property.
+     * Sets the joinedAt property value. ISO 8601 timestamp.
+     * @param string|null $value Value to set for the joinedAt property.
     */
-    public function setJoinedAt(?ApiMember_joinedAt $value): void {
+    public function setJoinedAt(?string $value): void {
         $this->joinedAt = $value;
     }
 

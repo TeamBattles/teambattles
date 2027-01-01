@@ -6,6 +6,8 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
 class RuleWriteResponse(Parsable):
+    # When the saved roster change window starts to count (ISO 8601). Null if it counts already. Without the Premium plan of the league's owner, other days or hours count only after the ones before have come around once more.
+    roster_change_window_from: Optional[str] = None
     # The rulesId property
     rules_id: Optional[str] = None
     # The success property
@@ -30,6 +32,7 @@ class RuleWriteResponse(Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         fields: dict[str, Callable[[Any], None]] = {
+            "rosterChangeWindowFrom": lambda n : setattr(self, 'roster_change_window_from', n.get_str_value()),
             "rulesId": lambda n : setattr(self, 'rules_id', n.get_str_value()),
             "success": lambda n : setattr(self, 'success', n.get_bool_value()),
             "timestamp": lambda n : setattr(self, 'timestamp', n.get_str_value()),
@@ -44,6 +47,7 @@ class RuleWriteResponse(Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
+        writer.write_str_value("rosterChangeWindowFrom", self.roster_change_window_from)
         writer.write_str_value("rulesId", self.rules_id)
         writer.write_bool_value("success", self.success)
         writer.write_str_value("timestamp", self.timestamp)

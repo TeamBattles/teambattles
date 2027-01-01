@@ -37,9 +37,9 @@ class TwitchRecordedStream implements Parsable
     private ?string $login = null;
     
     /**
-     * @var TwitchRecordedStream_path_timestamp|null $path_timestamp Unix second used in the recording path; null unless recording is available.
+     * @var int|null $path_timestamp Unix second used in the recording path; null unless recording is available.
     */
-    private ?TwitchRecordedStream_path_timestamp $path_timestamp = null;
+    private ?int $path_timestamp = null;
     
     /**
      * @var TwitchRecordedStream_recording|null $recording available: found on Twitch's video CDN. unverified: not checked yet, or not found. removed: Twitch deleted it (only sent when the index keeps removed recordings).
@@ -103,7 +103,7 @@ class TwitchRecordedStream implements Parsable
             'game' => fn(ParseNode $n) => $o->setGame($n->getStringValue()),
             'host' => fn(ParseNode $n) => $o->setHost($n->getStringValue()),
             'login' => fn(ParseNode $n) => $o->setLogin($n->getStringValue()),
-            'path_timestamp' => fn(ParseNode $n) => $o->setPathTimestamp($n->getObjectValue([TwitchRecordedStream_path_timestamp::class, 'createFromDiscriminatorValue'])),
+            'path_timestamp' => fn(ParseNode $n) => $o->setPathTimestamp($n->getIntegerValue()),
             'recording' => fn(ParseNode $n) => $o->setRecording($n->getEnumValue(TwitchRecordedStream_recording::class)),
             'removed_at' => fn(ParseNode $n) => $o->setRemovedAt($n->getStringValue()),
             'started_at' => fn(ParseNode $n) => $o->setStartedAt($n->getStringValue()),
@@ -138,9 +138,9 @@ class TwitchRecordedStream implements Parsable
 
     /**
      * Gets the path_timestamp property value. Unix second used in the recording path; null unless recording is available.
-     * @return TwitchRecordedStream_path_timestamp|null
+     * @return int|null
     */
-    public function getPathTimestamp(): ?TwitchRecordedStream_path_timestamp {
+    public function getPathTimestamp(): ?int {
         return $this->path_timestamp;
     }
 
@@ -194,7 +194,7 @@ class TwitchRecordedStream implements Parsable
         $writer->writeStringValue('game', $this->getGame());
         $writer->writeStringValue('host', $this->getHost());
         $writer->writeStringValue('login', $this->getLogin());
-        $writer->writeObjectValue('path_timestamp', $this->getPathTimestamp());
+        $writer->writeIntegerValue('path_timestamp', $this->getPathTimestamp());
         $writer->writeEnumValue('recording', $this->getRecording());
         $writer->writeStringValue('removed_at', $this->getRemovedAt());
         $writer->writeStringValue('started_at', $this->getStartedAt());
@@ -244,9 +244,9 @@ class TwitchRecordedStream implements Parsable
 
     /**
      * Sets the path_timestamp property value. Unix second used in the recording path; null unless recording is available.
-     * @param TwitchRecordedStream_path_timestamp|null $value Value to set for the path_timestamp property.
+     * @param int|null $value Value to set for the path_timestamp property.
     */
-    public function setPathTimestamp(?TwitchRecordedStream_path_timestamp $value): void {
+    public function setPathTimestamp(?int $value): void {
         $this->path_timestamp = $value;
     }
 

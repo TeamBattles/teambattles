@@ -32,7 +32,7 @@ class WithMapIndexItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+     * Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. A map needs a winner: equal scores are refused with error_score_is_level. Requires the game.scores:write permission.
      * @param GameSingleMapScoreBody $body Request body for submitting a single map's score (mapIndex comes from the path).
      * @param WithMapIndexItemRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<GameSingleMapScoreResponse|null>
@@ -50,7 +50,7 @@ class WithMapIndexItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+     * Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. A map needs a winner: equal scores are refused with error_score_is_level. Requires the game.scores:write permission.
      * @param GameSingleMapScoreBody $body Request body for submitting a single map's score (mapIndex comes from the path).
      * @param WithMapIndexItemRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

@@ -7,7 +7,7 @@ import (
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-// TournamentCreateRequestBody a new tournament. Fields this schema does not list are IGNORED rather than rejected, so a misspelled key silently does nothing - this matters most inside `defaultMatchConfig`, where a dropped key would produce a tournament whose matches cannot be generated.
+// TournamentCreateRequestBody a new tournament. Fields this schema does not list are IGNORED rather than rejected, so a misspelled optional key silently does nothing.
 type TournamentCreateRequestBody struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
@@ -29,7 +29,7 @@ type TournamentCreateRequestBody struct {
     formatConfig TournamentFormatConfigable
     // Whether unaffiliated players may join a free-agent pool. NOT editable afterwards through the update endpoint.
     freeAgentsEnabled *bool
-    // Game ID.
+    // Game ID. A game that does not exist or is not active answers 404 error_game_not_found.
     gameId *string
     // Your own user id when hostType is `user`; the organization id when `org`; the league id when `league`. You must genuinely hold that authority - see the endpoint description.
     hostId *string
@@ -43,11 +43,11 @@ type TournamentCreateRequestBody struct {
     logoStorageId *string
     // Entrant cap. Also bounded by the format ceiling (SINGLE_ELIMINATION and DOUBLE_ELIMINATION 128, SWISS 64, ROUND_ROBIN 32) and by the host plan's participant limit, both checked server-side.
     maxParticipants *int32
-    // The minParticipants property
+    // The tournament cannot start with fewer teams. Not above `maxParticipants`, or the request answers 400 error_invalid_input.
     minParticipants *int32
     // Tournament name, 3-80 characters after trimming.
     name *string
-    // Game playlist ID.
+    // The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
     playlistId *string
     // The prizeBreakdown property
     prizeBreakdown []TournamentPrizeBreakdownEntryable
@@ -73,7 +73,7 @@ type TournamentCreateRequestBody struct {
     sponsorTags []TournamentSponsorTagable
     // Unix ms.
     startsAt *int32
-    // Players per side.
+    // Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
     teamSize *int32
     // The visibility property
     visibility *TournamentCreateRequestBody_visibility
@@ -494,7 +494,7 @@ func (m *TournamentCreateRequestBody) GetFormatConfig()(TournamentFormatConfigab
 func (m *TournamentCreateRequestBody) GetFreeAgentsEnabled()(*bool) {
     return m.freeAgentsEnabled
 }
-// GetGameId gets the gameId property value. Game ID.
+// GetGameId gets the gameId property value. Game ID. A game that does not exist or is not active answers 404 error_game_not_found.
 // returns a *string when successful
 func (m *TournamentCreateRequestBody) GetGameId()(*string) {
     return m.gameId
@@ -529,7 +529,7 @@ func (m *TournamentCreateRequestBody) GetLogoStorageId()(*string) {
 func (m *TournamentCreateRequestBody) GetMaxParticipants()(*int32) {
     return m.maxParticipants
 }
-// GetMinParticipants gets the minParticipants property value. The minParticipants property
+// GetMinParticipants gets the minParticipants property value. The tournament cannot start with fewer teams. Not above `maxParticipants`, or the request answers 400 error_invalid_input.
 // returns a *int32 when successful
 func (m *TournamentCreateRequestBody) GetMinParticipants()(*int32) {
     return m.minParticipants
@@ -539,7 +539,7 @@ func (m *TournamentCreateRequestBody) GetMinParticipants()(*int32) {
 func (m *TournamentCreateRequestBody) GetName()(*string) {
     return m.name
 }
-// GetPlaylistId gets the playlistId property value. Game playlist ID.
+// GetPlaylistId gets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
 // returns a *string when successful
 func (m *TournamentCreateRequestBody) GetPlaylistId()(*string) {
     return m.playlistId
@@ -604,7 +604,7 @@ func (m *TournamentCreateRequestBody) GetSponsorTags()([]TournamentSponsorTagabl
 func (m *TournamentCreateRequestBody) GetStartsAt()(*int32) {
     return m.startsAt
 }
-// GetTeamSize gets the teamSize property value. Players per side.
+// GetTeamSize gets the teamSize property value. Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
 // returns a *int32 when successful
 func (m *TournamentCreateRequestBody) GetTeamSize()(*int32) {
     return m.teamSize
@@ -885,7 +885,7 @@ func (m *TournamentCreateRequestBody) SetFormatConfig(value TournamentFormatConf
 func (m *TournamentCreateRequestBody) SetFreeAgentsEnabled(value *bool)() {
     m.freeAgentsEnabled = value
 }
-// SetGameId sets the gameId property value. Game ID.
+// SetGameId sets the gameId property value. Game ID. A game that does not exist or is not active answers 404 error_game_not_found.
 func (m *TournamentCreateRequestBody) SetGameId(value *string)() {
     m.gameId = value
 }
@@ -913,7 +913,7 @@ func (m *TournamentCreateRequestBody) SetLogoStorageId(value *string)() {
 func (m *TournamentCreateRequestBody) SetMaxParticipants(value *int32)() {
     m.maxParticipants = value
 }
-// SetMinParticipants sets the minParticipants property value. The minParticipants property
+// SetMinParticipants sets the minParticipants property value. The tournament cannot start with fewer teams. Not above `maxParticipants`, or the request answers 400 error_invalid_input.
 func (m *TournamentCreateRequestBody) SetMinParticipants(value *int32)() {
     m.minParticipants = value
 }
@@ -921,7 +921,7 @@ func (m *TournamentCreateRequestBody) SetMinParticipants(value *int32)() {
 func (m *TournamentCreateRequestBody) SetName(value *string)() {
     m.name = value
 }
-// SetPlaylistId sets the playlistId property value. Game playlist ID.
+// SetPlaylistId sets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
 func (m *TournamentCreateRequestBody) SetPlaylistId(value *string)() {
     m.playlistId = value
 }
@@ -973,7 +973,7 @@ func (m *TournamentCreateRequestBody) SetSponsorTags(value []TournamentSponsorTa
 func (m *TournamentCreateRequestBody) SetStartsAt(value *int32)() {
     m.startsAt = value
 }
-// SetTeamSize sets the teamSize property value. Players per side.
+// SetTeamSize sets the teamSize property value. Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
 func (m *TournamentCreateRequestBody) SetTeamSize(value *int32)() {
     m.teamSize = value
 }

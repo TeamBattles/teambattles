@@ -9,6 +9,8 @@ import (
 
 // MapScores all map scores for a match with a series summary.
 type MapScores struct {
+    // What was reported about the match objectives with the last score. Null without a report and once the match is over: the match itself then has the confirmed ones in reachedObjectives.
+    reportedObjectives ReportedObjectivesable
     // The scores property
     scores []MapScoreItemable
     // The seriesScore property
@@ -31,6 +33,16 @@ func CreateMapScoresFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
 func (m *MapScores) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
     res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+    res["reportedObjectives"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetObjectValue(CreateReportedObjectivesFromDiscriminatorValue)
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetReportedObjectives(val.(ReportedObjectivesable))
+        }
+        return nil
+    }
     res["scores"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetCollectionOfObjectValues(CreateMapScoreItemFromDiscriminatorValue)
         if err != nil {
@@ -69,6 +81,11 @@ func (m *MapScores) GetFieldDeserializers()(map[string]func(i878a80d2330e89d2689
     }
     return res
 }
+// GetReportedObjectives gets the reportedObjectives property value. What was reported about the match objectives with the last score. Null without a report and once the match is over: the match itself then has the confirmed ones in reachedObjectives.
+// returns a ReportedObjectivesable when successful
+func (m *MapScores) GetReportedObjectives()(ReportedObjectivesable) {
+    return m.reportedObjectives
+}
 // GetScores gets the scores property value. The scores property
 // returns a []MapScoreItemable when successful
 func (m *MapScores) GetScores()([]MapScoreItemable) {
@@ -86,6 +103,12 @@ func (m *MapScores) GetTimestamp()(*string) {
 }
 // Serialize serializes information the current object
 func (m *MapScores) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
+    {
+        err := writer.WriteObjectValue("reportedObjectives", m.GetReportedObjectives())
+        if err != nil {
+            return err
+        }
+    }
     if m.GetScores() != nil {
         cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetScores()))
         for i, v := range m.GetScores() {
@@ -112,6 +135,10 @@ func (m *MapScores) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c0
     }
     return nil
 }
+// SetReportedObjectives sets the reportedObjectives property value. What was reported about the match objectives with the last score. Null without a report and once the match is over: the match itself then has the confirmed ones in reachedObjectives.
+func (m *MapScores) SetReportedObjectives(value ReportedObjectivesable)() {
+    m.reportedObjectives = value
+}
 // SetScores sets the scores property value. The scores property
 func (m *MapScores) SetScores(value []MapScoreItemable)() {
     m.scores = value
@@ -126,9 +153,11 @@ func (m *MapScores) SetTimestamp(value *string)() {
 }
 type MapScoresable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+    GetReportedObjectives()(ReportedObjectivesable)
     GetScores()([]MapScoreItemable)
     GetSeriesScore()(MapScores_seriesScoreable)
     GetTimestamp()(*string)
+    SetReportedObjectives(value ReportedObjectivesable)()
     SetScores(value []MapScoreItemable)()
     SetSeriesScore(value MapScores_seriesScoreable)()
     SetTimestamp(value *string)()

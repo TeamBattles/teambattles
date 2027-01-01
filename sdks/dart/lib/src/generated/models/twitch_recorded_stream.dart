@@ -1,6 +1,5 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
-import './twitch_recorded_stream_path_timestamp.dart';
 import './twitch_recorded_stream_recording.dart';
 
 /// auto generated
@@ -17,7 +16,7 @@ class TwitchRecordedStream implements Parsable {
     ///  Channel login when the stream ran; part of the recording path.
     String? login;
     ///  Unix second used in the recording path; null unless recording is available.
-    TwitchRecordedStreamPathTimestamp? pathTimestamp;
+    int? pathTimestamp;
     ///  available: found on Twitch's video CDN. unverified: not checked yet, or not found. removed: Twitch deleted it (only sent when the index keeps removed recordings).
     TwitchRecordedStreamRecording? recording;
     ///  When the recording was found removed (ISO 8601), else null.
@@ -42,7 +41,7 @@ class TwitchRecordedStream implements Parsable {
         deserializerMap['game'] = (node) => game = node.getStringValue();
         deserializerMap['host'] = (node) => host = node.getStringValue();
         deserializerMap['login'] = (node) => login = node.getStringValue();
-        deserializerMap['path_timestamp'] = (node) => pathTimestamp = node.getObjectValue<TwitchRecordedStreamPathTimestamp>(TwitchRecordedStreamPathTimestamp.createFromDiscriminatorValue);
+        deserializerMap['path_timestamp'] = (node) => pathTimestamp = node.getIntValue();
         deserializerMap['recording'] = (node) => recording = node.getEnumValue<TwitchRecordedStreamRecording>((stringValue) => TwitchRecordedStreamRecording.values.where((enumVal) => enumVal.value == stringValue).firstOrNull);
         deserializerMap['removed_at'] = (node) => removedAt = node.getStringValue();
         deserializerMap['started_at'] = (node) => startedAt = node.getStringValue();
@@ -59,7 +58,7 @@ class TwitchRecordedStream implements Parsable {
         writer.writeStringValue('game', game);
         writer.writeStringValue('host', host);
         writer.writeStringValue('login', login);
-        writer.writeObjectValue<TwitchRecordedStreamPathTimestamp>('path_timestamp', pathTimestamp);
+        writer.writeIntValue('path_timestamp', pathTimestamp);
         writer.writeEnumValue<TwitchRecordedStreamRecording>('recording', recording, (e) => e?.value);
         writer.writeStringValue('removed_at', removedAt);
         writer.writeStringValue('started_at', startedAt);

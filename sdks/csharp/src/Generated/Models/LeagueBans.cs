@@ -13,7 +13,7 @@ namespace TeamBattles.Sdk.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class LeagueBans : IParsable
     {
-        /// <summary>Enriched team ban records with computed status.</summary>
+        /// <summary>Enriched team ban records with computed status. When TeamBattles staff banned the team or lifted the ban as Platform Staff, bannedBy or revokedBy is null and bannedAsStaff or revokedAsStaff is true.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::TeamBattles.Sdk.Models.LeagueBans_bans>? Bans { get; set; }

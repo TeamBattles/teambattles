@@ -17,9 +17,9 @@ class TournamentLeaguePointsResponse implements Parsable
     private ?bool $leaguePointsEnabled = null;
     
     /**
-     * @var TournamentLeaguePointsResponse_placementCount|null $placementCount Number of rows in the stored curve, or null when no explicit curve is stored and the platform default applies.
+     * @var int|null $placementCount Number of rows in the stored curve, or null when no explicit curve is stored and the platform default applies.
     */
-    private ?TournamentLeaguePointsResponse_placementCount $placementCount = null;
+    private ?int $placementCount = null;
     
     /**
      * @var bool|null $success The success property
@@ -48,7 +48,7 @@ class TournamentLeaguePointsResponse implements Parsable
         $o = $this;
         return  [
             'leaguePointsEnabled' => fn(ParseNode $n) => $o->setLeaguePointsEnabled($n->getBooleanValue()),
-            'placementCount' => fn(ParseNode $n) => $o->setPlacementCount($n->getObjectValue([TournamentLeaguePointsResponse_placementCount::class, 'createFromDiscriminatorValue'])),
+            'placementCount' => fn(ParseNode $n) => $o->setPlacementCount($n->getIntegerValue()),
             'success' => fn(ParseNode $n) => $o->setSuccess($n->getBooleanValue()),
             'timestamp' => fn(ParseNode $n) => $o->setTimestamp($n->getStringValue()),
         ];
@@ -64,9 +64,9 @@ class TournamentLeaguePointsResponse implements Parsable
 
     /**
      * Gets the placementCount property value. Number of rows in the stored curve, or null when no explicit curve is stored and the platform default applies.
-     * @return TournamentLeaguePointsResponse_placementCount|null
+     * @return int|null
     */
-    public function getPlacementCount(): ?TournamentLeaguePointsResponse_placementCount {
+    public function getPlacementCount(): ?int {
         return $this->placementCount;
     }
 
@@ -92,7 +92,7 @@ class TournamentLeaguePointsResponse implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeBooleanValue('leaguePointsEnabled', $this->getLeaguePointsEnabled());
-        $writer->writeObjectValue('placementCount', $this->getPlacementCount());
+        $writer->writeIntegerValue('placementCount', $this->getPlacementCount());
         $writer->writeBooleanValue('success', $this->getSuccess());
         $writer->writeStringValue('timestamp', $this->getTimestamp());
     }
@@ -107,9 +107,9 @@ class TournamentLeaguePointsResponse implements Parsable
 
     /**
      * Sets the placementCount property value. Number of rows in the stored curve, or null when no explicit curve is stored and the platform default applies.
-     * @param TournamentLeaguePointsResponse_placementCount|null $value Value to set for the placementCount property.
+     * @param int|null $value Value to set for the placementCount property.
     */
-    public function setPlacementCount(?TournamentLeaguePointsResponse_placementCount $value): void {
+    public function setPlacementCount(?int $value): void {
         $this->placementCount = $value;
     }
 

@@ -21,7 +21,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>Present and true when a TeamBattles Platform Staff member took the action under audited elevation. username and name are suppressed in that case - only id is retained.</summary>
+        /// <summary>Present and true when TeamBattles staff took the action as Platform Staff. Every review of the tournament counts (approved, rejected, changes_approved, changes_rejected). username and name are then left out and only id is kept.</summary>
         public bool? IsPlatformStaff { get; set; }
         /// <summary>Display name. Omitted when the action was taken by Platform Staff.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

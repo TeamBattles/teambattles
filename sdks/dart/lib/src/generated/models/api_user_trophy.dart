@@ -1,12 +1,11 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
-import './api_user_trophy_awarded_at.dart';
 
 /// auto generated
 /// API-safe user trophy. Event linkage fields are intentionally omitted.
 class ApiUserTrophy implements Parsable {
-    ///  The awardedAt property
-    ApiUserTrophyAwardedAt? awardedAt;
+    ///  ISO 8601 timestamp.
+    String? awardedAt;
     ///  The description property
     String? description;
     ///  The iconUrl property
@@ -28,7 +27,7 @@ class ApiUserTrophy implements Parsable {
     @override
     Map<String, void Function(ParseNode)> getFieldDeserializers() {
         var deserializerMap = <String, void Function(ParseNode)>{};
-        deserializerMap['awardedAt'] = (node) => awardedAt = node.getObjectValue<ApiUserTrophyAwardedAt>(ApiUserTrophyAwardedAt.createFromDiscriminatorValue);
+        deserializerMap['awardedAt'] = (node) => awardedAt = node.getStringValue();
         deserializerMap['description'] = (node) => description = node.getStringValue();
         deserializerMap['iconUrl'] = (node) => iconUrl = node.getStringValue();
         deserializerMap['id'] = (node) => id = node.getStringValue();
@@ -41,7 +40,7 @@ class ApiUserTrophy implements Parsable {
     ///  [writer] Serialization writer to use to serialize this model
     @override
     void serialize(SerializationWriter writer) {
-        writer.writeObjectValue<ApiUserTrophyAwardedAt>('awardedAt', awardedAt);
+        writer.writeStringValue('awardedAt', awardedAt);
         writer.writeStringValue('description', description);
         writer.writeStringValue('iconUrl', iconUrl);
         writer.writeStringValue('id', id);

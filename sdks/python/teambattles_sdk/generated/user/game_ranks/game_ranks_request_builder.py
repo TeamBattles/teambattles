@@ -36,7 +36,7 @@ class GameRanksRequestBuilder(BaseRequestBuilder):
     def by_game_id(self,game_id: str) -> WithGameItemRequestBuilder:
         """
         Gets an item from the teambattles_sdk.generated.user.gameRanks.item collection
-        param game_id: Game definition ID of the rank to delete.
+        param game_id: The game of the rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
         Returns: WithGameItemRequestBuilder
         """
         if game_id is None:

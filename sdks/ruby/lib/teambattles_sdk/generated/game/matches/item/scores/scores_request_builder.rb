@@ -56,7 +56,7 @@ module TeamBattlesSdk
                                 return @request_adapter.send_async(request_info, lambda {|pn| TeamBattlesSdk::Generated::Models::GameScoresResponse.create_from_discriminator_value(pn) }, error_mapping)
                             end
                             ## 
-                            ## Submits scores for one or more maps; game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+                            ## Submits scores for one or more maps; game-developer scores are auto-confirmed. A map needs a winner: one with equal scores fails with error_score_is_level. Requires the game.scores:write permission.
                             ## @param body Request body for submitting one or more map scores in a single call.
                             ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                             ## @return a Fiber of game_batch_scores_response
@@ -91,7 +91,7 @@ module TeamBattlesSdk
                                 return request_info
                             end
                             ## 
-                            ## Submits scores for one or more maps; game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+                            ## Submits scores for one or more maps; game-developer scores are auto-confirmed. A map needs a winner: one with equal scores fails with error_score_is_level. Requires the game.scores:write permission.
                             ## @param body Request body for submitting one or more map scores in a single call.
                             ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                             ## @return a request_information

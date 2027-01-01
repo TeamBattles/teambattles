@@ -29,7 +29,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public string DescriptionKey { get; set; }
 #endif
-        /// <summary>Experience awarded by this objective.</summary>
+        /// <summary>XP for each player in the line-up of a team that reached the objective, once the other team has confirmed it. A match that gives no XP gives none for its objectives either.</summary>
         public double? Exp { get; set; }
         /// <summary>Objective definition ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

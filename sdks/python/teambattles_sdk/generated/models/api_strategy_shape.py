@@ -7,7 +7,6 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 if TYPE_CHECKING:
     from .api_strategy_shape_layer import ApiStrategyShape_layer
     from .api_strategy_shape_type import ApiStrategyShape_type
-    from .api_strategy_shape_updated_at import ApiStrategyShape_updatedAt
 
 @dataclass
 class ApiStrategyShape(Parsable):
@@ -24,8 +23,8 @@ class ApiStrategyShape(Parsable):
     stage_id: Optional[str] = None
     # Shape primitive type.
     type: Optional[ApiStrategyShape_type] = None
-    # The updatedAt property
-    updated_at: Optional[ApiStrategyShape_updatedAt] = None
+    # ISO 8601 timestamp.
+    updated_at: Optional[str] = None
     # Stacking order within its layer.
     z_index: Optional[float] = None
     
@@ -47,11 +46,9 @@ class ApiStrategyShape(Parsable):
         """
         from .api_strategy_shape_layer import ApiStrategyShape_layer
         from .api_strategy_shape_type import ApiStrategyShape_type
-        from .api_strategy_shape_updated_at import ApiStrategyShape_updatedAt
 
         from .api_strategy_shape_layer import ApiStrategyShape_layer
         from .api_strategy_shape_type import ApiStrategyShape_type
-        from .api_strategy_shape_updated_at import ApiStrategyShape_updatedAt
 
         fields: dict[str, Callable[[Any], None]] = {
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
@@ -59,7 +56,7 @@ class ApiStrategyShape(Parsable):
             "shapeId": lambda n : setattr(self, 'shape_id', n.get_str_value()),
             "stageId": lambda n : setattr(self, 'stage_id', n.get_str_value()),
             "type": lambda n : setattr(self, 'type', n.get_enum_value(ApiStrategyShape_type)),
-            "updatedAt": lambda n : setattr(self, 'updated_at', n.get_object_value(ApiStrategyShape_updatedAt)),
+            "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),
             "zIndex": lambda n : setattr(self, 'z_index', n.get_float_value()),
         }
         return fields
@@ -77,7 +74,7 @@ class ApiStrategyShape(Parsable):
         writer.write_str_value("shapeId", self.shape_id)
         writer.write_str_value("stageId", self.stage_id)
         writer.write_enum_value("type", self.type)
-        writer.write_object_value("updatedAt", self.updated_at)
+        writer.write_str_value("updatedAt", self.updated_at)
         writer.write_float_value("zIndex", self.z_index)
     
 

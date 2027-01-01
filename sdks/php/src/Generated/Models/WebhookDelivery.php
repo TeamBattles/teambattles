@@ -62,9 +62,9 @@ class WebhookDelivery implements Parsable
     private ?WebhookDelivery_status $status = null;
     
     /**
-     * @var WebhookDelivery_statusCode|null $statusCode Last HTTP response status, or null.
+     * @var int|null $statusCode Last HTTP response status, or null.
     */
-    private ?WebhookDelivery_statusCode $statusCode = null;
+    private ?int $statusCode = null;
     
     /**
      * @var float|null $updatedAt Last update epoch ms.
@@ -137,7 +137,7 @@ class WebhookDelivery implements Parsable
             'isTest' => fn(ParseNode $n) => $o->setIsTest($n->getBooleanValue()),
             'nextAttemptAt' => fn(ParseNode $n) => $o->setNextAttemptAt($n->getFloatValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(WebhookDelivery_status::class)),
-            'statusCode' => fn(ParseNode $n) => $o->setStatusCode($n->getObjectValue([WebhookDelivery_statusCode::class, 'createFromDiscriminatorValue'])),
+            'statusCode' => fn(ParseNode $n) => $o->setStatusCode($n->getIntegerValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getFloatValue()),
         ];
     }
@@ -184,9 +184,9 @@ class WebhookDelivery implements Parsable
 
     /**
      * Gets the statusCode property value. Last HTTP response status, or null.
-     * @return WebhookDelivery_statusCode|null
+     * @return int|null
     */
-    public function getStatusCode(): ?WebhookDelivery_statusCode {
+    public function getStatusCode(): ?int {
         return $this->statusCode;
     }
 
@@ -213,7 +213,7 @@ class WebhookDelivery implements Parsable
         $writer->writeBooleanValue('isTest', $this->getIsTest());
         $writer->writeFloatValue('nextAttemptAt', $this->getNextAttemptAt());
         $writer->writeEnumValue('status', $this->getStatus());
-        $writer->writeObjectValue('statusCode', $this->getStatusCode());
+        $writer->writeIntegerValue('statusCode', $this->getStatusCode());
         $writer->writeFloatValue('updatedAt', $this->getUpdatedAt());
     }
 
@@ -299,9 +299,9 @@ class WebhookDelivery implements Parsable
 
     /**
      * Sets the statusCode property value. Last HTTP response status, or null.
-     * @param WebhookDelivery_statusCode|null $value Value to set for the statusCode property.
+     * @param int|null $value Value to set for the statusCode property.
     */
-    public function setStatusCode(?WebhookDelivery_statusCode $value): void {
+    public function setStatusCode(?int $value): void {
         $this->statusCode = $value;
     }
 

@@ -14,5 +14,6 @@ openapi: "POST /leagues/{identifier}/seasons/{seasonId}/activate"
 ## Good to know
 
 - The game's pre-season results are deleted.
+- The game's open matches and unanswered challenges join the season and get its `leagueSeasonId`.
 - The captains of the game's teams are notified.
 - A game can have one active season at a time. If another one is active, or this one is not upcoming, you get `400 error_invalid_input`.

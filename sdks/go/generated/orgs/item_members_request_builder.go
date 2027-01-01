@@ -109,8 +109,8 @@ func (m *ItemMembersRequestBuilder) GetAsMembersGetResponse(ctx context.Context,
     }
     return res.(ItemMembersGetResponseable), nil
 }
-// Post adds a user to the organization with the ADMIN or MEMBER role. The caller (key owner) must be an organization admin or owner. Role ceilings and cascades are enforced exactly as in the web app. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
-// returns a AddOrgMemberResponseable when successful
+// Post invites a player to the organization. They get a notification and become a MEMBER only when they accept the invite. To see who has joined, list the members with `GET /orgs/{identifier}/members`. To give them another role afterwards, use `PATCH /orgs/{identifier}/members/{userId}/role`. The caller (key owner) must be the owner, an admin, or a manager of the organization. Answers 409 error_already_org_member for a member, 409 error_user_has_pending_invite for a player who still has an open invite, and 400 error_user_banned_from_org for a banned one. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+// returns a InviteOrgMemberResponseable when successful
 // returns a ErrorEscaped error when the service returns a 400 status code
 // returns a ErrorEscaped error when the service returns a 401 status code
 // returns a ErrorEscaped error when the service returns a 403 status code
@@ -118,7 +118,7 @@ func (m *ItemMembersRequestBuilder) GetAsMembersGetResponse(ctx context.Context,
 // returns a ErrorEscaped error when the service returns a 409 status code
 // returns a ErrorEscaped error when the service returns a 429 status code
 // returns a ErrorEscaped error when the service returns a 500 status code
-func (m *ItemMembersRequestBuilder) Post(ctx context.Context, body i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.AddOrgMemberBodyable, requestConfiguration *ItemMembersRequestBuilderPostRequestConfiguration)(i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.AddOrgMemberResponseable, error) {
+func (m *ItemMembersRequestBuilder) Post(ctx context.Context, body i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.InviteOrgMemberBodyable, requestConfiguration *ItemMembersRequestBuilderPostRequestConfiguration)(i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.InviteOrgMemberResponseable, error) {
     requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration);
     if err != nil {
         return nil, err
@@ -132,14 +132,14 @@ func (m *ItemMembersRequestBuilder) Post(ctx context.Context, body i2d9c680fd977
         "429": i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.CreateErrorEscapedFromDiscriminatorValue,
         "500": i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.CreateErrorEscapedFromDiscriminatorValue,
     }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.CreateAddOrgMemberResponseFromDiscriminatorValue, errorMapping)
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.CreateInviteOrgMemberResponseFromDiscriminatorValue, errorMapping)
     if err != nil {
         return nil, err
     }
     if res == nil {
         return nil, nil
     }
-    return res.(i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.AddOrgMemberResponseable), nil
+    return res.(i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.InviteOrgMemberResponseable), nil
 }
 // ToGetRequestInformation returns every active member of the organization in a single response. This list is not paginated and accepts no limit or cursor parameter. Members are sorted by role (owner first, then admin, manager, and member; unrecognized roles tie with member). Each row's `id` is the membership row ID, not the user ID, and the row carries the member's API-safe user profile, role label, and join timestamp. Visible only when the organization profile is public, or when the API key owner is an active member of the organization; otherwise this returns 403. A non-existent or inactive organization returns 404. Requires orgs.profile:read.
 // returns a *RequestInformation when successful
@@ -152,9 +152,9 @@ func (m *ItemMembersRequestBuilder) ToGetRequestInformation(ctx context.Context,
     requestInfo.Headers.TryAdd("Accept", "application/json")
     return requestInfo, nil
 }
-// ToPostRequestInformation adds a user to the organization with the ADMIN or MEMBER role. The caller (key owner) must be an organization admin or owner. Role ceilings and cascades are enforced exactly as in the web app. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+// ToPostRequestInformation invites a player to the organization. They get a notification and become a MEMBER only when they accept the invite. To see who has joined, list the members with `GET /orgs/{identifier}/members`. To give them another role afterwards, use `PATCH /orgs/{identifier}/members/{userId}/role`. The caller (key owner) must be the owner, an admin, or a manager of the organization. Answers 409 error_already_org_member for a member, 409 error_user_has_pending_invite for a player who still has an open invite, and 400 error_user_banned_from_org for a banned one. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
 // returns a *RequestInformation when successful
-func (m *ItemMembersRequestBuilder) ToPostRequestInformation(ctx context.Context, body i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.AddOrgMemberBodyable, requestConfiguration *ItemMembersRequestBuilderPostRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
+func (m *ItemMembersRequestBuilder) ToPostRequestInformation(ctx context.Context, body i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.InviteOrgMemberBodyable, requestConfiguration *ItemMembersRequestBuilderPostRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
     if requestConfiguration != nil {
         requestInfo.Headers.AddAll(requestConfiguration.Headers)

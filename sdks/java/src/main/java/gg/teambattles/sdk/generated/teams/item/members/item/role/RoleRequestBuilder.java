@@ -37,7 +37,7 @@ public class RoleRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/teams/{identifier}/members/{userId}/role", rawUrl);
     }
     /**
-     * Sets a team member&apos;s role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain or co-captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
+     * Sets a team member&apos;s role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
      * @param body Set a team member&apos;s role.
      * @return a {@link SetTeamMemberRoleResponse}
      * @throws Error When receiving a 400 status code
@@ -52,7 +52,7 @@ public class RoleRequestBuilder extends BaseRequestBuilder {
         return patch(body, null);
     }
     /**
-     * Sets a team member&apos;s role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain or co-captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
+     * Sets a team member&apos;s role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
      * @param body Set a team member&apos;s role.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link SetTeamMemberRoleResponse}
@@ -77,7 +77,7 @@ public class RoleRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, SetTeamMemberRoleResponse::createFromDiscriminatorValue);
     }
     /**
-     * Sets a team member&apos;s role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain or co-captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
+     * Sets a team member&apos;s role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
      * @param body Set a team member&apos;s role.
      * @return a {@link RequestInformation}
      */
@@ -86,7 +86,7 @@ public class RoleRequestBuilder extends BaseRequestBuilder {
         return toPatchRequestInformation(body, null);
     }
     /**
-     * Sets a team member&apos;s role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain or co-captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
+     * Sets a team member&apos;s role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
      * @param body Set a team member&apos;s role.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

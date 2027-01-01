@@ -14,7 +14,7 @@ openapi: "POST /tournaments/{identifier}/teams/{teamIdentifier}/enter"
 
 - The team is in right away. If the tournament takes applications instead, use `POST /tournaments/{identifier}/teams/{teamIdentifier}/apply`.
 - Put the team's slug in the path.
-- `roster` needs at least as many players as the tournament's `teamSize`, and 64 at most. All of them must be active members of the team. Players who are already on a roster in this tournament are skipped.
+- `roster` needs at least as many players as the tournament's `teamSize`, and 64 at most. All of them must be active members of the team. Players who are already on another roster in this tournament are left out, and `skippedUserIds` lists them. The others still have to be at least `teamSize`. The roster of a team that was denied, was removed or has withdrawn does not count.
 - Save the `participantId`. You need it to check in and to withdraw.
 
 ## Errors
@@ -25,6 +25,8 @@ openapi: "POST /tournaments/{identifier}/teams/{teamIdentifier}/enter"
 | `403 error_competitive_banned` | You are banned from competitive play |
 | `400 error_registration_closed` | Registration is not open |
 | `400 error_roster_too_small` | The roster has fewer players than `teamSize` |
+| `403 error_roster_connection_required` | A player has not linked the [account the game needs](/games#what-you-need-to-play). `details` lists their IDs |
+| `409 error_roster_players_taken` | Players are already on another roster in this tournament, and too few are left without them. `details` lists their IDs |
 | `400 error_invalid_input` | The tournament does not have open registration |
 | `409 error_tournament_full` | The tournament is full |
 | `409 error_already_entered` | The team is already in |

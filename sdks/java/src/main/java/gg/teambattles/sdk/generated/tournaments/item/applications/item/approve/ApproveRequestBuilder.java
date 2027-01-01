@@ -36,7 +36,7 @@ public class ApproveRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/tournaments/{identifier}/applications/{participantId}/approve", rawUrl);
     }
     /**
-     * Approves a PENDING application, moving the team into the tournament and incrementing the participant count. Answers 409 error_tournament_full when the tournament is at capacity and 400 error_invalid_input when the application is not pending. Requires the tournaments registration capability and MANAGER authority on the tournament - a tournament MODERATOR qualifies. A participant belonging to another tournament answers 404, identically to an unknown one.
+     * Approves a PENDING application, moving the team into the tournament and incrementing the participant count. Answers 409 error_tournament_full when the tournament is at capacity, 400 error_invalid_input when the application is not pending, 403 error_roster_connection_required when a player of its roster has not linked the account the game asks for (`details` lists their IDs), and 400 error_registration_closed once the tournament has started, is over or was cancelled. A running SWISS still takes teams while another round will follow, and pairs them from the next round on. When its last round begins, it answers 400 error_registration_closed too, and the teams that still wait are denied. Requires the tournaments registration capability and MANAGER authority on the tournament - a tournament MODERATOR qualifies. A participant belonging to another tournament answers 404, identically to an unknown one.
      * @return a {@link TournamentWriteAck}
      * @throws Error When receiving a 400 status code
      * @throws Error When receiving a 401 status code
@@ -51,7 +51,7 @@ public class ApproveRequestBuilder extends BaseRequestBuilder {
         return post(null);
     }
     /**
-     * Approves a PENDING application, moving the team into the tournament and incrementing the participant count. Answers 409 error_tournament_full when the tournament is at capacity and 400 error_invalid_input when the application is not pending. Requires the tournaments registration capability and MANAGER authority on the tournament - a tournament MODERATOR qualifies. A participant belonging to another tournament answers 404, identically to an unknown one.
+     * Approves a PENDING application, moving the team into the tournament and incrementing the participant count. Answers 409 error_tournament_full when the tournament is at capacity, 400 error_invalid_input when the application is not pending, 403 error_roster_connection_required when a player of its roster has not linked the account the game asks for (`details` lists their IDs), and 400 error_registration_closed once the tournament has started, is over or was cancelled. A running SWISS still takes teams while another round will follow, and pairs them from the next round on. When its last round begins, it answers 400 error_registration_closed too, and the teams that still wait are denied. Requires the tournaments registration capability and MANAGER authority on the tournament - a tournament MODERATOR qualifies. A participant belonging to another tournament answers 404, identically to an unknown one.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link TournamentWriteAck}
      * @throws Error When receiving a 400 status code
@@ -76,7 +76,7 @@ public class ApproveRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, TournamentWriteAck::createFromDiscriminatorValue);
     }
     /**
-     * Approves a PENDING application, moving the team into the tournament and incrementing the participant count. Answers 409 error_tournament_full when the tournament is at capacity and 400 error_invalid_input when the application is not pending. Requires the tournaments registration capability and MANAGER authority on the tournament - a tournament MODERATOR qualifies. A participant belonging to another tournament answers 404, identically to an unknown one.
+     * Approves a PENDING application, moving the team into the tournament and incrementing the participant count. Answers 409 error_tournament_full when the tournament is at capacity, 400 error_invalid_input when the application is not pending, 403 error_roster_connection_required when a player of its roster has not linked the account the game asks for (`details` lists their IDs), and 400 error_registration_closed once the tournament has started, is over or was cancelled. A running SWISS still takes teams while another round will follow, and pairs them from the next round on. When its last round begins, it answers 400 error_registration_closed too, and the teams that still wait are denied. Requires the tournaments registration capability and MANAGER authority on the tournament - a tournament MODERATOR qualifies. A participant belonging to another tournament answers 404, identically to an unknown one.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -84,7 +84,7 @@ public class ApproveRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(null);
     }
     /**
-     * Approves a PENDING application, moving the team into the tournament and incrementing the participant count. Answers 409 error_tournament_full when the tournament is at capacity and 400 error_invalid_input when the application is not pending. Requires the tournaments registration capability and MANAGER authority on the tournament - a tournament MODERATOR qualifies. A participant belonging to another tournament answers 404, identically to an unknown one.
+     * Approves a PENDING application, moving the team into the tournament and incrementing the participant count. Answers 409 error_tournament_full when the tournament is at capacity, 400 error_invalid_input when the application is not pending, 403 error_roster_connection_required when a player of its roster has not linked the account the game asks for (`details` lists their IDs), and 400 error_registration_closed once the tournament has started, is over or was cancelled. A running SWISS still takes teams while another round will follow, and pairs them from the next round on. When its last round begins, it answers 400 error_registration_closed too, and the teams that still wait are denied. Requires the tournaments registration capability and MANAGER authority on the tournament - a tournament MODERATOR qualifies. A participant belonging to another tournament answers 404, identically to an unknown one.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

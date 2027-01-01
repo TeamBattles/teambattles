@@ -17,7 +17,7 @@ class TournamentGrandFinalAdvantage implements Parsable
     private ?TournamentGrandFinalAdvantage_type $type = null;
     
     /**
-     * @var float|null $winHeadstart Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing.
+     * @var float|null $winHeadstart Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing. A tournament from before there was a limit can carry as many wins as the grand final needs, or more. One fewer than it needs is credited then.
     */
     private ?float $winHeadstart = null;
     
@@ -51,7 +51,7 @@ class TournamentGrandFinalAdvantage implements Parsable
     }
 
     /**
-     * Gets the winHeadstart property value. Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing.
+     * Gets the winHeadstart property value. Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing. A tournament from before there was a limit can carry as many wins as the grand final needs, or more. One fewer than it needs is credited then.
      * @return float|null
     */
     public function getWinHeadstart(): ?float {
@@ -76,7 +76,7 @@ class TournamentGrandFinalAdvantage implements Parsable
     }
 
     /**
-     * Sets the winHeadstart property value. Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing.
+     * Sets the winHeadstart property value. Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing. A tournament from before there was a limit can carry as many wins as the grand final needs, or more. One fewer than it needs is credited then.
      * @param float|null $value Value to set for the winHeadstart property.
     */
     public function setWinHeadstart(?float $value): void {

@@ -39,6 +39,8 @@ Go to [Settings > Developer](https://teambattles.gg/settings/developer) and sele
 	The key is shown only once. If you lose it, rotate its secret or create a new key.
 </Warning>
 
+We tell you in the app and by email when a key or a new secret is made for your account.
+
 You can manage each key from the same page:
 
 - **Pause key** - the key stops working until you resume it.
@@ -52,6 +54,8 @@ You can manage each key from the same page:
 - **Game developer** - works for one game that you're approved for. It can submit verified scores and run matches for that game.
 
 Either type can call the [League Admin API](/developers/league-operator-api) if you're an admin of the league.
+
+If our staff suspend your developer account, its keys and webhooks stop working right away, and settings show the keys as **Suspended**. A **Game Developer** account covers the ones for its game. A **General Developer** account covers your personal keys, the [OBS Dock](/tools/battles-overlay/dock), and the webhooks for your own account, teams, and organizations. They work again once we lift the suspension or approve a new application. If the OBS Dock was open in the meantime, you may have to [connect it again](/tools/battles-overlay/dock#add-the-dock).
 
 ## Permission scopes
 
@@ -67,7 +71,7 @@ Each scope is off (`none`) until you turn it on. A request without the right sco
 | `teams.profile`                                  | `read`, `read-write` | Read team profiles, or create, edit, and delete teams                   |
 | `teams.roster`                                   | `read`, `read-write` | Read team members, or manage them                                       |
 | `orgs.profile`                                   | `read`, `read-write` | Read organizations and their members, or create, edit, and delete organizations |
-| `orgs.roster`                                    | `read-write`         | Add, remove, and change organization members, or transfer ownership     |
+| `orgs.roster`                                    | `read-write`         | Invite and remove organization members, change their roles, or transfer ownership |
 | `game.scores`                                    | `write`              | Submit verified scores and player stats (game developer keys)           |
 | `game.lifecycle`                                 | `read`, `read-write` | Read your game's matches, or create and manage them (game developer keys) |
 | `game.ranks`                                     | `read`, `read-write` | Read or change your own game ranks                                      |
@@ -97,7 +101,7 @@ Except for `league_public`, these work only while you're an admin of the league 
 
 ## Plans and feature gates
 
-The API has three developer plans. Compare prices and subscribe at [teambattles.gg/subscribe/developer](https://teambattles.gg/subscribe/developer).
+The API has three developer plans. Compare prices and subscribe at [teambattles.gg/subscribe/developer](https://teambattles.gg/subscribe/developer). If Pro is your first plan, it starts with a 14-day free trial.
 
 |                                      | Free               | Pro                 | Studio               |
 | ------------------------------------ | ------------------ | ------------------- | -------------------- |

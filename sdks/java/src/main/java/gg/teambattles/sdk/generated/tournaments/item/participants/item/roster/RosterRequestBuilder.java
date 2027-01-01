@@ -37,7 +37,7 @@ public class RosterRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/tournaments/{identifier}/participants/{participantId}/roster", rawUrl);
     }
     /**
-     * Adds a user to the named participant&apos;s tournament roster as the organizer. Requires ADMIN authority on the tournament - a tournament MODERATOR is NOT sufficient here, because editing any participant&apos;s roster carries the same weight as issuing an invite; a moderator edits only rosters for teams they lead, via the competitor roster endpoint. Answers 400 error_invalid_input when the user is not an active member of that team or is already rostered in this tournament. Requires the tournaments registration capability.
+     * Adds a user to the named participant&apos;s tournament roster as the organizer. Requires ADMIN authority on the tournament - a tournament MODERATOR is NOT sufficient here, because editing any participant&apos;s roster carries the same weight as issuing an invite; a moderator edits only rosters for teams they lead, via the competitor roster endpoint. Answers 400 error_invalid_input when the user is not an active member of that team or is already rostered in this tournament. The roster of a team that was denied, was removed or has withdrawn does not count: the user moves from it to this one. Answers 403 error_roster_connection_required when the user has not linked the account the game asks for. Requires the tournaments registration capability.
      * @param body Organizer roster addition payload.
      * @return a {@link TournamentWriteAck}
      * @throws Error When receiving a 400 status code
@@ -52,7 +52,7 @@ public class RosterRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Adds a user to the named participant&apos;s tournament roster as the organizer. Requires ADMIN authority on the tournament - a tournament MODERATOR is NOT sufficient here, because editing any participant&apos;s roster carries the same weight as issuing an invite; a moderator edits only rosters for teams they lead, via the competitor roster endpoint. Answers 400 error_invalid_input when the user is not an active member of that team or is already rostered in this tournament. Requires the tournaments registration capability.
+     * Adds a user to the named participant&apos;s tournament roster as the organizer. Requires ADMIN authority on the tournament - a tournament MODERATOR is NOT sufficient here, because editing any participant&apos;s roster carries the same weight as issuing an invite; a moderator edits only rosters for teams they lead, via the competitor roster endpoint. Answers 400 error_invalid_input when the user is not an active member of that team or is already rostered in this tournament. The roster of a team that was denied, was removed or has withdrawn does not count: the user moves from it to this one. Answers 403 error_roster_connection_required when the user has not linked the account the game asks for. Requires the tournaments registration capability.
      * @param body Organizer roster addition payload.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link TournamentWriteAck}
@@ -77,7 +77,7 @@ public class RosterRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, TournamentWriteAck::createFromDiscriminatorValue);
     }
     /**
-     * Adds a user to the named participant&apos;s tournament roster as the organizer. Requires ADMIN authority on the tournament - a tournament MODERATOR is NOT sufficient here, because editing any participant&apos;s roster carries the same weight as issuing an invite; a moderator edits only rosters for teams they lead, via the competitor roster endpoint. Answers 400 error_invalid_input when the user is not an active member of that team or is already rostered in this tournament. Requires the tournaments registration capability.
+     * Adds a user to the named participant&apos;s tournament roster as the organizer. Requires ADMIN authority on the tournament - a tournament MODERATOR is NOT sufficient here, because editing any participant&apos;s roster carries the same weight as issuing an invite; a moderator edits only rosters for teams they lead, via the competitor roster endpoint. Answers 400 error_invalid_input when the user is not an active member of that team or is already rostered in this tournament. The roster of a team that was denied, was removed or has withdrawn does not count: the user moves from it to this one. Answers 403 error_roster_connection_required when the user has not linked the account the game asks for. Requires the tournaments registration capability.
      * @param body Organizer roster addition payload.
      * @return a {@link RequestInformation}
      */
@@ -86,7 +86,7 @@ public class RosterRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Adds a user to the named participant&apos;s tournament roster as the organizer. Requires ADMIN authority on the tournament - a tournament MODERATOR is NOT sufficient here, because editing any participant&apos;s roster carries the same weight as issuing an invite; a moderator edits only rosters for teams they lead, via the competitor roster endpoint. Answers 400 error_invalid_input when the user is not an active member of that team or is already rostered in this tournament. Requires the tournaments registration capability.
+     * Adds a user to the named participant&apos;s tournament roster as the organizer. Requires ADMIN authority on the tournament - a tournament MODERATOR is NOT sufficient here, because editing any participant&apos;s roster carries the same weight as issuing an invite; a moderator edits only rosters for teams they lead, via the competitor roster endpoint. Answers 400 error_invalid_input when the user is not an active member of that team or is already rostered in this tournament. The roster of a team that was denied, was removed or has withdrawn does not count: the user moves from it to this one. Answers 403 error_roster_connection_required when the user has not linked the account the game asks for. Requires the tournaments registration capability.
      * @param body Organizer roster addition payload.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

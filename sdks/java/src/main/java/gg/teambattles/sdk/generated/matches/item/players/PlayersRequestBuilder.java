@@ -36,7 +36,7 @@ public class PlayersRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/matches/{matchId}/players", rawUrl);
     }
     /**
-     * Returns participant-gated player rows for a match, including roster type and attendance state. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
+     * Returns the line-ups of a match with roster type and attendance. Open to everybody who can read the match itself with GET /matches/{matchId}. Until the match has an opponent, only the side that made it reads them: the active members of its team and the owner of its organization, and not a team that was challenged. Everybody else receives 403 error_not_match_participant. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
      * @return a {@link ApiMatchPlayersResponse}
      * @throws Error When receiving a 401 status code
      * @throws Error When receiving a 403 status code
@@ -49,7 +49,7 @@ public class PlayersRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Returns participant-gated player rows for a match, including roster type and attendance state. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
+     * Returns the line-ups of a match with roster type and attendance. Open to everybody who can read the match itself with GET /matches/{matchId}. Until the match has an opponent, only the side that made it reads them: the active members of its team and the owner of its organization, and not a team that was challenged. Everybody else receives 403 error_not_match_participant. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link ApiMatchPlayersResponse}
      * @throws Error When receiving a 401 status code
@@ -70,7 +70,7 @@ public class PlayersRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, ApiMatchPlayersResponse::createFromDiscriminatorValue);
     }
     /**
-     * Returns participant-gated player rows for a match, including roster type and attendance state. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
+     * Returns the line-ups of a match with roster type and attendance. Open to everybody who can read the match itself with GET /matches/{matchId}. Until the match has an opponent, only the side that made it reads them: the active members of its team and the owner of its organization, and not a team that was challenged. Everybody else receives 403 error_not_match_participant. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -78,7 +78,7 @@ public class PlayersRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Returns participant-gated player rows for a match, including roster type and attendance state. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
+     * Returns the line-ups of a match with roster type and attendance. Open to everybody who can read the match itself with GET /matches/{matchId}. Until the match has an opponent, only the side that made it reads them: the active members of its team and the owner of its organization, and not a team that was challenged. Everybody else receives 403 error_not_match_participant. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

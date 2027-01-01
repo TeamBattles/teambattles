@@ -47,7 +47,7 @@ namespace TeamBattles.Sdk.Webhooks
         {
         }
         /// <summary>
-        /// Lists your webhook endpoints: those in the API key&apos;s derived scope, plus any league-scoped endpoints you own. Secret material is never returned. Requires the webhooks.manage permission.
+        /// Lists your webhook endpoints: those in the API key&apos;s derived scope, plus those you made for a league, team or organization. Secret material is never returned. Requires the webhooks.manage permission.
         /// </summary>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Models.WebhookListResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -76,10 +76,10 @@ namespace TeamBattles.Sdk.Webhooks
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.WebhookListResponse>(requestInfo, global::TeamBattles.Sdk.Models.WebhookListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a webhook endpoint. By default it is bound to the API key&apos;s derived scope (a personal key scopes to your user, a developer-app key to its game). Pass `leagueId` to create a league-scoped endpoint instead: you must be a current ADMIN of that league, and the league owner&apos;s plan must include the webhooks feature. Returns the signing secret ONCE. Requires the webhooks.manage permission and the webhooks feature.
+        /// Creates a webhook endpoint. By default it is bound to the API key&apos;s derived scope (a personal key scopes to your user, a developer-app key to its game). To hear of a league, a team or an organization instead, pass one of `leagueId` (you must be a current ADMIN of that league, and the league owner&apos;s plan must include the webhooks feature), `teamId` (you must be its captain or a co-captain) or `organizationId` (you must be its OWNER or an ADMIN). Returns the signing secret ONCE. Requires the webhooks.manage permission and the webhooks feature.
         /// </summary>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Models.WebhookSecret"/></returns>
-        /// <param name="body">Create a webhook endpoint in the caller&apos;s scope.</param>
+        /// <param name="body">Create a webhook endpoint in the caller&apos;s scope, or for one league, team or organization. Send at most one of leagueId, teamId and organizationId.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::TeamBattles.Sdk.Models.Error">When receiving a 400 status code</exception>
@@ -111,7 +111,7 @@ namespace TeamBattles.Sdk.Webhooks
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.WebhookSecret>(requestInfo, global::TeamBattles.Sdk.Models.WebhookSecret.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists your webhook endpoints: those in the API key&apos;s derived scope, plus any league-scoped endpoints you own. Secret material is never returned. Requires the webhooks.manage permission.
+        /// Lists your webhook endpoints: those in the API key&apos;s derived scope, plus those you made for a league, team or organization. Secret material is never returned. Requires the webhooks.manage permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -130,10 +130,10 @@ namespace TeamBattles.Sdk.Webhooks
             return requestInfo;
         }
         /// <summary>
-        /// Creates a webhook endpoint. By default it is bound to the API key&apos;s derived scope (a personal key scopes to your user, a developer-app key to its game). Pass `leagueId` to create a league-scoped endpoint instead: you must be a current ADMIN of that league, and the league owner&apos;s plan must include the webhooks feature. Returns the signing secret ONCE. Requires the webhooks.manage permission and the webhooks feature.
+        /// Creates a webhook endpoint. By default it is bound to the API key&apos;s derived scope (a personal key scopes to your user, a developer-app key to its game). To hear of a league, a team or an organization instead, pass one of `leagueId` (you must be a current ADMIN of that league, and the league owner&apos;s plan must include the webhooks feature), `teamId` (you must be its captain or a co-captain) or `organizationId` (you must be its OWNER or an ADMIN). Returns the signing secret ONCE. Requires the webhooks.manage permission and the webhooks feature.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Create a webhook endpoint in the caller&apos;s scope.</param>
+        /// <param name="body">Create a webhook endpoint in the caller&apos;s scope, or for one league, team or organization. Send at most one of leagueId, teamId and organizationId.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

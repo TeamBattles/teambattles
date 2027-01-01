@@ -9,6 +9,10 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ApplyRuleTemplateResponse implements Parsable {
     /**
+     * When the saved roster change window starts to count (ISO 8601). Null if it counts already. Without the Premium plan of the league&apos;s owner, other days or hours count only after the ones before have come around once more.
+     */
+    private String rosterChangeWindowFrom;
+    /**
      * The rulesId property
      */
     private String rulesId;
@@ -36,11 +40,20 @@ public class ApplyRuleTemplateResponse implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
+        deserializerMap.put("rosterChangeWindowFrom", (n) -> { this.setRosterChangeWindowFrom(n.getStringValue()); });
         deserializerMap.put("rulesId", (n) -> { this.setRulesId(n.getStringValue()); });
         deserializerMap.put("success", (n) -> { this.setSuccess(n.getBooleanValue()); });
         deserializerMap.put("timestamp", (n) -> { this.setTimestamp(n.getStringValue()); });
         return deserializerMap;
+    }
+    /**
+     * Gets the rosterChangeWindowFrom property value. When the saved roster change window starts to count (ISO 8601). Null if it counts already. Without the Premium plan of the league&apos;s owner, other days or hours count only after the ones before have come around once more.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getRosterChangeWindowFrom() {
+        return this.rosterChangeWindowFrom;
     }
     /**
      * Gets the rulesId property value. The rulesId property
@@ -72,9 +85,17 @@ public class ApplyRuleTemplateResponse implements Parsable {
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
+        writer.writeStringValue("rosterChangeWindowFrom", this.getRosterChangeWindowFrom());
         writer.writeStringValue("rulesId", this.getRulesId());
         writer.writeBooleanValue("success", this.getSuccess());
         writer.writeStringValue("timestamp", this.getTimestamp());
+    }
+    /**
+     * Sets the rosterChangeWindowFrom property value. When the saved roster change window starts to count (ISO 8601). Null if it counts already. Without the Premium plan of the league&apos;s owner, other days or hours count only after the ones before have come around once more.
+     * @param value Value to set for the rosterChangeWindowFrom property.
+     */
+    public void setRosterChangeWindowFrom(@jakarta.annotation.Nullable final String value) {
+        this.rosterChangeWindowFrom = value;
     }
     /**
      * Sets the rulesId property value. The rulesId property

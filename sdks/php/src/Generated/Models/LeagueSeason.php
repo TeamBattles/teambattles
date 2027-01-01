@@ -12,7 +12,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class LeagueSeason implements Parsable 
 {
     /**
-     * @var LeagueSeason_season|null $season The requested league season.
+     * @var LeagueSeason_season|null $season The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
     */
     private ?LeagueSeason_season $season = null;
     
@@ -43,7 +43,7 @@ class LeagueSeason implements Parsable
     }
 
     /**
-     * Gets the season property value. The requested league season.
+     * Gets the season property value. The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
      * @return LeagueSeason_season|null
     */
     public function getSeason(): ?LeagueSeason_season {
@@ -68,7 +68,7 @@ class LeagueSeason implements Parsable
     }
 
     /**
-     * Sets the season property value. The requested league season.
+     * Sets the season property value. The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
      * @param LeagueSeason_season|null $value Value to set for the season property.
     */
     public function setSeason(?LeagueSeason_season $value): void {

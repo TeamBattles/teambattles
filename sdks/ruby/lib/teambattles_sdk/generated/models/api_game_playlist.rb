@@ -16,7 +16,7 @@ module TeamBattlesSdk
                 # The descriptionKey property
                 @description_key
                 ## 
-                # The id property
+                # Playlist ID/slug, unique within its game.
                 @id
                 ## 
                 # The image property
@@ -24,6 +24,9 @@ module TeamBattlesSdk
                 ## 
                 # The nameKey property
                 @name_key
+                ## 
+                # ID to send when you create a team or create or update a tournament. Null if the game has no such playlist to send.
+                @playlist_id
                 ## 
                 ## Gets the allowedGameModeIds property value. The allowedGameModeIds property
                 ## @return a string
@@ -74,17 +77,18 @@ module TeamBattlesSdk
                         "id" => lambda {|n| @id = n.get_string_value() },
                         "image" => lambda {|n| @image = n.get_string_value() },
                         "nameKey" => lambda {|n| @name_key = n.get_string_value() },
+                        "playlistId" => lambda {|n| @playlist_id = n.get_string_value() },
                     }
                 end
                 ## 
-                ## Gets the id property value. The id property
+                ## Gets the id property value. Playlist ID/slug, unique within its game.
                 ## @return a string
                 ## 
                 def id
                     return @id
                 end
                 ## 
-                ## Sets the id property value. The id property
+                ## Sets the id property value. Playlist ID/slug, unique within its game.
                 ## @param value Value to set for the id property.
                 ## @return a void
                 ## 
@@ -122,6 +126,21 @@ module TeamBattlesSdk
                     @name_key = value
                 end
                 ## 
+                ## Gets the playlistId property value. ID to send when you create a team or create or update a tournament. Null if the game has no such playlist to send.
+                ## @return a string
+                ## 
+                def playlist_id
+                    return @playlist_id
+                end
+                ## 
+                ## Sets the playlistId property value. ID to send when you create a team or create or update a tournament. Null if the game has no such playlist to send.
+                ## @param value Value to set for the playlistId property.
+                ## @return a void
+                ## 
+                def playlist_id=(value)
+                    @playlist_id = value
+                end
+                ## 
                 ## Serializes information the current object
                 ## @param writer Serialization writer to use to serialize this model
                 ## @return a void
@@ -133,6 +152,7 @@ module TeamBattlesSdk
                     writer.write_string_value("id", @id)
                     writer.write_string_value("image", @image)
                     writer.write_string_value("nameKey", @name_key)
+                    writer.write_string_value("playlistId", @playlist_id)
                 end
             end
         end

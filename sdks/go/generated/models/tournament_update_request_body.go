@@ -17,6 +17,8 @@ type TournamentUpdateRequestBody struct {
     checkInOpensMinutesBefore *int32
     // The checkInRequired property
     checkInRequired *bool
+    // Fields to empty. A field that you leave out keeps its value, so name it here to remove it. Do not send a value for the same field, or the request answers 400 error_invalid_input. `startsAt` cannot be emptied while `checkInRequired` is true or once the tournament has started. To empty `prizeBreakdown`, `sponsorTags` or `socialLinks`, send an empty array or object instead.
+    clear []TournamentClearableField
     // The description property
     description *string
     // Unix ms.
@@ -25,17 +27,17 @@ type TournamentUpdateRequestBody struct {
     format *TournamentUpdateRequestBody_format
     // Format-specific configuration. Sent whole - it replaces the stored object rather than merging into it.
     formatConfig TournamentFormatConfigable
-    // Game ID.
+    // Game ID. The match settings of the tournament cannot be changed, so another game must have its team size, game mode, map selection type, maps and options. If not, the request answers 400 with the same codes as creating a tournament, or 404 error_game_not_found if that game does not exist or is not active. A playlist belongs to one game, so the tournament loses the one it has, unless you send `playlistId` with one of the new game.
     gameId *string
     // Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
     logoStorageId *string
     // Re-checked against the format entrant ceiling AND the host plan's participant limit whenever it or `format` changes.
     maxParticipants *int32
-    // The minParticipants property
+    // Not above `maxParticipants`. Checked when either of the two changes, together with changes that still wait for review. Otherwise the request answers 400 error_invalid_input.
     minParticipants *int32
     // The name property
     name *string
-    // Game playlist ID.
+    // The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
     playlistId *string
     // The prizeBreakdown property
     prizeBreakdown []TournamentPrizeBreakdownEntryable
@@ -59,7 +61,7 @@ type TournamentUpdateRequestBody struct {
     sponsorTags []TournamentSponsorTagable
     // Unix ms.
     startsAt *int32
-    // The teamSize property
+    // Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
     teamSize *int32
     // The visibility property
     visibility *TournamentUpdateRequestBody_visibility
@@ -95,6 +97,11 @@ func (m *TournamentUpdateRequestBody) GetCheckInOpensMinutesBefore()(*int32) {
 // returns a *bool when successful
 func (m *TournamentUpdateRequestBody) GetCheckInRequired()(*bool) {
     return m.checkInRequired
+}
+// GetClear gets the clear property value. Fields to empty. A field that you leave out keeps its value, so name it here to remove it. Do not send a value for the same field, or the request answers 400 error_invalid_input. `startsAt` cannot be emptied while `checkInRequired` is true or once the tournament has started. To empty `prizeBreakdown`, `sponsorTags` or `socialLinks`, send an empty array or object instead.
+// returns a []TournamentClearableField when successful
+func (m *TournamentUpdateRequestBody) GetClear()([]TournamentClearableField) {
+    return m.clear
 }
 // GetDescription gets the description property value. The description property
 // returns a *string when successful
@@ -137,6 +144,22 @@ func (m *TournamentUpdateRequestBody) GetFieldDeserializers()(map[string]func(i8
         }
         if val != nil {
             m.SetCheckInRequired(val)
+        }
+        return nil
+    }
+    res["clear"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetCollectionOfEnumValues(ParseTournamentClearableField)
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            res := make([]TournamentClearableField, len(val))
+            for i, v := range val {
+                if v != nil {
+                    res[i] = *(v.(*TournamentClearableField))
+                }
+            }
+            m.SetClear(res)
         }
         return nil
     }
@@ -394,7 +417,7 @@ func (m *TournamentUpdateRequestBody) GetFormat()(*TournamentUpdateRequestBody_f
 func (m *TournamentUpdateRequestBody) GetFormatConfig()(TournamentFormatConfigable) {
     return m.formatConfig
 }
-// GetGameId gets the gameId property value. Game ID.
+// GetGameId gets the gameId property value. Game ID. The match settings of the tournament cannot be changed, so another game must have its team size, game mode, map selection type, maps and options. If not, the request answers 400 with the same codes as creating a tournament, or 404 error_game_not_found if that game does not exist or is not active. A playlist belongs to one game, so the tournament loses the one it has, unless you send `playlistId` with one of the new game.
 // returns a *string when successful
 func (m *TournamentUpdateRequestBody) GetGameId()(*string) {
     return m.gameId
@@ -409,7 +432,7 @@ func (m *TournamentUpdateRequestBody) GetLogoStorageId()(*string) {
 func (m *TournamentUpdateRequestBody) GetMaxParticipants()(*int32) {
     return m.maxParticipants
 }
-// GetMinParticipants gets the minParticipants property value. The minParticipants property
+// GetMinParticipants gets the minParticipants property value. Not above `maxParticipants`. Checked when either of the two changes, together with changes that still wait for review. Otherwise the request answers 400 error_invalid_input.
 // returns a *int32 when successful
 func (m *TournamentUpdateRequestBody) GetMinParticipants()(*int32) {
     return m.minParticipants
@@ -419,7 +442,7 @@ func (m *TournamentUpdateRequestBody) GetMinParticipants()(*int32) {
 func (m *TournamentUpdateRequestBody) GetName()(*string) {
     return m.name
 }
-// GetPlaylistId gets the playlistId property value. Game playlist ID.
+// GetPlaylistId gets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
 // returns a *string when successful
 func (m *TournamentUpdateRequestBody) GetPlaylistId()(*string) {
     return m.playlistId
@@ -479,7 +502,7 @@ func (m *TournamentUpdateRequestBody) GetSponsorTags()([]TournamentSponsorTagabl
 func (m *TournamentUpdateRequestBody) GetStartsAt()(*int32) {
     return m.startsAt
 }
-// GetTeamSize gets the teamSize property value. The teamSize property
+// GetTeamSize gets the teamSize property value. Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
 // returns a *int32 when successful
 func (m *TournamentUpdateRequestBody) GetTeamSize()(*int32) {
     return m.teamSize
@@ -505,6 +528,12 @@ func (m *TournamentUpdateRequestBody) Serialize(writer i878a80d2330e89d26896388a
     }
     {
         err := writer.WriteBoolValue("checkInRequired", m.GetCheckInRequired())
+        if err != nil {
+            return err
+        }
+    }
+    if m.GetClear() != nil {
+        err := writer.WriteCollectionOfStringValues("clear", SerializeTournamentClearableField(m.GetClear()))
         if err != nil {
             return err
         }
@@ -686,6 +715,10 @@ func (m *TournamentUpdateRequestBody) SetCheckInOpensMinutesBefore(value *int32)
 func (m *TournamentUpdateRequestBody) SetCheckInRequired(value *bool)() {
     m.checkInRequired = value
 }
+// SetClear sets the clear property value. Fields to empty. A field that you leave out keeps its value, so name it here to remove it. Do not send a value for the same field, or the request answers 400 error_invalid_input. `startsAt` cannot be emptied while `checkInRequired` is true or once the tournament has started. To empty `prizeBreakdown`, `sponsorTags` or `socialLinks`, send an empty array or object instead.
+func (m *TournamentUpdateRequestBody) SetClear(value []TournamentClearableField)() {
+    m.clear = value
+}
 // SetDescription sets the description property value. The description property
 func (m *TournamentUpdateRequestBody) SetDescription(value *string)() {
     m.description = value
@@ -702,7 +735,7 @@ func (m *TournamentUpdateRequestBody) SetFormat(value *TournamentUpdateRequestBo
 func (m *TournamentUpdateRequestBody) SetFormatConfig(value TournamentFormatConfigable)() {
     m.formatConfig = value
 }
-// SetGameId sets the gameId property value. Game ID.
+// SetGameId sets the gameId property value. Game ID. The match settings of the tournament cannot be changed, so another game must have its team size, game mode, map selection type, maps and options. If not, the request answers 400 with the same codes as creating a tournament, or 404 error_game_not_found if that game does not exist or is not active. A playlist belongs to one game, so the tournament loses the one it has, unless you send `playlistId` with one of the new game.
 func (m *TournamentUpdateRequestBody) SetGameId(value *string)() {
     m.gameId = value
 }
@@ -714,7 +747,7 @@ func (m *TournamentUpdateRequestBody) SetLogoStorageId(value *string)() {
 func (m *TournamentUpdateRequestBody) SetMaxParticipants(value *int32)() {
     m.maxParticipants = value
 }
-// SetMinParticipants sets the minParticipants property value. The minParticipants property
+// SetMinParticipants sets the minParticipants property value. Not above `maxParticipants`. Checked when either of the two changes, together with changes that still wait for review. Otherwise the request answers 400 error_invalid_input.
 func (m *TournamentUpdateRequestBody) SetMinParticipants(value *int32)() {
     m.minParticipants = value
 }
@@ -722,7 +755,7 @@ func (m *TournamentUpdateRequestBody) SetMinParticipants(value *int32)() {
 func (m *TournamentUpdateRequestBody) SetName(value *string)() {
     m.name = value
 }
-// SetPlaylistId sets the playlistId property value. Game playlist ID.
+// SetPlaylistId sets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
 func (m *TournamentUpdateRequestBody) SetPlaylistId(value *string)() {
     m.playlistId = value
 }
@@ -770,7 +803,7 @@ func (m *TournamentUpdateRequestBody) SetSponsorTags(value []TournamentSponsorTa
 func (m *TournamentUpdateRequestBody) SetStartsAt(value *int32)() {
     m.startsAt = value
 }
-// SetTeamSize sets the teamSize property value. The teamSize property
+// SetTeamSize sets the teamSize property value. Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
 func (m *TournamentUpdateRequestBody) SetTeamSize(value *int32)() {
     m.teamSize = value
 }
@@ -784,6 +817,7 @@ type TournamentUpdateRequestBodyable interface {
     GetBannerStorageId()(*string)
     GetCheckInOpensMinutesBefore()(*int32)
     GetCheckInRequired()(*bool)
+    GetClear()([]TournamentClearableField)
     GetDescription()(*string)
     GetEndsAt()(*int32)
     GetFormat()(*TournamentUpdateRequestBody_format)
@@ -810,6 +844,7 @@ type TournamentUpdateRequestBodyable interface {
     SetBannerStorageId(value *string)()
     SetCheckInOpensMinutesBefore(value *int32)()
     SetCheckInRequired(value *bool)()
+    SetClear(value []TournamentClearableField)()
     SetDescription(value *string)()
     SetEndsAt(value *int32)()
     SetFormat(value *TournamentUpdateRequestBody_format)()

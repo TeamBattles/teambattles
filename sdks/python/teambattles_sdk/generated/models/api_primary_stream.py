@@ -5,7 +5,6 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .api_primary_stream_viewer_count import ApiPrimaryStream_viewerCount
     from .stream_platform import StreamPlatform
 
 @dataclass
@@ -28,7 +27,7 @@ class ApiPrimaryStream(Parsable):
     # Stream title, when known.
     title: Optional[str] = None
     # Current viewer count, when known.
-    viewer_count: Optional[ApiPrimaryStream_viewerCount] = None
+    viewer_count: Optional[int] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> ApiPrimaryStream:
@@ -46,10 +45,8 @@ class ApiPrimaryStream(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .api_primary_stream_viewer_count import ApiPrimaryStream_viewerCount
         from .stream_platform import StreamPlatform
 
-        from .api_primary_stream_viewer_count import ApiPrimaryStream_viewerCount
         from .stream_platform import StreamPlatform
 
         fields: dict[str, Callable[[Any], None]] = {
@@ -60,7 +57,7 @@ class ApiPrimaryStream(Parsable):
             "streamUrl": lambda n : setattr(self, 'stream_url', n.get_str_value()),
             "thumbnailUrl": lambda n : setattr(self, 'thumbnail_url', n.get_str_value()),
             "title": lambda n : setattr(self, 'title', n.get_str_value()),
-            "viewerCount": lambda n : setattr(self, 'viewer_count', n.get_object_value(ApiPrimaryStream_viewerCount)),
+            "viewerCount": lambda n : setattr(self, 'viewer_count', n.get_int_value()),
         }
         return fields
     
@@ -79,6 +76,6 @@ class ApiPrimaryStream(Parsable):
         writer.write_str_value("streamUrl", self.stream_url)
         writer.write_str_value("thumbnailUrl", self.thumbnail_url)
         writer.write_str_value("title", self.title)
-        writer.write_object_value("viewerCount", self.viewer_count)
+        writer.write_int_value("viewerCount", self.viewer_count)
     
 

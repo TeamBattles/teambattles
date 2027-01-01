@@ -13,7 +13,7 @@ module TeamBattlesSdk
                 # Number of participants returned.
                 @count
                 ## 
-                # Every participant row for the tournament, in creation order.
+                # The entries you may see, in the order they were created.
                 @participants
                 ## 
                 # Response generation time (ISO 8601).
@@ -54,14 +54,14 @@ module TeamBattlesSdk
                     }
                 end
                 ## 
-                ## Gets the participants property value. Every participant row for the tournament, in creation order.
+                ## Gets the participants property value. The entries you may see, in the order they were created.
                 ## @return a tournament_participant
                 ## 
                 def participants
                     return @participants
                 end
                 ## 
-                ## Sets the participants property value. Every participant row for the tournament, in creation order.
+                ## Sets the participants property value. The entries you may see, in the order they were created.
                 ## @param value Value to set for the participants property.
                 ## @return a void
                 ## 

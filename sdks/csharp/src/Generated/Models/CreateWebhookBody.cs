@@ -8,7 +8,7 @@ using System;
 namespace TeamBattles.Sdk.Models
 {
     /// <summary>
-    /// Create a webhook endpoint in the caller&apos;s scope.
+    /// Create a webhook endpoint in the caller&apos;s scope, or for one league, team or organization. Send at most one of leagueId, teamId and organizationId.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CreateWebhookBody : IAdditionalDataHolder, IParsable
@@ -38,6 +38,22 @@ namespace TeamBattles.Sdk.Models
 #nullable restore
 #else
         public string LeagueId { get; set; }
+#endif
+        /// <summary>Organization id - creates an endpoint for the events of that organization, its teams and the tournaments it hosts; requires that you are its OWNER or an ADMIN.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? OrganizationId { get; set; }
+#nullable restore
+#else
+        public string OrganizationId { get; set; }
+#endif
+        /// <summary>Team id - creates an endpoint for the events of that team and its matches; requires that you are its captain or a co-captain.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TeamId { get; set; }
+#nullable restore
+#else
+        public string TeamId { get; set; }
 #endif
         /// <summary>HTTPS endpoint URL. Private/loopback/metadata hosts are rejected.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -75,6 +91,8 @@ namespace TeamBattles.Sdk.Models
                 { "events", n => { Events = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
                 { "leagueId", n => { LeagueId = n.GetStringValue(); } },
+                { "organizationId", n => { OrganizationId = n.GetStringValue(); } },
+                { "teamId", n => { TeamId = n.GetStringValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
             };
         }
@@ -88,6 +106,8 @@ namespace TeamBattles.Sdk.Models
             writer.WriteCollectionOfPrimitiveValues<string>("events", Events);
             writer.WriteStringValue("label", Label);
             writer.WriteStringValue("leagueId", LeagueId);
+            writer.WriteStringValue("organizationId", OrganizationId);
+            writer.WriteStringValue("teamId", TeamId);
             writer.WriteStringValue("url", Url);
             writer.WriteAdditionalData(AdditionalData);
         }

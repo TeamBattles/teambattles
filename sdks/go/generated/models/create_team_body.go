@@ -17,11 +17,11 @@ type CreateTeamBody struct {
     gameId *string
     // Team name (1-50 characters).
     name *string
-    // Owning organization ID. The owner must manage it.
+    // Owning organization ID. The owner must manage it, and it must not be disabled.
     organizationId *string
     // Optional platform.
     platform *string
-    // Game playlist ID.
+    // The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. It must be a playlist of the team's game.
     playlistId *string
     // Optional region.
     region *string
@@ -146,7 +146,7 @@ func (m *CreateTeamBody) GetGameId()(*string) {
 func (m *CreateTeamBody) GetName()(*string) {
     return m.name
 }
-// GetOrganizationId gets the organizationId property value. Owning organization ID. The owner must manage it.
+// GetOrganizationId gets the organizationId property value. Owning organization ID. The owner must manage it, and it must not be disabled.
 // returns a *string when successful
 func (m *CreateTeamBody) GetOrganizationId()(*string) {
     return m.organizationId
@@ -156,7 +156,7 @@ func (m *CreateTeamBody) GetOrganizationId()(*string) {
 func (m *CreateTeamBody) GetPlatform()(*string) {
     return m.platform
 }
-// GetPlaylistId gets the playlistId property value. Game playlist ID.
+// GetPlaylistId gets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. It must be a playlist of the team's game.
 // returns a *string when successful
 func (m *CreateTeamBody) GetPlaylistId()(*string) {
     return m.playlistId
@@ -245,7 +245,7 @@ func (m *CreateTeamBody) SetGameId(value *string)() {
 func (m *CreateTeamBody) SetName(value *string)() {
     m.name = value
 }
-// SetOrganizationId sets the organizationId property value. Owning organization ID. The owner must manage it.
+// SetOrganizationId sets the organizationId property value. Owning organization ID. The owner must manage it, and it must not be disabled.
 func (m *CreateTeamBody) SetOrganizationId(value *string)() {
     m.organizationId = value
 }
@@ -253,7 +253,7 @@ func (m *CreateTeamBody) SetOrganizationId(value *string)() {
 func (m *CreateTeamBody) SetPlatform(value *string)() {
     m.platform = value
 }
-// SetPlaylistId sets the playlistId property value. Game playlist ID.
+// SetPlaylistId sets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. It must be a playlist of the team's game.
 func (m *CreateTeamBody) SetPlaylistId(value *string)() {
     m.playlistId = value
 }

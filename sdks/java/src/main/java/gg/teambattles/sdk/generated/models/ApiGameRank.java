@@ -1,9 +1,7 @@
 package gg.teambattles.sdk.generated.models;
 
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -18,7 +16,7 @@ public class ApiGameRank implements Parsable {
      */
     private String createdAt;
     /**
-     * Game definition ID this rank belongs to.
+     * The game of this rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
      */
     private String gameId;
     /**
@@ -30,7 +28,7 @@ public class ApiGameRank implements Parsable {
      */
     private Boolean isTop250;
     /**
-     * Game mode / playlist the rank is tracked for.
+     * The `id` of the playlist the rank is for.
      */
     private String mode;
     /**
@@ -44,7 +42,7 @@ public class ApiGameRank implements Parsable {
     /**
      * Top 250 ladder position (1-250), when applicable.
      */
-    private ApiGameRankTop250Rank top250Rank;
+    private Integer top250Rank;
     /**
      * When the rank was last updated.
      */
@@ -85,13 +83,13 @@ public class ApiGameRank implements Parsable {
         deserializerMap.put("mode", (n) -> { this.setMode(n.getStringValue()); });
         deserializerMap.put("source", (n) -> { this.setSource(n.getEnumValue(ApiGameRankSource::forValue)); });
         deserializerMap.put("sr", (n) -> { this.setSr(n.getDoubleValue()); });
-        deserializerMap.put("top250Rank", (n) -> { this.setTop250Rank(n.getObjectValue(ApiGameRankTop250Rank::createFromDiscriminatorValue)); });
+        deserializerMap.put("top250Rank", (n) -> { this.setTop250Rank(n.getIntegerValue()); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getStringValue()); });
         deserializerMap.put("winstreak", (n) -> { this.setWinstreak(n.getIntegerValue()); });
         return deserializerMap;
     }
     /**
-     * Gets the gameId property value. Game definition ID this rank belongs to.
+     * Gets the gameId property value. The game of this rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -115,7 +113,7 @@ public class ApiGameRank implements Parsable {
         return this.isTop250;
     }
     /**
-     * Gets the mode property value. Game mode / playlist the rank is tracked for.
+     * Gets the mode property value. The `id` of the playlist the rank is for.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -140,10 +138,10 @@ public class ApiGameRank implements Parsable {
     }
     /**
      * Gets the top250Rank property value. Top 250 ladder position (1-250), when applicable.
-     * @return a {@link ApiGameRankTop250Rank}
+     * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
-    public ApiGameRankTop250Rank getTop250Rank() {
+    public Integer getTop250Rank() {
         return this.top250Rank;
     }
     /**
@@ -175,7 +173,7 @@ public class ApiGameRank implements Parsable {
         writer.writeStringValue("mode", this.getMode());
         writer.writeEnumValue("source", this.getSource());
         writer.writeDoubleValue("sr", this.getSr());
-        writer.writeObjectValue("top250Rank", this.getTop250Rank());
+        writer.writeIntegerValue("top250Rank", this.getTop250Rank());
         writer.writeStringValue("updatedAt", this.getUpdatedAt());
         writer.writeIntegerValue("winstreak", this.getWinstreak());
     }
@@ -187,7 +185,7 @@ public class ApiGameRank implements Parsable {
         this.createdAt = value;
     }
     /**
-     * Sets the gameId property value. Game definition ID this rank belongs to.
+     * Sets the gameId property value. The game of this rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
      * @param value Value to set for the gameId property.
      */
     public void setGameId(@jakarta.annotation.Nullable final String value) {
@@ -208,7 +206,7 @@ public class ApiGameRank implements Parsable {
         this.isTop250 = value;
     }
     /**
-     * Sets the mode property value. Game mode / playlist the rank is tracked for.
+     * Sets the mode property value. The `id` of the playlist the rank is for.
      * @param value Value to set for the mode property.
      */
     public void setMode(@jakarta.annotation.Nullable final String value) {
@@ -232,7 +230,7 @@ public class ApiGameRank implements Parsable {
      * Sets the top250Rank property value. Top 250 ladder position (1-250), when applicable.
      * @param value Value to set for the top250Rank property.
      */
-    public void setTop250Rank(@jakarta.annotation.Nullable final ApiGameRankTop250Rank value) {
+    public void setTop250Rank(@jakarta.annotation.Nullable final Integer value) {
         this.top250Rank = value;
     }
     /**
@@ -248,88 +246,5 @@ public class ApiGameRank implements Parsable {
      */
     public void setWinstreak(@jakarta.annotation.Nullable final Integer value) {
         this.winstreak = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link ApiGameRankTop250RankMember1}, {@link Integer}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ApiGameRankTop250Rank implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ApiGameRankTop250RankMember1}
-         */
-        private ApiGameRankTop250RankMember1 apiGameRankTop250RankMember1;
-        /**
-         * Composed type representation for type {@link Integer}
-         */
-        private Integer integer;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ApiGameRankTop250Rank}
-         */
-        @jakarta.annotation.Nonnull
-        public static ApiGameRankTop250Rank createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ApiGameRankTop250Rank result = new ApiGameRankTop250Rank();
-            if (parseNode.getIntegerValue() != null) {
-                result.setInteger(parseNode.getIntegerValue());
-            } else {
-                result.setApiGameRankTop250RankMember1(new ApiGameRankTop250RankMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the ApiGameRank_top250RankMember1 property value. Composed type representation for type {@link ApiGameRankTop250RankMember1}
-         * @return a {@link ApiGameRankTop250RankMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ApiGameRankTop250RankMember1 getApiGameRankTop250RankMember1() {
-            return this.apiGameRankTop250RankMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getApiGameRankTop250RankMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getApiGameRankTop250RankMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the integer property value. Composed type representation for type {@link Integer}
-         * @return a {@link Integer}
-         */
-        @jakarta.annotation.Nullable
-        public Integer getInteger() {
-            return this.integer;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getInteger() != null) {
-                writer.writeIntegerValue(null, this.getInteger());
-            } else {
-                writer.writeObjectValue(null, this.getApiGameRankTop250RankMember1());
-            }
-        }
-        /**
-         * Sets the ApiGameRank_top250RankMember1 property value. Composed type representation for type {@link ApiGameRankTop250RankMember1}
-         * @param value Value to set for the ApiGameRank_top250RankMember1 property.
-         */
-        public void setApiGameRankTop250RankMember1(@jakarta.annotation.Nullable final ApiGameRankTop250RankMember1 value) {
-            this.apiGameRankTop250RankMember1 = value;
-        }
-        /**
-         * Sets the integer property value. Composed type representation for type {@link Integer}
-         * @param value Value to set for the integer property.
-         */
-        public void setInteger(@jakarta.annotation.Nullable final Integer value) {
-            this.integer = value;
-        }
     }
 }

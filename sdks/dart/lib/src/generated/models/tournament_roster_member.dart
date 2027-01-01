@@ -10,6 +10,8 @@ class TournamentRosterMember implements Parsable {
     String? id;
     ///  Display name.
     String? name;
+    ///  Roster entry ID. The endpoints that take a player off a roster ask for it.
+    String? rosterEntryId;
     ///  How the member joined the tournament roster.
     String? source;
     ///  Username.
@@ -26,6 +28,7 @@ class TournamentRosterMember implements Parsable {
         deserializerMap['avatarUrl'] = (node) => avatarUrl = node.getStringValue();
         deserializerMap['id'] = (node) => id = node.getStringValue();
         deserializerMap['name'] = (node) => name = node.getStringValue();
+        deserializerMap['rosterEntryId'] = (node) => rosterEntryId = node.getStringValue();
         deserializerMap['source'] = (node) => source = node.getStringValue();
         deserializerMap['username'] = (node) => username = node.getStringValue();
         return deserializerMap;
@@ -37,6 +40,7 @@ class TournamentRosterMember implements Parsable {
         writer.writeStringValue('avatarUrl', avatarUrl);
         writer.writeStringValue('id', id);
         writer.writeStringValue('name', name);
+        writer.writeStringValue('rosterEntryId', rosterEntryId);
         writer.writeStringValue('source', source);
         writer.writeStringValue('username', username);
     }

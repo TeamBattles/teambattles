@@ -15,7 +15,7 @@ namespace TeamBattles.Sdk.Models
     {
         /// <summary>Number of participants returned.</summary>
         public int? Count { get; set; }
-        /// <summary>Every participant row for the tournament, in creation order.</summary>
+        /// <summary>The entries you may see, in the order they were created.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::TeamBattles.Sdk.Models.TournamentParticipant>? Participants { get; set; }

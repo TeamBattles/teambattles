@@ -1,9 +1,7 @@
 package gg.teambattles.sdk.generated.models;
 
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,9 +20,9 @@ public class ApiTeamProfile implements Parsable {
      */
     private String bannerUrl;
     /**
-     * The createdAt property
+     * ISO 8601 timestamp.
      */
-    private ApiTeamProfileCreatedAt createdAt;
+    private String createdAt;
     /**
      * The description property
      */
@@ -112,11 +110,11 @@ public class ApiTeamProfile implements Parsable {
         return this.bannerUrl;
     }
     /**
-     * Gets the createdAt property value. The createdAt property
-     * @return a {@link ApiTeamProfileCreatedAt}
+     * Gets the createdAt property value. ISO 8601 timestamp.
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ApiTeamProfileCreatedAt getCreatedAt() {
+    public String getCreatedAt() {
         return this.createdAt;
     }
     /**
@@ -152,7 +150,7 @@ public class ApiTeamProfile implements Parsable {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(18);
         deserializerMap.put("avatarUrl", (n) -> { this.setAvatarUrl(n.getStringValue()); });
         deserializerMap.put("bannerUrl", (n) -> { this.setBannerUrl(n.getStringValue()); });
-        deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getObjectValue(ApiTeamProfileCreatedAt::createFromDiscriminatorValue)); });
+        deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getStringValue()); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("draws", (n) -> { this.setDraws(n.getIntegerValue()); });
         deserializerMap.put("experience", (n) -> { this.setExperience(n.getDoubleValue()); });
@@ -274,7 +272,7 @@ public class ApiTeamProfile implements Parsable {
         Objects.requireNonNull(writer);
         writer.writeStringValue("avatarUrl", this.getAvatarUrl());
         writer.writeStringValue("bannerUrl", this.getBannerUrl());
-        writer.writeObjectValue("createdAt", this.getCreatedAt());
+        writer.writeStringValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("description", this.getDescription());
         writer.writeIntegerValue("draws", this.getDraws());
         writer.writeDoubleValue("experience", this.getExperience());
@@ -306,10 +304,10 @@ public class ApiTeamProfile implements Parsable {
         this.bannerUrl = value;
     }
     /**
-     * Sets the createdAt property value. The createdAt property
+     * Sets the createdAt property value. ISO 8601 timestamp.
      * @param value Value to set for the createdAt property.
      */
-    public void setCreatedAt(@jakarta.annotation.Nullable final ApiTeamProfileCreatedAt value) {
+    public void setCreatedAt(@jakarta.annotation.Nullable final String value) {
         this.createdAt = value;
     }
     /**
@@ -416,88 +414,5 @@ public class ApiTeamProfile implements Parsable {
      */
     public void setWins(@jakarta.annotation.Nullable final Integer value) {
         this.wins = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link ApiTeamProfileCreatedAtMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ApiTeamProfileCreatedAt implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ApiTeamProfileCreatedAtMember1}
-         */
-        private ApiTeamProfileCreatedAtMember1 apiTeamProfileCreatedAtMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ApiTeamProfileCreatedAt}
-         */
-        @jakarta.annotation.Nonnull
-        public static ApiTeamProfileCreatedAt createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ApiTeamProfileCreatedAt result = new ApiTeamProfileCreatedAt();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setApiTeamProfileCreatedAtMember1(new ApiTeamProfileCreatedAtMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the ApiTeamProfile_createdAtMember1 property value. Composed type representation for type {@link ApiTeamProfileCreatedAtMember1}
-         * @return a {@link ApiTeamProfileCreatedAtMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ApiTeamProfileCreatedAtMember1 getApiTeamProfileCreatedAtMember1() {
-            return this.apiTeamProfileCreatedAtMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getApiTeamProfileCreatedAtMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getApiTeamProfileCreatedAtMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getApiTeamProfileCreatedAtMember1());
-            }
-        }
-        /**
-         * Sets the ApiTeamProfile_createdAtMember1 property value. Composed type representation for type {@link ApiTeamProfileCreatedAtMember1}
-         * @param value Value to set for the ApiTeamProfile_createdAtMember1 property.
-         */
-        public void setApiTeamProfileCreatedAtMember1(@jakarta.annotation.Nullable final ApiTeamProfileCreatedAtMember1 value) {
-            this.apiTeamProfileCreatedAtMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

@@ -58,6 +58,12 @@ Create and manage keys at [Settings > Developer](https://teambattles.gg/settings
 
 Errors return a JSON body of the form `{ "error": "machine_code", "details": "optional message" }`. Treat the `error` machine code - not the `details` message - as the stable programmatic contract: branch on `error`, and use `details` only for human-readable context (it may be absent on auth and permission errors).
 
+## Upgrading from 0.2 to 0.3.0
+
+In 0.2, most texts, numbers and dates that can be `null`, such as the score of a match, arrived as an object instead of their value. In 0.3.0 you get the value, or `undefined` when the API sends `null`. The types with names that end in `Member1` are gone, so remove them from your code. An object that is `null`, such as `acceptedTeam` in a match without an opponent, still arrives as an empty object, so check its `id`.
+
+Only the libraries changed. The JSON of these fields is the same as before.
+
 ## Documentation
 
 - API reference and guides: https://teambattles.gg/docs/developers

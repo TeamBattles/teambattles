@@ -13,6 +13,8 @@ class TournamentInviteRespondResponse(Parsable):
     accepted: Optional[bool] = None
     # The participant row the acceptance created or reused. Present only when accepted is true; store it, because check-in and withdraw are keyed by it.
     participant_id: Optional[str] = None
+    # Users of the roster who were left out because they are already on another roster in this tournament. Empty when everybody was entered.
+    skipped_user_ids: Optional[list[str]] = None
     # Response generation time (ISO 8601).
     timestamp: Optional[str] = None
     
@@ -35,6 +37,7 @@ class TournamentInviteRespondResponse(Parsable):
         fields: dict[str, Callable[[Any], None]] = {
             "accepted": lambda n : setattr(self, 'accepted', n.get_bool_value()),
             "participantId": lambda n : setattr(self, 'participant_id', n.get_str_value()),
+            "skippedUserIds": lambda n : setattr(self, 'skipped_user_ids', n.get_collection_of_primitive_values(str)),
             "timestamp": lambda n : setattr(self, 'timestamp', n.get_str_value()),
         }
         return fields
@@ -49,6 +52,7 @@ class TournamentInviteRespondResponse(Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_bool_value("accepted", self.accepted)
         writer.write_str_value("participantId", self.participant_id)
+        writer.write_collection_of_primitive_values("skippedUserIds", self.skipped_user_ids)
         writer.write_str_value("timestamp", self.timestamp)
     
 

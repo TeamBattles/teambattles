@@ -13,11 +13,11 @@ class LeaguePenalties(Parsable):
     """
     Penalties and cooldowns for a league.
     """
-    # Enriched member cooldown records (empty when type is penalties).
+    # Enriched member cooldown records (empty when type is penalties). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the cooldown as Platform Staff.
     cooldowns: Optional[list[LeaguePenalties_cooldowns]] = None
     # Combined number of penalties and cooldowns returned.
     count: Optional[int] = None
-    # Enriched penalty records (empty when type is cooldowns).
+    # Enriched penalty records (empty when type is cooldowns). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the penalty as Platform Staff.
     penalties: Optional[list[LeaguePenalties_penalties]] = None
     # Response generation time (ISO 8601).
     timestamp: Optional[str] = None

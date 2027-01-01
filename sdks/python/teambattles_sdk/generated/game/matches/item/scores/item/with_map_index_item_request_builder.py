@@ -33,7 +33,7 @@ class WithMapIndexItemRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: GameSingleMapScoreBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[GameSingleMapScoreResponse]:
         """
-        Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+        Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. A map needs a winner: equal scores are refused with error_score_is_level. Requires the game.scores:write permission.
         param body: Request body for submitting a single map's score (mapIndex comes from the path).
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[GameSingleMapScoreResponse]
@@ -59,7 +59,7 @@ class WithMapIndexItemRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: GameSingleMapScoreBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+        Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. A map needs a winner: equal scores are refused with error_score_is_level. Requires the game.scores:write permission.
         param body: Request body for submitting a single map's score (mapIndex comes from the path).
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace TeamBattles.Sdk.Models
 {
+    /// <summary>
+    /// Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class TournamentDefaultMatchConfig_gameSpecificOptions : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }

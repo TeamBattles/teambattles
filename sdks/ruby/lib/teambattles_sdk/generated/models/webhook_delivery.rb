@@ -145,7 +145,7 @@ module TeamBattlesSdk
                         "isTest" => lambda {|n| @is_test = n.get_boolean_value() },
                         "nextAttemptAt" => lambda {|n| @next_attempt_at = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
                         "status" => lambda {|n| @status = n.get_enum_value(TeamBattlesSdk::Generated::Models::WebhookDeliveryStatus) },
-                        "statusCode" => lambda {|n| @status_code = n.get_object_value(lambda {|pn| WebhookDelivery::WebhookDeliveryStatusCode.create_from_discriminator_value(pn) }) },
+                        "statusCode" => lambda {|n| @status_code = n.get_number_value() },
                         "updatedAt" => lambda {|n| @updated_at = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
                     }
                 end
@@ -226,7 +226,7 @@ module TeamBattlesSdk
                     writer.write_boolean_value("isTest", @is_test)
                     writer.write_object_value("nextAttemptAt", @next_attempt_at)
                     writer.write_enum_value("status", @status)
-                    writer.write_object_value("statusCode", @status_code)
+                    writer.write_number_value("statusCode", @status_code)
                     writer.write_object_value("updatedAt", @updated_at)
                 end
                 ## 
@@ -246,7 +246,7 @@ module TeamBattlesSdk
                 end
                 ## 
                 ## Gets the statusCode property value. Last HTTP response status, or null.
-                ## @return a webhook_delivery_status_code
+                ## @return a integer
                 ## 
                 def status_code
                     return @status_code
@@ -273,77 +273,6 @@ module TeamBattlesSdk
                 ## 
                 def updated_at=(value)
                     @updated_at = value
-                end
-
-                ## 
-                # Composed type wrapper for classes number, WebhookDeliveryStatusCodeMember1
-                class WebhookDeliveryStatusCode
-                    include MicrosoftKiotaAbstractions::Parsable
-                    ## 
-                    # Composed type representation for type number
-                    @integer
-                    ## 
-                    # Composed type representation for type WebhookDeliveryStatusCodeMember1
-                    @webhook_delivery_status_code_member1
-                    ## 
-                    ## Creates a new instance of the appropriate class based on discriminator value
-                    ## @param parse_node The parse node to use to read the discriminator value and create the object
-                    ## @return a webhook_delivery_status_code
-                    ## 
-                    def self.create_from_discriminator_value(parse_node)
-                        raise StandardError, 'parse_node cannot be null' if parse_node.nil?
-                        return WebhookDeliveryStatusCode.new
-                    end
-                    ## 
-                    ## The deserialization information for the current model
-                    ## @return a i_dictionary
-                    ## 
-                    def get_field_deserializers()
-                        return {
-                            "integer" => lambda {|n| @integer = n.get_number_value() },
-                            "WebhookDelivery_statusCodeMember1" => lambda {|n| @webhook_delivery_status_code_member1 = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::WebhookDeliveryStatusCodeMember1.create_from_discriminator_value(pn) }) },
-                        }
-                    end
-                    ## 
-                    ## Gets the integer property value. Composed type representation for type number
-                    ## @return a integer
-                    ## 
-                    def integer
-                        return @integer
-                    end
-                    ## 
-                    ## Sets the integer property value. Composed type representation for type number
-                    ## @param value Value to set for the integer property.
-                    ## @return a void
-                    ## 
-                    def integer=(value)
-                        @integer = value
-                    end
-                    ## 
-                    ## Serializes information the current object
-                    ## @param writer Serialization writer to use to serialize this model
-                    ## @return a void
-                    ## 
-                    def serialize(writer)
-                        raise StandardError, 'writer cannot be null' if writer.nil?
-                        writer.write_number_value("integer", @integer)
-                        writer.write_object_value("WebhookDelivery_statusCodeMember1", @webhook_delivery_status_code_member1)
-                    end
-                    ## 
-                    ## Gets the WebhookDelivery_statusCodeMember1 property value. Composed type representation for type WebhookDeliveryStatusCodeMember1
-                    ## @return a webhook_delivery_status_code_member1
-                    ## 
-                    def webhook_delivery_status_code_member1
-                        return @webhook_delivery_status_code_member1
-                    end
-                    ## 
-                    ## Sets the WebhookDelivery_statusCodeMember1 property value. Composed type representation for type WebhookDeliveryStatusCodeMember1
-                    ## @param value Value to set for the WebhookDelivery_statusCodeMember1 property.
-                    ## @return a void
-                    ## 
-                    def webhook_delivery_status_code_member1=(value)
-                        @webhook_delivery_status_code_member1 = value
-                    end
                 end
             end
         end

@@ -16,7 +16,7 @@ namespace TeamBattles.Sdk.User.GameRanks.Item
     public partial class WithGameItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the TeamBattles.Sdk.user.gameRanks.item.item collection</summary>
-        /// <param name="position">Game mode / playlist of the rank to delete.</param>
+        /// <param name="position">The `id` of the playlist the rank is for.</param>
         /// <returns>A <see cref="global::TeamBattles.Sdk.User.GameRanks.Item.Item.WithModeItemRequestBuilder"/></returns>
         public global::TeamBattles.Sdk.User.GameRanks.Item.Item.WithModeItemRequestBuilder this[string position]
         {

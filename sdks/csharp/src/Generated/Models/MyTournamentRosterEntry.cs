@@ -23,7 +23,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public string ParticipantId { get; set; }
 #endif
-        /// <summary>Roster entry ID. Required by the roster-removal endpoints. This is the caller&apos;s OWN roster row - a captain removing a different player reads that id from the participants endpoint instead.</summary>
+        /// <summary>Roster entry ID. Required by the roster-removal endpoints. This is the caller&apos;s OWN roster row - a captain removing a different player reads that id from GET /tournaments/{identifier}/participants instead, once the team is approved.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RosterEntryId { get; set; }

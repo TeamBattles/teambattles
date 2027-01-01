@@ -10,7 +10,7 @@ module TeamBattlesSdk
             class BillingPayment
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # Total amount as a decimal string.
+                # Total amount in the smallest unit of the currency, as a string: "1999" is 19.99 USD.
                 @amount
                 ## 
                 # ISO 8601 timestamp.
@@ -34,14 +34,14 @@ module TeamBattlesSdk
                 # The status property
                 @status
                 ## 
-                ## Gets the amount property value. Total amount as a decimal string.
+                ## Gets the amount property value. Total amount in the smallest unit of the currency, as a string: "1999" is 19.99 USD.
                 ## @return a string
                 ## 
                 def amount
                     return @amount
                 end
                 ## 
-                ## Sets the amount property value. Total amount as a decimal string.
+                ## Sets the amount property value. Total amount in the smallest unit of the currency, as a string: "1999" is 19.99 USD.
                 ## @param value Value to set for the amount property.
                 ## @return a void
                 ## 

@@ -24,91 +24,7 @@ type ApiPrimaryStream struct {
     // Stream title, when known.
     title *string
     // Current viewer count, when known.
-    viewerCount ApiPrimaryStream_ApiPrimaryStream_viewerCountable
-}
-// ApiPrimaryStream_ApiPrimaryStream_viewerCount composed type wrapper for classes ApiPrimaryStream_viewerCountMember1able, int32
-type ApiPrimaryStream_ApiPrimaryStream_viewerCount struct {
-    // Composed type representation for type ApiPrimaryStream_viewerCountMember1able
-    apiPrimaryStream_viewerCountMember1 ApiPrimaryStream_viewerCountMember1able
-    // Composed type representation for type int32
-    integer *int32
-}
-// NewApiPrimaryStream_ApiPrimaryStream_viewerCount instantiates a new ApiPrimaryStream_ApiPrimaryStream_viewerCount and sets the default values.
-func NewApiPrimaryStream_ApiPrimaryStream_viewerCount()(*ApiPrimaryStream_ApiPrimaryStream_viewerCount) {
-    m := &ApiPrimaryStream_ApiPrimaryStream_viewerCount{
-    }
-    return m
-}
-// CreateApiPrimaryStream_ApiPrimaryStream_viewerCountFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateApiPrimaryStream_ApiPrimaryStream_viewerCountFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewApiPrimaryStream_ApiPrimaryStream_viewerCount()
-    if parseNode != nil {
-        if val, err := parseNode.GetInt32Value(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetInteger(val)
-        } else if val, err := parseNode.GetObjectValue(CreateApiPrimaryStream_viewerCountMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ApiPrimaryStream_viewerCountMember1able); ok {
-                result.SetApiPrimaryStreamViewerCountMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetApiPrimaryStreamViewerCountMember1 gets the ApiPrimaryStream_viewerCountMember1 property value. Composed type representation for type ApiPrimaryStream_viewerCountMember1able
-// returns a ApiPrimaryStream_viewerCountMember1able when successful
-func (m *ApiPrimaryStream_ApiPrimaryStream_viewerCount) GetApiPrimaryStreamViewerCountMember1()(ApiPrimaryStream_viewerCountMember1able) {
-    return m.apiPrimaryStream_viewerCountMember1
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ApiPrimaryStream_ApiPrimaryStream_viewerCount) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetInteger gets the integer property value. Composed type representation for type int32
-// returns a *int32 when successful
-func (m *ApiPrimaryStream_ApiPrimaryStream_viewerCount) GetInteger()(*int32) {
-    return m.integer
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *ApiPrimaryStream_ApiPrimaryStream_viewerCount) GetIsComposedType()(bool) {
-    return true
-}
-// Serialize serializes information the current object
-func (m *ApiPrimaryStream_ApiPrimaryStream_viewerCount) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetInteger() != nil {
-        err := writer.WriteInt32Value("", m.GetInteger())
-        if err != nil {
-            return err
-        }
-    } else if m.GetApiPrimaryStreamViewerCountMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetApiPrimaryStreamViewerCountMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetApiPrimaryStreamViewerCountMember1 sets the ApiPrimaryStream_viewerCountMember1 property value. Composed type representation for type ApiPrimaryStream_viewerCountMember1able
-func (m *ApiPrimaryStream_ApiPrimaryStream_viewerCount) SetApiPrimaryStreamViewerCountMember1(value ApiPrimaryStream_viewerCountMember1able)() {
-    m.apiPrimaryStream_viewerCountMember1 = value
-}
-// SetInteger sets the integer property value. Composed type representation for type int32
-func (m *ApiPrimaryStream_ApiPrimaryStream_viewerCount) SetInteger(value *int32)() {
-    m.integer = value
-}
-type ApiPrimaryStream_ApiPrimaryStream_viewerCountable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetApiPrimaryStreamViewerCountMember1()(ApiPrimaryStream_viewerCountMember1able)
-    GetInteger()(*int32)
-    SetApiPrimaryStreamViewerCountMember1(value ApiPrimaryStream_viewerCountMember1able)()
-    SetInteger(value *int32)()
+    viewerCount *int32
 }
 // NewApiPrimaryStream instantiates a new ApiPrimaryStream and sets the default values.
 func NewApiPrimaryStream()(*ApiPrimaryStream) {
@@ -196,12 +112,12 @@ func (m *ApiPrimaryStream) GetFieldDeserializers()(map[string]func(i878a80d2330e
         return nil
     }
     res["viewerCount"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateApiPrimaryStream_ApiPrimaryStream_viewerCountFromDiscriminatorValue)
+        val, err := n.GetInt32Value()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetViewerCount(val.(ApiPrimaryStream_ApiPrimaryStream_viewerCountable))
+            m.SetViewerCount(val)
         }
         return nil
     }
@@ -243,8 +159,8 @@ func (m *ApiPrimaryStream) GetTitle()(*string) {
     return m.title
 }
 // GetViewerCount gets the viewerCount property value. Current viewer count, when known.
-// returns a ApiPrimaryStream_ApiPrimaryStream_viewerCountable when successful
-func (m *ApiPrimaryStream) GetViewerCount()(ApiPrimaryStream_ApiPrimaryStream_viewerCountable) {
+// returns a *int32 when successful
+func (m *ApiPrimaryStream) GetViewerCount()(*int32) {
     return m.viewerCount
 }
 // Serialize serializes information the current object
@@ -293,7 +209,7 @@ func (m *ApiPrimaryStream) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
         }
     }
     {
-        err := writer.WriteObjectValue("viewerCount", m.GetViewerCount())
+        err := writer.WriteInt32Value("viewerCount", m.GetViewerCount())
         if err != nil {
             return err
         }
@@ -329,7 +245,7 @@ func (m *ApiPrimaryStream) SetTitle(value *string)() {
     m.title = value
 }
 // SetViewerCount sets the viewerCount property value. Current viewer count, when known.
-func (m *ApiPrimaryStream) SetViewerCount(value ApiPrimaryStream_ApiPrimaryStream_viewerCountable)() {
+func (m *ApiPrimaryStream) SetViewerCount(value *int32)() {
     m.viewerCount = value
 }
 type ApiPrimaryStreamable interface {
@@ -341,7 +257,7 @@ type ApiPrimaryStreamable interface {
     GetStreamUrl()(*string)
     GetThumbnailUrl()(*string)
     GetTitle()(*string)
-    GetViewerCount()(ApiPrimaryStream_ApiPrimaryStream_viewerCountable)
+    GetViewerCount()(*int32)
     SetGameName(value *string)()
     SetLastLiveAt(value *string)()
     SetPlatform(value *StreamPlatform)()
@@ -349,5 +265,5 @@ type ApiPrimaryStreamable interface {
     SetStreamUrl(value *string)()
     SetThumbnailUrl(value *string)()
     SetTitle(value *string)()
-    SetViewerCount(value ApiPrimaryStream_ApiPrimaryStream_viewerCountable)()
+    SetViewerCount(value *int32)()
 }

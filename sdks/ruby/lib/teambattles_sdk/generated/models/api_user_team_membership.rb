@@ -16,7 +16,7 @@ module TeamBattlesSdk
                 # Team ID.
                 @id
                 ## 
-                # The joinedAt property
+                # ISO 8601 timestamp.
                 @joined_at
                 ## 
                 # Team name.
@@ -68,7 +68,7 @@ module TeamBattlesSdk
                     return {
                         "avatarUrl" => lambda {|n| @avatar_url = n.get_string_value() },
                         "id" => lambda {|n| @id = n.get_string_value() },
-                        "joinedAt" => lambda {|n| @joined_at = n.get_object_value(lambda {|pn| ApiUserTeamMembership::ApiUserTeamMembershipJoinedAt.create_from_discriminator_value(pn) }) },
+                        "joinedAt" => lambda {|n| @joined_at = n.get_string_value() },
                         "name" => lambda {|n| @name = n.get_string_value() },
                         "organization" => lambda {|n| @organization = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::ApiOrganizationSummary.create_from_discriminator_value(pn) }) },
                         "role" => lambda {|n| @role = n.get_string_value() },
@@ -93,14 +93,14 @@ module TeamBattlesSdk
                     @id = value
                 end
                 ## 
-                ## Gets the joinedAt property value. The joinedAt property
-                ## @return a api_user_team_membership_joined_at
+                ## Gets the joinedAt property value. ISO 8601 timestamp.
+                ## @return a string
                 ## 
                 def joined_at
                     return @joined_at
                 end
                 ## 
-                ## Sets the joinedAt property value. The joinedAt property
+                ## Sets the joinedAt property value. ISO 8601 timestamp.
                 ## @param value Value to set for the joinedAt property.
                 ## @return a void
                 ## 
@@ -161,7 +161,7 @@ module TeamBattlesSdk
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_string_value("avatarUrl", @avatar_url)
                     writer.write_string_value("id", @id)
-                    writer.write_object_value("joinedAt", @joined_at)
+                    writer.write_string_value("joinedAt", @joined_at)
                     writer.write_string_value("name", @name)
                     writer.write_object_value("organization", @organization)
                     writer.write_string_value("role", @role)
@@ -213,77 +213,6 @@ module TeamBattlesSdk
                 ## 
                 def visibility=(value)
                     @visibility = value
-                end
-
-                ## 
-                # Composed type wrapper for classes ApiUserTeamMembershipJoinedAtMember1, string
-                class ApiUserTeamMembershipJoinedAt
-                    include MicrosoftKiotaAbstractions::Parsable
-                    ## 
-                    # Composed type representation for type ApiUserTeamMembershipJoinedAtMember1
-                    @api_user_team_membership_joined_at_member1
-                    ## 
-                    # Composed type representation for type string
-                    @string
-                    ## 
-                    ## Gets the ApiUserTeamMembership_joinedAtMember1 property value. Composed type representation for type ApiUserTeamMembershipJoinedAtMember1
-                    ## @return a api_user_team_membership_joined_at_member1
-                    ## 
-                    def api_user_team_membership_joined_at_member1
-                        return @api_user_team_membership_joined_at_member1
-                    end
-                    ## 
-                    ## Sets the ApiUserTeamMembership_joinedAtMember1 property value. Composed type representation for type ApiUserTeamMembershipJoinedAtMember1
-                    ## @param value Value to set for the ApiUserTeamMembership_joinedAtMember1 property.
-                    ## @return a void
-                    ## 
-                    def api_user_team_membership_joined_at_member1=(value)
-                        @api_user_team_membership_joined_at_member1 = value
-                    end
-                    ## 
-                    ## Creates a new instance of the appropriate class based on discriminator value
-                    ## @param parse_node The parse node to use to read the discriminator value and create the object
-                    ## @return a api_user_team_membership_joined_at
-                    ## 
-                    def self.create_from_discriminator_value(parse_node)
-                        raise StandardError, 'parse_node cannot be null' if parse_node.nil?
-                        return ApiUserTeamMembershipJoinedAt.new
-                    end
-                    ## 
-                    ## The deserialization information for the current model
-                    ## @return a i_dictionary
-                    ## 
-                    def get_field_deserializers()
-                        return {
-                            "ApiUserTeamMembership_joinedAtMember1" => lambda {|n| @api_user_team_membership_joined_at_member1 = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::ApiUserTeamMembershipJoinedAtMember1.create_from_discriminator_value(pn) }) },
-                            "string" => lambda {|n| @string = n.get_string_value() },
-                        }
-                    end
-                    ## 
-                    ## Serializes information the current object
-                    ## @param writer Serialization writer to use to serialize this model
-                    ## @return a void
-                    ## 
-                    def serialize(writer)
-                        raise StandardError, 'writer cannot be null' if writer.nil?
-                        writer.write_object_value("ApiUserTeamMembership_joinedAtMember1", @api_user_team_membership_joined_at_member1)
-                        writer.write_string_value("string", @string)
-                    end
-                    ## 
-                    ## Gets the string property value. Composed type representation for type string
-                    ## @return a string
-                    ## 
-                    def string
-                        return @string
-                    end
-                    ## 
-                    ## Sets the string property value. Composed type representation for type string
-                    ## @param value Value to set for the string property.
-                    ## @return a void
-                    ## 
-                    def string=(value)
-                        @string = value
-                    end
                 end
             end
         end

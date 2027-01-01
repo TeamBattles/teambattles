@@ -13,8 +13,8 @@ type ApiUserTeamMembership struct {
     avatarUrl *string
     // Team ID.
     id *string
-    // The joinedAt property
-    joinedAt ApiUserTeamMembership_ApiUserTeamMembership_joinedAtable
+    // ISO 8601 timestamp.
+    joinedAt *string
     // Team name.
     name *string
     // The organization property
@@ -27,90 +27,6 @@ type ApiUserTeamMembership struct {
     tag *string
     // Public profile visibility setting.
     visibility *ProfileVisibility
-}
-// ApiUserTeamMembership_ApiUserTeamMembership_joinedAt composed type wrapper for classes ApiUserTeamMembership_joinedAtMember1able, string
-type ApiUserTeamMembership_ApiUserTeamMembership_joinedAt struct {
-    // Composed type representation for type ApiUserTeamMembership_joinedAtMember1able
-    apiUserTeamMembership_joinedAtMember1 ApiUserTeamMembership_joinedAtMember1able
-    // Composed type representation for type string
-    string *string
-}
-// NewApiUserTeamMembership_ApiUserTeamMembership_joinedAt instantiates a new ApiUserTeamMembership_ApiUserTeamMembership_joinedAt and sets the default values.
-func NewApiUserTeamMembership_ApiUserTeamMembership_joinedAt()(*ApiUserTeamMembership_ApiUserTeamMembership_joinedAt) {
-    m := &ApiUserTeamMembership_ApiUserTeamMembership_joinedAt{
-    }
-    return m
-}
-// CreateApiUserTeamMembership_ApiUserTeamMembership_joinedAtFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateApiUserTeamMembership_ApiUserTeamMembership_joinedAtFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewApiUserTeamMembership_ApiUserTeamMembership_joinedAt()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateApiUserTeamMembership_joinedAtMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ApiUserTeamMembership_joinedAtMember1able); ok {
-                result.SetApiUserTeamMembershipJoinedAtMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetApiUserTeamMembershipJoinedAtMember1 gets the ApiUserTeamMembership_joinedAtMember1 property value. Composed type representation for type ApiUserTeamMembership_joinedAtMember1able
-// returns a ApiUserTeamMembership_joinedAtMember1able when successful
-func (m *ApiUserTeamMembership_ApiUserTeamMembership_joinedAt) GetApiUserTeamMembershipJoinedAtMember1()(ApiUserTeamMembership_joinedAtMember1able) {
-    return m.apiUserTeamMembership_joinedAtMember1
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ApiUserTeamMembership_ApiUserTeamMembership_joinedAt) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *ApiUserTeamMembership_ApiUserTeamMembership_joinedAt) GetIsComposedType()(bool) {
-    return true
-}
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *ApiUserTeamMembership_ApiUserTeamMembership_joinedAt) GetString()(*string) {
-    return m.string
-}
-// Serialize serializes information the current object
-func (m *ApiUserTeamMembership_ApiUserTeamMembership_joinedAt) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetApiUserTeamMembershipJoinedAtMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetApiUserTeamMembershipJoinedAtMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetApiUserTeamMembershipJoinedAtMember1 sets the ApiUserTeamMembership_joinedAtMember1 property value. Composed type representation for type ApiUserTeamMembership_joinedAtMember1able
-func (m *ApiUserTeamMembership_ApiUserTeamMembership_joinedAt) SetApiUserTeamMembershipJoinedAtMember1(value ApiUserTeamMembership_joinedAtMember1able)() {
-    m.apiUserTeamMembership_joinedAtMember1 = value
-}
-// SetString sets the string property value. Composed type representation for type string
-func (m *ApiUserTeamMembership_ApiUserTeamMembership_joinedAt) SetString(value *string)() {
-    m.string = value
-}
-type ApiUserTeamMembership_ApiUserTeamMembership_joinedAtable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetApiUserTeamMembershipJoinedAtMember1()(ApiUserTeamMembership_joinedAtMember1able)
-    GetString()(*string)
-    SetApiUserTeamMembershipJoinedAtMember1(value ApiUserTeamMembership_joinedAtMember1able)()
-    SetString(value *string)()
 }
 // NewApiUserTeamMembership instantiates a new ApiUserTeamMembership and sets the default values.
 func NewApiUserTeamMembership()(*ApiUserTeamMembership) {
@@ -153,12 +69,12 @@ func (m *ApiUserTeamMembership) GetFieldDeserializers()(map[string]func(i878a80d
         return nil
     }
     res["joinedAt"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateApiUserTeamMembership_ApiUserTeamMembership_joinedAtFromDiscriminatorValue)
+        val, err := n.GetStringValue()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetJoinedAt(val.(ApiUserTeamMembership_ApiUserTeamMembership_joinedAtable))
+            m.SetJoinedAt(val)
         }
         return nil
     }
@@ -229,9 +145,9 @@ func (m *ApiUserTeamMembership) GetFieldDeserializers()(map[string]func(i878a80d
 func (m *ApiUserTeamMembership) GetId()(*string) {
     return m.id
 }
-// GetJoinedAt gets the joinedAt property value. The joinedAt property
-// returns a ApiUserTeamMembership_ApiUserTeamMembership_joinedAtable when successful
-func (m *ApiUserTeamMembership) GetJoinedAt()(ApiUserTeamMembership_ApiUserTeamMembership_joinedAtable) {
+// GetJoinedAt gets the joinedAt property value. ISO 8601 timestamp.
+// returns a *string when successful
+func (m *ApiUserTeamMembership) GetJoinedAt()(*string) {
     return m.joinedAt
 }
 // GetName gets the name property value. Team name.
@@ -279,7 +195,7 @@ func (m *ApiUserTeamMembership) Serialize(writer i878a80d2330e89d26896388a3f487e
         }
     }
     {
-        err := writer.WriteObjectValue("joinedAt", m.GetJoinedAt())
+        err := writer.WriteStringValue("joinedAt", m.GetJoinedAt())
         if err != nil {
             return err
         }
@@ -331,8 +247,8 @@ func (m *ApiUserTeamMembership) SetAvatarUrl(value *string)() {
 func (m *ApiUserTeamMembership) SetId(value *string)() {
     m.id = value
 }
-// SetJoinedAt sets the joinedAt property value. The joinedAt property
-func (m *ApiUserTeamMembership) SetJoinedAt(value ApiUserTeamMembership_ApiUserTeamMembership_joinedAtable)() {
+// SetJoinedAt sets the joinedAt property value. ISO 8601 timestamp.
+func (m *ApiUserTeamMembership) SetJoinedAt(value *string)() {
     m.joinedAt = value
 }
 // SetName sets the name property value. Team name.
@@ -363,7 +279,7 @@ type ApiUserTeamMembershipable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetAvatarUrl()(*string)
     GetId()(*string)
-    GetJoinedAt()(ApiUserTeamMembership_ApiUserTeamMembership_joinedAtable)
+    GetJoinedAt()(*string)
     GetName()(*string)
     GetOrganization()(ApiOrganizationSummaryable)
     GetRole()(*string)
@@ -372,7 +288,7 @@ type ApiUserTeamMembershipable interface {
     GetVisibility()(*ProfileVisibility)
     SetAvatarUrl(value *string)()
     SetId(value *string)()
-    SetJoinedAt(value ApiUserTeamMembership_ApiUserTeamMembership_joinedAtable)()
+    SetJoinedAt(value *string)()
     SetName(value *string)()
     SetOrganization(value ApiOrganizationSummaryable)()
     SetRole(value *string)()

@@ -33,7 +33,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>Whether the endpoint receives deliveries.</summary>
+        /// <summary>Whether the endpoint is turned on. All endpoints but those for a league also read false while they can&apos;t get events: from a week after your developer plan ended, after you lost the role in the team or organization, or after that was deleted. An endpoint for a league reads false once the league is shut down.</summary>
         public bool? IsActive { get; set; }
         /// <summary>Human label, or null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -47,7 +47,7 @@ namespace TeamBattles.Sdk.Models
         public double? LastDeliveredAt { get; set; }
         /// <summary>Epoch ms of the last failed delivery, or null.</summary>
         public double? LastFailedAt { get; set; }
-        /// <summary>Stringified bound scope id.</summary>
+        /// <summary>What it is for: the id of the user, league, team or organization, or the slug of the game.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ScopeId { get; set; }

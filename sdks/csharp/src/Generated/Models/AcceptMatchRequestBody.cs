@@ -13,7 +13,7 @@ namespace TeamBattles.Sdk.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AcceptMatchRequestBody : IAdditionalDataHolder, IParsable
     {
-        /// <summary>Active roster user IDs for the acceptance request.</summary>
+        /// <summary>Active roster user IDs for the acceptance request. Nobody from the other team&apos;s line-up. Players beyond the match&apos;s `teamSize` are put at the end of the bench, and somebody listed twice counts once.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? ActiveRoster { get; set; }
@@ -23,7 +23,7 @@ namespace TeamBattles.Sdk.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Optional bench roster users.</summary>
+        /// <summary>Optional bench roster users. Nobody from the other team&apos;s line-up.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::TeamBattles.Sdk.Models.AcceptMatchRequestBody_benchRoster>? BenchRoster { get; set; }

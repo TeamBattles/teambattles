@@ -17,7 +17,7 @@ class TournamentActivityActor implements Parsable
     private ?string $id = null;
     
     /**
-     * @var bool|null $isPlatformStaff Present and true when a TeamBattles Platform Staff member took the action under audited elevation. username and name are suppressed in that case - only id is retained.
+     * @var bool|null $isPlatformStaff Present and true when TeamBattles staff took the action as Platform Staff. Every review of the tournament counts (approved, rejected, changes_approved, changes_rejected). username and name are then left out and only id is kept.
     */
     private ?bool $isPlatformStaff = null;
     
@@ -63,7 +63,7 @@ class TournamentActivityActor implements Parsable
     }
 
     /**
-     * Gets the isPlatformStaff property value. Present and true when a TeamBattles Platform Staff member took the action under audited elevation. username and name are suppressed in that case - only id is retained.
+     * Gets the isPlatformStaff property value. Present and true when TeamBattles staff took the action as Platform Staff. Every review of the tournament counts (approved, rejected, changes_approved, changes_rejected). username and name are then left out and only id is kept.
      * @return bool|null
     */
     public function getIsPlatformStaff(): ?bool {
@@ -106,7 +106,7 @@ class TournamentActivityActor implements Parsable
     }
 
     /**
-     * Sets the isPlatformStaff property value. Present and true when a TeamBattles Platform Staff member took the action under audited elevation. username and name are suppressed in that case - only id is retained.
+     * Sets the isPlatformStaff property value. Present and true when TeamBattles staff took the action as Platform Staff. Every review of the tournament counts (approved, rejected, changes_approved, changes_rejected). username and name are then left out and only id is kept.
      * @param bool|null $value Value to set for the isPlatformStaff property.
     */
     public function setIsPlatformStaff(?bool $value): void {

@@ -11,7 +11,7 @@ import (
 type TournamentActivityActor struct {
     // Actor's user ID.
     id *string
-    // Present and true when a TeamBattles Platform Staff member took the action under audited elevation. username and name are suppressed in that case - only id is retained.
+    // Present and true when TeamBattles staff took the action as Platform Staff. Every review of the tournament counts (approved, rejected, changes_approved, changes_rejected). username and name are then left out and only id is kept.
     isPlatformStaff *bool
     // Display name. Omitted when the action was taken by Platform Staff.
     name *string
@@ -80,7 +80,7 @@ func (m *TournamentActivityActor) GetFieldDeserializers()(map[string]func(i878a8
 func (m *TournamentActivityActor) GetId()(*string) {
     return m.id
 }
-// GetIsPlatformStaff gets the isPlatformStaff property value. Present and true when a TeamBattles Platform Staff member took the action under audited elevation. username and name are suppressed in that case - only id is retained.
+// GetIsPlatformStaff gets the isPlatformStaff property value. Present and true when TeamBattles staff took the action as Platform Staff. Every review of the tournament counts (approved, rejected, changes_approved, changes_rejected). username and name are then left out and only id is kept.
 // returns a *bool when successful
 func (m *TournamentActivityActor) GetIsPlatformStaff()(*bool) {
     return m.isPlatformStaff
@@ -127,7 +127,7 @@ func (m *TournamentActivityActor) Serialize(writer i878a80d2330e89d26896388a3f48
 func (m *TournamentActivityActor) SetId(value *string)() {
     m.id = value
 }
-// SetIsPlatformStaff sets the isPlatformStaff property value. Present and true when a TeamBattles Platform Staff member took the action under audited elevation. username and name are suppressed in that case - only id is retained.
+// SetIsPlatformStaff sets the isPlatformStaff property value. Present and true when TeamBattles staff took the action as Platform Staff. Every review of the tournament counts (approved, rejected, changes_approved, changes_rejected). username and name are then left out and only id is kept.
 func (m *TournamentActivityActor) SetIsPlatformStaff(value *bool)() {
     m.isPlatformStaff = value
 }

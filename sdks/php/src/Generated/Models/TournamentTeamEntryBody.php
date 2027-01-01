@@ -19,7 +19,7 @@ class TournamentTeamEntryBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var array<string>|null $roster User IDs to register as the team's tournament roster. Every entry must be an ACTIVE member of the team named in the path, and the array must hold at least the tournament's teamSize members - a shorter roster answers 400 error_roster_too_small. Users already rostered in this tournament are skipped rather than rejected.
+     * @var array<string>|null $roster User IDs to register as the team's tournament roster. Every entry must be an ACTIVE member of the team named in the path, and the array must hold at least the tournament's teamSize members - a shorter roster answers 400 error_roster_too_small. A user listed twice counts once. Users already on another roster in this tournament are left out and named in skippedUserIds. If fewer than teamSize remain without them, the request answers 409 error_roster_players_taken and its details list their IDs. Everybody else must have linked the account the game asks for, or the request answers 403 error_roster_connection_required and its details list who has not.
     */
     private ?array $roster = null;
     
@@ -66,7 +66,7 @@ class TournamentTeamEntryBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the roster property value. User IDs to register as the team's tournament roster. Every entry must be an ACTIVE member of the team named in the path, and the array must hold at least the tournament's teamSize members - a shorter roster answers 400 error_roster_too_small. Users already rostered in this tournament are skipped rather than rejected.
+     * Gets the roster property value. User IDs to register as the team's tournament roster. Every entry must be an ACTIVE member of the team named in the path, and the array must hold at least the tournament's teamSize members - a shorter roster answers 400 error_roster_too_small. A user listed twice counts once. Users already on another roster in this tournament are left out and named in skippedUserIds. If fewer than teamSize remain without them, the request answers 409 error_roster_players_taken and its details list their IDs. Everybody else must have linked the account the game asks for, or the request answers 403 error_roster_connection_required and its details list who has not.
      * @return array<string>|null
     */
     public function getRoster(): ?array {
@@ -91,7 +91,7 @@ class TournamentTeamEntryBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the roster property value. User IDs to register as the team's tournament roster. Every entry must be an ACTIVE member of the team named in the path, and the array must hold at least the tournament's teamSize members - a shorter roster answers 400 error_roster_too_small. Users already rostered in this tournament are skipped rather than rejected.
+     * Sets the roster property value. User IDs to register as the team's tournament roster. Every entry must be an ACTIVE member of the team named in the path, and the array must hold at least the tournament's teamSize members - a shorter roster answers 400 error_roster_too_small. A user listed twice counts once. Users already on another roster in this tournament are left out and named in skippedUserIds. If fewer than teamSize remain without them, the request answers 409 error_roster_players_taken and its details list their IDs. Everybody else must have linked the account the game asks for, or the request answers 403 error_roster_connection_required and its details list who has not.
      * @param array<string>|null $value Value to set for the roster property.
     */
     public function setRoster(?array $value): void {

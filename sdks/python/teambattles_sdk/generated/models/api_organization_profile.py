@@ -5,7 +5,6 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .api_organization_profile_created_at import ApiOrganizationProfile_createdAt
     from .profile_visibility import ProfileVisibility
 
 @dataclass
@@ -17,8 +16,8 @@ class ApiOrganizationProfile(Parsable):
     avatar_url: Optional[str] = None
     # The bannerUrl property
     banner_url: Optional[str] = None
-    # The createdAt property
-    created_at: Optional[ApiOrganizationProfile_createdAt] = None
+    # ISO 8601 timestamp.
+    created_at: Optional[str] = None
     # The description property
     description: Optional[str] = None
     # The draws property
@@ -64,16 +63,14 @@ class ApiOrganizationProfile(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .api_organization_profile_created_at import ApiOrganizationProfile_createdAt
         from .profile_visibility import ProfileVisibility
 
-        from .api_organization_profile_created_at import ApiOrganizationProfile_createdAt
         from .profile_visibility import ProfileVisibility
 
         fields: dict[str, Callable[[Any], None]] = {
             "avatarUrl": lambda n : setattr(self, 'avatar_url', n.get_str_value()),
             "bannerUrl": lambda n : setattr(self, 'banner_url', n.get_str_value()),
-            "createdAt": lambda n : setattr(self, 'created_at', n.get_object_value(ApiOrganizationProfile_createdAt)),
+            "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
             "description": lambda n : setattr(self, 'description', n.get_str_value()),
             "draws": lambda n : setattr(self, 'draws', n.get_int_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
@@ -101,7 +98,7 @@ class ApiOrganizationProfile(Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_str_value("avatarUrl", self.avatar_url)
         writer.write_str_value("bannerUrl", self.banner_url)
-        writer.write_object_value("createdAt", self.created_at)
+        writer.write_str_value("createdAt", self.created_at)
         writer.write_str_value("description", self.description)
         writer.write_int_value("draws", self.draws)
         writer.write_str_value("id", self.id)

@@ -12,7 +12,7 @@ class LeagueSeason(Parsable):
     """
     Single league season response.
     """
-    # The requested league season.
+    # The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
     season: Optional[LeagueSeason_season] = None
     # Response generation time (ISO 8601).
     timestamp: Optional[str] = None

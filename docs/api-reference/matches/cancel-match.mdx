@@ -18,11 +18,14 @@ Your team takes the loss if you cancel one of these more than 24 hours after it 
 - an open challenge
 - an accepted or ready league match
 
-A league can set a different time limit. Cancelling a league challenge is always free once the league has changed its rules so that the other team can no longer accept it.
+A league can set a different time limit. If your team accepted a league challenge, it has no free time: cancelling it always counts as a forfeit by your team.
+
+Cancelling a league challenge is always free once the league has changed its rules so that the other team can no longer accept it, and while the other team has too few players for the league.
 
 The response looks the same in both cases. To find out what happened, read the match: its status is `CANCELLED` or `FORFEITED`.
 
 ## Good to know
 
+- A tournament match can't be cancelled and answers `400 error_cancel_requires_forfeit`. To give it up, use [Forfeit Match](/api-reference/matches/forfeit-match).
 - A match that has started cannot be cancelled and answers `400 error_match_already_started`.
 - Send an [`Idempotency-Key`](/developers/idempotency) header to retry safely.

@@ -15,11 +15,11 @@ namespace TeamBattles.Sdk.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Game definition ID to set the rank for (a playable game).</summary>
+        /// <summary>The game to set the rank for: the `id` of a playable game from GET /games.</summary>
         public global::TeamBattles.Sdk.Models.GameRankUpsertBody_gameId? GameId { get; set; }
         /// <summary>Whether the player is in the Top 250 ladder.</summary>
         public bool? IsTop250 { get; set; }
-        /// <summary>Game mode / playlist the rank applies to (a valid playlist ID).</summary>
+        /// <summary>The `id` of the playlist the rank is for, from GET /games/{id}/playlists.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Mode { get; set; }

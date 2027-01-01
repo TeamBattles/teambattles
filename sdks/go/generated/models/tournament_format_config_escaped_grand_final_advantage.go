@@ -12,7 +12,7 @@ type TournamentFormatConfig_grandFinalAdvantage struct {
     additionalData map[string]any
     // The type property
     typeEscaped *TournamentFormatConfig_grandFinalAdvantage_type
-    // Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only.
+    // Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only. At least one win has to be played for, so a double elimination takes at most 1 for a best of 3 grand final, 2 for a best of 5, 3 for a best of 7, and 0 for a best of 1. More answers 400 error_invalid_input, except on an update that leaves the stored head start and the length of the final as they are.
     winHeadstart *int32
 }
 // NewTournamentFormatConfig_grandFinalAdvantage instantiates a new TournamentFormatConfig_grandFinalAdvantage and sets the default values.
@@ -63,7 +63,7 @@ func (m *TournamentFormatConfig_grandFinalAdvantage) GetFieldDeserializers()(map
 func (m *TournamentFormatConfig_grandFinalAdvantage) GetTypeEscaped()(*TournamentFormatConfig_grandFinalAdvantage_type) {
     return m.typeEscaped
 }
-// GetWinHeadstart gets the winHeadstart property value. Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only.
+// GetWinHeadstart gets the winHeadstart property value. Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only. At least one win has to be played for, so a double elimination takes at most 1 for a best of 3 grand final, 2 for a best of 5, 3 for a best of 7, and 0 for a best of 1. More answers 400 error_invalid_input, except on an update that leaves the stored head start and the length of the final as they are.
 // returns a *int32 when successful
 func (m *TournamentFormatConfig_grandFinalAdvantage) GetWinHeadstart()(*int32) {
     return m.winHeadstart
@@ -99,7 +99,7 @@ func (m *TournamentFormatConfig_grandFinalAdvantage) SetAdditionalData(value map
 func (m *TournamentFormatConfig_grandFinalAdvantage) SetTypeEscaped(value *TournamentFormatConfig_grandFinalAdvantage_type)() {
     m.typeEscaped = value
 }
-// SetWinHeadstart sets the winHeadstart property value. Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only.
+// SetWinHeadstart sets the winHeadstart property value. Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only. At least one win has to be played for, so a double elimination takes at most 1 for a best of 3 grand final, 2 for a best of 5, 3 for a best of 7, and 0 for a best of 1. More answers 400 error_invalid_input, except on an update that leaves the stored head start and the length of the final as they are.
 func (m *TournamentFormatConfig_grandFinalAdvantage) SetWinHeadstart(value *int32)() {
     m.winHeadstart = value
 }

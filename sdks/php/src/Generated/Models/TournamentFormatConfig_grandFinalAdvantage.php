@@ -20,7 +20,7 @@ class TournamentFormatConfig_grandFinalAdvantage implements AdditionalDataHolder
     private ?TournamentFormatConfig_grandFinalAdvantage_type $type = null;
     
     /**
-     * @var int|null $winHeadstart Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only.
+     * @var int|null $winHeadstart Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only. At least one win has to be played for, so a double elimination takes at most 1 for a best of 3 grand final, 2 for a best of 5, 3 for a best of 7, and 0 for a best of 1. More answers 400 error_invalid_input, except on an update that leaves the stored head start and the length of the final as they are.
     */
     private ?int $winHeadstart = null;
     
@@ -69,7 +69,7 @@ class TournamentFormatConfig_grandFinalAdvantage implements AdditionalDataHolder
     }
 
     /**
-     * Gets the winHeadstart property value. Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only.
+     * Gets the winHeadstart property value. Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only. At least one win has to be played for, so a double elimination takes at most 1 for a best of 3 grand final, 2 for a best of 5, 3 for a best of 7, and 0 for a best of 1. More answers 400 error_invalid_input, except on an update that leaves the stored head start and the length of the final as they are.
      * @return int|null
     */
     public function getWinHeadstart(): ?int {
@@ -103,7 +103,7 @@ class TournamentFormatConfig_grandFinalAdvantage implements AdditionalDataHolder
     }
 
     /**
-     * Sets the winHeadstart property value. Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only.
+     * Sets the winHeadstart property value. Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only. At least one win has to be played for, so a double elimination takes at most 1 for a best of 3 grand final, 2 for a best of 5, 3 for a best of 7, and 0 for a best of 1. More answers 400 error_invalid_input, except on an update that leaves the stored head start and the length of the final as they are.
      * @param int|null $value Value to set for the winHeadstart property.
     */
     public function setWinHeadstart(?int $value): void {

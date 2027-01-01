@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface ScoresRequestBuilder extends BaseRequestBuilder<ScoresRequestBuilder> {
     /**
-     * Retrieve every map score for a match plus a series summary. Returns the full unpaginated list of map scores (no cursor or limit) and a seriesScore counting map wins per side, computed only from CONFIRMED maps and awarding a map to the side with the strictly higher score (equal scores count for neither). Each score's scoreStatus is CONFIRMED or PENDING; submittedBy, confirmedBy, and createdAt may be null. Screenshot URLs are suppressed (empty array) for any score whose API-uploaded image has not passed content moderation. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read. The caller must be an active member of one of the match's two teams; non-participants receive 403, unless they hold a TeamBattles staff role, which can read any match's scores.
+     * Retrieve every map score for a match plus a series summary. Returns the full unpaginated list of map scores (no cursor or limit) and a seriesScore counting map wins per side, computed only from CONFIRMED maps and awarding a map to the side with the strictly higher score (equal scores count for neither). Each score's scoreStatus is CONFIRMED or PENDING; submittedBy, confirmedBy, and createdAt may be null. Screenshot URLs are suppressed (empty array) for any score whose API-uploaded image has not passed content moderation. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read. Open to everybody who can read the match itself with GET /matches/{matchId}: everybody else receives 403.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<MapScores>}
      * @throws {ErrorEscaped} error when the service returns a 401 status code
@@ -20,7 +20,7 @@ export interface ScoresRequestBuilder extends BaseRequestBuilder<ScoresRequestBu
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<MapScores | undefined>;
     /**
-     * Confirm a map score submitted by the opposing team. Only a captain, co-captain, or org owner of the opposing team can confirm (cannot confirm own team's submission). Requires the matches.team_matches:read-write permission.
+     * Confirm a map score submitted by the opposing team. Only a captain, co-captain, or org owner of the opposing team can confirm (cannot confirm own team's submission). If objectives were reported with the score, say which of them you agree to. Requires the matches.team_matches:read-write permission.
      * @param body Confirmation payload identifying the map score to confirm.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ScoreSubmissionResult>}
@@ -28,10 +28,11 @@ export interface ScoresRequestBuilder extends BaseRequestBuilder<ScoresRequestBu
      * @throws {ErrorEscaped} error when the service returns a 401 status code
      * @throws {ErrorEscaped} error when the service returns a 403 status code
      * @throws {ErrorEscaped} error when the service returns a 404 status code
+     * @throws {ErrorEscaped} error when the service returns a 409 status code
      */
      patch(body: ConfirmScoreBody, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<ScoreSubmissionResult | undefined>;
     /**
-     * Submit or overwrite a map score for a match. Only a captain, co-captain, or org owner of a participating team can submit. Requires the matches.team_matches:read-write permission.
+     * Submit a map score for a match, or replace one that is not confirmed yet. A confirmed score is final: another one answers 400 error_score_already_confirmed, or 409 error_match_not_in_valid_state once the match is over, and a mistake goes through a support ticket. Only a captain, co-captain, or org owner of a participating team can submit. A map needs a winner: equal scores are refused with error_score_is_level. With the score that can decide the match you can also report which match objectives were reached. Requires the matches.team_matches:read-write permission.
      * @param body Map score submission payload for a single map.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ScoreSubmissionResult>}
@@ -42,20 +43,20 @@ export interface ScoresRequestBuilder extends BaseRequestBuilder<ScoresRequestBu
      */
      post(body: SubmitScoreBody, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<ScoreSubmissionResult | undefined>;
     /**
-     * Retrieve every map score for a match plus a series summary. Returns the full unpaginated list of map scores (no cursor or limit) and a seriesScore counting map wins per side, computed only from CONFIRMED maps and awarding a map to the side with the strictly higher score (equal scores count for neither). Each score's scoreStatus is CONFIRMED or PENDING; submittedBy, confirmedBy, and createdAt may be null. Screenshot URLs are suppressed (empty array) for any score whose API-uploaded image has not passed content moderation. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read. The caller must be an active member of one of the match's two teams; non-participants receive 403, unless they hold a TeamBattles staff role, which can read any match's scores.
+     * Retrieve every map score for a match plus a series summary. Returns the full unpaginated list of map scores (no cursor or limit) and a seriesScore counting map wins per side, computed only from CONFIRMED maps and awarding a map to the side with the strictly higher score (equal scores count for neither). Each score's scoreStatus is CONFIRMED or PENDING; submittedBy, confirmedBy, and createdAt may be null. Screenshot URLs are suppressed (empty array) for any score whose API-uploaded image has not passed content moderation. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read. Open to everybody who can read the match itself with GET /matches/{matchId}: everybody else receives 403.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
     /**
-     * Confirm a map score submitted by the opposing team. Only a captain, co-captain, or org owner of the opposing team can confirm (cannot confirm own team's submission). Requires the matches.team_matches:read-write permission.
+     * Confirm a map score submitted by the opposing team. Only a captain, co-captain, or org owner of the opposing team can confirm (cannot confirm own team's submission). If objectives were reported with the score, say which of them you agree to. Requires the matches.team_matches:read-write permission.
      * @param body Confirmation payload identifying the map score to confirm.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toPatchRequestInformation(body: ConfirmScoreBody, requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
     /**
-     * Submit or overwrite a map score for a match. Only a captain, co-captain, or org owner of a participating team can submit. Requires the matches.team_matches:read-write permission.
+     * Submit a map score for a match, or replace one that is not confirmed yet. A confirmed score is final: another one answers 400 error_score_already_confirmed, or 409 error_match_not_in_valid_state once the match is over, and a mistake goes through a support ticket. Only a captain, co-captain, or org owner of a participating team can submit. A map needs a winner: equal scores are refused with error_score_is_level. With the score that can decide the match you can also report which match objectives were reached. Requires the matches.team_matches:read-write permission.
      * @param body Map score submission payload for a single map.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
@@ -89,6 +90,7 @@ export const ScoresRequestBuilderRequestsMetadata: RequestsMetadata = {
             401: createErrorEscapedFromDiscriminatorValue as ParsableFactory<Parsable>,
             403: createErrorEscapedFromDiscriminatorValue as ParsableFactory<Parsable>,
             404: createErrorEscapedFromDiscriminatorValue as ParsableFactory<Parsable>,
+            409: createErrorEscapedFromDiscriminatorValue as ParsableFactory<Parsable>,
         },
         adapterMethodName: "send",
         responseBodyFactory:  createScoreSubmissionResultFromDiscriminatorValue,

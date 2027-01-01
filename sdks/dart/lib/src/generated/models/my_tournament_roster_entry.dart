@@ -9,7 +9,7 @@ class MyTournamentRosterEntry implements Parsable {
     double? addedAt;
     ///  Participant whose roster the caller is on.
     String? participantId;
-    ///  Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from the participants endpoint instead.
+    ///  Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from GET /tournaments/{identifier}/participants instead, once the team is approved.
     String? rosterEntryId;
     ///  How a player reached a participant's tournament roster.
     TournamentRosterSource? source;

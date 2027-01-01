@@ -47,9 +47,9 @@ class TournamentFreeAgent implements Parsable
     private ?string $username = null;
     
     /**
-     * @var TournamentFreeAgent_viewerOfferStatus|null $viewerOfferStatus PENDING when `viewerParticipantId` was supplied AND authorized AND that participant has an open offer to this agent; null otherwise. An unauthorized or stale `viewerParticipantId` fails soft to null rather than erroring.
+     * @var string|null $viewerOfferStatus PENDING when `viewerParticipantId` was supplied AND authorized AND that participant has an open offer to this agent; null otherwise. An unauthorized or stale `viewerParticipantId` fails soft to null rather than erroring.
     */
-    private ?TournamentFreeAgent_viewerOfferStatus $viewerOfferStatus = null;
+    private ?string $viewerOfferStatus = null;
     
     /**
      * Creates a new instance of the appropriate class based on discriminator value
@@ -90,7 +90,7 @@ class TournamentFreeAgent implements Parsable
             'note' => fn(ParseNode $n) => $o->setNote($n->getStringValue()),
             'userId' => fn(ParseNode $n) => $o->setUserId($n->getStringValue()),
             'username' => fn(ParseNode $n) => $o->setUsername($n->getStringValue()),
-            'viewerOfferStatus' => fn(ParseNode $n) => $o->setViewerOfferStatus($n->getObjectValue([TournamentFreeAgent_viewerOfferStatus::class, 'createFromDiscriminatorValue'])),
+            'viewerOfferStatus' => fn(ParseNode $n) => $o->setViewerOfferStatus($n->getStringValue()),
         ];
     }
 
@@ -136,9 +136,9 @@ class TournamentFreeAgent implements Parsable
 
     /**
      * Gets the viewerOfferStatus property value. PENDING when `viewerParticipantId` was supplied AND authorized AND that participant has an open offer to this agent; null otherwise. An unauthorized or stale `viewerParticipantId` fails soft to null rather than erroring.
-     * @return TournamentFreeAgent_viewerOfferStatus|null
+     * @return string|null
     */
-    public function getViewerOfferStatus(): ?TournamentFreeAgent_viewerOfferStatus {
+    public function getViewerOfferStatus(): ?string {
         return $this->viewerOfferStatus;
     }
 
@@ -154,7 +154,7 @@ class TournamentFreeAgent implements Parsable
         $writer->writeStringValue('note', $this->getNote());
         $writer->writeStringValue('userId', $this->getUserId());
         $writer->writeStringValue('username', $this->getUsername());
-        $writer->writeObjectValue('viewerOfferStatus', $this->getViewerOfferStatus());
+        $writer->writeStringValue('viewerOfferStatus', $this->getViewerOfferStatus());
     }
 
     /**
@@ -215,9 +215,9 @@ class TournamentFreeAgent implements Parsable
 
     /**
      * Sets the viewerOfferStatus property value. PENDING when `viewerParticipantId` was supplied AND authorized AND that participant has an open offer to this agent; null otherwise. An unauthorized or stale `viewerParticipantId` fails soft to null rather than erroring.
-     * @param TournamentFreeAgent_viewerOfferStatus|null $value Value to set for the viewerOfferStatus property.
+     * @param string|null $value Value to set for the viewerOfferStatus property.
     */
-    public function setViewerOfferStatus(?TournamentFreeAgent_viewerOfferStatus $value): void {
+    public function setViewerOfferStatus(?string $value): void {
         $this->viewerOfferStatus = $value;
     }
 

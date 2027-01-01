@@ -11,11 +11,11 @@ import (
 type GameRankUpsertBody struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // Game definition ID to set the rank for (a playable game).
+    // The game to set the rank for: the `id` of a playable game from GET /games.
     gameId *GameRankUpsertBody_gameId
     // Whether the player is in the Top 250 ladder.
     isTop250 *bool
-    // Game mode / playlist the rank applies to (a valid playlist ID).
+    // The `id` of the playlist the rank is for, from GET /games/{id}/playlists.
     mode *string
     // Skill rating (integer, 0-100000).
     sr *int32
@@ -107,7 +107,7 @@ func (m *GameRankUpsertBody) GetFieldDeserializers()(map[string]func(i878a80d233
     }
     return res
 }
-// GetGameId gets the gameId property value. Game definition ID to set the rank for (a playable game).
+// GetGameId gets the gameId property value. The game to set the rank for: the `id` of a playable game from GET /games.
 // returns a *GameRankUpsertBody_gameId when successful
 func (m *GameRankUpsertBody) GetGameId()(*GameRankUpsertBody_gameId) {
     return m.gameId
@@ -117,7 +117,7 @@ func (m *GameRankUpsertBody) GetGameId()(*GameRankUpsertBody_gameId) {
 func (m *GameRankUpsertBody) GetIsTop250()(*bool) {
     return m.isTop250
 }
-// GetMode gets the mode property value. Game mode / playlist the rank applies to (a valid playlist ID).
+// GetMode gets the mode property value. The `id` of the playlist the rank is for, from GET /games/{id}/playlists.
 // returns a *string when successful
 func (m *GameRankUpsertBody) GetMode()(*string) {
     return m.mode
@@ -188,7 +188,7 @@ func (m *GameRankUpsertBody) Serialize(writer i878a80d2330e89d26896388a3f487eef2
 func (m *GameRankUpsertBody) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetGameId sets the gameId property value. Game definition ID to set the rank for (a playable game).
+// SetGameId sets the gameId property value. The game to set the rank for: the `id` of a playable game from GET /games.
 func (m *GameRankUpsertBody) SetGameId(value *GameRankUpsertBody_gameId)() {
     m.gameId = value
 }
@@ -196,7 +196,7 @@ func (m *GameRankUpsertBody) SetGameId(value *GameRankUpsertBody_gameId)() {
 func (m *GameRankUpsertBody) SetIsTop250(value *bool)() {
     m.isTop250 = value
 }
-// SetMode sets the mode property value. Game mode / playlist the rank applies to (a valid playlist ID).
+// SetMode sets the mode property value. The `id` of the playlist the rank is for, from GET /games/{id}/playlists.
 func (m *GameRankUpsertBody) SetMode(value *string)() {
     m.mode = value
 }

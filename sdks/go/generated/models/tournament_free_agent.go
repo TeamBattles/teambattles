@@ -24,91 +24,7 @@ type TournamentFreeAgent struct {
     // Username.
     username *string
     // PENDING when `viewerParticipantId` was supplied AND authorized AND that participant has an open offer to this agent; null otherwise. An unauthorized or stale `viewerParticipantId` fails soft to null rather than erroring.
-    viewerOfferStatus TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatusable
-}
-// TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatus composed type wrapper for classes string, TournamentFreeAgent_viewerOfferStatusMember1able
-type TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatus struct {
-    // Composed type representation for type string
-    string *string
-    // Composed type representation for type TournamentFreeAgent_viewerOfferStatusMember1able
-    tournamentFreeAgent_viewerOfferStatusMember1 TournamentFreeAgent_viewerOfferStatusMember1able
-}
-// NewTournamentFreeAgent_TournamentFreeAgent_viewerOfferStatus instantiates a new TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatus and sets the default values.
-func NewTournamentFreeAgent_TournamentFreeAgent_viewerOfferStatus()(*TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatus) {
-    m := &TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatus{
-    }
-    return m
-}
-// CreateTournamentFreeAgent_TournamentFreeAgent_viewerOfferStatusFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateTournamentFreeAgent_TournamentFreeAgent_viewerOfferStatusFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewTournamentFreeAgent_TournamentFreeAgent_viewerOfferStatus()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateTournamentFreeAgent_viewerOfferStatusMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(TournamentFreeAgent_viewerOfferStatusMember1able); ok {
-                result.SetTournamentFreeAgentViewerOfferStatusMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatus) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatus) GetIsComposedType()(bool) {
-    return true
-}
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatus) GetString()(*string) {
-    return m.string
-}
-// GetTournamentFreeAgentViewerOfferStatusMember1 gets the TournamentFreeAgent_viewerOfferStatusMember1 property value. Composed type representation for type TournamentFreeAgent_viewerOfferStatusMember1able
-// returns a TournamentFreeAgent_viewerOfferStatusMember1able when successful
-func (m *TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatus) GetTournamentFreeAgentViewerOfferStatusMember1()(TournamentFreeAgent_viewerOfferStatusMember1able) {
-    return m.tournamentFreeAgent_viewerOfferStatusMember1
-}
-// Serialize serializes information the current object
-func (m *TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatus) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetTournamentFreeAgentViewerOfferStatusMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetTournamentFreeAgentViewerOfferStatusMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetString sets the string property value. Composed type representation for type string
-func (m *TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatus) SetString(value *string)() {
-    m.string = value
-}
-// SetTournamentFreeAgentViewerOfferStatusMember1 sets the TournamentFreeAgent_viewerOfferStatusMember1 property value. Composed type representation for type TournamentFreeAgent_viewerOfferStatusMember1able
-func (m *TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatus) SetTournamentFreeAgentViewerOfferStatusMember1(value TournamentFreeAgent_viewerOfferStatusMember1able)() {
-    m.tournamentFreeAgent_viewerOfferStatusMember1 = value
-}
-type TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatusable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetString()(*string)
-    GetTournamentFreeAgentViewerOfferStatusMember1()(TournamentFreeAgent_viewerOfferStatusMember1able)
-    SetString(value *string)()
-    SetTournamentFreeAgentViewerOfferStatusMember1(value TournamentFreeAgent_viewerOfferStatusMember1able)()
+    viewerOfferStatus *string
 }
 // NewTournamentFreeAgent instantiates a new TournamentFreeAgent and sets the default values.
 func NewTournamentFreeAgent()(*TournamentFreeAgent) {
@@ -206,12 +122,12 @@ func (m *TournamentFreeAgent) GetFieldDeserializers()(map[string]func(i878a80d23
         return nil
     }
     res["viewerOfferStatus"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateTournamentFreeAgent_TournamentFreeAgent_viewerOfferStatusFromDiscriminatorValue)
+        val, err := n.GetStringValue()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetViewerOfferStatus(val.(TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatusable))
+            m.SetViewerOfferStatus(val)
         }
         return nil
     }
@@ -243,8 +159,8 @@ func (m *TournamentFreeAgent) GetUsername()(*string) {
     return m.username
 }
 // GetViewerOfferStatus gets the viewerOfferStatus property value. PENDING when `viewerParticipantId` was supplied AND authorized AND that participant has an open offer to this agent; null otherwise. An unauthorized or stale `viewerParticipantId` fails soft to null rather than erroring.
-// returns a TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatusable when successful
-func (m *TournamentFreeAgent) GetViewerOfferStatus()(TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatusable) {
+// returns a *string when successful
+func (m *TournamentFreeAgent) GetViewerOfferStatus()(*string) {
     return m.viewerOfferStatus
 }
 // Serialize serializes information the current object
@@ -292,7 +208,7 @@ func (m *TournamentFreeAgent) Serialize(writer i878a80d2330e89d26896388a3f487eef
         }
     }
     {
-        err := writer.WriteObjectValue("viewerOfferStatus", m.GetViewerOfferStatus())
+        err := writer.WriteStringValue("viewerOfferStatus", m.GetViewerOfferStatus())
         if err != nil {
             return err
         }
@@ -328,7 +244,7 @@ func (m *TournamentFreeAgent) SetUsername(value *string)() {
     m.username = value
 }
 // SetViewerOfferStatus sets the viewerOfferStatus property value. PENDING when `viewerParticipantId` was supplied AND authorized AND that participant has an open offer to this agent; null otherwise. An unauthorized or stale `viewerParticipantId` fails soft to null rather than erroring.
-func (m *TournamentFreeAgent) SetViewerOfferStatus(value TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatusable)() {
+func (m *TournamentFreeAgent) SetViewerOfferStatus(value *string)() {
     m.viewerOfferStatus = value
 }
 type TournamentFreeAgentable interface {
@@ -340,7 +256,7 @@ type TournamentFreeAgentable interface {
     GetNote()(*string)
     GetUserId()(*string)
     GetUsername()(*string)
-    GetViewerOfferStatus()(TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatusable)
+    GetViewerOfferStatus()(*string)
     SetAvatarUrl(value *string)()
     SetCreatedAt(value *float64)()
     SetId(value *string)()
@@ -348,5 +264,5 @@ type TournamentFreeAgentable interface {
     SetNote(value *string)()
     SetUserId(value *string)()
     SetUsername(value *string)()
-    SetViewerOfferStatus(value TournamentFreeAgent_TournamentFreeAgent_viewerOfferStatusable)()
+    SetViewerOfferStatus(value *string)()
 }

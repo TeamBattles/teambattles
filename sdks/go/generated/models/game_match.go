@@ -12,8 +12,8 @@ type GameMatch struct {
     // The acceptedTeam property
     acceptedTeam Teamable
     // The acceptedTeamScore property
-    acceptedTeamScore GameMatch_GameMatch_acceptedTeamScoreable
-    // Number of maps in the series (1, 3, 5, or 7).
+    acceptedTeamScore *int32
+    // Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
     bestOf *int32
     // Completion time (ISO 8601).
     completedAt *string
@@ -22,7 +22,7 @@ type GameMatch struct {
     // The creatorTeam property
     creatorTeam Teamable
     // The creatorTeamScore property
-    creatorTeamScore GameMatch_GameMatch_creatorTeamScoreable
+    creatorTeamScore *int32
     // Game mode identifier (from the match's gameModeId).
     gameMode *string
     // The id property
@@ -33,174 +33,6 @@ type GameMatch struct {
     startedAt *string
     // Lifecycle status of a match.
     status *MatchStatus
-}
-// GameMatch_GameMatch_acceptedTeamScore composed type wrapper for classes GameMatch_acceptedTeamScoreMember1able, int32
-type GameMatch_GameMatch_acceptedTeamScore struct {
-    // Composed type representation for type GameMatch_acceptedTeamScoreMember1able
-    gameMatch_acceptedTeamScoreMember1 GameMatch_acceptedTeamScoreMember1able
-    // Composed type representation for type int32
-    integer *int32
-}
-// NewGameMatch_GameMatch_acceptedTeamScore instantiates a new GameMatch_GameMatch_acceptedTeamScore and sets the default values.
-func NewGameMatch_GameMatch_acceptedTeamScore()(*GameMatch_GameMatch_acceptedTeamScore) {
-    m := &GameMatch_GameMatch_acceptedTeamScore{
-    }
-    return m
-}
-// CreateGameMatch_GameMatch_acceptedTeamScoreFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateGameMatch_GameMatch_acceptedTeamScoreFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewGameMatch_GameMatch_acceptedTeamScore()
-    if parseNode != nil {
-        if val, err := parseNode.GetInt32Value(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetInteger(val)
-        } else if val, err := parseNode.GetObjectValue(CreateGameMatch_acceptedTeamScoreMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(GameMatch_acceptedTeamScoreMember1able); ok {
-                result.SetGameMatchAcceptedTeamScoreMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *GameMatch_GameMatch_acceptedTeamScore) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetGameMatchAcceptedTeamScoreMember1 gets the GameMatch_acceptedTeamScoreMember1 property value. Composed type representation for type GameMatch_acceptedTeamScoreMember1able
-// returns a GameMatch_acceptedTeamScoreMember1able when successful
-func (m *GameMatch_GameMatch_acceptedTeamScore) GetGameMatchAcceptedTeamScoreMember1()(GameMatch_acceptedTeamScoreMember1able) {
-    return m.gameMatch_acceptedTeamScoreMember1
-}
-// GetInteger gets the integer property value. Composed type representation for type int32
-// returns a *int32 when successful
-func (m *GameMatch_GameMatch_acceptedTeamScore) GetInteger()(*int32) {
-    return m.integer
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *GameMatch_GameMatch_acceptedTeamScore) GetIsComposedType()(bool) {
-    return true
-}
-// Serialize serializes information the current object
-func (m *GameMatch_GameMatch_acceptedTeamScore) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetInteger() != nil {
-        err := writer.WriteInt32Value("", m.GetInteger())
-        if err != nil {
-            return err
-        }
-    } else if m.GetGameMatchAcceptedTeamScoreMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetGameMatchAcceptedTeamScoreMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetGameMatchAcceptedTeamScoreMember1 sets the GameMatch_acceptedTeamScoreMember1 property value. Composed type representation for type GameMatch_acceptedTeamScoreMember1able
-func (m *GameMatch_GameMatch_acceptedTeamScore) SetGameMatchAcceptedTeamScoreMember1(value GameMatch_acceptedTeamScoreMember1able)() {
-    m.gameMatch_acceptedTeamScoreMember1 = value
-}
-// SetInteger sets the integer property value. Composed type representation for type int32
-func (m *GameMatch_GameMatch_acceptedTeamScore) SetInteger(value *int32)() {
-    m.integer = value
-}
-// GameMatch_GameMatch_creatorTeamScore composed type wrapper for classes GameMatch_creatorTeamScoreMember1able, int32
-type GameMatch_GameMatch_creatorTeamScore struct {
-    // Composed type representation for type GameMatch_creatorTeamScoreMember1able
-    gameMatch_creatorTeamScoreMember1 GameMatch_creatorTeamScoreMember1able
-    // Composed type representation for type int32
-    integer *int32
-}
-// NewGameMatch_GameMatch_creatorTeamScore instantiates a new GameMatch_GameMatch_creatorTeamScore and sets the default values.
-func NewGameMatch_GameMatch_creatorTeamScore()(*GameMatch_GameMatch_creatorTeamScore) {
-    m := &GameMatch_GameMatch_creatorTeamScore{
-    }
-    return m
-}
-// CreateGameMatch_GameMatch_creatorTeamScoreFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateGameMatch_GameMatch_creatorTeamScoreFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewGameMatch_GameMatch_creatorTeamScore()
-    if parseNode != nil {
-        if val, err := parseNode.GetInt32Value(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetInteger(val)
-        } else if val, err := parseNode.GetObjectValue(CreateGameMatch_creatorTeamScoreMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(GameMatch_creatorTeamScoreMember1able); ok {
-                result.SetGameMatchCreatorTeamScoreMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *GameMatch_GameMatch_creatorTeamScore) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetGameMatchCreatorTeamScoreMember1 gets the GameMatch_creatorTeamScoreMember1 property value. Composed type representation for type GameMatch_creatorTeamScoreMember1able
-// returns a GameMatch_creatorTeamScoreMember1able when successful
-func (m *GameMatch_GameMatch_creatorTeamScore) GetGameMatchCreatorTeamScoreMember1()(GameMatch_creatorTeamScoreMember1able) {
-    return m.gameMatch_creatorTeamScoreMember1
-}
-// GetInteger gets the integer property value. Composed type representation for type int32
-// returns a *int32 when successful
-func (m *GameMatch_GameMatch_creatorTeamScore) GetInteger()(*int32) {
-    return m.integer
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *GameMatch_GameMatch_creatorTeamScore) GetIsComposedType()(bool) {
-    return true
-}
-// Serialize serializes information the current object
-func (m *GameMatch_GameMatch_creatorTeamScore) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetInteger() != nil {
-        err := writer.WriteInt32Value("", m.GetInteger())
-        if err != nil {
-            return err
-        }
-    } else if m.GetGameMatchCreatorTeamScoreMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetGameMatchCreatorTeamScoreMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetGameMatchCreatorTeamScoreMember1 sets the GameMatch_creatorTeamScoreMember1 property value. Composed type representation for type GameMatch_creatorTeamScoreMember1able
-func (m *GameMatch_GameMatch_creatorTeamScore) SetGameMatchCreatorTeamScoreMember1(value GameMatch_creatorTeamScoreMember1able)() {
-    m.gameMatch_creatorTeamScoreMember1 = value
-}
-// SetInteger sets the integer property value. Composed type representation for type int32
-func (m *GameMatch_GameMatch_creatorTeamScore) SetInteger(value *int32)() {
-    m.integer = value
-}
-type GameMatch_GameMatch_acceptedTeamScoreable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetGameMatchAcceptedTeamScoreMember1()(GameMatch_acceptedTeamScoreMember1able)
-    GetInteger()(*int32)
-    SetGameMatchAcceptedTeamScoreMember1(value GameMatch_acceptedTeamScoreMember1able)()
-    SetInteger(value *int32)()
-}
-type GameMatch_GameMatch_creatorTeamScoreable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetGameMatchCreatorTeamScoreMember1()(GameMatch_creatorTeamScoreMember1able)
-    GetInteger()(*int32)
-    SetGameMatchCreatorTeamScoreMember1(value GameMatch_creatorTeamScoreMember1able)()
-    SetInteger(value *int32)()
 }
 // NewGameMatch instantiates a new GameMatch and sets the default values.
 func NewGameMatch()(*GameMatch) {
@@ -219,11 +51,11 @@ func (m *GameMatch) GetAcceptedTeam()(Teamable) {
     return m.acceptedTeam
 }
 // GetAcceptedTeamScore gets the acceptedTeamScore property value. The acceptedTeamScore property
-// returns a GameMatch_GameMatch_acceptedTeamScoreable when successful
-func (m *GameMatch) GetAcceptedTeamScore()(GameMatch_GameMatch_acceptedTeamScoreable) {
+// returns a *int32 when successful
+func (m *GameMatch) GetAcceptedTeamScore()(*int32) {
     return m.acceptedTeamScore
 }
-// GetBestOf gets the bestOf property value. Number of maps in the series (1, 3, 5, or 7).
+// GetBestOf gets the bestOf property value. Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
 // returns a *int32 when successful
 func (m *GameMatch) GetBestOf()(*int32) {
     return m.bestOf
@@ -244,8 +76,8 @@ func (m *GameMatch) GetCreatorTeam()(Teamable) {
     return m.creatorTeam
 }
 // GetCreatorTeamScore gets the creatorTeamScore property value. The creatorTeamScore property
-// returns a GameMatch_GameMatch_creatorTeamScoreable when successful
-func (m *GameMatch) GetCreatorTeamScore()(GameMatch_GameMatch_creatorTeamScoreable) {
+// returns a *int32 when successful
+func (m *GameMatch) GetCreatorTeamScore()(*int32) {
     return m.creatorTeamScore
 }
 // GetFieldDeserializers the deserialization information for the current model
@@ -263,12 +95,12 @@ func (m *GameMatch) GetFieldDeserializers()(map[string]func(i878a80d2330e89d2689
         return nil
     }
     res["acceptedTeamScore"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateGameMatch_GameMatch_acceptedTeamScoreFromDiscriminatorValue)
+        val, err := n.GetInt32Value()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetAcceptedTeamScore(val.(GameMatch_GameMatch_acceptedTeamScoreable))
+            m.SetAcceptedTeamScore(val)
         }
         return nil
     }
@@ -313,12 +145,12 @@ func (m *GameMatch) GetFieldDeserializers()(map[string]func(i878a80d2330e89d2689
         return nil
     }
     res["creatorTeamScore"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateGameMatch_GameMatch_creatorTeamScoreFromDiscriminatorValue)
+        val, err := n.GetInt32Value()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetCreatorTeamScore(val.(GameMatch_GameMatch_creatorTeamScoreable))
+            m.SetCreatorTeamScore(val)
         }
         return nil
     }
@@ -408,7 +240,7 @@ func (m *GameMatch) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c0
         }
     }
     {
-        err := writer.WriteObjectValue("acceptedTeamScore", m.GetAcceptedTeamScore())
+        err := writer.WriteInt32Value("acceptedTeamScore", m.GetAcceptedTeamScore())
         if err != nil {
             return err
         }
@@ -438,7 +270,7 @@ func (m *GameMatch) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c0
         }
     }
     {
-        err := writer.WriteObjectValue("creatorTeamScore", m.GetCreatorTeamScore())
+        err := writer.WriteInt32Value("creatorTeamScore", m.GetCreatorTeamScore())
         if err != nil {
             return err
         }
@@ -481,10 +313,10 @@ func (m *GameMatch) SetAcceptedTeam(value Teamable)() {
     m.acceptedTeam = value
 }
 // SetAcceptedTeamScore sets the acceptedTeamScore property value. The acceptedTeamScore property
-func (m *GameMatch) SetAcceptedTeamScore(value GameMatch_GameMatch_acceptedTeamScoreable)() {
+func (m *GameMatch) SetAcceptedTeamScore(value *int32)() {
     m.acceptedTeamScore = value
 }
-// SetBestOf sets the bestOf property value. Number of maps in the series (1, 3, 5, or 7).
+// SetBestOf sets the bestOf property value. Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
 func (m *GameMatch) SetBestOf(value *int32)() {
     m.bestOf = value
 }
@@ -501,7 +333,7 @@ func (m *GameMatch) SetCreatorTeam(value Teamable)() {
     m.creatorTeam = value
 }
 // SetCreatorTeamScore sets the creatorTeamScore property value. The creatorTeamScore property
-func (m *GameMatch) SetCreatorTeamScore(value GameMatch_GameMatch_creatorTeamScoreable)() {
+func (m *GameMatch) SetCreatorTeamScore(value *int32)() {
     m.creatorTeamScore = value
 }
 // SetGameMode sets the gameMode property value. Game mode identifier (from the match's gameModeId).
@@ -527,24 +359,24 @@ func (m *GameMatch) SetStatus(value *MatchStatus)() {
 type GameMatchable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetAcceptedTeam()(Teamable)
-    GetAcceptedTeamScore()(GameMatch_GameMatch_acceptedTeamScoreable)
+    GetAcceptedTeamScore()(*int32)
     GetBestOf()(*int32)
     GetCompletedAt()(*string)
     GetCreatedAt()(*string)
     GetCreatorTeam()(Teamable)
-    GetCreatorTeamScore()(GameMatch_GameMatch_creatorTeamScoreable)
+    GetCreatorTeamScore()(*int32)
     GetGameMode()(*string)
     GetId()(*string)
     GetScheduledAt()(*string)
     GetStartedAt()(*string)
     GetStatus()(*MatchStatus)
     SetAcceptedTeam(value Teamable)()
-    SetAcceptedTeamScore(value GameMatch_GameMatch_acceptedTeamScoreable)()
+    SetAcceptedTeamScore(value *int32)()
     SetBestOf(value *int32)()
     SetCompletedAt(value *string)()
     SetCreatedAt(value *string)()
     SetCreatorTeam(value Teamable)()
-    SetCreatorTeamScore(value GameMatch_GameMatch_creatorTeamScoreable)()
+    SetCreatorTeamScore(value *int32)()
     SetGameMode(value *string)()
     SetId(value *string)()
     SetScheduledAt(value *string)()

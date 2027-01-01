@@ -7,6 +7,9 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
+/**
+ * Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
+*/
 class TournamentDefaultMatchConfig_gameSpecificOptions implements AdditionalDataHolder, Parsable 
 {
     /**

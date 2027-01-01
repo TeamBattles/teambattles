@@ -1,6 +1,5 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
-import './tournament_league_points_response_placement_count.dart';
 
 /// auto generated
 /// The league placement-points configuration now in effect.
@@ -8,7 +7,7 @@ class TournamentLeaguePointsResponse implements Parsable {
     ///  The leaguePointsEnabled property
     bool? leaguePointsEnabled;
     ///  Number of rows in the stored curve, or null when no explicit curve is stored and the platform default applies.
-    TournamentLeaguePointsResponsePlacementCount? placementCount;
+    int? placementCount;
     ///  The success property
     bool? success;
     ///  The timestamp property
@@ -23,7 +22,7 @@ class TournamentLeaguePointsResponse implements Parsable {
     Map<String, void Function(ParseNode)> getFieldDeserializers() {
         var deserializerMap = <String, void Function(ParseNode)>{};
         deserializerMap['leaguePointsEnabled'] = (node) => leaguePointsEnabled = node.getBoolValue();
-        deserializerMap['placementCount'] = (node) => placementCount = node.getObjectValue<TournamentLeaguePointsResponsePlacementCount>(TournamentLeaguePointsResponsePlacementCount.createFromDiscriminatorValue);
+        deserializerMap['placementCount'] = (node) => placementCount = node.getIntValue();
         deserializerMap['success'] = (node) => success = node.getBoolValue();
         deserializerMap['timestamp'] = (node) => timestamp = node.getStringValue();
         return deserializerMap;
@@ -33,7 +32,7 @@ class TournamentLeaguePointsResponse implements Parsable {
     @override
     void serialize(SerializationWriter writer) {
         writer.writeBoolValue('leaguePointsEnabled', value:leaguePointsEnabled);
-        writer.writeObjectValue<TournamentLeaguePointsResponsePlacementCount>('placementCount', placementCount);
+        writer.writeIntValue('placementCount', placementCount);
         writer.writeBoolValue('success', value:success);
         writer.writeStringValue('timestamp', timestamp);
     }

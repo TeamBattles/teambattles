@@ -21,7 +21,7 @@ public class TournamentInviteRespondBody implements AdditionalDataHolder, Parsab
      */
     private Map<String, Object> additionalData;
     /**
-     * User IDs to register as the team&apos;s tournament roster. REQUIRED when accept is true and ignored when it is false. Every entry must be an ACTIVE member of the invited team, and the array must hold at least the tournament&apos;s teamSize members - a shorter roster answers 400 error_roster_too_small.
+     * User IDs to register as the team&apos;s tournament roster. REQUIRED when accept is true and ignored when it is false. Every entry must be an ACTIVE member of the invited team, and the array must hold at least the tournament&apos;s teamSize members - a shorter roster answers 400 error_roster_too_small. Users already on another roster in this tournament are left out and named in skippedUserIds. If fewer than teamSize remain without them, the request answers 409 error_roster_players_taken and its details list their IDs. Everybody else must have linked the account the game asks for, or the request answers 403 error_roster_connection_required and its details list who has not.
      */
     private java.util.List<String> roster;
     /**
@@ -68,7 +68,7 @@ public class TournamentInviteRespondBody implements AdditionalDataHolder, Parsab
         return deserializerMap;
     }
     /**
-     * Gets the roster property value. User IDs to register as the team&apos;s tournament roster. REQUIRED when accept is true and ignored when it is false. Every entry must be an ACTIVE member of the invited team, and the array must hold at least the tournament&apos;s teamSize members - a shorter roster answers 400 error_roster_too_small.
+     * Gets the roster property value. User IDs to register as the team&apos;s tournament roster. REQUIRED when accept is true and ignored when it is false. Every entry must be an ACTIVE member of the invited team, and the array must hold at least the tournament&apos;s teamSize members - a shorter roster answers 400 error_roster_too_small. Users already on another roster in this tournament are left out and named in skippedUserIds. If fewer than teamSize remain without them, the request answers 409 error_roster_players_taken and its details list their IDs. Everybody else must have linked the account the game asks for, or the request answers 403 error_roster_connection_required and its details list who has not.
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -100,7 +100,7 @@ public class TournamentInviteRespondBody implements AdditionalDataHolder, Parsab
         this.additionalData = value;
     }
     /**
-     * Sets the roster property value. User IDs to register as the team&apos;s tournament roster. REQUIRED when accept is true and ignored when it is false. Every entry must be an ACTIVE member of the invited team, and the array must hold at least the tournament&apos;s teamSize members - a shorter roster answers 400 error_roster_too_small.
+     * Sets the roster property value. User IDs to register as the team&apos;s tournament roster. REQUIRED when accept is true and ignored when it is false. Every entry must be an ACTIVE member of the invited team, and the array must hold at least the tournament&apos;s teamSize members - a shorter roster answers 400 error_roster_too_small. Users already on another roster in this tournament are left out and named in skippedUserIds. If fewer than teamSize remain without them, the request answers 409 error_roster_players_taken and its details list their IDs. Everybody else must have linked the account the game asks for, or the request answers 403 error_roster_connection_required and its details list who has not.
      * @param value Value to set for the roster property.
      */
     public void setRoster(@jakarta.annotation.Nullable final java.util.List<String> value) {

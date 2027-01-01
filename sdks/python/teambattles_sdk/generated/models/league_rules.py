@@ -4,11 +4,16 @@ from dataclasses import dataclass, field
 from kiota_abstractions.serialization import Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
 
+if TYPE_CHECKING:
+    from .league_game_rules import LeagueGameRules
+
 @dataclass
 class LeagueRules(Parsable):
     """
     Game rules and points config for a league.
     """
+    # Game rules document for the league + game, or null if unset.
+    rules: Optional[LeagueGameRules] = None
     # Response generation time (ISO 8601).
     timestamp: Optional[str] = None
     
@@ -28,7 +33,12 @@ class LeagueRules(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
+        from .league_game_rules import LeagueGameRules
+
+        from .league_game_rules import LeagueGameRules
+
         fields: dict[str, Callable[[Any], None]] = {
+            "rules": lambda n : setattr(self, 'rules', n.get_object_value(LeagueGameRules)),
             "timestamp": lambda n : setattr(self, 'timestamp', n.get_str_value()),
         }
         return fields
@@ -41,6 +51,7 @@ class LeagueRules(Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
+        writer.write_object_value("rules", self.rules)
         writer.write_str_value("timestamp", self.timestamp)
     
 

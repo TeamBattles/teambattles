@@ -8,7 +8,7 @@ using System;
 namespace TeamBattles.Sdk.Models
 {
     /// <summary>
-    /// The requested league season.
+    /// The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class LeagueSeason_season : IAdditionalDataHolder, IParsable

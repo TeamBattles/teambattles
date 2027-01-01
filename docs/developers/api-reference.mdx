@@ -32,7 +32,7 @@ Lists come back one page at a time. To get the next page, send the cursor from t
 | ------------------------------------------------------------- | ----------------- | ------------------- | -------------------- |
 | User, team, and organization matches                          | `numItems`        | `continueCursor`    | `isDone` is `true`   |
 | Webhook deliveries                                            | `limit`           | `continueCursor`    | `isDone` is `true`   |
-| Open matches, match chat, tickets, payments, league activity feed | `limit`       | `nextCursor`        | `hasMore` is `false` |
+| Open matches, match chat, tickets, payments, league and tournament activity feed | `limit` | `nextCursor` | `hasMore` is `false` |
 | Game developer matches                                        | `limit`           | `pagination.cursor` | `pagination.hasMore` is `false` |
 
 Always send it back as `cursor`:

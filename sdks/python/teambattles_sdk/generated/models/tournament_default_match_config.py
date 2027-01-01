@@ -21,9 +21,9 @@ class TournamentDefaultMatchConfig(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Game mode every generated match is played in. Validated against the game's allowed modes when a match is generated, NOT here - a mode id that does not belong to `gameId` is accepted at create time and surfaces at start time as a match_generation_failed activity entry.
+    # Game mode every generated match is played in. A mode that the game does not have answers 400 error_invalid_game_mode.
     game_mode_id: Optional[str] = None
-    # The gameSpecificOptions property
+    # Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
     game_specific_options: Optional[TournamentDefaultMatchConfig_gameSpecificOptions] = None
     # The inputDevice property
     input_device: Optional[TournamentDefaultMatchConfig_inputDevice] = None
@@ -31,13 +31,13 @@ class TournamentDefaultMatchConfig(AdditionalDataHolder, Parsable):
     locked_rules: Optional[TournamentDefaultMatchConfig_lockedRules] = None
     # Overridden to MANUAL for the grand final when formatConfig.grandFinalAdvantage.type is MAP_SELECTION.
     map_preference_mode: Optional[TournamentDefaultMatchConfig_mapPreferenceMode] = None
-    # The mapSelectionType property
+    # The maps to play: COMPETITIVE for those of the game mode, FLEX for all released ones. A game without map selection takes only FLEX. A type that the game does not have answers 400 error_invalid_map_selection_type.
     map_selection_type: Optional[TournamentDefaultMatchConfig_mapSelectionType] = None
     # The platform property
     platform: Optional[TournamentDefaultMatchConfig_platform] = None
     # The region property
     region: Optional[TournamentDefaultMatchConfig_region] = None
-    # Map pool for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it.
+    # The maps that `mapPreferenceMode` is about, for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it. Every map must be one that can be played with this game, mode and map selection type, or the request answers 400 error_map_not_released or error_invalid_map_selection. Leave it empty for a game without map selection (400 error_map_selection_not_supported otherwise).
     selected_maps: Optional[list[str]] = None
     # The selectedObjectives property
     selected_objectives: Optional[list[str]] = None

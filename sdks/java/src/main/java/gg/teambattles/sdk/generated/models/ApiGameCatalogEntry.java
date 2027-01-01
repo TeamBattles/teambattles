@@ -20,10 +20,6 @@ public class ApiGameCatalogEntry implements Parsable {
      */
     private String category;
     /**
-     * ID of the game to use with the match, league, and tournament endpoints, when available.
-     */
-    private String convexId;
-    /**
      * The coverImage property
      */
     private String coverImage;
@@ -35,6 +31,10 @@ public class ApiGameCatalogEntry implements Parsable {
      * The descriptionKey property
      */
     private String descriptionKey;
+    /**
+     * ID of the game to use with the match, league, and tournament endpoints, when available.
+     */
+    private String gameId;
     /**
      * The hasCompetitiveMode property
      */
@@ -106,14 +106,6 @@ public class ApiGameCatalogEntry implements Parsable {
         return this.category;
     }
     /**
-     * Gets the convexId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
-     * @return a {@link String}
-     */
-    @jakarta.annotation.Nullable
-    public String getConvexId() {
-        return this.convexId;
-    }
-    /**
      * Gets the coverImage property value. The coverImage property
      * @return a {@link String}
      */
@@ -146,10 +138,10 @@ public class ApiGameCatalogEntry implements Parsable {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(17);
         deserializerMap.put("bannerImage", (n) -> { this.setBannerImage(n.getStringValue()); });
         deserializerMap.put("category", (n) -> { this.setCategory(n.getStringValue()); });
-        deserializerMap.put("convexId", (n) -> { this.setConvexId(n.getStringValue()); });
         deserializerMap.put("coverImage", (n) -> { this.setCoverImage(n.getStringValue()); });
         deserializerMap.put("defaultTeamSize", (n) -> { this.setDefaultTeamSize(n.getIntegerValue()); });
         deserializerMap.put("descriptionKey", (n) -> { this.setDescriptionKey(n.getStringValue()); });
+        deserializerMap.put("gameId", (n) -> { this.setGameId(n.getStringValue()); });
         deserializerMap.put("hasCompetitiveMode", (n) -> { this.setHasCompetitiveMode(n.getBooleanValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("isAvailableForMatchApi", (n) -> { this.setIsAvailableForMatchApi(n.getBooleanValue()); });
@@ -162,6 +154,14 @@ public class ApiGameCatalogEntry implements Parsable {
         deserializerMap.put("rulesLink", (n) -> { this.setRulesLink(n.getStringValue()); });
         deserializerMap.put("shortNameKey", (n) -> { this.setShortNameKey(n.getStringValue()); });
         return deserializerMap;
+    }
+    /**
+     * Gets the gameId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getGameId() {
+        return this.gameId;
     }
     /**
      * Gets the hasCompetitiveMode property value. The hasCompetitiveMode property
@@ -259,10 +259,10 @@ public class ApiGameCatalogEntry implements Parsable {
         Objects.requireNonNull(writer);
         writer.writeStringValue("bannerImage", this.getBannerImage());
         writer.writeStringValue("category", this.getCategory());
-        writer.writeStringValue("convexId", this.getConvexId());
         writer.writeStringValue("coverImage", this.getCoverImage());
         writer.writeIntegerValue("defaultTeamSize", this.getDefaultTeamSize());
         writer.writeStringValue("descriptionKey", this.getDescriptionKey());
+        writer.writeStringValue("gameId", this.getGameId());
         writer.writeBooleanValue("hasCompetitiveMode", this.getHasCompetitiveMode());
         writer.writeStringValue("id", this.getId());
         writer.writeBooleanValue("isAvailableForMatchApi", this.getIsAvailableForMatchApi());
@@ -290,13 +290,6 @@ public class ApiGameCatalogEntry implements Parsable {
         this.category = value;
     }
     /**
-     * Sets the convexId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
-     * @param value Value to set for the convexId property.
-     */
-    public void setConvexId(@jakarta.annotation.Nullable final String value) {
-        this.convexId = value;
-    }
-    /**
      * Sets the coverImage property value. The coverImage property
      * @param value Value to set for the coverImage property.
      */
@@ -316,6 +309,13 @@ public class ApiGameCatalogEntry implements Parsable {
      */
     public void setDescriptionKey(@jakarta.annotation.Nullable final String value) {
         this.descriptionKey = value;
+    }
+    /**
+     * Sets the gameId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
+     * @param value Value to set for the gameId property.
+     */
+    public void setGameId(@jakarta.annotation.Nullable final String value) {
+        this.gameId = value;
     }
     /**
      * Sets the hasCompetitiveMode property value. The hasCompetitiveMode property

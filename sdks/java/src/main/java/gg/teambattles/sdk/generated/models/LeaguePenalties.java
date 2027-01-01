@@ -12,7 +12,7 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class LeaguePenalties implements Parsable {
     /**
-     * Enriched member cooldown records (empty when type is penalties).
+     * Enriched member cooldown records (empty when type is penalties). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the cooldown as Platform Staff.
      */
     private java.util.List<LeaguePenaltiesCooldowns> cooldowns;
     /**
@@ -20,7 +20,7 @@ public class LeaguePenalties implements Parsable {
      */
     private Integer count;
     /**
-     * Enriched penalty records (empty when type is cooldowns).
+     * Enriched penalty records (empty when type is cooldowns). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the penalty as Platform Staff.
      */
     private java.util.List<LeaguePenaltiesPenalties> penalties;
     /**
@@ -38,7 +38,7 @@ public class LeaguePenalties implements Parsable {
         return new LeaguePenalties();
     }
     /**
-     * Gets the cooldowns property value. Enriched member cooldown records (empty when type is penalties).
+     * Gets the cooldowns property value. Enriched member cooldown records (empty when type is penalties). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the cooldown as Platform Staff.
      * @return a {@link java.util.List<LeaguePenaltiesCooldowns>}
      */
     @jakarta.annotation.Nullable
@@ -67,7 +67,7 @@ public class LeaguePenalties implements Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the penalties property value. Enriched penalty records (empty when type is cooldowns).
+     * Gets the penalties property value. Enriched penalty records (empty when type is cooldowns). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the penalty as Platform Staff.
      * @return a {@link java.util.List<LeaguePenaltiesPenalties>}
      */
     @jakarta.annotation.Nullable
@@ -94,7 +94,7 @@ public class LeaguePenalties implements Parsable {
         writer.writeStringValue("timestamp", this.getTimestamp());
     }
     /**
-     * Sets the cooldowns property value. Enriched member cooldown records (empty when type is penalties).
+     * Sets the cooldowns property value. Enriched member cooldown records (empty when type is penalties). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the cooldown as Platform Staff.
      * @param value Value to set for the cooldowns property.
      */
     public void setCooldowns(@jakarta.annotation.Nullable final java.util.List<LeaguePenaltiesCooldowns> value) {
@@ -108,7 +108,7 @@ public class LeaguePenalties implements Parsable {
         this.count = value;
     }
     /**
-     * Sets the penalties property value. Enriched penalty records (empty when type is cooldowns).
+     * Sets the penalties property value. Enriched penalty records (empty when type is cooldowns). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the penalty as Platform Staff.
      * @param value Value to set for the penalties property.
      */
     public void setPenalties(@jakarta.annotation.Nullable final java.util.List<LeaguePenaltiesPenalties> value) {

@@ -17,27 +17,37 @@ export interface WithUserItemRequestBuilder extends BaseRequestBuilder<WithUserI
      */
     get role(): RoleRequestBuilder;
     /**
-     * Removes a member from an organization. The caller (key owner) must be an organization admin. The organization owner cannot be removed this way - transfer ownership first. Requires orgs.roster:read-write.
+     * Removes a member from an organization. The caller (key owner) must be an organization admin. The organization owner cannot be removed this way - transfer ownership first. A removed member can come back with a new invite or with an invite link that still works, unless you revoke the open links with `revokeInviteLinks=true`. Requires orgs.roster:read-write.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<RemoveOrgMemberResponse>}
+     * @throws {ErrorEscaped} error when the service returns a 400 status code
      * @throws {ErrorEscaped} error when the service returns a 401 status code
      * @throws {ErrorEscaped} error when the service returns a 403 status code
      * @throws {ErrorEscaped} error when the service returns a 404 status code
      * @throws {ErrorEscaped} error when the service returns a 429 status code
      * @throws {ErrorEscaped} error when the service returns a 500 status code
      */
-     delete(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<RemoveOrgMemberResponse | undefined>;
+     delete(requestConfiguration?: RequestConfiguration<WithUserItemRequestBuilderDeleteQueryParameters> | undefined) : Promise<RemoveOrgMemberResponse | undefined>;
     /**
-     * Removes a member from an organization. The caller (key owner) must be an organization admin. The organization owner cannot be removed this way - transfer ownership first. Requires orgs.roster:read-write.
+     * Removes a member from an organization. The caller (key owner) must be an organization admin. The organization owner cannot be removed this way - transfer ownership first. A removed member can come back with a new invite or with an invite link that still works, unless you revoke the open links with `revokeInviteLinks=true`. Requires orgs.roster:read-write.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
-     toDeleteRequestInformation(requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
+     toDeleteRequestInformation(requestConfiguration?: RequestConfiguration<WithUserItemRequestBuilderDeleteQueryParameters> | undefined) : RequestInformation;
+}
+/**
+ * Removes a member from an organization. The caller (key owner) must be an organization admin. The organization owner cannot be removed this way - transfer ownership first. A removed member can come back with a new invite or with an invite link that still works, unless you revoke the open links with `revokeInviteLinks=true`. Requires orgs.roster:read-write.
+ */
+export interface WithUserItemRequestBuilderDeleteQueryParameters {
+    /**
+     * Set to `true` to also revoke every open invite link of the organization. Has no effect when you remove yourself.
+     */
+    revokeInviteLinks?: boolean;
 }
 /**
  * Uri template for the request builder.
  */
-export const WithUserItemRequestBuilderUriTemplate = "{+baseurl}/orgs/{identifier}/members/{userId}";
+export const WithUserItemRequestBuilderUriTemplate = "{+baseurl}/orgs/{identifier}/members/{userId}{?revokeInviteLinks*}";
 /**
  * Metadata for all the navigation properties in the request builder.
  */
@@ -54,6 +64,7 @@ export const WithUserItemRequestBuilderRequestsMetadata: RequestsMetadata = {
         uriTemplate: WithUserItemRequestBuilderUriTemplate,
         responseBodyContentType: "application/json",
         errorMappings: {
+            400: createErrorEscapedFromDiscriminatorValue as ParsableFactory<Parsable>,
             401: createErrorEscapedFromDiscriminatorValue as ParsableFactory<Parsable>,
             403: createErrorEscapedFromDiscriminatorValue as ParsableFactory<Parsable>,
             404: createErrorEscapedFromDiscriminatorValue as ParsableFactory<Parsable>,

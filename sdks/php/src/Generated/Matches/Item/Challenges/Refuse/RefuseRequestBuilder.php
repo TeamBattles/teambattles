@@ -32,7 +32,7 @@ class RefuseRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Refuses a pending challenge as the personal API key owner. The owner must be a captain, co-captain, or org owner of the challenged team. Refusing a league challenge counts as a forfeit by the challenged team and adds the league's refuse penalty, unless the league has changed its rules so that the challenge can no longer be accepted. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+     * Refuses a pending challenge as the personal API key owner. The owner must be a captain, co-captain, or org owner of the challenged team. Refusing a league challenge counts as a forfeit by the challenged team and adds the league's refuse penalty, unless the league has changed its rules so that the challenge can no longer be accepted, or the challenging team has too few players for the league. The challenging team gets no win, XP or league points for it. Within 24 hours of another match of the same two teams it moves no XP, and within the league's own wait between two such matches no league points. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
      * @param RefuseChallengeRequestBody $body Refuses a pending challenge as the API key owner.
      * @param RefuseRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<RefuseChallengeResponse|null>
@@ -53,7 +53,7 @@ class RefuseRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Refuses a pending challenge as the personal API key owner. The owner must be a captain, co-captain, or org owner of the challenged team. Refusing a league challenge counts as a forfeit by the challenged team and adds the league's refuse penalty, unless the league has changed its rules so that the challenge can no longer be accepted. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+     * Refuses a pending challenge as the personal API key owner. The owner must be a captain, co-captain, or org owner of the challenged team. Refusing a league challenge counts as a forfeit by the challenged team and adds the league's refuse penalty, unless the league has changed its rules so that the challenge can no longer be accepted, or the challenging team has too few players for the league. The challenging team gets no win, XP or league points for it. Within 24 hours of another match of the same two teams it moves no XP, and within the league's own wait between two such matches no league points. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
      * @param RefuseChallengeRequestBody $body Refuses a pending challenge as the API key owner.
      * @param RefuseRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

@@ -8,7 +8,9 @@ openapi: "PATCH /leagues/{identifier}/tickets/{ticketId}"
 	A ticket you set to `closed` cannot be changed or reopened. It is deleted 48 hours later, with its messages and images.
 </Warning>
 
-Send `assignedTo: null` to unassign the ticket. Each status change adds a message to the ticket. A ticket that is already closed answers `400 error_cannot_update_closed_ticket`.
+You can assign a ticket to league staff who are managers or above, and to TeamBattles staff. For anyone else you get `400 error_invalid_input`. Send `assignedTo: null` to unassign the ticket.
+
+Each status change adds a message to the ticket. A ticket that is already closed answers `400 error_cannot_update_closed_ticket`.
 
 ## Access
 

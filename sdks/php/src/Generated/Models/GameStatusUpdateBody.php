@@ -18,7 +18,7 @@ class GameStatusUpdateBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $status Target status. Allowed transitions: READY -> IN_PROGRESS, IN_PROGRESS -> COMPLETED|CANCELLED, ACCEPTED -> CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
+     * @var string|null $status Target status. Allowed transitions: ACCEPTED -> CANCELLED, READY -> IN_PROGRESS|CANCELLED, IN_PROGRESS -> COMPLETED|CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
     */
     private ?string $status = null;
     
@@ -58,7 +58,7 @@ class GameStatusUpdateBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the status property value. Target status. Allowed transitions: READY -> IN_PROGRESS, IN_PROGRESS -> COMPLETED|CANCELLED, ACCEPTED -> CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
+     * Gets the status property value. Target status. Allowed transitions: ACCEPTED -> CANCELLED, READY -> IN_PROGRESS|CANCELLED, IN_PROGRESS -> COMPLETED|CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
      * @return string|null
     */
     public function getStatus(): ?string {
@@ -83,7 +83,7 @@ class GameStatusUpdateBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the status property value. Target status. Allowed transitions: READY -> IN_PROGRESS, IN_PROGRESS -> COMPLETED|CANCELLED, ACCEPTED -> CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
+     * Sets the status property value. Target status. Allowed transitions: ACCEPTED -> CANCELLED, READY -> IN_PROGRESS|CANCELLED, IN_PROGRESS -> COMPLETED|CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
      * @param string|null $value Value to set for the status property.
     */
     public function setStatus(?string $value): void {

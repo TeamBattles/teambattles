@@ -16,7 +16,7 @@ module TeamBattlesSdk
                 # Participant whose roster the caller is on.
                 @participant_id
                 ## 
-                # Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from the participants endpoint instead.
+                # Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from GET /tournaments/{identifier}/participants instead, once the team is approved.
                 @roster_entry_id
                 ## 
                 # How a player reached a participant's tournament roster.
@@ -73,14 +73,14 @@ module TeamBattlesSdk
                     @participant_id = value
                 end
                 ## 
-                ## Gets the rosterEntryId property value. Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from the participants endpoint instead.
+                ## Gets the rosterEntryId property value. Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from GET /tournaments/{identifier}/participants instead, once the team is approved.
                 ## @return a string
                 ## 
                 def roster_entry_id
                     return @roster_entry_id
                 end
                 ## 
-                ## Sets the rosterEntryId property value. Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from the participants endpoint instead.
+                ## Sets the rosterEntryId property value. Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from GET /tournaments/{identifier}/participants instead, once the team is approved.
                 ## @param value Value to set for the rosterEntryId property.
                 ## @return a void
                 ## 

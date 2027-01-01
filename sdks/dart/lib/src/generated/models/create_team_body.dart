@@ -13,11 +13,11 @@ class CreateTeamBody implements AdditionalDataHolder, Parsable {
     String? gameId;
     ///  Team name (1-50 characters).
     String? name;
-    ///  Owning organization ID. The owner must manage it.
+    ///  Owning organization ID. The owner must manage it, and it must not be disabled.
     String? organizationId;
     ///  Optional platform.
     String? platform;
-    ///  Game playlist ID.
+    ///  The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. It must be a playlist of the team's game.
     String? playlistId;
     ///  Optional region.
     String? region;

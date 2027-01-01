@@ -33,7 +33,7 @@ func NewItemAttendanceRequestBuilder(rawUrl string, requestAdapter i2ae4187f7dae
     urlParams["request-raw-url"] = rawUrl
     return NewItemAttendanceRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Post updates the personal API key owner's own attendance status for a match. The owner must already be rostered in the match; the platform may swap active and bench players automatically. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+// Post updates the personal API key owner's own attendance status for a match. The owner must already be rostered in the match; until the match's start time the platform may swap active and bench players automatically. From then on (without a start time, from when the lobby code is set or both teams are marked ready) the answer only tells the team's captain and the line-up stays as it is. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
 // returns a UpdateAttendanceResponseable when successful
 // returns a ErrorEscaped error when the service returns a 400 status code
 // returns a ErrorEscaped error when the service returns a 401 status code
@@ -65,7 +65,7 @@ func (m *ItemAttendanceRequestBuilder) Post(ctx context.Context, body i2d9c680fd
     }
     return res.(i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.UpdateAttendanceResponseable), nil
 }
-// ToPostRequestInformation updates the personal API key owner's own attendance status for a match. The owner must already be rostered in the match; the platform may swap active and bench players automatically. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+// ToPostRequestInformation updates the personal API key owner's own attendance status for a match. The owner must already be rostered in the match; until the match's start time the platform may swap active and bench players automatically. From then on (without a start time, from when the lobby code is set or both teams are marked ready) the answer only tells the team's captain and the line-up stays as it is. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
 // returns a *RequestInformation when successful
 func (m *ItemAttendanceRequestBuilder) ToPostRequestInformation(ctx context.Context, body i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.UpdateAttendanceRequestBodyable, requestConfiguration *ItemAttendanceRequestBuilderPostRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

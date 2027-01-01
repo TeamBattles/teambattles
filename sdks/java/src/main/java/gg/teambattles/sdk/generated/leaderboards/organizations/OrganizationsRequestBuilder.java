@@ -51,7 +51,7 @@ public class OrganizationsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/leaderboards/organizations{?gameSlug*,limit*,sortBy*}", rawUrl);
     }
     /**
-     * Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+     * Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
      * @return a {@link OrganizationLeaderboardResponse}
      * @throws Error When receiving a 400 status code
      * @throws Error When receiving a 401 status code
@@ -65,7 +65,7 @@ public class OrganizationsRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+     * Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link OrganizationLeaderboardResponse}
      * @throws Error When receiving a 400 status code
@@ -88,7 +88,7 @@ public class OrganizationsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, OrganizationLeaderboardResponse::createFromDiscriminatorValue);
     }
     /**
-     * Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+     * Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -96,7 +96,7 @@ public class OrganizationsRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+     * Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -118,7 +118,7 @@ public class OrganizationsRequestBuilder extends BaseRequestBuilder {
         return new OrganizationsRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+     * Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

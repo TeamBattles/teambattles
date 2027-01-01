@@ -59,7 +59,7 @@ namespace TeamBattles.Sdk.Models
         public double? ChallengeCooldownMinutes { get; set; }
         /// <summary>The challengesEnabled property</summary>
         public bool? ChallengesEnabled { get; set; }
-        /// <summary>The forceCompetitive property</summary>
+        /// <summary>Allow only the COMPETITIVE map selection. Has no effect in a game that does not have it, such as League of Legends, and is then left out of the rules you read.</summary>
         public bool? ForceCompetitive { get; set; }
         /// <summary>Game ID whose league rules should change.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

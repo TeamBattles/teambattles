@@ -6,7 +6,7 @@ module TeamBattlesSdk
     module Generated
         module Models
             ## 
-            # Player row for a participant-gated match.
+            # A player in the line-up of a match.
             class ApiMatchPlayer
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 

@@ -9,19 +9,19 @@ import (
 
 // MyTournamentEntry the API key owner's own state in one tournament.
 type MyTournamentEntry struct {
-    // Every team of the tournament's game that the caller may act for - captain, co-captain, or owner of the team's organization. Includes teams NOT yet entered, which is what makes it the enter/apply candidate list.
+    // Every team of the tournament's game that the caller may act for - captain, co-captain, or owner of the team's organization. Includes teams NOT yet entered, which is what makes it the enter/apply candidate list. Leaves out disabled and disbanded teams, which cannot enter.
     actableTeams []MyTournamentActableTeamable
     // The caller's free-agent row, or null if they have never joined this tournament's pool. A WITHDRAWN row is returned rather than nulled, because the row is reused if they rejoin.
     freeAgent MyTournamentFreeAgentable
-    // Every invite addressed to an actable team, in all four states.
+    // Every invite addressed to a team the caller may act for, in all four states. Includes the invites of a team that was disabled or disbanded since.
     invites []MyTournamentInviteable
     // Every free-agent offer addressed to the caller, in all five states. Filter on `status` for the ones still answerable.
     offers []MyTournamentOfferable
-    // Every entry belonging to one of the caller's teams, in ALL states including terminal ones. An array, never collapsed to a single row: a caller running several teams in one tournament has several entries and needs every participantId.
+    // Every entry belonging to one of the caller's teams, in ALL states including terminal ones. A team that was disabled since stays entered. An array, never collapsed to a single row: a caller running several teams in one tournament has several entries and needs every participantId.
     participants []MyTournamentParticipantable
-    // True when the game requires a linked external account the caller has not connected. Surfaced so a client can explain a pre-emptive failure instead of discovering it when the free-agency join is rejected.
+    // True when the game requires a linked external account the caller has not connected. Without it they can neither join the free-agent pool nor be on the roster of a team that enters. Surfaced so a client can say so before a request is refused.
     requiredConnectionMissing *bool
-    // Every tournament roster the caller is personally on. More than one is normal - a player can be rostered for several of their own teams.
+    // The roster of this tournament that the caller is personally on, or an empty list. A player is on one roster at most. It can still be that of a team that was denied, was removed or has withdrawn.
     rosterEntries []MyTournamentRosterEntryable
     // The tournament's canonical slug. Echoed because the request may have used a stale one that still resolves.
     slug *string
@@ -39,7 +39,7 @@ func NewMyTournamentEntry()(*MyTournamentEntry) {
 func CreateMyTournamentEntryFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
     return NewMyTournamentEntry(), nil
 }
-// GetActableTeams gets the actableTeams property value. Every team of the tournament's game that the caller may act for - captain, co-captain, or owner of the team's organization. Includes teams NOT yet entered, which is what makes it the enter/apply candidate list.
+// GetActableTeams gets the actableTeams property value. Every team of the tournament's game that the caller may act for - captain, co-captain, or owner of the team's organization. Includes teams NOT yet entered, which is what makes it the enter/apply candidate list. Leaves out disabled and disbanded teams, which cannot enter.
 // returns a []MyTournamentActableTeamable when successful
 func (m *MyTournamentEntry) GetActableTeams()([]MyTournamentActableTeamable) {
     return m.actableTeams
@@ -175,7 +175,7 @@ func (m *MyTournamentEntry) GetFieldDeserializers()(map[string]func(i878a80d2330
 func (m *MyTournamentEntry) GetFreeAgent()(MyTournamentFreeAgentable) {
     return m.freeAgent
 }
-// GetInvites gets the invites property value. Every invite addressed to an actable team, in all four states.
+// GetInvites gets the invites property value. Every invite addressed to a team the caller may act for, in all four states. Includes the invites of a team that was disabled or disbanded since.
 // returns a []MyTournamentInviteable when successful
 func (m *MyTournamentEntry) GetInvites()([]MyTournamentInviteable) {
     return m.invites
@@ -185,17 +185,17 @@ func (m *MyTournamentEntry) GetInvites()([]MyTournamentInviteable) {
 func (m *MyTournamentEntry) GetOffers()([]MyTournamentOfferable) {
     return m.offers
 }
-// GetParticipants gets the participants property value. Every entry belonging to one of the caller's teams, in ALL states including terminal ones. An array, never collapsed to a single row: a caller running several teams in one tournament has several entries and needs every participantId.
+// GetParticipants gets the participants property value. Every entry belonging to one of the caller's teams, in ALL states including terminal ones. A team that was disabled since stays entered. An array, never collapsed to a single row: a caller running several teams in one tournament has several entries and needs every participantId.
 // returns a []MyTournamentParticipantable when successful
 func (m *MyTournamentEntry) GetParticipants()([]MyTournamentParticipantable) {
     return m.participants
 }
-// GetRequiredConnectionMissing gets the requiredConnectionMissing property value. True when the game requires a linked external account the caller has not connected. Surfaced so a client can explain a pre-emptive failure instead of discovering it when the free-agency join is rejected.
+// GetRequiredConnectionMissing gets the requiredConnectionMissing property value. True when the game requires a linked external account the caller has not connected. Without it they can neither join the free-agent pool nor be on the roster of a team that enters. Surfaced so a client can say so before a request is refused.
 // returns a *bool when successful
 func (m *MyTournamentEntry) GetRequiredConnectionMissing()(*bool) {
     return m.requiredConnectionMissing
 }
-// GetRosterEntries gets the rosterEntries property value. Every tournament roster the caller is personally on. More than one is normal - a player can be rostered for several of their own teams.
+// GetRosterEntries gets the rosterEntries property value. The roster of this tournament that the caller is personally on, or an empty list. A player is on one roster at most. It can still be that of a team that was denied, was removed or has withdrawn.
 // returns a []MyTournamentRosterEntryable when successful
 func (m *MyTournamentEntry) GetRosterEntries()([]MyTournamentRosterEntryable) {
     return m.rosterEntries
@@ -298,7 +298,7 @@ func (m *MyTournamentEntry) Serialize(writer i878a80d2330e89d26896388a3f487eef27
     }
     return nil
 }
-// SetActableTeams sets the actableTeams property value. Every team of the tournament's game that the caller may act for - captain, co-captain, or owner of the team's organization. Includes teams NOT yet entered, which is what makes it the enter/apply candidate list.
+// SetActableTeams sets the actableTeams property value. Every team of the tournament's game that the caller may act for - captain, co-captain, or owner of the team's organization. Includes teams NOT yet entered, which is what makes it the enter/apply candidate list. Leaves out disabled and disbanded teams, which cannot enter.
 func (m *MyTournamentEntry) SetActableTeams(value []MyTournamentActableTeamable)() {
     m.actableTeams = value
 }
@@ -306,7 +306,7 @@ func (m *MyTournamentEntry) SetActableTeams(value []MyTournamentActableTeamable)
 func (m *MyTournamentEntry) SetFreeAgent(value MyTournamentFreeAgentable)() {
     m.freeAgent = value
 }
-// SetInvites sets the invites property value. Every invite addressed to an actable team, in all four states.
+// SetInvites sets the invites property value. Every invite addressed to a team the caller may act for, in all four states. Includes the invites of a team that was disabled or disbanded since.
 func (m *MyTournamentEntry) SetInvites(value []MyTournamentInviteable)() {
     m.invites = value
 }
@@ -314,15 +314,15 @@ func (m *MyTournamentEntry) SetInvites(value []MyTournamentInviteable)() {
 func (m *MyTournamentEntry) SetOffers(value []MyTournamentOfferable)() {
     m.offers = value
 }
-// SetParticipants sets the participants property value. Every entry belonging to one of the caller's teams, in ALL states including terminal ones. An array, never collapsed to a single row: a caller running several teams in one tournament has several entries and needs every participantId.
+// SetParticipants sets the participants property value. Every entry belonging to one of the caller's teams, in ALL states including terminal ones. A team that was disabled since stays entered. An array, never collapsed to a single row: a caller running several teams in one tournament has several entries and needs every participantId.
 func (m *MyTournamentEntry) SetParticipants(value []MyTournamentParticipantable)() {
     m.participants = value
 }
-// SetRequiredConnectionMissing sets the requiredConnectionMissing property value. True when the game requires a linked external account the caller has not connected. Surfaced so a client can explain a pre-emptive failure instead of discovering it when the free-agency join is rejected.
+// SetRequiredConnectionMissing sets the requiredConnectionMissing property value. True when the game requires a linked external account the caller has not connected. Without it they can neither join the free-agent pool nor be on the roster of a team that enters. Surfaced so a client can say so before a request is refused.
 func (m *MyTournamentEntry) SetRequiredConnectionMissing(value *bool)() {
     m.requiredConnectionMissing = value
 }
-// SetRosterEntries sets the rosterEntries property value. Every tournament roster the caller is personally on. More than one is normal - a player can be rostered for several of their own teams.
+// SetRosterEntries sets the rosterEntries property value. The roster of this tournament that the caller is personally on, or an empty list. A player is on one roster at most. It can still be that of a team that was denied, was removed or has withdrawn.
 func (m *MyTournamentEntry) SetRosterEntries(value []MyTournamentRosterEntryable)() {
     m.rosterEntries = value
 }

@@ -11,9 +11,9 @@ import (
 type TournamentFormatConfig_bestOfLadder struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // Default best-of for every round.
+    // Default best-of for every round. This and every override must be 1, 3, 5 or 7, or the request answers 400 error_invalid_best_of.
     defaultEscaped *int32
-    // Per-round best-of overrides, keyed by round key (e.g. `GF`, `R1`).
+    // Per-round best-of overrides, keyed by round key: `R1`, `R2` and so on, or `W1` and `L1` and so on in a double elimination. `GF` is the final of both elimination formats, however many entrants come. In a single elimination it wins over the number of that round, which depends on the entrant count. `GF2` is the second final of a BRACKET_RESET. A key of a round that the bracket does not get is ignored.
     overrides TournamentFormatConfig_bestOfLadder_overridesable
 }
 // NewTournamentFormatConfig_bestOfLadder instantiates a new TournamentFormatConfig_bestOfLadder and sets the default values.
@@ -33,7 +33,7 @@ func CreateTournamentFormatConfig_bestOfLadderFromDiscriminatorValue(parseNode i
 func (m *TournamentFormatConfig_bestOfLadder) GetAdditionalData()(map[string]any) {
     return m.additionalData
 }
-// GetDefaultEscaped gets the default property value. Default best-of for every round.
+// GetDefaultEscaped gets the default property value. Default best-of for every round. This and every override must be 1, 3, 5 or 7, or the request answers 400 error_invalid_best_of.
 // returns a *int32 when successful
 func (m *TournamentFormatConfig_bestOfLadder) GetDefaultEscaped()(*int32) {
     return m.defaultEscaped
@@ -64,7 +64,7 @@ func (m *TournamentFormatConfig_bestOfLadder) GetFieldDeserializers()(map[string
     }
     return res
 }
-// GetOverrides gets the overrides property value. Per-round best-of overrides, keyed by round key (e.g. `GF`, `R1`).
+// GetOverrides gets the overrides property value. Per-round best-of overrides, keyed by round key: `R1`, `R2` and so on, or `W1` and `L1` and so on in a double elimination. `GF` is the final of both elimination formats, however many entrants come. In a single elimination it wins over the number of that round, which depends on the entrant count. `GF2` is the second final of a BRACKET_RESET. A key of a round that the bracket does not get is ignored.
 // returns a TournamentFormatConfig_bestOfLadder_overridesable when successful
 func (m *TournamentFormatConfig_bestOfLadder) GetOverrides()(TournamentFormatConfig_bestOfLadder_overridesable) {
     return m.overrides
@@ -95,11 +95,11 @@ func (m *TournamentFormatConfig_bestOfLadder) Serialize(writer i878a80d2330e89d2
 func (m *TournamentFormatConfig_bestOfLadder) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetDefaultEscaped sets the default property value. Default best-of for every round.
+// SetDefaultEscaped sets the default property value. Default best-of for every round. This and every override must be 1, 3, 5 or 7, or the request answers 400 error_invalid_best_of.
 func (m *TournamentFormatConfig_bestOfLadder) SetDefaultEscaped(value *int32)() {
     m.defaultEscaped = value
 }
-// SetOverrides sets the overrides property value. Per-round best-of overrides, keyed by round key (e.g. `GF`, `R1`).
+// SetOverrides sets the overrides property value. Per-round best-of overrides, keyed by round key: `R1`, `R2` and so on, or `W1` and `L1` and so on in a double elimination. `GF` is the final of both elimination formats, however many entrants come. In a single elimination it wins over the number of that round, which depends on the entrant count. `GF2` is the second final of a BRACKET_RESET. A key of a round that the bracket does not get is ignored.
 func (m *TournamentFormatConfig_bestOfLadder) SetOverrides(value TournamentFormatConfig_bestOfLadder_overridesable)() {
     m.overrides = value
 }

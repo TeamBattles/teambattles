@@ -9,7 +9,7 @@ import (
 
 // LeagueSeason single league season response.
 type LeagueSeason struct {
-    // The requested league season.
+    // The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
     season LeagueSeason_seasonable
     // Response generation time (ISO 8601).
     timestamp *string
@@ -51,7 +51,7 @@ func (m *LeagueSeason) GetFieldDeserializers()(map[string]func(i878a80d2330e89d2
     }
     return res
 }
-// GetSeason gets the season property value. The requested league season.
+// GetSeason gets the season property value. The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
 // returns a LeagueSeason_seasonable when successful
 func (m *LeagueSeason) GetSeason()(LeagueSeason_seasonable) {
     return m.season
@@ -77,7 +77,7 @@ func (m *LeagueSeason) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e
     }
     return nil
 }
-// SetSeason sets the season property value. The requested league season.
+// SetSeason sets the season property value. The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
 func (m *LeagueSeason) SetSeason(value LeagueSeason_seasonable)() {
     m.season = value
 }

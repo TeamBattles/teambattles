@@ -38,7 +38,7 @@ public class ChatRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "", rawUrl);
     }
     /**
-     * Returns the messages of a match&apos;s chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match&apos;s teams); a non-participant receives 404. Requires the chat.read scope.
+     * Returns the messages of a match&apos;s chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match&apos;s teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
      * @return a {@link ChatGetResponse}
      * @throws Error When receiving a 400 status code
      * @throws Error When receiving a 401 status code
@@ -52,7 +52,7 @@ public class ChatRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Returns the messages of a match&apos;s chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match&apos;s teams); a non-participant receives 404. Requires the chat.read scope.
+     * Returns the messages of a match&apos;s chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match&apos;s teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link ChatGetResponse}
      * @throws Error When receiving a 400 status code
@@ -118,7 +118,7 @@ public class ChatRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, SendChatMessageResponse::createFromDiscriminatorValue);
     }
     /**
-     * Returns the messages of a match&apos;s chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match&apos;s teams); a non-participant receives 404. Requires the chat.read scope.
+     * Returns the messages of a match&apos;s chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match&apos;s teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -126,7 +126,7 @@ public class ChatRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Returns the messages of a match&apos;s chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match&apos;s teams); a non-participant receives 404. Requires the chat.read scope.
+     * Returns the messages of a match&apos;s chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match&apos;s teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -172,7 +172,7 @@ public class ChatRequestBuilder extends BaseRequestBuilder {
         return new ChatRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Returns the messages of a match&apos;s chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match&apos;s teams); a non-participant receives 404. Requires the chat.read scope.
+     * Returns the messages of a match&apos;s chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match&apos;s teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

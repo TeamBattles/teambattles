@@ -36,7 +36,7 @@ public class MyTournamentParticipant implements Parsable {
      */
     private Integer seed;
     /**
-     * State of a team&apos;s entry. PENDING is an unreviewed application; REMOVED and DISQUALIFIED are organizer actions, WITHDRAWN is the team&apos;s own.
+     * State of a team&apos;s entry. PENDING is an unreviewed application. REMOVED is an organizer&apos;s action and WITHDRAWN the team&apos;s own. DISQUALIFIED is a team that an organizer disqualified. It is also what becomes of a team in the bracket that is removed, withdraws or is closed. Older tournaments can have REMOVED and WITHDRAWN teams in the bracket.
      */
     private TournamentParticipantStatus status;
     /**
@@ -129,7 +129,7 @@ public class MyTournamentParticipant implements Parsable {
         return this.seed;
     }
     /**
-     * Gets the status property value. State of a team&apos;s entry. PENDING is an unreviewed application; REMOVED and DISQUALIFIED are organizer actions, WITHDRAWN is the team&apos;s own.
+     * Gets the status property value. State of a team&apos;s entry. PENDING is an unreviewed application. REMOVED is an organizer&apos;s action and WITHDRAWN the team&apos;s own. DISQUALIFIED is a team that an organizer disqualified. It is also what becomes of a team in the bracket that is removed, withdraws or is closed. Older tournaments can have REMOVED and WITHDRAWN teams in the bracket.
      * @return a {@link TournamentParticipantStatus}
      */
     @jakarta.annotation.Nullable
@@ -220,7 +220,7 @@ public class MyTournamentParticipant implements Parsable {
         this.seed = value;
     }
     /**
-     * Sets the status property value. State of a team&apos;s entry. PENDING is an unreviewed application; REMOVED and DISQUALIFIED are organizer actions, WITHDRAWN is the team&apos;s own.
+     * Sets the status property value. State of a team&apos;s entry. PENDING is an unreviewed application. REMOVED is an organizer&apos;s action and WITHDRAWN the team&apos;s own. DISQUALIFIED is a team that an organizer disqualified. It is also what becomes of a team in the bracket that is removed, withdraws or is closed. Older tournaments can have REMOVED and WITHDRAWN teams in the bracket.
      * @param value Value to set for the status property.
      */
     public void setStatus(@jakarta.annotation.Nullable final TournamentParticipantStatus value) {

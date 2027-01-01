@@ -22,7 +22,7 @@ class TournamentParticipant(Parsable):
     roster: Optional[list[TournamentRosterMember]] = None
     # Assigned seed, if seeding has run.
     seed: Optional[int] = None
-    # PENDING, APPROVED, DENIED, WITHDRAWN, or DISQUALIFIED.
+    # APPROVED or DISQUALIFIED. The hosts and the staff of the tournament also get PENDING, DENIED, WITHDRAWN and REMOVED entries.
     status: Optional[str] = None
     # Team avatar URL.
     team_avatar_url: Optional[str] = None

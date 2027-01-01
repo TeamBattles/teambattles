@@ -16,7 +16,7 @@ module TeamBattlesSdk
                         
                         ## 
                         ## Gets an item from the TeamBattlesSdk::Generated.user.gameRanks.item.item collection
-                        ## @param mode Game mode / playlist of the rank to delete.
+                        ## @param mode The `id` of the playlist the rank is for.
                         ## @return a with_mode_item_request_builder
                         ## 
                         def by_mode(mode)

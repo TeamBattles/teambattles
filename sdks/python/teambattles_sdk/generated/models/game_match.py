@@ -5,8 +5,6 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .game_match_accepted_team_score import GameMatch_acceptedTeamScore
-    from .game_match_creator_team_score import GameMatch_creatorTeamScore
     from .match_status import MatchStatus
     from .team import Team
 
@@ -18,8 +16,8 @@ class GameMatch(Parsable):
     # The acceptedTeam property
     accepted_team: Optional[Team] = None
     # The acceptedTeamScore property
-    accepted_team_score: Optional[GameMatch_acceptedTeamScore] = None
-    # Number of maps in the series (1, 3, 5, or 7).
+    accepted_team_score: Optional[int] = None
+    # Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
     best_of: Optional[int] = None
     # Completion time (ISO 8601).
     completed_at: Optional[str] = None
@@ -28,7 +26,7 @@ class GameMatch(Parsable):
     # The creatorTeam property
     creator_team: Optional[Team] = None
     # The creatorTeamScore property
-    creator_team_score: Optional[GameMatch_creatorTeamScore] = None
+    creator_team_score: Optional[int] = None
     # Game mode identifier (from the match's gameModeId).
     game_mode: Optional[str] = None
     # The id property
@@ -56,24 +54,20 @@ class GameMatch(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .game_match_accepted_team_score import GameMatch_acceptedTeamScore
-        from .game_match_creator_team_score import GameMatch_creatorTeamScore
         from .match_status import MatchStatus
         from .team import Team
 
-        from .game_match_accepted_team_score import GameMatch_acceptedTeamScore
-        from .game_match_creator_team_score import GameMatch_creatorTeamScore
         from .match_status import MatchStatus
         from .team import Team
 
         fields: dict[str, Callable[[Any], None]] = {
             "acceptedTeam": lambda n : setattr(self, 'accepted_team', n.get_object_value(Team)),
-            "acceptedTeamScore": lambda n : setattr(self, 'accepted_team_score', n.get_object_value(GameMatch_acceptedTeamScore)),
+            "acceptedTeamScore": lambda n : setattr(self, 'accepted_team_score', n.get_int_value()),
             "bestOf": lambda n : setattr(self, 'best_of', n.get_int_value()),
             "completedAt": lambda n : setattr(self, 'completed_at', n.get_str_value()),
             "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
             "creatorTeam": lambda n : setattr(self, 'creator_team', n.get_object_value(Team)),
-            "creatorTeamScore": lambda n : setattr(self, 'creator_team_score', n.get_object_value(GameMatch_creatorTeamScore)),
+            "creatorTeamScore": lambda n : setattr(self, 'creator_team_score', n.get_int_value()),
             "gameMode": lambda n : setattr(self, 'game_mode', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "scheduledAt": lambda n : setattr(self, 'scheduled_at', n.get_str_value()),
@@ -91,12 +85,12 @@ class GameMatch(Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_object_value("acceptedTeam", self.accepted_team)
-        writer.write_object_value("acceptedTeamScore", self.accepted_team_score)
+        writer.write_int_value("acceptedTeamScore", self.accepted_team_score)
         writer.write_int_value("bestOf", self.best_of)
         writer.write_str_value("completedAt", self.completed_at)
         writer.write_str_value("createdAt", self.created_at)
         writer.write_object_value("creatorTeam", self.creator_team)
-        writer.write_object_value("creatorTeamScore", self.creator_team_score)
+        writer.write_int_value("creatorTeamScore", self.creator_team_score)
         writer.write_str_value("gameMode", self.game_mode)
         writer.write_str_value("id", self.id)
         writer.write_str_value("scheduledAt", self.scheduled_at)

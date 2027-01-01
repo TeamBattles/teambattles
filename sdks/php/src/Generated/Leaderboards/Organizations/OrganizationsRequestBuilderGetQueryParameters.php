@@ -5,7 +5,7 @@ namespace TeamBattles\Sdk\Generated\Leaderboards\Organizations;
 use TeamBattles\Sdk\Generated\Models\LeaderboardSortBy;
 
 /**
- * Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+ * Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
 */
 class OrganizationsRequestBuilderGetQueryParameters 
 {

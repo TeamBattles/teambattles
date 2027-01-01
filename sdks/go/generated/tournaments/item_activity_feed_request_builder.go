@@ -13,9 +13,11 @@ import (
 type ItemActivityFeedRequestBuilder struct {
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
-// ItemActivityFeedRequestBuilderGetQueryParameters returns the tournament's organizer audit log, newest first, resolved by slug. This is a single limit-capped window over the most recent entries and is NOT cursor-paginated - there is no way to page past the newest 100 in v1, so poll and diff on `id`. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER's personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
+// ItemActivityFeedRequestBuilderGetQueryParameters returns the tournament's organizer audit log in pages, newest first, resolved by slug. Send `nextCursor` back as `cursor` while `hasMore` is true. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER's personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
 type ItemActivityFeedRequestBuilderGetQueryParameters struct {
-    // Maximum entries to return, 1-100. Defaults to 50.
+    // nextCursor of the page before. Leave it out for the first page.
+    Cursor *string "uriparametername:\"cursor\""
+    // Entries per page, 1-100. Defaults to 50.
     Limit *int32 "uriparametername:\"limit\""
 }
 // ItemActivityFeedRequestBuilderGetRequestConfiguration configuration for the request such as headers, query parameters, and middleware options.
@@ -30,7 +32,7 @@ type ItemActivityFeedRequestBuilderGetRequestConfiguration struct {
 // NewItemActivityFeedRequestBuilderInternal instantiates a new ItemActivityFeedRequestBuilder and sets the default values.
 func NewItemActivityFeedRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*ItemActivityFeedRequestBuilder) {
     m := &ItemActivityFeedRequestBuilder{
-        BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/tournaments/{identifier}/activity-feed{?limit*}", pathParameters),
+        BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/tournaments/{identifier}/activity-feed{?cursor*,limit*}", pathParameters),
     }
     return m
 }
@@ -40,7 +42,7 @@ func NewItemActivityFeedRequestBuilder(rawUrl string, requestAdapter i2ae4187f7d
     urlParams["request-raw-url"] = rawUrl
     return NewItemActivityFeedRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Get returns the tournament's organizer audit log, newest first, resolved by slug. This is a single limit-capped window over the most recent entries and is NOT cursor-paginated - there is no way to page past the newest 100 in v1, so poll and diff on `id`. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER's personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
+// Get returns the tournament's organizer audit log in pages, newest first, resolved by slug. Send `nextCursor` back as `cursor` while `hasMore` is true. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER's personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
 // returns a TournamentActivityFeedResponseable when successful
 // returns a ErrorEscaped error when the service returns a 400 status code
 // returns a ErrorEscaped error when the service returns a 401 status code
@@ -70,7 +72,7 @@ func (m *ItemActivityFeedRequestBuilder) Get(ctx context.Context, requestConfigu
     }
     return res.(i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.TournamentActivityFeedResponseable), nil
 }
-// ToGetRequestInformation returns the tournament's organizer audit log, newest first, resolved by slug. This is a single limit-capped window over the most recent entries and is NOT cursor-paginated - there is no way to page past the newest 100 in v1, so poll and diff on `id`. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER's personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
+// ToGetRequestInformation returns the tournament's organizer audit log in pages, newest first, resolved by slug. Send `nextCursor` back as `cursor` while `hasMore` is true. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER's personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
 // returns a *RequestInformation when successful
 func (m *ItemActivityFeedRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ItemActivityFeedRequestBuilderGetRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

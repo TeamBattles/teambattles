@@ -14,5 +14,5 @@ openapi: "POST /leagues/{identifier}/members/{memberId}/remove"
 ## Good to know
 
 - Get the `memberId` from [Get League Members](/api-reference/leagues/members).
-- You can only remove people with a lower role than yours. Anyone else answers `403 error_cannot_modify_higher_league_role`.
+- You can only remove people with a lower role than yours. Anyone else answers `403 error_cannot_modify_higher_league_role`, and the owner `403 error_cannot_remove_league_owner`.
 - The person is notified.

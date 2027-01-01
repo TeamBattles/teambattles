@@ -28,7 +28,7 @@ export interface ScoresRequestBuilder extends BaseRequestBuilder<ScoresRequestBu
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<GameScoresResponse | undefined>;
     /**
-     * Submits scores for one or more maps; game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+     * Submits scores for one or more maps; game-developer scores are auto-confirmed. A map needs a winner: one with equal scores fails with error_score_is_level. Requires the game.scores:write permission.
      * @param body Request body for submitting one or more map scores in a single call.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<GameBatchScoresResponse>}
@@ -45,7 +45,7 @@ export interface ScoresRequestBuilder extends BaseRequestBuilder<ScoresRequestBu
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
     /**
-     * Submits scores for one or more maps; game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+     * Submits scores for one or more maps; game-developer scores are auto-confirmed. A map needs a winner: one with equal scores fails with error_score_is_level. Requires the game.scores:write permission.
      * @param body Request body for submitting one or more map scores in a single call.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}

@@ -24,6 +24,10 @@ public class TournamentInvite implements Parsable {
      */
     private String invitedByUserId;
     /**
+     * True while the team&apos;s captains have not been told of a PENDING invite, because only the hosts can open the tournament&apos;s page yet. They are told when registration opens.
+     */
+    private Boolean isWaiting;
+    /**
      * Response time (epoch milliseconds). Absent while PENDING.
      */
     private Double respondedAt;
@@ -67,10 +71,11 @@ public class TournamentInvite implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getDoubleValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("invitedByUserId", (n) -> { this.setInvitedByUserId(n.getStringValue()); });
+        deserializerMap.put("isWaiting", (n) -> { this.setIsWaiting(n.getBooleanValue()); });
         deserializerMap.put("respondedAt", (n) -> { this.setRespondedAt(n.getDoubleValue()); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(TournamentInviteStatus::forValue)); });
         deserializerMap.put("teamAvatarUrl", (n) -> { this.setTeamAvatarUrl(n.getStringValue()); });
@@ -93,6 +98,14 @@ public class TournamentInvite implements Parsable {
     @jakarta.annotation.Nullable
     public String getInvitedByUserId() {
         return this.invitedByUserId;
+    }
+    /**
+     * Gets the isWaiting property value. True while the team&apos;s captains have not been told of a PENDING invite, because only the hosts can open the tournament&apos;s page yet. They are told when registration opens.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getIsWaiting() {
+        return this.isWaiting;
     }
     /**
      * Gets the respondedAt property value. Response time (epoch milliseconds). Absent while PENDING.
@@ -143,6 +156,7 @@ public class TournamentInvite implements Parsable {
         writer.writeDoubleValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("invitedByUserId", this.getInvitedByUserId());
+        writer.writeBooleanValue("isWaiting", this.getIsWaiting());
         writer.writeDoubleValue("respondedAt", this.getRespondedAt());
         writer.writeEnumValue("status", this.getStatus());
         writer.writeStringValue("teamAvatarUrl", this.getTeamAvatarUrl());
@@ -169,6 +183,13 @@ public class TournamentInvite implements Parsable {
      */
     public void setInvitedByUserId(@jakarta.annotation.Nullable final String value) {
         this.invitedByUserId = value;
+    }
+    /**
+     * Sets the isWaiting property value. True while the team&apos;s captains have not been told of a PENDING invite, because only the hosts can open the tournament&apos;s page yet. They are told when registration opens.
+     * @param value Value to set for the isWaiting property.
+     */
+    public void setIsWaiting(@jakarta.annotation.Nullable final Boolean value) {
+        this.isWaiting = value;
     }
     /**
      * Sets the respondedAt property value. Response time (epoch milliseconds). Absent while PENDING.

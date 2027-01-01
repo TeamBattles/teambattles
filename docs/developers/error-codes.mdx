@@ -14,21 +14,26 @@ Every error has the same shape:
 
 Check the `error` code in your integration. The `details` text can change or be missing.
 
+When you reach the limit of a plan and no higher plan has more room, `details` says so.
+
 ## Keys and permissions
 
 | Code                              | HTTP | Meaning and fix                                                                           |
 | --------------------------------- | ---- | ----------------------------------------------------------------------------------------- |
 | `error_api_key_required`          | 401  | You didn't send a key. Add the `Authorization: Bearer tb_...` header                      |
-| `error_api_key_invalid`           | 401  | The key is wrong, deleted, or rotated                                                     |
+| `error_api_key_invalid`           | 401  | The key is wrong, deleted, or rotated, or your [developer account is suspended](/developers/authentication#key-types) |
 | `error_api_key_expired`           | 401  | The key has expired. Give it a new expiry or create another                               |
 | `error_api_key_muted`             | 403  | The key is paused. Resume it in [Settings > Developer](https://teambattles.gg/settings/developer) |
+| `error_setup_required`            | 403  | The key's owner hasn't finished setting up their account, for example by confirming an email address. Sign in on [teambattles.gg](https://teambattles.gg) and finish setup |
 | `error_api_key_permission_denied` | 403  | The key is missing a [scope](/developers/authentication#permission-scopes)                |
 | `error_api_feature_required`      | 403  | The request needs a paid [developer plan](/developers/authentication#plans-and-feature-gates). For leagues and tournaments, that can be the owner's or host's plan |
+| `error_developer_account_suspended` | 403 | Our staff suspended your [General Developer account](/developers/authentication#key-types), so your webhooks for teams and organizations are off |
 | `error_game_scope_mismatch`       | 403  | The match belongs to a different game, or this isn't a game developer key                 |
 | `error_league_admin_required`     | 403  | The key's owner isn't an admin of that league                                             |
 | `error_league_scope_mismatch`     | 403  | The match doesn't belong to the league in the URL                                         |
 | `error_not_match_participant`     | 403  | You can't read or act on a match you aren't part of                                       |
 | `error_not_team_leader`           | 403  | You don't lead that team, or it doesn't exist                                             |
+| `error_not_org_admin`             | 403  | You aren't the owner or an admin of that organization                                     |
 | `error_team_membership_required`  | 403  | You aren't an active member of that team                                                  |
 | `error_org_membership_required`   | 403  | You aren't an active member of that organization                                          |
 
@@ -44,9 +49,14 @@ Check the `error` code in your integration. The `details` text can change or be 
 | `error_invalid_date_format`      | 400  | A date isn't valid ISO 8601                                                                        |
 | `error_idempotency_key_conflict` | 409  | You used the same [`Idempotency-Key`](/developers/idempotency) with a different body               |
 | `error_match_not_in_valid_state` | 409  | The match can't make that change from its current status                                           |
+| `error_cancel_requires_forfeit`  | 400  | A team can't cancel a tournament match. [Forfeit it](/api-reference/matches/forfeit-match) instead |
+| `error_score_already_confirmed`  | 400  | That map already has a confirmed score, which is final. If it is wrong, open a [support ticket](https://teambattles.gg/support) |
+| `error_score_changed`            | 409  | The other team has sent another score since you read it. Read the scores again before you [confirm](/developers/score-submission#confirm-a-score) |
 | `error_score_already_submitted_by_game` | 409 | That map already has a confirmed score                                                       |
+| `error_score_is_level`           | 400  | Both scores are equal. Every map needs a winner, so send the result of the replay                  |
 | `error_api_rate_limited`         | 429  | Too many requests. Wait for `Retry-After`. See [Rate Limits](/developers/rate-limits#when-you-get-a-429) |
 | `error_ip_rate_limited`          | 429  | Too many requests from your IP address. Wait for `Retry-After`                                     |
+| `error_too_many_requests`        | 429  | Your account did the same thing too often. See [Rate Limits](/developers/rate-limits#when-you-get-a-429) |
 | `error_internal`                 | 500  | Something went wrong on our side. Try again, and contact [support](https://teambattles.gg/support) if it keeps happening |
 
 ## Not found
@@ -54,6 +64,14 @@ Check the `error` code in your integration. The `details` text can change or be 
 `error_team_not_found`, `error_org_not_found`, `error_league_not_found`, `error_league_game_not_found`, `error_league_season_not_found`, and `error_tournament_not_found` return `404`. Check the [name you sent in the URL](/developers/api-reference#names-in-the-url).
 
 `error_tournament_not_found` can also mean you aren't allowed to see the tournament. See [Tournament not found](/developers/tournament-api#tournament-not-found).
+
+## Leagues
+
+| Code                          | HTTP | Meaning and fix                                                                                      |
+| ----------------------------- | ---- | ---------------------------------------------------------------------------------------------------- |
+| `error_league_owner_required` | 403  | Only the owner of the league can do this                                                             |
+| `error_league_suspended`      | 400  | Our staff have suspended the league. The owner can contact [support](https://teambattles.gg/support) |
+| `error_league_shutdown`       | 400  | The league has been closed for good                                                                  |
 
 ## Webhooks
 
@@ -70,16 +88,19 @@ Check the `error` code in your integration. The `details` text can change or be 
 | ------------------------------------- | ---- | ------------------------------------------------------------------------------------ |
 | `error_not_tournament_staff`          | 403  | You don't run this tournament, or your [staff role](/developers/tournament-api#staff-roles) is too low |
 | `error_not_eligible_to_host`          | 403  | You can't host. You need a paid subscription or an account at least 30 days old, and no competitive ban |
-| `error_not_org_admin`                 | 403  | You named an organization as host, but you aren't its owner or an admin              |
-| `error_tournament_host_limit_reached` | 403  | You're hosting as many tournaments as your account allows. Finish one or upgrade     |
-| `error_tournament_size_limit_reached` | 403  | The tournament is bigger than your account allows. Lower the team limit or upgrade   |
-| `error_sponsor_tag_limit_reached`     | 403  | You've added more sponsors than your account allows                                  |
+| `error_tournament_host_limit_reached` | 403  | The host has as many active tournaments as its plan allows. Finish one, or get the host a higher plan |
+| `error_tournament_size_limit_reached` | 403  | The tournament is bigger than the host's plan allows. Lower the team limit, or get the host a higher plan |
+| `error_sponsor_tag_limit_reached`     | 403  | There are more sponsors than the host's plan allows. Remove some, or get the host a higher plan |
+| `error_game_not_found`                | 404  | The game doesn't exist or isn't available. Take its `gameId` from [List Games](/api-reference/games/list) |
+| `error_invalid_team_size`             | 400  | The game doesn't allow this many players per team. `details` names the range         |
 | `error_approval_pending`              | 409  | Our staff are already reviewing the tournament                                       |
 | `error_approval_required`             | 403  | The tournament must be approved first                                                |
 | `error_registration_closed`           | 400  | Teams can't join right now                                                           |
 | `error_tournament_full`               | 409  | The tournament has no free places                                                    |
 | `error_already_entered`               | 409  | Your team has already entered                                                        |
 | `error_roster_too_small`              | 400  | Your roster has fewer players than the team size                                     |
+| `error_roster_players_taken`          | 409  | Some of your players are already on another roster in this tournament, and too few are left without them. `details` lists their IDs. Name other players |
+| `error_roster_connection_required`    | 403  | A player of the roster hasn't linked the [account the game needs](/games#what-you-need-to-play). `details` lists their IDs |
 | `error_check_in_closed`               | 400  | Check-in isn't open                                                                  |
 | `error_invalid_seed_order`            | 400  | The seed order doesn't match the teams in the tournament                             |
 | `error_node_already_completed`        | 409  | The bracket match already has a result. Revert it first                              |

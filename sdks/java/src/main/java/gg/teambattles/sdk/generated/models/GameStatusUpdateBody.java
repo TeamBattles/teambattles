@@ -17,7 +17,7 @@ public class GameStatusUpdateBody implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * Target status. Allowed transitions: READY -&gt; IN_PROGRESS, IN_PROGRESS -&gt; COMPLETED|CANCELLED, ACCEPTED -&gt; CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
+     * Target status. Allowed transitions: ACCEPTED -&gt; CANCELLED, READY -&gt; IN_PROGRESS|CANCELLED, IN_PROGRESS -&gt; COMPLETED|CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
      */
     private String status;
     /**
@@ -55,7 +55,7 @@ public class GameStatusUpdateBody implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the status property value. Target status. Allowed transitions: READY -&gt; IN_PROGRESS, IN_PROGRESS -&gt; COMPLETED|CANCELLED, ACCEPTED -&gt; CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
+     * Gets the status property value. Target status. Allowed transitions: ACCEPTED -&gt; CANCELLED, READY -&gt; IN_PROGRESS|CANCELLED, IN_PROGRESS -&gt; COMPLETED|CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -79,7 +79,7 @@ public class GameStatusUpdateBody implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the status property value. Target status. Allowed transitions: READY -&gt; IN_PROGRESS, IN_PROGRESS -&gt; COMPLETED|CANCELLED, ACCEPTED -&gt; CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
+     * Sets the status property value. Target status. Allowed transitions: ACCEPTED -&gt; CANCELLED, READY -&gt; IN_PROGRESS|CANCELLED, IN_PROGRESS -&gt; COMPLETED|CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
      * @param value Value to set for the status property.
      */
     public void setStatus(@jakarta.annotation.Nullable final String value) {

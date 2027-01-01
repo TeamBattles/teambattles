@@ -133,7 +133,7 @@ public class WebhooksItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, WebhookEndpoint::createFromDiscriminatorValue);
     }
     /**
-     * Partially updates a webhook endpoint in the caller&apos;s scope. Re-enabling or changing the URL resets the failure count. Requires the webhooks.manage permission; league-scoped endpoints additionally require current league ADMIN membership and the webhooks feature on the league owner&apos;s plan.
+     * Partially updates a webhook endpoint in the caller&apos;s scope. Re-enabling or changing the URL resets the failure count. Requires the webhooks.manage permission; an endpoint of a league, team or organization additionally requires that you still run it (league ADMIN or above, team captain or co-captain, organization OWNER or ADMIN), and one of a league the webhooks feature on the league owner&apos;s plan. Answers 403 error_api_feature_required for an endpoint that stopped because your developer plan ended, 404 error_team_not_found or error_org_not_found for one whose team or organization was deleted, and 400 error_league_shutdown for one whose league was shut down.
      * @param body Partial update of a webhook endpoint.
      * @return a {@link WebhookOk}
      * @throws Error When receiving a 400 status code
@@ -147,7 +147,7 @@ public class WebhooksItemRequestBuilder extends BaseRequestBuilder {
         return patch(body, null);
     }
     /**
-     * Partially updates a webhook endpoint in the caller&apos;s scope. Re-enabling or changing the URL resets the failure count. Requires the webhooks.manage permission; league-scoped endpoints additionally require current league ADMIN membership and the webhooks feature on the league owner&apos;s plan.
+     * Partially updates a webhook endpoint in the caller&apos;s scope. Re-enabling or changing the URL resets the failure count. Requires the webhooks.manage permission; an endpoint of a league, team or organization additionally requires that you still run it (league ADMIN or above, team captain or co-captain, organization OWNER or ADMIN), and one of a league the webhooks feature on the league owner&apos;s plan. Answers 403 error_api_feature_required for an endpoint that stopped because your developer plan ended, 404 error_team_not_found or error_org_not_found for one whose team or organization was deleted, and 400 error_league_shutdown for one whose league was shut down.
      * @param body Partial update of a webhook endpoint.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link WebhookOk}
@@ -210,7 +210,7 @@ public class WebhooksItemRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * Partially updates a webhook endpoint in the caller&apos;s scope. Re-enabling or changing the URL resets the failure count. Requires the webhooks.manage permission; league-scoped endpoints additionally require current league ADMIN membership and the webhooks feature on the league owner&apos;s plan.
+     * Partially updates a webhook endpoint in the caller&apos;s scope. Re-enabling or changing the URL resets the failure count. Requires the webhooks.manage permission; an endpoint of a league, team or organization additionally requires that you still run it (league ADMIN or above, team captain or co-captain, organization OWNER or ADMIN), and one of a league the webhooks feature on the league owner&apos;s plan. Answers 403 error_api_feature_required for an endpoint that stopped because your developer plan ended, 404 error_team_not_found or error_org_not_found for one whose team or organization was deleted, and 400 error_league_shutdown for one whose league was shut down.
      * @param body Partial update of a webhook endpoint.
      * @return a {@link RequestInformation}
      */
@@ -219,7 +219,7 @@ public class WebhooksItemRequestBuilder extends BaseRequestBuilder {
         return toPatchRequestInformation(body, null);
     }
     /**
-     * Partially updates a webhook endpoint in the caller&apos;s scope. Re-enabling or changing the URL resets the failure count. Requires the webhooks.manage permission; league-scoped endpoints additionally require current league ADMIN membership and the webhooks feature on the league owner&apos;s plan.
+     * Partially updates a webhook endpoint in the caller&apos;s scope. Re-enabling or changing the URL resets the failure count. Requires the webhooks.manage permission; an endpoint of a league, team or organization additionally requires that you still run it (league ADMIN or above, team captain or co-captain, organization OWNER or ADMIN), and one of a league the webhooks feature on the league owner&apos;s plan. Answers 403 error_api_feature_required for an endpoint that stopped because your developer plan ended, 404 error_team_not_found or error_org_not_found for one whose team or organization was deleted, and 400 error_league_shutdown for one whose league was shut down.
      * @param body Partial update of a webhook endpoint.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

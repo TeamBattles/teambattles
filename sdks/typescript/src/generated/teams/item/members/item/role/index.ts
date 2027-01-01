@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface RoleRequestBuilder extends BaseRequestBuilder<RoleRequestBuilder> {
     /**
-     * Sets a team member's role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain or co-captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
+     * Sets a team member's role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
      * @param body Set a team member's role.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<SetTeamMemberRoleResponse>}
@@ -24,7 +24,7 @@ export interface RoleRequestBuilder extends BaseRequestBuilder<RoleRequestBuilde
      */
      patch(body: SetTeamMemberRoleBody, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<SetTeamMemberRoleResponse | undefined>;
     /**
-     * Sets a team member's role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain or co-captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
+     * Sets a team member's role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
      * @param body Set a team member's role.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}

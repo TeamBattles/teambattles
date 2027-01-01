@@ -25,7 +25,7 @@ module TeamBattlesSdk
                             super(path_parameters, request_adapter, "{+baseurl}/matches/{matchId}/players")
                         end
                         ## 
-                        ## Returns participant-gated player rows for a match, including roster type and attendance state. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
+                        ## Returns the line-ups of a match with roster type and attendance. Open to everybody who can read the match itself with GET /matches/{matchId}. Until the match has an opponent, only the side that made it reads them: the active members of its team and the owner of its organization, and not a team that was challenged. Everybody else receives 403 error_not_match_participant. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                         ## @return a Fiber of api_match_players_response
                         ## 
@@ -42,7 +42,7 @@ module TeamBattlesSdk
                             return @request_adapter.send_async(request_info, lambda {|pn| TeamBattlesSdk::Generated::Models::ApiMatchPlayersResponse.create_from_discriminator_value(pn) }, error_mapping)
                         end
                         ## 
-                        ## Returns participant-gated player rows for a match, including roster type and attendance state. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
+                        ## Returns the line-ups of a match with roster type and attendance. Open to everybody who can read the match itself with GET /matches/{matchId}. Until the match has an opponent, only the side that made it reads them: the active members of its team and the owner of its organization, and not a team that was challenged. Everybody else receives 403 error_not_match_participant. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                         ## @return a request_information
                         ## 

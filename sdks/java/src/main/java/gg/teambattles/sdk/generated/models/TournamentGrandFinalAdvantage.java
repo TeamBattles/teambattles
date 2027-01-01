@@ -16,7 +16,7 @@ public class TournamentGrandFinalAdvantage implements Parsable {
      */
     private TournamentGrandFinalAdvantageType type;
     /**
-     * Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing.
+     * Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing. A tournament from before there was a limit can carry as many wins as the grand final needs, or more. One fewer than it needs is credited then.
      */
     private Double winHeadstart;
     /**
@@ -49,7 +49,7 @@ public class TournamentGrandFinalAdvantage implements Parsable {
         return this.type;
     }
     /**
-     * Gets the winHeadstart property value. Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing.
+     * Gets the winHeadstart property value. Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing. A tournament from before there was a limit can carry as many wins as the grand final needs, or more. One fewer than it needs is credited then.
      * @return a {@link Double}
      */
     @jakarta.annotation.Nullable
@@ -73,7 +73,7 @@ public class TournamentGrandFinalAdvantage implements Parsable {
         this.type = value;
     }
     /**
-     * Sets the winHeadstart property value. Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing.
+     * Sets the winHeadstart property value. Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing. A tournament from before there was a limit can carry as many wins as the grand final needs, or more. One fewer than it needs is credited then.
      * @param value Value to set for the winHeadstart property.
      */
     public void setWinHeadstart(@jakarta.annotation.Nullable final Double value) {

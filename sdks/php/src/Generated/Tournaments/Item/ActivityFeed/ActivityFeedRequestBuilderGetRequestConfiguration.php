@@ -28,11 +28,12 @@ class ActivityFeedRequestBuilderGetRequestConfiguration extends BaseRequestConfi
 
     /**
      * Instantiates a new ActivityFeedRequestBuilderGetQueryParameters.
-     * @param int|null $limit Maximum entries to return, 1-100. Defaults to 50.
+     * @param string|null $cursor nextCursor of the page before. Leave it out for the first page.
+     * @param int|null $limit Entries per page, 1-100. Defaults to 50.
      * @return ActivityFeedRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?int $limit = null): ActivityFeedRequestBuilderGetQueryParameters {
-        return new ActivityFeedRequestBuilderGetQueryParameters($limit);
+    public static function createQueryParameters(?string $cursor = null, ?int $limit = null): ActivityFeedRequestBuilderGetQueryParameters {
+        return new ActivityFeedRequestBuilderGetQueryParameters($cursor, $limit);
     }
 
 }

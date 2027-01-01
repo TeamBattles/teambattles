@@ -1,6 +1,5 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
-import './api_organization_profile_created_at.dart';
 import './profile_visibility.dart';
 
 /// auto generated
@@ -10,8 +9,8 @@ class ApiOrganizationProfile implements Parsable {
     String? avatarUrl;
     ///  The bannerUrl property
     String? bannerUrl;
-    ///  The createdAt property
-    ApiOrganizationProfileCreatedAt? createdAt;
+    ///  ISO 8601 timestamp.
+    String? createdAt;
     ///  The description property
     String? description;
     ///  The draws property
@@ -51,7 +50,7 @@ class ApiOrganizationProfile implements Parsable {
         var deserializerMap = <String, void Function(ParseNode)>{};
         deserializerMap['avatarUrl'] = (node) => avatarUrl = node.getStringValue();
         deserializerMap['bannerUrl'] = (node) => bannerUrl = node.getStringValue();
-        deserializerMap['createdAt'] = (node) => createdAt = node.getObjectValue<ApiOrganizationProfileCreatedAt>(ApiOrganizationProfileCreatedAt.createFromDiscriminatorValue);
+        deserializerMap['createdAt'] = (node) => createdAt = node.getStringValue();
         deserializerMap['description'] = (node) => description = node.getStringValue();
         deserializerMap['draws'] = (node) => draws = node.getIntValue();
         deserializerMap['id'] = (node) => id = node.getStringValue();
@@ -74,7 +73,7 @@ class ApiOrganizationProfile implements Parsable {
     void serialize(SerializationWriter writer) {
         writer.writeStringValue('avatarUrl', avatarUrl);
         writer.writeStringValue('bannerUrl', bannerUrl);
-        writer.writeObjectValue<ApiOrganizationProfileCreatedAt>('createdAt', createdAt);
+        writer.writeStringValue('createdAt', createdAt);
         writer.writeStringValue('description', description);
         writer.writeIntValue('draws', draws);
         writer.writeStringValue('id', id);

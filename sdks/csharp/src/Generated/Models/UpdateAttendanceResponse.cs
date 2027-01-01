@@ -12,6 +12,8 @@ namespace TeamBattles.Sdk.Models
     public partial class UpdateAttendanceResponse : IParsable
     #pragma warning restore CS1591
     {
+        /// <summary>True when the answer was saved and the captain told, but nobody was swapped because the match may have begun.</summary>
+        public bool? LineUpStays { get; set; }
         /// <summary>The message property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -58,6 +60,7 @@ namespace TeamBattles.Sdk.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "lineUpStays", n => { LineUpStays = n.GetBoolValue(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
                 { "reclaimedSpot", n => { ReclaimedSpot = n.GetBoolValue(); } },
                 { "replacedBy", n => { ReplacedBy = n.GetStringValue(); } },
@@ -72,6 +75,7 @@ namespace TeamBattles.Sdk.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("lineUpStays", LineUpStays);
             writer.WriteStringValue("message", Message);
             writer.WriteBoolValue("reclaimedSpot", ReclaimedSpot);
             writer.WriteStringValue("replacedBy", ReplacedBy);

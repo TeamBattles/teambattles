@@ -29,7 +29,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public string DescriptionKey { get; set; }
 #endif
-        /// <summary>The id property</summary>
+        /// <summary>Playlist ID/slug, unique within its game.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -52,6 +52,14 @@ namespace TeamBattles.Sdk.Models
 #nullable restore
 #else
         public string NameKey { get; set; }
+#endif
+        /// <summary>ID to send when you create a team or create or update a tournament. Null if the game has no such playlist to send.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PlaylistId { get; set; }
+#nullable restore
+#else
+        public string PlaylistId { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -76,6 +84,7 @@ namespace TeamBattles.Sdk.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "image", n => { Image = n.GetStringValue(); } },
                 { "nameKey", n => { NameKey = n.GetStringValue(); } },
+                { "playlistId", n => { PlaylistId = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -90,6 +99,7 @@ namespace TeamBattles.Sdk.Models
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("image", Image);
             writer.WriteStringValue("nameKey", NameKey);
+            writer.WriteStringValue("playlistId", PlaylistId);
         }
     }
 }

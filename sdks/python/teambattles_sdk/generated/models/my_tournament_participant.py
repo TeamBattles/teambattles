@@ -24,7 +24,7 @@ class MyTournamentParticipant(Parsable):
     registered_at: Optional[float] = None
     # Assigned seed, once seeding has run.
     seed: Optional[int] = None
-    # State of a team's entry. PENDING is an unreviewed application; REMOVED and DISQUALIFIED are organizer actions, WITHDRAWN is the team's own.
+    # State of a team's entry. PENDING is an unreviewed application. REMOVED is an organizer's action and WITHDRAWN the team's own. DISQUALIFIED is a team that an organizer disqualified. It is also what becomes of a team in the bracket that is removed, withdraws or is closed. Older tournaments can have REMOVED and WITHDRAWN teams in the bracket.
     status: Optional[TournamentParticipantStatus] = None
     # Team avatar URL.
     team_avatar_url: Optional[str] = None

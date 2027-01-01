@@ -5,9 +5,7 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .api_strategy_created_at import ApiStrategy_createdAt
     from .api_strategy_stage import ApiStrategyStage
-    from .api_strategy_updated_at import ApiStrategy_updatedAt
     from .strategy_visibility import StrategyVisibility
 
 @dataclass
@@ -15,8 +13,8 @@ class ApiStrategy(Parsable):
     """
     API-safe shareable strategy.
     """
-    # The createdAt property
-    created_at: Optional[ApiStrategy_createdAt] = None
+    # ISO 8601 timestamp.
+    created_at: Optional[str] = None
     # Author description, when set.
     description: Optional[str] = None
     # Game slug the strategy targets.
@@ -41,8 +39,8 @@ class ApiStrategy(Parsable):
     stage_count: Optional[int] = None
     # The stages property
     stages: Optional[list[ApiStrategyStage]] = None
-    # The updatedAt property
-    updated_at: Optional[ApiStrategy_updatedAt] = None
+    # ISO 8601 timestamp.
+    updated_at: Optional[str] = None
     # Strategy share visibility setting.
     visibility: Optional[StrategyVisibility] = None
     
@@ -62,18 +60,14 @@ class ApiStrategy(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .api_strategy_created_at import ApiStrategy_createdAt
         from .api_strategy_stage import ApiStrategyStage
-        from .api_strategy_updated_at import ApiStrategy_updatedAt
         from .strategy_visibility import StrategyVisibility
 
-        from .api_strategy_created_at import ApiStrategy_createdAt
         from .api_strategy_stage import ApiStrategyStage
-        from .api_strategy_updated_at import ApiStrategy_updatedAt
         from .strategy_visibility import StrategyVisibility
 
         fields: dict[str, Callable[[Any], None]] = {
-            "createdAt": lambda n : setattr(self, 'created_at', n.get_object_value(ApiStrategy_createdAt)),
+            "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
             "description": lambda n : setattr(self, 'description', n.get_str_value()),
             "game": lambda n : setattr(self, 'game', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
@@ -86,7 +80,7 @@ class ApiStrategy(Parsable):
             "shareSlug": lambda n : setattr(self, 'share_slug', n.get_str_value()),
             "stageCount": lambda n : setattr(self, 'stage_count', n.get_int_value()),
             "stages": lambda n : setattr(self, 'stages', n.get_collection_of_object_values(ApiStrategyStage)),
-            "updatedAt": lambda n : setattr(self, 'updated_at', n.get_object_value(ApiStrategy_updatedAt)),
+            "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),
             "visibility": lambda n : setattr(self, 'visibility', n.get_enum_value(StrategyVisibility)),
         }
         return fields
@@ -99,7 +93,7 @@ class ApiStrategy(Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
-        writer.write_object_value("createdAt", self.created_at)
+        writer.write_str_value("createdAt", self.created_at)
         writer.write_str_value("description", self.description)
         writer.write_str_value("game", self.game)
         writer.write_str_value("id", self.id)
@@ -112,7 +106,7 @@ class ApiStrategy(Parsable):
         writer.write_str_value("shareSlug", self.share_slug)
         writer.write_int_value("stageCount", self.stage_count)
         writer.write_collection_of_object_values("stages", self.stages)
-        writer.write_object_value("updatedAt", self.updated_at)
+        writer.write_str_value("updatedAt", self.updated_at)
         writer.write_enum_value("visibility", self.visibility)
     
 

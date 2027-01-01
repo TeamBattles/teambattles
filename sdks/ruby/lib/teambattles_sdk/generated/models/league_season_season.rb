@@ -6,7 +6,7 @@ module TeamBattlesSdk
     module Generated
         module Models
             ## 
-            # The requested league season.
+            # The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
             class LeagueSeasonSeason
                 include MicrosoftKiotaAbstractions::AdditionalDataHolder, MicrosoftKiotaAbstractions::Parsable
                 ## 

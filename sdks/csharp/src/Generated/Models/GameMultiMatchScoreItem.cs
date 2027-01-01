@@ -45,7 +45,15 @@ namespace TeamBattles.Sdk.Models
 #else
         public global::TeamBattles.Sdk.Models.GameMultiMatchScoreItem_playerStats PlayerStats { get; set; }
 #endif
-        /// <summary>Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side.</summary>
+        /// <summary>Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::TeamBattles.Sdk.Models.ReachedObjectivesInput? ReachedObjectives { get; set; }
+#nullable restore
+#else
+        public global::TeamBattles.Sdk.Models.ReachedObjectivesInput ReachedObjectives { get; set; }
+#endif
+        /// <summary>Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side. Send an ID within an hour after the upload.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? ScreenshotStorageIds { get; set; }
@@ -92,6 +100,7 @@ namespace TeamBattles.Sdk.Models
                 { "matchId", n => { MatchId = n.GetStringValue(); } },
                 { "opponentTeamScore", n => { OpponentTeamScore = n.GetIntValue(); } },
                 { "playerStats", n => { PlayerStats = n.GetObjectValue<global::TeamBattles.Sdk.Models.GameMultiMatchScoreItem_playerStats>(global::TeamBattles.Sdk.Models.GameMultiMatchScoreItem_playerStats.CreateFromDiscriminatorValue); } },
+                { "reachedObjectives", n => { ReachedObjectives = n.GetObjectValue<global::TeamBattles.Sdk.Models.ReachedObjectivesInput>(global::TeamBattles.Sdk.Models.ReachedObjectivesInput.CreateFromDiscriminatorValue); } },
                 { "screenshotStorageIds", n => { ScreenshotStorageIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "screenshotUrls", n => { ScreenshotUrls = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
@@ -109,6 +118,7 @@ namespace TeamBattles.Sdk.Models
             writer.WriteStringValue("matchId", MatchId);
             writer.WriteIntValue("opponentTeamScore", OpponentTeamScore);
             writer.WriteObjectValue<global::TeamBattles.Sdk.Models.GameMultiMatchScoreItem_playerStats>("playerStats", PlayerStats);
+            writer.WriteObjectValue<global::TeamBattles.Sdk.Models.ReachedObjectivesInput>("reachedObjectives", ReachedObjectives);
             writer.WriteCollectionOfPrimitiveValues<string>("screenshotStorageIds", ScreenshotStorageIds);
             writer.WriteCollectionOfPrimitiveValues<string>("screenshotUrls", ScreenshotUrls);
             writer.WriteAdditionalData(AdditionalData);

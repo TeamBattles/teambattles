@@ -17,14 +17,54 @@ Click your avatar and choose **Settings**.
 | **General** | Edit [your profile](/account/profile) and choose who can see it |
 | **Appearance** | Change the [theme, layout, and language](/settings/appearance) |
 | **Connections** | [Link accounts](/account/connections) from games and streaming platforms |
-| **Notifications** | Choose [what you hear about](/notifications) |
+| **Security** | See where you're signed in, and [sign out everywhere](#sign-out-everywhere) |
+| **Notifications** | Choose [what you hear about](/notifications), in the app and by email |
 | **Game Stats** | Add [your ranks](/settings/game-stats) |
 | **Billing** | Manage [your plan](/subscriptions/billing) |
 | **Standing** | See warnings or bans on your account, if there are any |
 | **Developer** | For [developers](/developers) |
 
-Your email address comes from the account you sign in with. You can't change it here.
+## Your email address
 
-## Staying signed in
+<Note>
+	We are introducing this step by step, so you may not see these buttons yet, and you may not be asked for an address.
+</Note>
+
+Every account needs a confirmed email address. Usually it comes from the account you sign in with. If we don't have a confirmed one, we ask for it in [setup](/quickstart#2-set-up-your-profile), or on your next visit. Until then you can read public pages, but you can't change anything. If you pay for a plan, you can still open **Settings > Billing** to cancel it.
+
+To add or change your address:
+
+1. Go to **Settings > General**
+2. Click **Add address** or **Change**. If your address is not confirmed yet, click **Confirm**
+3. Enter the address and click **Send code**
+4. Type in the 6-digit code from the email
+
+The code works for 15 minutes, and you have 5 tries. Your old address stays until you confirm the new one. We then send a note to the old one. If you pay for a plan, your receipts then go to the new address.
+
+## Where you're signed in
+
+{/*
+IMAGE NEEDED: Security settings page
+Type: screenshot
+Shows: Settings > Security with several devices and the list of past sign-ins open
+Notes: Use dark theme
+*/}
 
 You stay signed in for up to 30 days on each device. Signing in on a new device doesn't sign you out anywhere else.
+
+**Settings > Security** has two lists:
+
+- **Signed in now** - every browser that is signed in to your account, and the day it was last active. The one you're using says **This device**
+- **Past sign-ins** - sign-ins that ended in the last 14 days, and how they ended. Click it to open the list. It only shows up when there is something in it
+
+The country next to a device is a guess from its internet connection. It can be wrong, for example with a VPN. **Unknown device** means that we couldn't tell what it is, or don't have its details yet. The same browser can be listed twice, for example after you cleared its cookies.
+
+### Sign out everywhere
+
+Do this if you don't recognize a device, or if you left your account signed in somewhere.
+
+1. If someone got into your Discord, Google, Twitch, or GitHub account, secure that account first. They could use it to sign in here again
+2. Go to **Settings > Security**
+3. Click **Sign out everywhere**, then click it again to confirm
+
+Every device is signed out right away, including the one you're using. You then have to sign in again. Your API keys, overlays, and a Telegram account linked to the Battles Bot keep working.

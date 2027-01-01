@@ -22,7 +22,7 @@ class ApiObjective implements Parsable
     private ?string $descriptionKey = null;
     
     /**
-     * @var float|null $exp Experience awarded by this objective.
+     * @var float|null $exp XP for each player in the line-up of a team that reached the objective, once the other team has confirmed it. A match that gives no XP gives none for its objectives either.
     */
     private ?float $exp = null;
     
@@ -67,7 +67,7 @@ class ApiObjective implements Parsable
     }
 
     /**
-     * Gets the exp property value. Experience awarded by this objective.
+     * Gets the exp property value. XP for each player in the line-up of a team that reached the objective, once the other team has confirmed it. A match that gives no XP gives none for its objectives either.
      * @return float|null
     */
     public function getExp(): ?float {
@@ -144,7 +144,7 @@ class ApiObjective implements Parsable
     }
 
     /**
-     * Sets the exp property value. Experience awarded by this objective.
+     * Sets the exp property value. XP for each player in the line-up of a team that reached the objective, once the other team has confirmed it. A match that gives no XP gives none for its objectives either.
      * @param float|null $value Value to set for the exp property.
     */
     public function setExp(?float $value): void {

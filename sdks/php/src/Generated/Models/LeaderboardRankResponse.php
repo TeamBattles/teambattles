@@ -22,9 +22,9 @@ class LeaderboardRankResponse implements Parsable
     private ?string $id = null;
     
     /**
-     * @var LeaderboardRankResponse_rank|null $rank The rank property
+     * @var int|null $rank The rank property
     */
-    private ?LeaderboardRankResponse_rank $rank = null;
+    private ?int $rank = null;
     
     /**
      * @var LeaderboardSortBy|null $sortBy Supported leaderboard sort field.
@@ -54,7 +54,7 @@ class LeaderboardRankResponse implements Parsable
         return  [
             'gameSlug' => fn(ParseNode $n) => $o->setGameSlug($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
-            'rank' => fn(ParseNode $n) => $o->setRank($n->getObjectValue([LeaderboardRankResponse_rank::class, 'createFromDiscriminatorValue'])),
+            'rank' => fn(ParseNode $n) => $o->setRank($n->getIntegerValue()),
             'sortBy' => fn(ParseNode $n) => $o->setSortBy($n->getEnumValue(LeaderboardSortBy::class)),
             'timestamp' => fn(ParseNode $n) => $o->setTimestamp($n->getStringValue()),
         ];
@@ -78,9 +78,9 @@ class LeaderboardRankResponse implements Parsable
 
     /**
      * Gets the rank property value. The rank property
-     * @return LeaderboardRankResponse_rank|null
+     * @return int|null
     */
-    public function getRank(): ?LeaderboardRankResponse_rank {
+    public function getRank(): ?int {
         return $this->rank;
     }
 
@@ -107,7 +107,7 @@ class LeaderboardRankResponse implements Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('gameSlug', $this->getGameSlug());
         $writer->writeStringValue('id', $this->getId());
-        $writer->writeObjectValue('rank', $this->getRank());
+        $writer->writeIntegerValue('rank', $this->getRank());
         $writer->writeEnumValue('sortBy', $this->getSortBy());
         $writer->writeStringValue('timestamp', $this->getTimestamp());
     }
@@ -130,9 +130,9 @@ class LeaderboardRankResponse implements Parsable
 
     /**
      * Sets the rank property value. The rank property
-     * @param LeaderboardRankResponse_rank|null $value Value to set for the rank property.
+     * @param int|null $value Value to set for the rank property.
     */
-    public function setRank(?LeaderboardRankResponse_rank $value): void {
+    public function setRank(?int $value): void {
         $this->rank = $value;
     }
 

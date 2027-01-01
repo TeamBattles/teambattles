@@ -3,7 +3,7 @@ title: "Battles Bot on Telegram"
 description: "Link your Telegram, add Battles Bot to a group, and see what works differently from Discord"
 ---
 
-Battles Bot has the same [commands](/tools/bot/commands) on Telegram as on Discord. This page covers linking, groups, and what works differently.
+Battles Bot has nearly the same [commands](/tools/bot/commands) on Telegram as on Discord. This page covers linking, groups, and what works differently.
 
 ## Link your Telegram
 
@@ -37,7 +37,7 @@ Use a **private chat** with the bot for your own things, such as finding matches
 
 In a **group**, everyone sees the bot's replies to commands. Most buttons there only show you a short pop-up instead of opening the next step.
 
-`/setup`, `/league`, and `/notifyhere` work only in groups.
+`/setup` and `/notifyhere` work only in groups.
 
 ## Add the bot to a group
 
@@ -61,11 +61,13 @@ If your group has topics, open the topic where alerts should go and type `/notif
 When something needs typing, such as a score or a team name, the bot asks for one thing at a time.
 
 - **Reply** to the bot's message with your answer. In a group, it ignores anything that is not a reply to its question.
+- Send `/skip` to leave an optional question open. In a group, send it as a reply to the question.
 - Send `/cancel` to stop.
 - If you do not answer for 15 minutes, the bot stops asking and you have to start again.
 
 ## What works differently
 
-- **Managing members** - you cannot add or remove people, change roles, transfer a team or organization, or leave an organization. Use Discord or the website.
+- **Leagues** - `/league` is not available on Telegram yet. You can still [post league alerts](/tools/bot/settings#league-attachments) in your group.
+- **Managing members** - you cannot invite people to an organization, remove people, change roles, transfer a team or organization, or leave an organization. Use Discord or the website.
 - **Choosing a lineup** - the bot always fills it from your roster.
 - **Limiting commands** - you can limit a command to group admins, but not to roles or channels. See [Command access](/tools/bot/settings#command-access).

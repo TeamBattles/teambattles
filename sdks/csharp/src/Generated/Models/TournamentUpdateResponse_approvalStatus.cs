@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace TeamBattles.Sdk.Models
 {
-    /// <summary>Present only when `applied` is `pending`, where it is always AWAITING_APPROVAL. Omitted otherwise, because the `direct` and `noop` arms leave the approval status untouched and echoing a pre-request snapshot would be a guess.</summary>
+    /// <summary>Present only when `applied` is `pending`, where it is always AWAITING_APPROVAL. Omitted otherwise. A `noop` leaves the approval status untouched. So does a `direct`, unless it takes back the last change that waited for review, which makes it APPROVED again.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum TournamentUpdateResponse_approvalStatus
     {

@@ -18,8 +18,8 @@ If the server's name or icon is out of date, press **Refetch** at the top of the
 
 Under **Plugins & commands**:
 
-- **Matchmaking** is off when you first add the bot. Switch it on to use [`/match`](/tools/bot/commands#matchmaking) and to post match alerts.
-- **Leagues** shows **Coming soon** and has no switch, so [`/league`](/tools/bot/commands#leagues) does not work yet. League alerts already do.
+- **Matchmaking** is off when you first add the bot. Switch it on to use [`/match`](/tools/bot/commands#matchmaking) and to post the matches of a [game](#matchmaking-announcements).
+- **Leagues** is off when you first add the bot. On Discord, switch it on to use [`/league`](/tools/bot/commands#leagues). On Telegram it shows **Coming soon**. League alerts work without it.
 
 All other commands are always on.
 
@@ -40,7 +40,7 @@ The owner is the person who added the bot.
 
 ## Command access
 
-Press **Configure** next to `/match` to choose who can use it.
+Press **Configure** next to `/match` or `/league` to choose who can use it.
 
 <Tabs>
 	<Tab title="Discord">
@@ -63,9 +63,9 @@ Attach a league to post its news in your server. You need to be a manager or hig
 
 1. Under **League attachments**, pick the league and press **Attach league**.
 2. On Discord, choose an **Announce channel**. The league's announcements are posted there.
-3. To post more, such as new seasons and approved teams, press **Configure routing**. See [Choose where alerts go](/tools/bot/notifications#choose-where-alerts-go).
+3. To post more, such as matches, scores, and new seasons, press **Configure routing**. See [Choose where alerts go](/tools/bot/notifications#choose-where-alerts-go).
 
-**Command channels** limits where `/league` can be used, so it has no effect until `/league` is available.
+On Discord, **Command channels** limits where [`/league`](/tools/bot/commands#leagues) shows this league. Leave it empty for no limit. If you also set **Allowed channels** for `/league` under [Command access](#command-access), a channel has to be on both lists.
 
 You can attach up to 25 leagues.
 
@@ -80,7 +80,7 @@ You can follow up to 25 organizations and teams in total.
 
 ## Matchmaking announcements
 
-Attach a game to post its new matches and scores in your server.
+Attach a game to post its new matches and scores in your server. To post only the matches of one team or one league, [follow the team](#following-organizations-and-teams) or [attach the league](#league-attachments) instead.
 
 1. Make sure **Matchmaking** is switched on. While it is off, nothing is posted.
 2. Under **Matchmaking announcements**, pick a game and press **Attach**.

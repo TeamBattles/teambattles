@@ -11,6 +11,8 @@ class TournamentInvite implements Parsable {
     String? id;
     ///  Organizer who sent the invite.
     String? invitedByUserId;
+    ///  True while the team's captains have not been told of a PENDING invite, because only the hosts can open the tournament's page yet. They are told when registration opens.
+    bool? isWaiting;
     ///  Response time (epoch milliseconds). Absent while PENDING.
     double? respondedAt;
     ///  State of a tournament team invite.
@@ -33,6 +35,7 @@ class TournamentInvite implements Parsable {
         deserializerMap['createdAt'] = (node) => createdAt = node.getDoubleValue();
         deserializerMap['id'] = (node) => id = node.getStringValue();
         deserializerMap['invitedByUserId'] = (node) => invitedByUserId = node.getStringValue();
+        deserializerMap['isWaiting'] = (node) => isWaiting = node.getBoolValue();
         deserializerMap['respondedAt'] = (node) => respondedAt = node.getDoubleValue();
         deserializerMap['status'] = (node) => status = node.getEnumValue<TournamentInviteStatus>((stringValue) => TournamentInviteStatus.values.where((enumVal) => enumVal.value == stringValue).firstOrNull);
         deserializerMap['teamAvatarUrl'] = (node) => teamAvatarUrl = node.getStringValue();
@@ -47,6 +50,7 @@ class TournamentInvite implements Parsable {
         writer.writeDoubleValue('createdAt', createdAt);
         writer.writeStringValue('id', id);
         writer.writeStringValue('invitedByUserId', invitedByUserId);
+        writer.writeBoolValue('isWaiting', value:isWaiting);
         writer.writeDoubleValue('respondedAt', respondedAt);
         writer.writeEnumValue<TournamentInviteStatus>('status', status, (e) => e?.value);
         writer.writeStringValue('teamAvatarUrl', teamAvatarUrl);

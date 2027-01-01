@@ -16,9 +16,6 @@ module TeamBattlesSdk
                 # The category property
                 @category
                 ## 
-                # ID of the game to use with the match, league, and tournament endpoints, when available.
-                @convex_id
-                ## 
                 # The coverImage property
                 @cover_image
                 ## 
@@ -27,6 +24,9 @@ module TeamBattlesSdk
                 ## 
                 # The descriptionKey property
                 @description_key
+                ## 
+                # ID of the game to use with the match, league, and tournament endpoints, when available.
+                @game_id
                 ## 
                 # The hasCompetitiveMode property
                 @has_competitive_mode
@@ -91,21 +91,6 @@ module TeamBattlesSdk
                     @category = value
                 end
                 ## 
-                ## Gets the convexId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
-                ## @return a string
-                ## 
-                def convex_id
-                    return @convex_id
-                end
-                ## 
-                ## Sets the convexId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
-                ## @param value Value to set for the convexId property.
-                ## @return a void
-                ## 
-                def convex_id=(value)
-                    @convex_id = value
-                end
-                ## 
                 ## Gets the coverImage property value. The coverImage property
                 ## @return a string
                 ## 
@@ -160,6 +145,21 @@ module TeamBattlesSdk
                     @description_key = value
                 end
                 ## 
+                ## Gets the gameId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
+                ## @return a string
+                ## 
+                def game_id
+                    return @game_id
+                end
+                ## 
+                ## Sets the gameId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
+                ## @param value Value to set for the gameId property.
+                ## @return a void
+                ## 
+                def game_id=(value)
+                    @game_id = value
+                end
+                ## 
                 ## The deserialization information for the current model
                 ## @return a i_dictionary
                 ## 
@@ -167,10 +167,10 @@ module TeamBattlesSdk
                     return {
                         "bannerImage" => lambda {|n| @banner_image = n.get_string_value() },
                         "category" => lambda {|n| @category = n.get_string_value() },
-                        "convexId" => lambda {|n| @convex_id = n.get_string_value() },
                         "coverImage" => lambda {|n| @cover_image = n.get_string_value() },
                         "defaultTeamSize" => lambda {|n| @default_team_size = n.get_number_value() },
                         "descriptionKey" => lambda {|n| @description_key = n.get_string_value() },
+                        "gameId" => lambda {|n| @game_id = n.get_string_value() },
                         "hasCompetitiveMode" => lambda {|n| @has_competitive_mode = n.get_boolean_value() },
                         "id" => lambda {|n| @id = n.get_string_value() },
                         "isAvailableForMatchApi" => lambda {|n| @is_available_for_match_api = n.get_boolean_value() },
@@ -343,10 +343,10 @@ module TeamBattlesSdk
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_string_value("bannerImage", @banner_image)
                     writer.write_string_value("category", @category)
-                    writer.write_string_value("convexId", @convex_id)
                     writer.write_string_value("coverImage", @cover_image)
                     writer.write_number_value("defaultTeamSize", @default_team_size)
                     writer.write_string_value("descriptionKey", @description_key)
+                    writer.write_string_value("gameId", @game_id)
                     writer.write_boolean_value("hasCompetitiveMode", @has_competitive_mode)
                     writer.write_string_value("id", @id)
                     writer.write_boolean_value("isAvailableForMatchApi", @is_available_for_match_api)

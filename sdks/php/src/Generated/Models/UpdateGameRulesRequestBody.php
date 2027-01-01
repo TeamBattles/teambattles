@@ -54,7 +54,7 @@ class UpdateGameRulesRequestBody implements AdditionalDataHolder, Parsable
     private ?bool $challengesEnabled = null;
     
     /**
-     * @var bool|null $forceCompetitive The forceCompetitive property
+     * @var bool|null $forceCompetitive Allow only the COMPETITIVE map selection. Has no effect in a game that does not have it, such as League of Legends, and is then left out of the rules you read.
     */
     private ?bool $forceCompetitive = null;
     
@@ -294,7 +294,7 @@ class UpdateGameRulesRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the forceCompetitive property value. The forceCompetitive property
+     * Gets the forceCompetitive property value. Allow only the COMPETITIVE map selection. Has no effect in a game that does not have it, such as League of Legends, and is then left out of the rules you read.
      * @return bool|null
     */
     public function getForceCompetitive(): ?bool {
@@ -535,7 +535,7 @@ class UpdateGameRulesRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the forceCompetitive property value. The forceCompetitive property
+     * Sets the forceCompetitive property value. Allow only the COMPETITIVE map selection. Has no effect in a game that does not have it, such as League of Legends, and is then left out of the rules you read.
      * @param bool|null $value Value to set for the forceCompetitive property.
     */
     public function setForceCompetitive(?bool $value): void {

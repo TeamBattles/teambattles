@@ -5,7 +5,7 @@ import './tournament_application.dart';
 /// auto generated
 /// Pending tournament applications.
 class TournamentApplicationsResponse implements Parsable {
-    ///  Participant rows in PENDING status only. Approved, denied, withdrawn, and disqualified entries are not applications and appear on the participants endpoint instead.
+    ///  Participant rows in PENDING status only. All other entries are not open applications and appear on the participants endpoint instead.
     Iterable<TournamentApplication>? applications;
     ///  Number of applications returned.
     int? count;

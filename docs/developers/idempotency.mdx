@@ -22,7 +22,7 @@ We remember a key for 24 hours.
 ## Where it works
 
 - **Matches** - create, publish, accept, ready up, start, cancel, forfeit, set the lobby code, submit attendance, and answer challenges and acceptances
-- **Teams and organizations** - create a team, create an organization, and add an organization member
+- **Teams and organizations** - create a team, create an organization, and invite a player to an organization
 - **Tournaments** - create a tournament
 - **Leagues** - create a season
 - **Game developer matches** - create, change status, forfeit, and submit player stats
@@ -34,5 +34,6 @@ Other endpoints ignore the header.
 ## Retries that are safe without it
 
 - **Scores from a game server or league admin** - a map that's already confirmed returns `error_score_already_submitted_by_game`, and nothing changes.
-- **Scores from a team captain** - sending a map again replaces its score. The other team must then confirm it, even if they had already.
+- **Scores from a team captain** - sending a map again replaces its score until the other team confirms it. After that you get `error_score_already_confirmed`, and nothing changes.
+- **The score that decided the match** - the match is over then, so you get `error_match_not_in_valid_state` instead of the two errors above, and nothing changes.
 - **Match status** - if the change already went through, you get `409 error_match_not_in_valid_state` and nothing changes.

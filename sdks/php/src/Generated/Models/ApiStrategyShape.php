@@ -37,9 +37,9 @@ class ApiStrategyShape implements Parsable
     private ?ApiStrategyShape_type $type = null;
     
     /**
-     * @var ApiStrategyShape_updatedAt|null $updatedAt The updatedAt property
+     * @var string|null $updatedAt ISO 8601 timestamp.
     */
-    private ?ApiStrategyShape_updatedAt $updatedAt = null;
+    private ?string $updatedAt = null;
     
     /**
      * @var float|null $zIndex Stacking order within its layer.
@@ -67,7 +67,7 @@ class ApiStrategyShape implements Parsable
             'shapeId' => fn(ParseNode $n) => $o->setShapeId($n->getStringValue()),
             'stageId' => fn(ParseNode $n) => $o->setStageId($n->getStringValue()),
             'type' => fn(ParseNode $n) => $o->setType($n->getEnumValue(ApiStrategyShape_type::class)),
-            'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getObjectValue([ApiStrategyShape_updatedAt::class, 'createFromDiscriminatorValue'])),
+            'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
             'zIndex' => fn(ParseNode $n) => $o->setZIndex($n->getFloatValue()),
         ];
     }
@@ -113,10 +113,10 @@ class ApiStrategyShape implements Parsable
     }
 
     /**
-     * Gets the updatedAt property value. The updatedAt property
-     * @return ApiStrategyShape_updatedAt|null
+     * Gets the updatedAt property value. ISO 8601 timestamp.
+     * @return string|null
     */
-    public function getUpdatedAt(): ?ApiStrategyShape_updatedAt {
+    public function getUpdatedAt(): ?string {
         return $this->updatedAt;
     }
 
@@ -138,7 +138,7 @@ class ApiStrategyShape implements Parsable
         $writer->writeStringValue('shapeId', $this->getShapeId());
         $writer->writeStringValue('stageId', $this->getStageId());
         $writer->writeEnumValue('type', $this->getType());
-        $writer->writeObjectValue('updatedAt', $this->getUpdatedAt());
+        $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
         $writer->writeFloatValue('zIndex', $this->getZIndex());
     }
 
@@ -183,10 +183,10 @@ class ApiStrategyShape implements Parsable
     }
 
     /**
-     * Sets the updatedAt property value. The updatedAt property
-     * @param ApiStrategyShape_updatedAt|null $value Value to set for the updatedAt property.
+     * Sets the updatedAt property value. ISO 8601 timestamp.
+     * @param string|null $value Value to set for the updatedAt property.
     */
-    public function setUpdatedAt(?ApiStrategyShape_updatedAt $value): void {
+    public function setUpdatedAt(?string $value): void {
         $this->updatedAt = $value;
     }
 

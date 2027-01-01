@@ -110,10 +110,10 @@ namespace TeamBattles.Sdk.Orgs.Item.Members
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Orgs.Item.Members.MembersResponse>(requestInfo, global::TeamBattles.Sdk.Orgs.Item.Members.MembersResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Adds a user to the organization with the ADMIN or MEMBER role. The caller (key owner) must be an organization admin or owner. Role ceilings and cascades are enforced exactly as in the web app. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+        /// Invites a player to the organization. They get a notification and become a MEMBER only when they accept the invite. To see who has joined, list the members with `GET /orgs/{identifier}/members`. To give them another role afterwards, use `PATCH /orgs/{identifier}/members/{userId}/role`. The caller (key owner) must be the owner, an admin, or a manager of the organization. Answers 409 error_already_org_member for a member, 409 error_user_has_pending_invite for a player who still has an open invite, and 400 error_user_banned_from_org for a banned one. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
         /// </summary>
-        /// <returns>A <see cref="global::TeamBattles.Sdk.Models.AddOrgMemberResponse"/></returns>
-        /// <param name="body">Add a member to the organization.</param>
+        /// <returns>A <see cref="global::TeamBattles.Sdk.Models.InviteOrgMemberResponse"/></returns>
+        /// <param name="body">Invite a player to the organization.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::TeamBattles.Sdk.Models.Error">When receiving a 400 status code</exception>
@@ -125,11 +125,11 @@ namespace TeamBattles.Sdk.Orgs.Item.Members
         /// <exception cref="global::TeamBattles.Sdk.Models.Error">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::TeamBattles.Sdk.Models.AddOrgMemberResponse?> PostAsync(global::TeamBattles.Sdk.Models.AddOrgMemberBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::TeamBattles.Sdk.Models.InviteOrgMemberResponse?> PostAsync(global::TeamBattles.Sdk.Models.InviteOrgMemberBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::TeamBattles.Sdk.Models.AddOrgMemberResponse> PostAsync(global::TeamBattles.Sdk.Models.AddOrgMemberBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::TeamBattles.Sdk.Models.InviteOrgMemberResponse> PostAsync(global::TeamBattles.Sdk.Models.InviteOrgMemberBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -144,7 +144,7 @@ namespace TeamBattles.Sdk.Orgs.Item.Members
                 { "429", global::TeamBattles.Sdk.Models.Error.CreateFromDiscriminatorValue },
                 { "500", global::TeamBattles.Sdk.Models.Error.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.AddOrgMemberResponse>(requestInfo, global::TeamBattles.Sdk.Models.AddOrgMemberResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.InviteOrgMemberResponse>(requestInfo, global::TeamBattles.Sdk.Models.InviteOrgMemberResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Returns every active member of the organization in a single response. This list is not paginated and accepts no limit or cursor parameter. Members are sorted by role (owner first, then admin, manager, and member; unrecognized roles tie with member). Each row&apos;s `id` is the membership row ID, not the user ID, and the row carries the member&apos;s API-safe user profile, role label, and join timestamp. Visible only when the organization profile is public, or when the API key owner is an active member of the organization; otherwise this returns 403. A non-existent or inactive organization returns 404. Requires orgs.profile:read.
@@ -166,18 +166,18 @@ namespace TeamBattles.Sdk.Orgs.Item.Members
             return requestInfo;
         }
         /// <summary>
-        /// Adds a user to the organization with the ADMIN or MEMBER role. The caller (key owner) must be an organization admin or owner. Role ceilings and cascades are enforced exactly as in the web app. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+        /// Invites a player to the organization. They get a notification and become a MEMBER only when they accept the invite. To see who has joined, list the members with `GET /orgs/{identifier}/members`. To give them another role afterwards, use `PATCH /orgs/{identifier}/members/{userId}/role`. The caller (key owner) must be the owner, an admin, or a manager of the organization. Answers 409 error_already_org_member for a member, 409 error_user_has_pending_invite for a player who still has an open invite, and 400 error_user_banned_from_org for a banned one. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Add a member to the organization.</param>
+        /// <param name="body">Invite a player to the organization.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::TeamBattles.Sdk.Models.AddOrgMemberBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::TeamBattles.Sdk.Models.InviteOrgMemberBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::TeamBattles.Sdk.Models.AddOrgMemberBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::TeamBattles.Sdk.Models.InviteOrgMemberBody body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));

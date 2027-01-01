@@ -12,14 +12,14 @@ class ApiGameCatalogEntry implements Parsable {
     String? bannerImage;
     ///  The category property
     String? category;
-    ///  ID of the game to use with the match, league, and tournament endpoints, when available.
-    String? convexId;
     ///  The coverImage property
     String? coverImage;
     ///  The defaultTeamSize property
     int? defaultTeamSize;
     ///  The descriptionKey property
     String? descriptionKey;
+    ///  ID of the game to use with the match, league, and tournament endpoints, when available.
+    String? gameId;
     ///  The hasCompetitiveMode property
     bool? hasCompetitiveMode;
     ///  Static public game ID/slug.
@@ -53,10 +53,10 @@ class ApiGameCatalogEntry implements Parsable {
         var deserializerMap = <String, void Function(ParseNode)>{};
         deserializerMap['bannerImage'] = (node) => bannerImage = node.getStringValue();
         deserializerMap['category'] = (node) => category = node.getStringValue();
-        deserializerMap['convexId'] = (node) => convexId = node.getStringValue();
         deserializerMap['coverImage'] = (node) => coverImage = node.getStringValue();
         deserializerMap['defaultTeamSize'] = (node) => defaultTeamSize = node.getIntValue();
         deserializerMap['descriptionKey'] = (node) => descriptionKey = node.getStringValue();
+        deserializerMap['gameId'] = (node) => gameId = node.getStringValue();
         deserializerMap['hasCompetitiveMode'] = (node) => hasCompetitiveMode = node.getBoolValue();
         deserializerMap['id'] = (node) => id = node.getStringValue();
         deserializerMap['isAvailableForMatchApi'] = (node) => isAvailableForMatchApi = node.getBoolValue();
@@ -76,10 +76,10 @@ class ApiGameCatalogEntry implements Parsable {
     void serialize(SerializationWriter writer) {
         writer.writeStringValue('bannerImage', bannerImage);
         writer.writeStringValue('category', category);
-        writer.writeStringValue('convexId', convexId);
         writer.writeStringValue('coverImage', coverImage);
         writer.writeIntValue('defaultTeamSize', defaultTeamSize);
         writer.writeStringValue('descriptionKey', descriptionKey);
+        writer.writeStringValue('gameId', gameId);
         writer.writeBoolValue('hasCompetitiveMode', value:hasCompetitiveMode);
         writer.writeStringValue('id', id);
         writer.writeBoolValue('isAvailableForMatchApi', value:isAvailableForMatchApi);

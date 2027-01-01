@@ -4,25 +4,22 @@ from dataclasses import dataclass, field
 from kiota_abstractions.serialization import Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
 
-if TYPE_CHECKING:
-    from .api_own_connection_connected_at import ApiOwnConnection_connectedAt
-
 @dataclass
 class ApiOwnConnection(Parsable):
     """
     API-safe connection for the API key owner, including private fields.
     """
-    # The connectedAt property
-    connected_at: Optional[ApiOwnConnection_connectedAt] = None
+    # ISO 8601 timestamp.
+    connected_at: Optional[str] = None
     # Gaming platform (e.g. pc / console), when set.
     gaming_platform: Optional[str] = None
     # Connection ID.
     id: Optional[str] = None
     # The isPrimary property
     is_primary: Optional[bool] = None
-    # True when the connection was self-reported (ownership unverified).
+    # True when the connection was typed in by hand. Use isVerified to tell whether the account is proven: an older connection that was typed in first and linked later can have both.
     is_self_reported: Optional[bool] = None
-    # The isVerified property
+    # True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
     is_verified: Optional[bool] = None
     # Connected platform.
     platform: Optional[str] = None
@@ -51,12 +48,8 @@ class ApiOwnConnection(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .api_own_connection_connected_at import ApiOwnConnection_connectedAt
-
-        from .api_own_connection_connected_at import ApiOwnConnection_connectedAt
-
         fields: dict[str, Callable[[Any], None]] = {
-            "connectedAt": lambda n : setattr(self, 'connected_at', n.get_object_value(ApiOwnConnection_connectedAt)),
+            "connectedAt": lambda n : setattr(self, 'connected_at', n.get_str_value()),
             "gamingPlatform": lambda n : setattr(self, 'gaming_platform', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "isPrimary": lambda n : setattr(self, 'is_primary', n.get_bool_value()),
@@ -78,7 +71,7 @@ class ApiOwnConnection(Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
-        writer.write_object_value("connectedAt", self.connected_at)
+        writer.write_str_value("connectedAt", self.connected_at)
         writer.write_str_value("gamingPlatform", self.gaming_platform)
         writer.write_str_value("id", self.id)
         writer.write_bool_value("isPrimary", self.is_primary)

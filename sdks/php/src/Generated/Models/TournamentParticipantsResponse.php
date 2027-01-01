@@ -17,7 +17,7 @@ class TournamentParticipantsResponse implements Parsable
     private ?int $count = null;
     
     /**
-     * @var array<TournamentParticipant>|null $participants Every participant row for the tournament, in creation order.
+     * @var array<TournamentParticipant>|null $participants The entries you may see, in the order they were created.
     */
     private ?array $participants = null;
     
@@ -57,7 +57,7 @@ class TournamentParticipantsResponse implements Parsable
     }
 
     /**
-     * Gets the participants property value. Every participant row for the tournament, in creation order.
+     * Gets the participants property value. The entries you may see, in the order they were created.
      * @return array<TournamentParticipant>|null
     */
     public function getParticipants(): ?array {
@@ -91,7 +91,7 @@ class TournamentParticipantsResponse implements Parsable
     }
 
     /**
-     * Sets the participants property value. Every participant row for the tournament, in creation order.
+     * Sets the participants property value. The entries you may see, in the order they were created.
      * @param array<TournamentParticipant>|null $value Value to set for the participants property.
     */
     public function setParticipants(?array $value): void {

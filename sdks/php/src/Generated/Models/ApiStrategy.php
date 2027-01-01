@@ -12,9 +12,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class ApiStrategy implements Parsable 
 {
     /**
-     * @var ApiStrategy_createdAt|null $createdAt The createdAt property
+     * @var string|null $createdAt ISO 8601 timestamp.
     */
-    private ?ApiStrategy_createdAt $createdAt = null;
+    private ?string $createdAt = null;
     
     /**
      * @var string|null $description Author description, when set.
@@ -77,9 +77,9 @@ class ApiStrategy implements Parsable
     private ?array $stages = null;
     
     /**
-     * @var ApiStrategy_updatedAt|null $updatedAt The updatedAt property
+     * @var string|null $updatedAt ISO 8601 timestamp.
     */
-    private ?ApiStrategy_updatedAt $updatedAt = null;
+    private ?string $updatedAt = null;
     
     /**
      * @var StrategyVisibility|null $visibility Strategy share visibility setting.
@@ -96,10 +96,10 @@ class ApiStrategy implements Parsable
     }
 
     /**
-     * Gets the createdAt property value. The createdAt property
-     * @return ApiStrategy_createdAt|null
+     * Gets the createdAt property value. ISO 8601 timestamp.
+     * @return string|null
     */
-    public function getCreatedAt(): ?ApiStrategy_createdAt {
+    public function getCreatedAt(): ?string {
         return $this->createdAt;
     }
 
@@ -118,7 +118,7 @@ class ApiStrategy implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getObjectValue([ApiStrategy_createdAt::class, 'createFromDiscriminatorValue'])),
+            'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getStringValue()),
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'game' => fn(ParseNode $n) => $o->setGame($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
@@ -131,7 +131,7 @@ class ApiStrategy implements Parsable
             'shareSlug' => fn(ParseNode $n) => $o->setShareSlug($n->getStringValue()),
             'stageCount' => fn(ParseNode $n) => $o->setStageCount($n->getIntegerValue()),
             'stages' => fn(ParseNode $n) => $o->setStages($n->getCollectionOfObjectValues([ApiStrategyStage::class, 'createFromDiscriminatorValue'])),
-            'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getObjectValue([ApiStrategy_updatedAt::class, 'createFromDiscriminatorValue'])),
+            'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
             'visibility' => fn(ParseNode $n) => $o->setVisibility($n->getEnumValue(StrategyVisibility::class)),
         ];
     }
@@ -225,10 +225,10 @@ class ApiStrategy implements Parsable
     }
 
     /**
-     * Gets the updatedAt property value. The updatedAt property
-     * @return ApiStrategy_updatedAt|null
+     * Gets the updatedAt property value. ISO 8601 timestamp.
+     * @return string|null
     */
-    public function getUpdatedAt(): ?ApiStrategy_updatedAt {
+    public function getUpdatedAt(): ?string {
         return $this->updatedAt;
     }
 
@@ -245,7 +245,7 @@ class ApiStrategy implements Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('createdAt', $this->getCreatedAt());
+        $writer->writeStringValue('createdAt', $this->getCreatedAt());
         $writer->writeStringValue('description', $this->getDescription());
         $writer->writeStringValue('game', $this->getGame());
         $writer->writeStringValue('id', $this->getId());
@@ -258,15 +258,15 @@ class ApiStrategy implements Parsable
         $writer->writeStringValue('shareSlug', $this->getShareSlug());
         $writer->writeIntegerValue('stageCount', $this->getStageCount());
         $writer->writeCollectionOfObjectValues('stages', $this->getStages());
-        $writer->writeObjectValue('updatedAt', $this->getUpdatedAt());
+        $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
         $writer->writeEnumValue('visibility', $this->getVisibility());
     }
 
     /**
-     * Sets the createdAt property value. The createdAt property
-     * @param ApiStrategy_createdAt|null $value Value to set for the createdAt property.
+     * Sets the createdAt property value. ISO 8601 timestamp.
+     * @param string|null $value Value to set for the createdAt property.
     */
-    public function setCreatedAt(?ApiStrategy_createdAt $value): void {
+    public function setCreatedAt(?string $value): void {
         $this->createdAt = $value;
     }
 
@@ -367,10 +367,10 @@ class ApiStrategy implements Parsable
     }
 
     /**
-     * Sets the updatedAt property value. The updatedAt property
-     * @param ApiStrategy_updatedAt|null $value Value to set for the updatedAt property.
+     * Sets the updatedAt property value. ISO 8601 timestamp.
+     * @param string|null $value Value to set for the updatedAt property.
     */
-    public function setUpdatedAt(?ApiStrategy_updatedAt $value): void {
+    public function setUpdatedAt(?string $value): void {
         $this->updatedAt = $value;
     }
 

@@ -13,7 +13,7 @@ module TeamBattlesSdk
                 # Which advantage the winners-bracket champion carries into the grand final.
                 @type
                 ## 
-                # Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing.
+                # Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing. A tournament from before there was a limit can carry as many wins as the grand final needs, or more. One fewer than it needs is credited then.
                 @win_headstart
                 ## 
                 ## Creates a new instance of the appropriate class based on discriminator value
@@ -60,14 +60,14 @@ module TeamBattlesSdk
                     @type = value
                 end
                 ## 
-                ## Gets the winHeadstart property value. Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing.
+                ## Gets the winHeadstart property value. Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing. A tournament from before there was a limit can carry as many wins as the grand final needs, or more. One fewer than it needs is credited then.
                 ## @return a double
                 ## 
                 def win_headstart
                     return @win_headstart
                 end
                 ## 
-                ## Sets the winHeadstart property value. Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing.
+                ## Sets the winHeadstart property value. Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing. A tournament from before there was a limit can carry as many wins as the grand final needs, or more. One fewer than it needs is credited then.
                 ## @param value Value to set for the winHeadstart property.
                 ## @return a void
                 ## 

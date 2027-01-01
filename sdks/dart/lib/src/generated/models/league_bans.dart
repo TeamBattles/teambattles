@@ -5,7 +5,7 @@ import './league_bans_bans.dart';
 /// auto generated
 /// Team bans for a league.
 class LeagueBans implements Parsable {
-    ///  Enriched team ban records with computed status.
+    ///  Enriched team ban records with computed status. When TeamBattles staff banned the team or lifted the ban as Platform Staff, bannedBy or revokedBy is null and bannedAsStaff or revokedAsStaff is true.
     Iterable<LeagueBansBans>? bans;
     ///  Number of bans returned.
     int? count;

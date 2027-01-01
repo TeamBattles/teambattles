@@ -21,7 +21,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public global::TeamBattles.Sdk.Models.TournamentBracket_display Display { get; set; }
 #endif
-        /// <summary>Participant IDs currently disqualified.</summary>
+        /// <summary>Participant IDs of the disqualified teams in the bracket. Each is in `display`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Disqualified { get; set; }

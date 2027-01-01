@@ -7,11 +7,18 @@ openapi: "GET /matches/{matchId}"
 ## Access
 
 - **Permission:** any one of `matches.user_matches:read`, `matches.team_matches:read`, or `matches.org_matches:read`
-- **Who:** the key's owner must be an active member of one of the two teams
+- **Who:** the key's owner must be one of these:
+  - an active member of one of the two teams
+  - a free agent whom one of them drafted for the tournament and who is in the line-up of this match
+  - the owner of one team's organization
+
+## Good to know
+
+- `score` is the number of maps a team has won. A map counts once its score is confirmed.
 
 ## Challenges and drafts
 
-- **Open challenge:** members of the challenged team can read it too.
+- **Open challenge:** members of the challenged team, and the owner of its organization, can read it too, but not [its players](/api-reference/matches/players).
 - **Draft:** only a captain or co-captain of the team that created it, or the owner of that team's organization, can read it.
 
 Any other match answers `403 error_not_match_participant`.

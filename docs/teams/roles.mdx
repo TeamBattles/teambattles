@@ -12,15 +12,16 @@ description: "What captains and co-captains can do, and how to add players"
 | Create, edit, and accept matches | ✓ | ✓ | |
 | Answer challenges and match requests | ✓ | ✓ | |
 | Set the lobby code | ✓ | ✓ | |
-| Submit and confirm scores on the website | ✓ | | |
-| Pass the host | ✓ | | |
+| Submit and confirm scores | ✓ | ✓ | |
+| Pass the host | ✓ | ✓ | |
+| [Swap a player after the start](/matches/settings#swap-a-player-after-the-start) | ✓ | ✓ | |
 | Edit the team's settings | ✓ | | |
 | Change roles | ✓ | | |
 | Disband the team | ✓ | | |
 
 A Co-Captain can remove Members, but not other Co-Captains.
 
-The owner of the organization can also manage the roster and the team's matches without being on the team.
+The owner of the organization can also manage the roster and the team's matches, change the avatar and banner, and disable the team. They don't have to be on the team for that.
 
 ## Change a role
 
@@ -44,7 +45,7 @@ A team always needs a Captain. Make someone else Captain first, then [leave the 
 
 Everyone is taken off the team. It leaves its leagues and [tournaments](/tournaments/admin#when-a-team-closes), its open matches are called off, and league matches it had already accepted count as a loss. Finished matches stay in the history.
 
-**Only taking a break?** Use **Disable Team** in the same place. Everyone stays on the team and you can enable it again. It still leaves its leagues, and tournament opponents win by default while it is disabled.
+**Only taking a break?** Use **Disable Team** in the same place. Everyone stays on the team and you can enable it again. It still leaves its leagues, and league matches it had already accepted count as a loss. Its unanswered challenges, its matches without an opponent, and its requests to play are called off. A challenge it sent more than 24 hours ago [counts as giving up](/challenges#take-back-a-challenge), except in a league. Drafts and other accepted matches stay. It also stays in its tournaments unless you withdraw it, and its opponents there win by default while it is disabled.
 
 ## When a team has no Captain
 
@@ -65,12 +66,17 @@ The Captain, Co-Captains, and the organization's owner can invite players.
 For a link, choose how many people can use it (1 to 100) and when it expires (30 minutes to never). To cancel it, open **Invites** under **Invites & Requests** and click **Revoke**.
 
 <Warning>
-	Removing a player doesn't close your links. They can come back with any link that still works.
+	A player you remove can come back with any link that still works. To prevent that, tick **Also
+	revoke open invite links** when you [remove them](/teams/roster#remove-a-player).
 </Warning>
+
+### Players who ask to join
+
+Members of the organization can click **Request to Join** on the team's page. The Captain and Co-Captains get an alert. They or the organization's owner answer the request on the **Team Roster** tab, in **Join Requests** under **Invites & Requests**. It waits there until someone does, or until the player leaves the organization.
 
 ### Players outside the organization
 
-A team link doesn't add anyone to the organization. New players can ask to join the organization from the link. Once an Owner or Admin approves them, the same link lets them join the team.
+A team link doesn't add anyone to the organization. New players can ask to join the organization from the link. Once the organization's Owner, an Admin, or a Manager approves them, the same link lets them join the team.
 
 <Tip>
 	If most of your players are new, send an [organization invite

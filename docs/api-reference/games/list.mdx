@@ -13,6 +13,8 @@ openapi: "GET /games"
 Each game has two IDs:
 
 - `id` is the readable one, such as `valorant`. Use it for [Get Game Playlists](/api-reference/games/playlists) and for your [game ranks](/api-reference/user/upsert-user-game-rank).
-- `convexId` is the one to send as `gameId` to match, league, and tournament endpoints. It is `null` while the game is not available there.
+- `gameId` is the one that the match, league, and tournament endpoints take. It is `null` while the game is not available there.
+
+Playlists have an `id` and a `playlistId`. Send the `playlistId` when you create a team or a tournament.
 
 Fields that end in `Key`, such as `nameKey`, hold translation keys, not text to show.

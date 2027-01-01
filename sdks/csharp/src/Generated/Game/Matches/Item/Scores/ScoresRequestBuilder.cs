@@ -74,7 +74,7 @@ namespace TeamBattles.Sdk.Game.Matches.Item.Scores
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.GameScoresResponse>(requestInfo, global::TeamBattles.Sdk.Models.GameScoresResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Submits scores for one or more maps; game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+        /// Submits scores for one or more maps; game-developer scores are auto-confirmed. A map needs a winner: one with equal scores fails with error_score_is_level. Requires the game.scores:write permission.
         /// </summary>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Models.GameBatchScoresResponse"/></returns>
         /// <param name="body">Request body for submitting one or more map scores in a single call.</param>
@@ -124,7 +124,7 @@ namespace TeamBattles.Sdk.Game.Matches.Item.Scores
             return requestInfo;
         }
         /// <summary>
-        /// Submits scores for one or more maps; game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+        /// Submits scores for one or more maps; game-developer scores are auto-confirmed. A map needs a winner: one with equal scores fails with error_score_is_level. Requires the game.scores:write permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Request body for submitting one or more map scores in a single call.</param>

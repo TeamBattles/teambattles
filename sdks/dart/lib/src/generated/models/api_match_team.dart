@@ -1,6 +1,5 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
-import './api_match_team_score.dart';
 
 /// auto generated
 /// Team summary embedded in SP-2 match reads.
@@ -12,7 +11,7 @@ class ApiMatchTeam implements Parsable {
     ///  Team name.
     String? name;
     ///  The score property
-    ApiMatchTeamScore? score;
+    int? score;
     ///  Team tag (short identifier).
     String? tag;
     /// Creates a new instance of the appropriate class based on discriminator value
@@ -27,7 +26,7 @@ class ApiMatchTeam implements Parsable {
         deserializerMap['avatarUrl'] = (node) => avatarUrl = node.getStringValue();
         deserializerMap['id'] = (node) => id = node.getStringValue();
         deserializerMap['name'] = (node) => name = node.getStringValue();
-        deserializerMap['score'] = (node) => score = node.getObjectValue<ApiMatchTeamScore>(ApiMatchTeamScore.createFromDiscriminatorValue);
+        deserializerMap['score'] = (node) => score = node.getIntValue();
         deserializerMap['tag'] = (node) => tag = node.getStringValue();
         return deserializerMap;
     }
@@ -38,7 +37,7 @@ class ApiMatchTeam implements Parsable {
         writer.writeStringValue('avatarUrl', avatarUrl);
         writer.writeStringValue('id', id);
         writer.writeStringValue('name', name);
-        writer.writeObjectValue<ApiMatchTeamScore>('score', score);
+        writer.writeIntValue('score', score);
         writer.writeStringValue('tag', tag);
     }
 }

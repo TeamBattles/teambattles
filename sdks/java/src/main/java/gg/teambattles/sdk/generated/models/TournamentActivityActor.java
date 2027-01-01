@@ -16,7 +16,7 @@ public class TournamentActivityActor implements Parsable {
      */
     private String id;
     /**
-     * Present and true when a TeamBattles Platform Staff member took the action under audited elevation. username and name are suppressed in that case - only id is retained.
+     * Present and true when TeamBattles staff took the action as Platform Staff. Every review of the tournament counts (approved, rejected, changes_approved, changes_rejected). username and name are then left out and only id is kept.
      */
     private Boolean isPlatformStaff;
     /**
@@ -59,7 +59,7 @@ public class TournamentActivityActor implements Parsable {
         return this.id;
     }
     /**
-     * Gets the isPlatformStaff property value. Present and true when a TeamBattles Platform Staff member took the action under audited elevation. username and name are suppressed in that case - only id is retained.
+     * Gets the isPlatformStaff property value. Present and true when TeamBattles staff took the action as Platform Staff. Every review of the tournament counts (approved, rejected, changes_approved, changes_rejected). username and name are then left out and only id is kept.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -101,7 +101,7 @@ public class TournamentActivityActor implements Parsable {
         this.id = value;
     }
     /**
-     * Sets the isPlatformStaff property value. Present and true when a TeamBattles Platform Staff member took the action under audited elevation. username and name are suppressed in that case - only id is retained.
+     * Sets the isPlatformStaff property value. Present and true when TeamBattles staff took the action as Platform Staff. Every review of the tournament counts (approved, rejected, changes_approved, changes_rejected). username and name are then left out and only id is kept.
      * @param value Value to set for the isPlatformStaff property.
      */
     public void setIsPlatformStaff(@jakarta.annotation.Nullable final Boolean value) {

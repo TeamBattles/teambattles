@@ -9,6 +9,11 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class RuleWriteResponse implements Parsable 
 {
     /**
+     * @var string|null $rosterChangeWindowFrom When the saved roster change window starts to count (ISO 8601). Null if it counts already. Without the Premium plan of the league's owner, other days or hours count only after the ones before have come around once more.
+    */
+    private ?string $rosterChangeWindowFrom = null;
+    
+    /**
      * @var string|null $rulesId The rulesId property
     */
     private ?string $rulesId = null;
@@ -39,10 +44,19 @@ class RuleWriteResponse implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'rosterChangeWindowFrom' => fn(ParseNode $n) => $o->setRosterChangeWindowFrom($n->getStringValue()),
             'rulesId' => fn(ParseNode $n) => $o->setRulesId($n->getStringValue()),
             'success' => fn(ParseNode $n) => $o->setSuccess($n->getBooleanValue()),
             'timestamp' => fn(ParseNode $n) => $o->setTimestamp($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the rosterChangeWindowFrom property value. When the saved roster change window starts to count (ISO 8601). Null if it counts already. Without the Premium plan of the league's owner, other days or hours count only after the ones before have come around once more.
+     * @return string|null
+    */
+    public function getRosterChangeWindowFrom(): ?string {
+        return $this->rosterChangeWindowFrom;
     }
 
     /**
@@ -74,9 +88,18 @@ class RuleWriteResponse implements Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeStringValue('rosterChangeWindowFrom', $this->getRosterChangeWindowFrom());
         $writer->writeStringValue('rulesId', $this->getRulesId());
         $writer->writeBooleanValue('success', $this->getSuccess());
         $writer->writeStringValue('timestamp', $this->getTimestamp());
+    }
+
+    /**
+     * Sets the rosterChangeWindowFrom property value. When the saved roster change window starts to count (ISO 8601). Null if it counts already. Without the Premium plan of the league's owner, other days or hours count only after the ones before have come around once more.
+     * @param string|null $value Value to set for the rosterChangeWindowFrom property.
+    */
+    public function setRosterChangeWindowFrom(?string $value): void {
+        $this->rosterChangeWindowFrom = $value;
     }
 
     /**

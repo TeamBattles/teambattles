@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface RankRequestBuilder extends BaseRequestBuilder<RankRequestBuilder> {
     /**
-     * Returns an organization's 1-based rank for the requested leaderboard filters, or null when the organization is unranked (no qualifying match activity for the filter). Resolve the org by slug or organization ID. sortBy defaults to wins (also winRate, experience). Pass gameSlug to rank by that game's stats only; omit it for the global all-games rank. Organization stats are aggregated from the org's active, enabled, non-private teams. Ranking counts only public, active, non-disabled organizations with at least one match. Requires orgs.profile:read.
+     * Returns an organization's 1-based rank for the requested leaderboard filters, or null when the organization is not on the leaderboard (private, disabled, not listed in Discover, or no qualifying match activity for the filter). Resolve the org by slug or organization ID. sortBy defaults to wins (also winRate, experience). Pass gameSlug to rank by that game's stats only; omit it for the global all-games rank. Organization stats are aggregated from the org's active, enabled, non-private teams. Ranking counts only active, non-disabled, non-private organizations that are listed in Discover and have at least one match. Requires orgs.profile:read.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<LeaderboardRankResponse>}
      * @throws {ErrorEscaped} error when the service returns a 400 status code
@@ -23,14 +23,14 @@ export interface RankRequestBuilder extends BaseRequestBuilder<RankRequestBuilde
      */
      get(requestConfiguration?: RequestConfiguration<RankRequestBuilderGetQueryParameters> | undefined) : Promise<LeaderboardRankResponse | undefined>;
     /**
-     * Returns an organization's 1-based rank for the requested leaderboard filters, or null when the organization is unranked (no qualifying match activity for the filter). Resolve the org by slug or organization ID. sortBy defaults to wins (also winRate, experience). Pass gameSlug to rank by that game's stats only; omit it for the global all-games rank. Organization stats are aggregated from the org's active, enabled, non-private teams. Ranking counts only public, active, non-disabled organizations with at least one match. Requires orgs.profile:read.
+     * Returns an organization's 1-based rank for the requested leaderboard filters, or null when the organization is not on the leaderboard (private, disabled, not listed in Discover, or no qualifying match activity for the filter). Resolve the org by slug or organization ID. sortBy defaults to wins (also winRate, experience). Pass gameSlug to rank by that game's stats only; omit it for the global all-games rank. Organization stats are aggregated from the org's active, enabled, non-private teams. Ranking counts only active, non-disabled, non-private organizations that are listed in Discover and have at least one match. Requires orgs.profile:read.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<RankRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Returns an organization's 1-based rank for the requested leaderboard filters, or null when the organization is unranked (no qualifying match activity for the filter). Resolve the org by slug or organization ID. sortBy defaults to wins (also winRate, experience). Pass gameSlug to rank by that game's stats only; omit it for the global all-games rank. Organization stats are aggregated from the org's active, enabled, non-private teams. Ranking counts only public, active, non-disabled organizations with at least one match. Requires orgs.profile:read.
+ * Returns an organization's 1-based rank for the requested leaderboard filters, or null when the organization is not on the leaderboard (private, disabled, not listed in Discover, or no qualifying match activity for the filter). Resolve the org by slug or organization ID. sortBy defaults to wins (also winRate, experience). Pass gameSlug to rank by that game's stats only; omit it for the global all-games rank. Organization stats are aggregated from the org's active, enabled, non-private teams. Ranking counts only active, non-disabled, non-private organizations that are listed in Discover and have at least one match. Requires orgs.profile:read.
  */
 export interface RankRequestBuilderGetQueryParameters {
     gameSlug?: string;

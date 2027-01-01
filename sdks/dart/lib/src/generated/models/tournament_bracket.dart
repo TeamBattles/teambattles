@@ -10,7 +10,7 @@ import './tournament_grand_final_advantage.dart';
 class TournamentBracket implements Parsable {
     ///  Participant ID -> { name, avatarUrl, seed } display map.
     TournamentBracketDisplay? display;
-    ///  Participant IDs currently disqualified.
+    ///  Participant IDs of the disqualified teams in the bracket. Each is in `display`.
     Iterable<String>? disqualified;
     ///  Grand-final advantage rule, copied verbatim from the tournament's `formatConfig`. Absent only when the tournament carries no `formatConfig` at all. NOT display data: WIN_HEADSTART pre-credits grand-final slot 1 at generation time, so any client re-deriving a walkover score pair must apply this rule or it zeroes the credit out.
     TournamentGrandFinalAdvantage? grandFinalAdvantage;

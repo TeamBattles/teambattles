@@ -9,7 +9,7 @@ import (
 
 // ApiMatchDetailResponse sP-2 match detail response.
 type ApiMatchDetailResponse struct {
-    // Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+    // One match, without its lobby code.
     match ApiMatchDetailable
     // The timestamp property
     timestamp *string
@@ -51,7 +51,7 @@ func (m *ApiMatchDetailResponse) GetFieldDeserializers()(map[string]func(i878a80
     }
     return res
 }
-// GetMatch gets the match property value. Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+// GetMatch gets the match property value. One match, without its lobby code.
 // returns a ApiMatchDetailable when successful
 func (m *ApiMatchDetailResponse) GetMatch()(ApiMatchDetailable) {
     return m.match
@@ -77,7 +77,7 @@ func (m *ApiMatchDetailResponse) Serialize(writer i878a80d2330e89d26896388a3f487
     }
     return nil
 }
-// SetMatch sets the match property value. Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+// SetMatch sets the match property value. One match, without its lobby code.
 func (m *ApiMatchDetailResponse) SetMatch(value ApiMatchDetailable)() {
     m.match = value
 }

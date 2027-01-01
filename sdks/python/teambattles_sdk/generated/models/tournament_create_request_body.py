@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 @dataclass
 class TournamentCreateRequestBody(AdditionalDataHolder, Parsable):
     """
-    A new tournament. Fields this schema does not list are IGNORED rather than rejected, so a misspelled key silently does nothing - this matters most inside `defaultMatchConfig`, where a dropped key would produce a tournament whose matches cannot be generated.
+    A new tournament. Fields this schema does not list are IGNORED rather than rejected, so a misspelled optional key silently does nothing.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
@@ -43,7 +43,7 @@ class TournamentCreateRequestBody(AdditionalDataHolder, Parsable):
     format_config: Optional[TournamentFormatConfig] = None
     # Whether unaffiliated players may join a free-agent pool. NOT editable afterwards through the update endpoint.
     free_agents_enabled: Optional[bool] = None
-    # Game ID.
+    # Game ID. A game that does not exist or is not active answers 404 error_game_not_found.
     game_id: Optional[str] = None
     # Your own user id when hostType is `user`; the organization id when `org`; the league id when `league`. You must genuinely hold that authority - see the endpoint description.
     host_id: Optional[str] = None
@@ -57,11 +57,11 @@ class TournamentCreateRequestBody(AdditionalDataHolder, Parsable):
     logo_storage_id: Optional[str] = None
     # Entrant cap. Also bounded by the format ceiling (SINGLE_ELIMINATION and DOUBLE_ELIMINATION 128, SWISS 64, ROUND_ROBIN 32) and by the host plan's participant limit, both checked server-side.
     max_participants: Optional[int] = None
-    # The minParticipants property
+    # The tournament cannot start with fewer teams. Not above `maxParticipants`, or the request answers 400 error_invalid_input.
     min_participants: Optional[int] = None
     # Tournament name, 3-80 characters after trimming.
     name: Optional[str] = None
-    # Game playlist ID.
+    # The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
     playlist_id: Optional[str] = None
     # The prizeBreakdown property
     prize_breakdown: Optional[list[TournamentPrizeBreakdownEntry]] = None
@@ -87,7 +87,7 @@ class TournamentCreateRequestBody(AdditionalDataHolder, Parsable):
     sponsor_tags: Optional[list[TournamentSponsorTag]] = None
     # Unix ms.
     starts_at: Optional[int] = None
-    # Players per side.
+    # Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
     team_size: Optional[int] = None
     # The visibility property
     visibility: Optional[TournamentCreateRequestBody_visibility] = None

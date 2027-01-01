@@ -10,13 +10,13 @@ module TeamBattlesSdk
             class AcceptMatchRequestBody
                 include MicrosoftKiotaAbstractions::AdditionalDataHolder, MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # Active roster user IDs for the acceptance request.
+                # Active roster user IDs for the acceptance request. Nobody from the other team's line-up. Players beyond the match's `teamSize` are put at the end of the bench, and somebody listed twice counts once.
                 @active_roster
                 ## 
                 # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
                 @additional_data
                 ## 
-                # Optional bench roster users.
+                # Optional bench roster users. Nobody from the other team's line-up.
                 @bench_roster
                 ## 
                 # Optional proposed rule changes, keyed by rule: series (1, 3, 5 or 7), platform, input (ALL, CONTROLLER or KB_M), scheduledAt (ISO 8601), objectives (objective IDs) and mapSelectionType (COMPETITIVE or FLEX). A value equal to the match's own is ignored. Changing a rule the match creator locked, or sending a value that cannot apply, is rejected with error_invalid_input.
@@ -34,14 +34,14 @@ module TeamBattlesSdk
                 # Team ID accepting the match.
                 @team_id
                 ## 
-                ## Gets the activeRoster property value. Active roster user IDs for the acceptance request.
+                ## Gets the activeRoster property value. Active roster user IDs for the acceptance request. Nobody from the other team's line-up. Players beyond the match's `teamSize` are put at the end of the bench, and somebody listed twice counts once.
                 ## @return a string
                 ## 
                 def active_roster
                     return @active_roster
                 end
                 ## 
-                ## Sets the activeRoster property value. Active roster user IDs for the acceptance request.
+                ## Sets the activeRoster property value. Active roster user IDs for the acceptance request. Nobody from the other team's line-up. Players beyond the match's `teamSize` are put at the end of the bench, and somebody listed twice counts once.
                 ## @param value Value to set for the activeRoster property.
                 ## @return a void
                 ## 
@@ -64,14 +64,14 @@ module TeamBattlesSdk
                     @additional_data = value
                 end
                 ## 
-                ## Gets the benchRoster property value. Optional bench roster users.
+                ## Gets the benchRoster property value. Optional bench roster users. Nobody from the other team's line-up.
                 ## @return a accept_match_request_body_bench_roster
                 ## 
                 def bench_roster
                     return @bench_roster
                 end
                 ## 
-                ## Sets the benchRoster property value. Optional bench roster users.
+                ## Sets the benchRoster property value. Optional bench roster users. Nobody from the other team's line-up.
                 ## @param value Value to set for the benchRoster property.
                 ## @return a void
                 ## 

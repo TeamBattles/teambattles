@@ -34,7 +34,7 @@ namespace TeamBattles.Sdk.Game.Matches.Item.Scores.Item
         {
         }
         /// <summary>
-        /// Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+        /// Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. A map needs a winner: equal scores are refused with error_score_is_level. Requires the game.scores:write permission.
         /// </summary>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Models.GameSingleMapScoreResponse"/></returns>
         /// <param name="body">Request body for submitting a single map&apos;s score (mapIndex comes from the path).</param>
@@ -65,7 +65,7 @@ namespace TeamBattles.Sdk.Game.Matches.Item.Scores.Item
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.GameSingleMapScoreResponse>(requestInfo, global::TeamBattles.Sdk.Models.GameSingleMapScoreResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+        /// Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. A map needs a winner: equal scores are refused with error_score_is_level. Requires the game.scores:write permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Request body for submitting a single map&apos;s score (mapIndex comes from the path).</param>

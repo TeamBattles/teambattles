@@ -1,21 +1,20 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
-import './api_own_connection_connected_at.dart';
 
 /// auto generated
 /// API-safe connection for the API key owner, including private fields.
 class ApiOwnConnection implements Parsable {
-    ///  The connectedAt property
-    ApiOwnConnectionConnectedAt? connectedAt;
+    ///  ISO 8601 timestamp.
+    String? connectedAt;
     ///  Gaming platform (e.g. pc / console), when set.
     String? gamingPlatform;
     ///  Connection ID.
     String? id;
     ///  The isPrimary property
     bool? isPrimary;
-    ///  True when the connection was self-reported (ownership unverified).
+    ///  True when the connection was typed in by hand. Use isVerified to tell whether the account is proven: an older connection that was typed in first and linked later can have both.
     bool? isSelfReported;
-    ///  The isVerified property
+    ///  True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
     bool? isVerified;
     ///  Connected platform.
     String? platform;
@@ -36,7 +35,7 @@ class ApiOwnConnection implements Parsable {
     @override
     Map<String, void Function(ParseNode)> getFieldDeserializers() {
         var deserializerMap = <String, void Function(ParseNode)>{};
-        deserializerMap['connectedAt'] = (node) => connectedAt = node.getObjectValue<ApiOwnConnectionConnectedAt>(ApiOwnConnectionConnectedAt.createFromDiscriminatorValue);
+        deserializerMap['connectedAt'] = (node) => connectedAt = node.getStringValue();
         deserializerMap['gamingPlatform'] = (node) => gamingPlatform = node.getStringValue();
         deserializerMap['id'] = (node) => id = node.getStringValue();
         deserializerMap['isPrimary'] = (node) => isPrimary = node.getBoolValue();
@@ -53,7 +52,7 @@ class ApiOwnConnection implements Parsable {
     ///  [writer] Serialization writer to use to serialize this model
     @override
     void serialize(SerializationWriter writer) {
-        writer.writeObjectValue<ApiOwnConnectionConnectedAt>('connectedAt', connectedAt);
+        writer.writeStringValue('connectedAt', connectedAt);
         writer.writeStringValue('gamingPlatform', gamingPlatform);
         writer.writeStringValue('id', id);
         writer.writeBoolValue('isPrimary', value:isPrimary);

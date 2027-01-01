@@ -12,7 +12,7 @@ class LeagueBans(Parsable):
     """
     Team bans for a league.
     """
-    # Enriched team ban records with computed status.
+    # Enriched team ban records with computed status. When TeamBattles staff banned the team or lifted the ban as Platform Staff, bannedBy or revokedBy is null and bannedAsStaff or revokedAsStaff is true.
     bans: Optional[list[LeagueBans_bans]] = None
     # Number of bans returned.
     count: Optional[int] = None

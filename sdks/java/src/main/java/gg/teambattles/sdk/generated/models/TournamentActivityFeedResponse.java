@@ -12,13 +12,21 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class TournamentActivityFeedResponse implements Parsable {
     /**
-     * Activity entries newest first. Not cursor-paginated: this is a single `limit`-capped window over the most recent rows, so there is no way to page past the newest 100.
+     * Activity entries of this page, newest first.
      */
     private java.util.List<TournamentActivityEntry> activities;
     /**
-     * Number of entries returned.
+     * Number of entries on this page.
      */
     private Integer count;
+    /**
+     * Whether there are older entries.
+     */
+    private Boolean hasMore;
+    /**
+     * Send it back as `cursor` for the next page. Null on the last one.
+     */
+    private String nextCursor;
     /**
      * Response generation time (ISO 8601).
      */
@@ -34,7 +42,7 @@ public class TournamentActivityFeedResponse implements Parsable {
         return new TournamentActivityFeedResponse();
     }
     /**
-     * Gets the activities property value. Activity entries newest first. Not cursor-paginated: this is a single `limit`-capped window over the most recent rows, so there is no way to page past the newest 100.
+     * Gets the activities property value. Activity entries of this page, newest first.
      * @return a {@link java.util.List<TournamentActivityEntry>}
      */
     @jakarta.annotation.Nullable
@@ -42,7 +50,7 @@ public class TournamentActivityFeedResponse implements Parsable {
         return this.activities;
     }
     /**
-     * Gets the count property value. Number of entries returned.
+     * Gets the count property value. Number of entries on this page.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -55,11 +63,29 @@ public class TournamentActivityFeedResponse implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
         deserializerMap.put("activities", (n) -> { this.setActivities(n.getCollectionOfObjectValues(TournamentActivityEntry::createFromDiscriminatorValue)); });
         deserializerMap.put("count", (n) -> { this.setCount(n.getIntegerValue()); });
+        deserializerMap.put("hasMore", (n) -> { this.setHasMore(n.getBooleanValue()); });
+        deserializerMap.put("nextCursor", (n) -> { this.setNextCursor(n.getStringValue()); });
         deserializerMap.put("timestamp", (n) -> { this.setTimestamp(n.getStringValue()); });
         return deserializerMap;
+    }
+    /**
+     * Gets the hasMore property value. Whether there are older entries.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getHasMore() {
+        return this.hasMore;
+    }
+    /**
+     * Gets the nextCursor property value. Send it back as `cursor` for the next page. Null on the last one.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getNextCursor() {
+        return this.nextCursor;
     }
     /**
      * Gets the timestamp property value. Response generation time (ISO 8601).
@@ -77,21 +103,37 @@ public class TournamentActivityFeedResponse implements Parsable {
         Objects.requireNonNull(writer);
         writer.writeCollectionOfObjectValues("activities", this.getActivities());
         writer.writeIntegerValue("count", this.getCount());
+        writer.writeBooleanValue("hasMore", this.getHasMore());
+        writer.writeStringValue("nextCursor", this.getNextCursor());
         writer.writeStringValue("timestamp", this.getTimestamp());
     }
     /**
-     * Sets the activities property value. Activity entries newest first. Not cursor-paginated: this is a single `limit`-capped window over the most recent rows, so there is no way to page past the newest 100.
+     * Sets the activities property value. Activity entries of this page, newest first.
      * @param value Value to set for the activities property.
      */
     public void setActivities(@jakarta.annotation.Nullable final java.util.List<TournamentActivityEntry> value) {
         this.activities = value;
     }
     /**
-     * Sets the count property value. Number of entries returned.
+     * Sets the count property value. Number of entries on this page.
      * @param value Value to set for the count property.
      */
     public void setCount(@jakarta.annotation.Nullable final Integer value) {
         this.count = value;
+    }
+    /**
+     * Sets the hasMore property value. Whether there are older entries.
+     * @param value Value to set for the hasMore property.
+     */
+    public void setHasMore(@jakarta.annotation.Nullable final Boolean value) {
+        this.hasMore = value;
+    }
+    /**
+     * Sets the nextCursor property value. Send it back as `cursor` for the next page. Null on the last one.
+     * @param value Value to set for the nextCursor property.
+     */
+    public void setNextCursor(@jakarta.annotation.Nullable final String value) {
+        this.nextCursor = value;
     }
     /**
      * Sets the timestamp property value. Response generation time (ISO 8601).

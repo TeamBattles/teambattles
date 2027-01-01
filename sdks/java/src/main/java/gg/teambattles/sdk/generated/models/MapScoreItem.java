@@ -48,6 +48,10 @@ public class MapScoreItem implements Parsable {
      */
     private ScoreSubmitter submittedBy;
     /**
+     * Names this submission of the score. It changes each time a team sends the score again. Send it along when you confirm the score, so that you confirm no other one.
+     */
+    private String version;
+    /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
      * @return a {@link MapScoreItem}
@@ -87,7 +91,7 @@ public class MapScoreItem implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(10);
         deserializerMap.put("confirmedBy", (n) -> { this.setConfirmedBy(n.getObjectValue(ScoreConfirmer::createFromDiscriminatorValue)); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getStringValue()); });
         deserializerMap.put("creatorTeamScore", (n) -> { this.setCreatorTeamScore(n.getIntegerValue()); });
@@ -97,6 +101,7 @@ public class MapScoreItem implements Parsable {
         deserializerMap.put("scoreStatus", (n) -> { this.setScoreStatus(n.getStringValue()); });
         deserializerMap.put("screenshotUrls", (n) -> { this.setScreenshotUrls(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("submittedBy", (n) -> { this.setSubmittedBy(n.getObjectValue(ScoreSubmitter::createFromDiscriminatorValue)); });
+        deserializerMap.put("version", (n) -> { this.setVersion(n.getStringValue()); });
         return deserializerMap;
     }
     /**
@@ -148,6 +153,14 @@ public class MapScoreItem implements Parsable {
         return this.submittedBy;
     }
     /**
+     * Gets the version property value. Names this submission of the score. It changes each time a team sends the score again. Send it along when you confirm the score, so that you confirm no other one.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getVersion() {
+        return this.version;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -162,6 +175,7 @@ public class MapScoreItem implements Parsable {
         writer.writeStringValue("scoreStatus", this.getScoreStatus());
         writer.writeCollectionOfPrimitiveValues("screenshotUrls", this.getScreenshotUrls());
         writer.writeObjectValue("submittedBy", this.getSubmittedBy());
+        writer.writeStringValue("version", this.getVersion());
     }
     /**
      * Sets the confirmedBy property value. The confirmedBy property
@@ -225,5 +239,12 @@ public class MapScoreItem implements Parsable {
      */
     public void setSubmittedBy(@jakarta.annotation.Nullable final ScoreSubmitter value) {
         this.submittedBy = value;
+    }
+    /**
+     * Sets the version property value. Names this submission of the score. It changes each time a team sends the score again. Send it along when you confirm the score, so that you confirm no other one.
+     * @param value Value to set for the version property.
+     */
+    public void setVersion(@jakarta.annotation.Nullable final String value) {
+        this.version = value;
     }
 }

@@ -5,7 +5,7 @@ import './league_season_season.dart';
 /// auto generated
 /// Single league season response.
 class LeagueSeason implements Parsable {
-    ///  The requested league season.
+    ///  The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
     LeagueSeasonSeason? season;
     ///  Response generation time (ISO 8601).
     String? timestamp;

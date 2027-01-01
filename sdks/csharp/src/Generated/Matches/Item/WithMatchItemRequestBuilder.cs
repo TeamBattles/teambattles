@@ -112,7 +112,7 @@ namespace TeamBattles.Sdk.Matches.Item
         {
         }
         /// <summary>
-        /// Returns a participant-gated match detail projection. Lobby codes and raw match documents are intentionally omitted. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
+        /// Returns one match, without its lobby code. The key owner must be an active member of one of the match&apos;s two teams, a free agent whom one of them drafted for the tournament and who is in the line-up of this match, or the owner of one team&apos;s organization. An open challenge can also be read by the members of the challenged team and the owner of its organization, and a draft only by a captain or co-captain of the team that made it or the owner of that team&apos;s organization. Everybody else receives 403 error_not_match_participant. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
         /// </summary>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Models.ApiMatchDetailResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -143,7 +143,7 @@ namespace TeamBattles.Sdk.Matches.Item
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.ApiMatchDetailResponse>(requestInfo, global::TeamBattles.Sdk.Models.ApiMatchDetailResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a participant-gated match detail projection. Lobby codes and raw match documents are intentionally omitted. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
+        /// Returns one match, without its lobby code. The key owner must be an active member of one of the match&apos;s two teams, a free agent whom one of them drafted for the tournament and who is in the line-up of this match, or the owner of one team&apos;s organization. An open challenge can also be read by the members of the challenged team and the owner of its organization, and a draft only by a captain or co-captain of the team that made it or the owner of that team&apos;s organization. Everybody else receives 403 error_not_match_participant. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

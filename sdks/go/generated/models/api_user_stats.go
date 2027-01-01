@@ -21,6 +21,8 @@ type ApiUserStats struct {
     losses *int32
     // The matchesPlayed property
     matchesPlayed *int32
+    // How often each match objective has earned this player XP, keyed by objective ID. Empty if none has.
+    objectiveCounts ApiUserStats_objectiveCountsable
     // User ID these stats belong to.
     userId *string
     // The winRate property
@@ -123,6 +125,16 @@ func (m *ApiUserStats) GetFieldDeserializers()(map[string]func(i878a80d2330e89d2
         }
         return nil
     }
+    res["objectiveCounts"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetObjectValue(CreateApiUserStats_objectiveCountsFromDiscriminatorValue)
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetObjectiveCounts(val.(ApiUserStats_objectiveCountsable))
+        }
+        return nil
+    }
     res["userId"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetStringValue()
         if err != nil {
@@ -164,6 +176,11 @@ func (m *ApiUserStats) GetLosses()(*int32) {
 // returns a *int32 when successful
 func (m *ApiUserStats) GetMatchesPlayed()(*int32) {
     return m.matchesPlayed
+}
+// GetObjectiveCounts gets the objectiveCounts property value. How often each match objective has earned this player XP, keyed by objective ID. Empty if none has.
+// returns a ApiUserStats_objectiveCountsable when successful
+func (m *ApiUserStats) GetObjectiveCounts()(ApiUserStats_objectiveCountsable) {
+    return m.objectiveCounts
 }
 // GetUserId gets the userId property value. User ID these stats belong to.
 // returns a *string when successful
@@ -219,6 +236,12 @@ func (m *ApiUserStats) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e
         }
     }
     {
+        err := writer.WriteObjectValue("objectiveCounts", m.GetObjectiveCounts())
+        if err != nil {
+            return err
+        }
+    }
+    {
         err := writer.WriteStringValue("userId", m.GetUserId())
         if err != nil {
             return err
@@ -262,6 +285,10 @@ func (m *ApiUserStats) SetLosses(value *int32)() {
 func (m *ApiUserStats) SetMatchesPlayed(value *int32)() {
     m.matchesPlayed = value
 }
+// SetObjectiveCounts sets the objectiveCounts property value. How often each match objective has earned this player XP, keyed by objective ID. Empty if none has.
+func (m *ApiUserStats) SetObjectiveCounts(value ApiUserStats_objectiveCountsable)() {
+    m.objectiveCounts = value
+}
 // SetUserId sets the userId property value. User ID these stats belong to.
 func (m *ApiUserStats) SetUserId(value *string)() {
     m.userId = value
@@ -282,6 +309,7 @@ type ApiUserStatsable interface {
     GetExperience()(*float64)
     GetLosses()(*int32)
     GetMatchesPlayed()(*int32)
+    GetObjectiveCounts()(ApiUserStats_objectiveCountsable)
     GetUserId()(*string)
     GetWinRate()(*float64)
     GetWins()(*int32)
@@ -291,6 +319,7 @@ type ApiUserStatsable interface {
     SetExperience(value *float64)()
     SetLosses(value *int32)()
     SetMatchesPlayed(value *int32)()
+    SetObjectiveCounts(value ApiUserStats_objectiveCountsable)()
     SetUserId(value *string)()
     SetWinRate(value *float64)()
     SetWins(value *int32)()

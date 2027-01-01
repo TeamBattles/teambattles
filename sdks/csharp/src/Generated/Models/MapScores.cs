@@ -13,6 +13,14 @@ namespace TeamBattles.Sdk.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class MapScores : IParsable
     {
+        /// <summary>What was reported about the match objectives with the last score. Null without a report and once the match is over: the match itself then has the confirmed ones in reachedObjectives.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::TeamBattles.Sdk.Models.ReportedObjectives? ReportedObjectives { get; set; }
+#nullable restore
+#else
+        public global::TeamBattles.Sdk.Models.ReportedObjectives ReportedObjectives { get; set; }
+#endif
         /// <summary>The scores property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -55,6 +63,7 @@ namespace TeamBattles.Sdk.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "reportedObjectives", n => { ReportedObjectives = n.GetObjectValue<global::TeamBattles.Sdk.Models.ReportedObjectives>(global::TeamBattles.Sdk.Models.ReportedObjectives.CreateFromDiscriminatorValue); } },
                 { "scores", n => { Scores = n.GetCollectionOfObjectValues<global::TeamBattles.Sdk.Models.MapScoreItem>(global::TeamBattles.Sdk.Models.MapScoreItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "seriesScore", n => { SeriesScore = n.GetObjectValue<global::TeamBattles.Sdk.Models.MapScores_seriesScore>(global::TeamBattles.Sdk.Models.MapScores_seriesScore.CreateFromDiscriminatorValue); } },
                 { "timestamp", n => { Timestamp = n.GetStringValue(); } },
@@ -67,6 +76,7 @@ namespace TeamBattles.Sdk.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::TeamBattles.Sdk.Models.ReportedObjectives>("reportedObjectives", ReportedObjectives);
             writer.WriteCollectionOfObjectValues<global::TeamBattles.Sdk.Models.MapScoreItem>("scores", Scores);
             writer.WriteObjectValue<global::TeamBattles.Sdk.Models.MapScores_seriesScore>("seriesScore", SeriesScore);
             writer.WriteStringValue("timestamp", Timestamp);

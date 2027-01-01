@@ -29,14 +29,6 @@ namespace TeamBattles.Sdk.Models
 #else
         public string Category { get; set; }
 #endif
-        /// <summary>ID of the game to use with the match, league, and tournament endpoints, when available.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ConvexId { get; set; }
-#nullable restore
-#else
-        public string ConvexId { get; set; }
-#endif
         /// <summary>The coverImage property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -54,6 +46,14 @@ namespace TeamBattles.Sdk.Models
 #nullable restore
 #else
         public string DescriptionKey { get; set; }
+#endif
+        /// <summary>ID of the game to use with the match, league, and tournament endpoints, when available.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? GameId { get; set; }
+#nullable restore
+#else
+        public string GameId { get; set; }
 #endif
         /// <summary>The hasCompetitiveMode property</summary>
         public bool? HasCompetitiveMode { get; set; }
@@ -145,10 +145,10 @@ namespace TeamBattles.Sdk.Models
             {
                 { "bannerImage", n => { BannerImage = n.GetStringValue(); } },
                 { "category", n => { Category = n.GetStringValue(); } },
-                { "convexId", n => { ConvexId = n.GetStringValue(); } },
                 { "coverImage", n => { CoverImage = n.GetStringValue(); } },
                 { "defaultTeamSize", n => { DefaultTeamSize = n.GetIntValue(); } },
                 { "descriptionKey", n => { DescriptionKey = n.GetStringValue(); } },
+                { "gameId", n => { GameId = n.GetStringValue(); } },
                 { "hasCompetitiveMode", n => { HasCompetitiveMode = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "isAvailableForMatchApi", n => { IsAvailableForMatchApi = n.GetBoolValue(); } },
@@ -171,10 +171,10 @@ namespace TeamBattles.Sdk.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("bannerImage", BannerImage);
             writer.WriteStringValue("category", Category);
-            writer.WriteStringValue("convexId", ConvexId);
             writer.WriteStringValue("coverImage", CoverImage);
             writer.WriteIntValue("defaultTeamSize", DefaultTeamSize);
             writer.WriteStringValue("descriptionKey", DescriptionKey);
+            writer.WriteStringValue("gameId", GameId);
             writer.WriteBoolValue("hasCompetitiveMode", HasCompetitiveMode);
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("isAvailableForMatchApi", IsAvailableForMatchApi);

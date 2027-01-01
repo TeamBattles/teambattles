@@ -59,7 +59,7 @@ For `{gameId}`, use `valorant` or `league_of_legends`. Send the same `username`,
 
 | Response                    | Meaning                                                                         |
 | --------------------------- | ------------------------------------------------------------------------------- |
-| `200` with `rankData: null` | Riot doesn't know this player                                                   |
+| `200` with `rankData: null` | Riot doesn't know this player in this region                                    |
 | `400`                       | The Riot ID, region, or platform is wrong                                       |
 | `503`                       | We couldn't look it up. Keep showing the last rank and try again in 30 seconds  |
 | `429`                       | You looked up more than 10 new ranks in a minute. Wait 60 seconds               |
@@ -109,3 +109,24 @@ These need an API key. Any of your keys works, whatever its scopes.
 | `PATCH /api/v1/overlay/config/{configId}`   | Changes one of your overlays             |
 | `GET /api/v1/overlay/user/teams`            | Lists teams you can show in an overlay   |
 | `GET /api/v1/overlay/user/orgs`             | Lists organizations you can show         |
+
+`GET /api/v1/overlay/configs` returns your overlays as `configs`. It also returns `locale`: the language of your OBS Dock, such as `de`, or `null` if we don't know it.
+
+### Change single values
+
+`widgets`, `widgetPositions`, `widgetStyles`, `context`, and `style` each replace that whole part of the overlay. To change single values and keep the rest, add `Patch` to the name:
+
+```json
+{
+	"widgetsPatch": { "teamStats": true },
+	"stylePatch": { "opacity": 0.5, "bgColor": null }
+}
+```
+
+You can't send a part and its patch together. `null` removes a value, but only these:
+
+- `textColor`, `mutedColor`, `borderColor`, `bgColor`, and `patternColor` in `stylePatch`. You can change `accentColor`, but not remove it.
+- `teamId` and `orgId` in `contextPatch`
+- a widget's own layout in `widgetStylesPatch`
+
+The answer has `success: true` and `config`, which is the overlay as it is saved now.

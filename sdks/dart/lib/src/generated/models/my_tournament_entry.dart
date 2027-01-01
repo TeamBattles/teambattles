@@ -10,19 +10,19 @@ import './my_tournament_roster_entry.dart';
 /// auto generated
 /// The API key owner's own state in one tournament.
 class MyTournamentEntry implements Parsable {
-    ///  Every team of the tournament's game that the caller may act for - captain, co-captain, or owner of the team's organization. Includes teams NOT yet entered, which is what makes it the enter/apply candidate list.
+    ///  Every team of the tournament's game that the caller may act for - captain, co-captain, or owner of the team's organization. Includes teams NOT yet entered, which is what makes it the enter/apply candidate list. Leaves out disabled and disbanded teams, which cannot enter.
     Iterable<MyTournamentActableTeam>? actableTeams;
     ///  The caller's free-agent row, or null if they have never joined this tournament's pool. A WITHDRAWN row is returned rather than nulled, because the row is reused if they rejoin.
     MyTournamentFreeAgent? freeAgent;
-    ///  Every invite addressed to an actable team, in all four states.
+    ///  Every invite addressed to a team the caller may act for, in all four states. Includes the invites of a team that was disabled or disbanded since.
     Iterable<MyTournamentInvite>? invites;
     ///  Every free-agent offer addressed to the caller, in all five states. Filter on `status` for the ones still answerable.
     Iterable<MyTournamentOffer>? offers;
-    ///  Every entry belonging to one of the caller's teams, in ALL states including terminal ones. An array, never collapsed to a single row: a caller running several teams in one tournament has several entries and needs every participantId.
+    ///  Every entry belonging to one of the caller's teams, in ALL states including terminal ones. A team that was disabled since stays entered. An array, never collapsed to a single row: a caller running several teams in one tournament has several entries and needs every participantId.
     Iterable<MyTournamentParticipant>? participants;
-    ///  True when the game requires a linked external account the caller has not connected. Surfaced so a client can explain a pre-emptive failure instead of discovering it when the free-agency join is rejected.
+    ///  True when the game requires a linked external account the caller has not connected. Without it they can neither join the free-agent pool nor be on the roster of a team that enters. Surfaced so a client can say so before a request is refused.
     bool? requiredConnectionMissing;
-    ///  Every tournament roster the caller is personally on. More than one is normal - a player can be rostered for several of their own teams.
+    ///  The roster of this tournament that the caller is personally on, or an empty list. A player is on one roster at most. It can still be that of a team that was denied, was removed or has withdrawn.
     Iterable<MyTournamentRosterEntry>? rosterEntries;
     ///  The tournament's canonical slug. Echoed because the request may have used a stale one that still resolves.
     String? slug;

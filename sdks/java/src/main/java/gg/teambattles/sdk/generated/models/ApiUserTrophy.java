@@ -1,9 +1,7 @@
 package gg.teambattles.sdk.generated.models;
 
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -14,9 +12,9 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ApiUserTrophy implements Parsable {
     /**
-     * The awardedAt property
+     * ISO 8601 timestamp.
      */
-    private ApiUserTrophyAwardedAt awardedAt;
+    private String awardedAt;
     /**
      * The description property
      */
@@ -52,11 +50,11 @@ public class ApiUserTrophy implements Parsable {
         return new ApiUserTrophy();
     }
     /**
-     * Gets the awardedAt property value. The awardedAt property
-     * @return a {@link ApiUserTrophyAwardedAt}
+     * Gets the awardedAt property value. ISO 8601 timestamp.
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ApiUserTrophyAwardedAt getAwardedAt() {
+    public String getAwardedAt() {
         return this.awardedAt;
     }
     /**
@@ -74,7 +72,7 @@ public class ApiUserTrophy implements Parsable {
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
-        deserializerMap.put("awardedAt", (n) -> { this.setAwardedAt(n.getObjectValue(ApiUserTrophyAwardedAt::createFromDiscriminatorValue)); });
+        deserializerMap.put("awardedAt", (n) -> { this.setAwardedAt(n.getStringValue()); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("iconUrl", (n) -> { this.setIconUrl(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
@@ -129,7 +127,7 @@ public class ApiUserTrophy implements Parsable {
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("awardedAt", this.getAwardedAt());
+        writer.writeStringValue("awardedAt", this.getAwardedAt());
         writer.writeStringValue("description", this.getDescription());
         writer.writeStringValue("iconUrl", this.getIconUrl());
         writer.writeStringValue("id", this.getId());
@@ -138,10 +136,10 @@ public class ApiUserTrophy implements Parsable {
         writer.writeStringValue("trophyId", this.getTrophyId());
     }
     /**
-     * Sets the awardedAt property value. The awardedAt property
+     * Sets the awardedAt property value. ISO 8601 timestamp.
      * @param value Value to set for the awardedAt property.
      */
-    public void setAwardedAt(@jakarta.annotation.Nullable final ApiUserTrophyAwardedAt value) {
+    public void setAwardedAt(@jakarta.annotation.Nullable final String value) {
         this.awardedAt = value;
     }
     /**
@@ -185,88 +183,5 @@ public class ApiUserTrophy implements Parsable {
      */
     public void setTrophyId(@jakarta.annotation.Nullable final String value) {
         this.trophyId = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link ApiUserTrophyAwardedAtMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ApiUserTrophyAwardedAt implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ApiUserTrophyAwardedAtMember1}
-         */
-        private ApiUserTrophyAwardedAtMember1 apiUserTrophyAwardedAtMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ApiUserTrophyAwardedAt}
-         */
-        @jakarta.annotation.Nonnull
-        public static ApiUserTrophyAwardedAt createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ApiUserTrophyAwardedAt result = new ApiUserTrophyAwardedAt();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setApiUserTrophyAwardedAtMember1(new ApiUserTrophyAwardedAtMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the ApiUserTrophy_awardedAtMember1 property value. Composed type representation for type {@link ApiUserTrophyAwardedAtMember1}
-         * @return a {@link ApiUserTrophyAwardedAtMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ApiUserTrophyAwardedAtMember1 getApiUserTrophyAwardedAtMember1() {
-            return this.apiUserTrophyAwardedAtMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getApiUserTrophyAwardedAtMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getApiUserTrophyAwardedAtMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getApiUserTrophyAwardedAtMember1());
-            }
-        }
-        /**
-         * Sets the ApiUserTrophy_awardedAtMember1 property value. Composed type representation for type {@link ApiUserTrophyAwardedAtMember1}
-         * @param value Value to set for the ApiUserTrophy_awardedAtMember1 property.
-         */
-        public void setApiUserTrophyAwardedAtMember1(@jakarta.annotation.Nullable final ApiUserTrophyAwardedAtMember1 value) {
-            this.apiUserTrophyAwardedAtMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

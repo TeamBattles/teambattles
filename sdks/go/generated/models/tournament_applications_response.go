@@ -9,7 +9,7 @@ import (
 
 // TournamentApplicationsResponse pending tournament applications.
 type TournamentApplicationsResponse struct {
-    // Participant rows in PENDING status only. Approved, denied, withdrawn, and disqualified entries are not applications and appear on the participants endpoint instead.
+    // Participant rows in PENDING status only. All other entries are not open applications and appear on the participants endpoint instead.
     applications []TournamentApplicationable
     // Number of applications returned.
     count *int32
@@ -27,7 +27,7 @@ func NewTournamentApplicationsResponse()(*TournamentApplicationsResponse) {
 func CreateTournamentApplicationsResponseFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
     return NewTournamentApplicationsResponse(), nil
 }
-// GetApplications gets the applications property value. Participant rows in PENDING status only. Approved, denied, withdrawn, and disqualified entries are not applications and appear on the participants endpoint instead.
+// GetApplications gets the applications property value. Participant rows in PENDING status only. All other entries are not open applications and appear on the participants endpoint instead.
 // returns a []TournamentApplicationable when successful
 func (m *TournamentApplicationsResponse) GetApplications()([]TournamentApplicationable) {
     return m.applications
@@ -112,7 +112,7 @@ func (m *TournamentApplicationsResponse) Serialize(writer i878a80d2330e89d268963
     }
     return nil
 }
-// SetApplications sets the applications property value. Participant rows in PENDING status only. Approved, denied, withdrawn, and disqualified entries are not applications and appear on the participants endpoint instead.
+// SetApplications sets the applications property value. Participant rows in PENDING status only. All other entries are not open applications and appear on the participants endpoint instead.
 func (m *TournamentApplicationsResponse) SetApplications(value []TournamentApplicationable)() {
     m.applications = value
 }

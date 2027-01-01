@@ -19,14 +19,14 @@ class ApiGameCatalogEntry(Parsable):
     banner_image: Optional[str] = None
     # The category property
     category: Optional[str] = None
-    # ID of the game to use with the match, league, and tournament endpoints, when available.
-    convex_id: Optional[str] = None
     # The coverImage property
     cover_image: Optional[str] = None
     # The defaultTeamSize property
     default_team_size: Optional[int] = None
     # The descriptionKey property
     description_key: Optional[str] = None
+    # ID of the game to use with the match, league, and tournament endpoints, when available.
+    game_id: Optional[str] = None
     # The hasCompetitiveMode property
     has_competitive_mode: Optional[bool] = None
     # Static public game ID/slug.
@@ -79,10 +79,10 @@ class ApiGameCatalogEntry(Parsable):
         fields: dict[str, Callable[[Any], None]] = {
             "bannerImage": lambda n : setattr(self, 'banner_image', n.get_str_value()),
             "category": lambda n : setattr(self, 'category', n.get_str_value()),
-            "convexId": lambda n : setattr(self, 'convex_id', n.get_str_value()),
             "coverImage": lambda n : setattr(self, 'cover_image', n.get_str_value()),
             "defaultTeamSize": lambda n : setattr(self, 'default_team_size', n.get_int_value()),
             "descriptionKey": lambda n : setattr(self, 'description_key', n.get_str_value()),
+            "gameId": lambda n : setattr(self, 'game_id', n.get_str_value()),
             "hasCompetitiveMode": lambda n : setattr(self, 'has_competitive_mode', n.get_bool_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "isAvailableForMatchApi": lambda n : setattr(self, 'is_available_for_match_api', n.get_bool_value()),
@@ -107,10 +107,10 @@ class ApiGameCatalogEntry(Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_str_value("bannerImage", self.banner_image)
         writer.write_str_value("category", self.category)
-        writer.write_str_value("convexId", self.convex_id)
         writer.write_str_value("coverImage", self.cover_image)
         writer.write_int_value("defaultTeamSize", self.default_team_size)
         writer.write_str_value("descriptionKey", self.description_key)
+        writer.write_str_value("gameId", self.game_id)
         writer.write_bool_value("hasCompetitiveMode", self.has_competitive_mode)
         writer.write_str_value("id", self.id)
         writer.write_bool_value("isAvailableForMatchApi", self.is_available_for_match_api)

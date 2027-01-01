@@ -4,9 +4,6 @@ from dataclasses import dataclass, field
 from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
 
-if TYPE_CHECKING:
-    from .tournament_round_schedule_request_body_starts_at import TournamentRoundScheduleRequestBody_startsAt
-
 @dataclass
 class TournamentRoundScheduleRequestBody(AdditionalDataHolder, Parsable):
     """
@@ -16,7 +13,7 @@ class TournamentRoundScheduleRequestBody(AdditionalDataHolder, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # Unix ms the round is scheduled to start, or null to clear the round's scheduled time. REQUIRED - there is no 'leave unchanged' value, because omitting it in the underlying mutation clears the field, and a silent clear is not something an integrator should be able to trigger by forgetting a key.
-    starts_at: Optional[TournamentRoundScheduleRequestBody_startsAt] = None
+    starts_at: Optional[int] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> TournamentRoundScheduleRequestBody:
@@ -34,12 +31,8 @@ class TournamentRoundScheduleRequestBody(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .tournament_round_schedule_request_body_starts_at import TournamentRoundScheduleRequestBody_startsAt
-
-        from .tournament_round_schedule_request_body_starts_at import TournamentRoundScheduleRequestBody_startsAt
-
         fields: dict[str, Callable[[Any], None]] = {
-            "startsAt": lambda n : setattr(self, 'starts_at', n.get_object_value(TournamentRoundScheduleRequestBody_startsAt)),
+            "startsAt": lambda n : setattr(self, 'starts_at', n.get_int_value()),
         }
         return fields
     
@@ -51,7 +44,7 @@ class TournamentRoundScheduleRequestBody(AdditionalDataHolder, Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
-        writer.write_object_value("startsAt", self.starts_at)
+        writer.write_int_value("startsAt", self.starts_at)
         writer.write_additional_data_value(self.additional_data)
     
 

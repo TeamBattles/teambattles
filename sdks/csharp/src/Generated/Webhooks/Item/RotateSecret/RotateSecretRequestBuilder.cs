@@ -34,7 +34,7 @@ namespace TeamBattles.Sdk.Webhooks.Item.RotateSecret
         {
         }
         /// <summary>
-        /// Rotates the endpoint&apos;s signing secret. The previous secret keeps signing for a 24h grace window so consumers can update without missing deliveries. Returns the new secret ONCE. Requires the webhooks.manage permission; league-scoped endpoints additionally require current league ADMIN membership and the webhooks feature on the league owner&apos;s plan.
+        /// Rotates the endpoint&apos;s signing secret. The previous secret keeps signing for a 24h grace window so consumers can update without missing deliveries. Returns the new secret ONCE. Requires the webhooks.manage permission; an endpoint of a league, team or organization additionally requires that you still run it (league ADMIN or above, team captain or co-captain, organization OWNER or ADMIN), and one of a league the webhooks feature on the league owner&apos;s plan. Answers 403 error_api_feature_required for an endpoint that stopped because your developer plan ended, 404 error_team_not_found or error_org_not_found for one whose team or organization was deleted, and 400 error_league_shutdown for one whose league was shut down.
         /// </summary>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Models.WebhookSecret"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace TeamBattles.Sdk.Webhooks.Item.RotateSecret
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.WebhookSecret>(requestInfo, global::TeamBattles.Sdk.Models.WebhookSecret.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Rotates the endpoint&apos;s signing secret. The previous secret keeps signing for a 24h grace window so consumers can update without missing deliveries. Returns the new secret ONCE. Requires the webhooks.manage permission; league-scoped endpoints additionally require current league ADMIN membership and the webhooks feature on the league owner&apos;s plan.
+        /// Rotates the endpoint&apos;s signing secret. The previous secret keeps signing for a 24h grace window so consumers can update without missing deliveries. Returns the new secret ONCE. Requires the webhooks.manage permission; an endpoint of a league, team or organization additionally requires that you still run it (league ADMIN or above, team captain or co-captain, organization OWNER or ADMIN), and one of a league the webhooks feature on the league owner&apos;s plan. Answers 403 error_api_feature_required for an endpoint that stopped because your developer plan ended, 404 error_team_not_found or error_org_not_found for one whose team or organization was deleted, and 400 error_league_shutdown for one whose league was shut down.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

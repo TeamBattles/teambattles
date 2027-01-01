@@ -3,6 +3,8 @@ import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
 
 /// auto generated
 class RuleWriteResponse implements Parsable {
+    ///  When the saved roster change window starts to count (ISO 8601). Null if it counts already. Without the Premium plan of the league's owner, other days or hours count only after the ones before have come around once more.
+    String? rosterChangeWindowFrom;
     ///  The rulesId property
     String? rulesId;
     ///  The success property
@@ -18,6 +20,7 @@ class RuleWriteResponse implements Parsable {
     @override
     Map<String, void Function(ParseNode)> getFieldDeserializers() {
         var deserializerMap = <String, void Function(ParseNode)>{};
+        deserializerMap['rosterChangeWindowFrom'] = (node) => rosterChangeWindowFrom = node.getStringValue();
         deserializerMap['rulesId'] = (node) => rulesId = node.getStringValue();
         deserializerMap['success'] = (node) => success = node.getBoolValue();
         deserializerMap['timestamp'] = (node) => timestamp = node.getStringValue();
@@ -27,6 +30,7 @@ class RuleWriteResponse implements Parsable {
     ///  [writer] Serialization writer to use to serialize this model
     @override
     void serialize(SerializationWriter writer) {
+        writer.writeStringValue('rosterChangeWindowFrom', rosterChangeWindowFrom);
         writer.writeStringValue('rulesId', rulesId);
         writer.writeBoolValue('success', value:success);
         writer.writeStringValue('timestamp', timestamp);

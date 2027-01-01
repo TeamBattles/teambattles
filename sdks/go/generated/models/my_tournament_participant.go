@@ -21,7 +21,7 @@ type MyTournamentParticipant struct {
     registeredAt *float64
     // Assigned seed, once seeding has run.
     seed *int32
-    // State of a team's entry. PENDING is an unreviewed application; REMOVED and DISQUALIFIED are organizer actions, WITHDRAWN is the team's own.
+    // State of a team's entry. PENDING is an unreviewed application. REMOVED is an organizer's action and WITHDRAWN the team's own. DISQUALIFIED is a team that an organizer disqualified. It is also what becomes of a team in the bracket that is removed, withdraws or is closed. Older tournaments can have REMOVED and WITHDRAWN teams in the bracket.
     status *TournamentParticipantStatus
     // Team avatar URL.
     teamAvatarUrl *string
@@ -177,7 +177,7 @@ func (m *MyTournamentParticipant) GetRegisteredAt()(*float64) {
 func (m *MyTournamentParticipant) GetSeed()(*int32) {
     return m.seed
 }
-// GetStatus gets the status property value. State of a team's entry. PENDING is an unreviewed application; REMOVED and DISQUALIFIED are organizer actions, WITHDRAWN is the team's own.
+// GetStatus gets the status property value. State of a team's entry. PENDING is an unreviewed application. REMOVED is an organizer's action and WITHDRAWN the team's own. DISQUALIFIED is a team that an organizer disqualified. It is also what becomes of a team in the bracket that is removed, withdraws or is closed. Older tournaments can have REMOVED and WITHDRAWN teams in the bracket.
 // returns a *TournamentParticipantStatus when successful
 func (m *MyTournamentParticipant) GetStatus()(*TournamentParticipantStatus) {
     return m.status
@@ -286,7 +286,7 @@ func (m *MyTournamentParticipant) SetRegisteredAt(value *float64)() {
 func (m *MyTournamentParticipant) SetSeed(value *int32)() {
     m.seed = value
 }
-// SetStatus sets the status property value. State of a team's entry. PENDING is an unreviewed application; REMOVED and DISQUALIFIED are organizer actions, WITHDRAWN is the team's own.
+// SetStatus sets the status property value. State of a team's entry. PENDING is an unreviewed application. REMOVED is an organizer's action and WITHDRAWN the team's own. DISQUALIFIED is a team that an organizer disqualified. It is also what becomes of a team in the bracket that is removed, withdraws or is closed. Older tournaments can have REMOVED and WITHDRAWN teams in the bracket.
 func (m *MyTournamentParticipant) SetStatus(value *TournamentParticipantStatus)() {
     m.status = value
 }

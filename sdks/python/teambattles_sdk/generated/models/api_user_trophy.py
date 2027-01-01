@@ -4,16 +4,13 @@ from dataclasses import dataclass, field
 from kiota_abstractions.serialization import Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
 
-if TYPE_CHECKING:
-    from .api_user_trophy_awarded_at import ApiUserTrophy_awardedAt
-
 @dataclass
 class ApiUserTrophy(Parsable):
     """
     API-safe user trophy. Event linkage fields are intentionally omitted.
     """
-    # The awardedAt property
-    awarded_at: Optional[ApiUserTrophy_awardedAt] = None
+    # ISO 8601 timestamp.
+    awarded_at: Optional[str] = None
     # The description property
     description: Optional[str] = None
     # The iconUrl property
@@ -43,12 +40,8 @@ class ApiUserTrophy(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .api_user_trophy_awarded_at import ApiUserTrophy_awardedAt
-
-        from .api_user_trophy_awarded_at import ApiUserTrophy_awardedAt
-
         fields: dict[str, Callable[[Any], None]] = {
-            "awardedAt": lambda n : setattr(self, 'awarded_at', n.get_object_value(ApiUserTrophy_awardedAt)),
+            "awardedAt": lambda n : setattr(self, 'awarded_at', n.get_str_value()),
             "description": lambda n : setattr(self, 'description', n.get_str_value()),
             "iconUrl": lambda n : setattr(self, 'icon_url', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
@@ -66,7 +59,7 @@ class ApiUserTrophy(Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
-        writer.write_object_value("awardedAt", self.awarded_at)
+        writer.write_str_value("awardedAt", self.awarded_at)
         writer.write_str_value("description", self.description)
         writer.write_str_value("iconUrl", self.icon_url)
         writer.write_str_value("id", self.id)

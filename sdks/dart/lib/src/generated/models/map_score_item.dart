@@ -24,6 +24,8 @@ class MapScoreItem implements Parsable {
     Iterable<String>? screenshotUrls;
     ///  The submittedBy property
     ScoreSubmitter? submittedBy;
+    ///  Names this submission of the score. It changes each time a team sends the score again. Send it along when you confirm the score, so that you confirm no other one.
+    String? version;
     /// Creates a new instance of the appropriate class based on discriminator value
     ///  [parseNode] The parse node to use to read the discriminator value and create the object
     static MapScoreItem createFromDiscriminatorValue(ParseNode parseNode) {
@@ -42,6 +44,7 @@ class MapScoreItem implements Parsable {
         deserializerMap['scoreStatus'] = (node) => scoreStatus = node.getStringValue();
         deserializerMap['screenshotUrls'] = (node) => screenshotUrls = node.getCollectionOfPrimitiveValues<String>();
         deserializerMap['submittedBy'] = (node) => submittedBy = node.getObjectValue<ScoreSubmitter>(ScoreSubmitter.createFromDiscriminatorValue);
+        deserializerMap['version'] = (node) => version = node.getStringValue();
         return deserializerMap;
     }
     /// Serializes information the current object
@@ -57,5 +60,6 @@ class MapScoreItem implements Parsable {
         writer.writeStringValue('scoreStatus', scoreStatus);
         writer.writeCollectionOfPrimitiveValues<String?>('screenshotUrls', screenshotUrls);
         writer.writeObjectValue<ScoreSubmitter>('submittedBy', submittedBy);
+        writer.writeStringValue('version', version);
     }
 }

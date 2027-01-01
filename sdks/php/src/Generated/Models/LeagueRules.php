@@ -12,6 +12,11 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class LeagueRules implements Parsable 
 {
     /**
+     * @var LeagueGameRules|null $rules Game rules document for the league + game, or null if unset.
+    */
+    private ?LeagueGameRules $rules = null;
+    
+    /**
      * @var string|null $timestamp Response generation time (ISO 8601).
     */
     private ?string $timestamp = null;
@@ -32,8 +37,17 @@ class LeagueRules implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'rules' => fn(ParseNode $n) => $o->setRules($n->getObjectValue([LeagueGameRules::class, 'createFromDiscriminatorValue'])),
             'timestamp' => fn(ParseNode $n) => $o->setTimestamp($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the rules property value. Game rules document for the league + game, or null if unset.
+     * @return LeagueGameRules|null
+    */
+    public function getRules(): ?LeagueGameRules {
+        return $this->rules;
     }
 
     /**
@@ -49,7 +63,16 @@ class LeagueRules implements Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeObjectValue('rules', $this->getRules());
         $writer->writeStringValue('timestamp', $this->getTimestamp());
+    }
+
+    /**
+     * Sets the rules property value. Game rules document for the league + game, or null if unset.
+     * @param LeagueGameRules|null $value Value to set for the rules property.
+    */
+    public function setRules(?LeagueGameRules $value): void {
+        $this->rules = $value;
     }
 
     /**

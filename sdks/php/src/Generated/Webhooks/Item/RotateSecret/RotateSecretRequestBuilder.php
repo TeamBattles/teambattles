@@ -31,7 +31,7 @@ class RotateSecretRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Rotates the endpoint's signing secret. The previous secret keeps signing for a 24h grace window so consumers can update without missing deliveries. Returns the new secret ONCE. Requires the webhooks.manage permission; league-scoped endpoints additionally require current league ADMIN membership and the webhooks feature on the league owner's plan.
+     * Rotates the endpoint's signing secret. The previous secret keeps signing for a 24h grace window so consumers can update without missing deliveries. Returns the new secret ONCE. Requires the webhooks.manage permission; an endpoint of a league, team or organization additionally requires that you still run it (league ADMIN or above, team captain or co-captain, organization OWNER or ADMIN), and one of a league the webhooks feature on the league owner's plan. Answers 403 error_api_feature_required for an endpoint that stopped because your developer plan ended, 404 error_team_not_found or error_org_not_found for one whose team or organization was deleted, and 400 error_league_shutdown for one whose league was shut down.
      * @param RotateSecretRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<WebhookSecret|null>
      * @throws Exception
@@ -49,7 +49,7 @@ class RotateSecretRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Rotates the endpoint's signing secret. The previous secret keeps signing for a 24h grace window so consumers can update without missing deliveries. Returns the new secret ONCE. Requires the webhooks.manage permission; league-scoped endpoints additionally require current league ADMIN membership and the webhooks feature on the league owner's plan.
+     * Rotates the endpoint's signing secret. The previous secret keeps signing for a 24h grace window so consumers can update without missing deliveries. Returns the new secret ONCE. Requires the webhooks.manage permission; an endpoint of a league, team or organization additionally requires that you still run it (league ADMIN or above, team captain or co-captain, organization OWNER or ADMIN), and one of a league the webhooks feature on the league owner's plan. Answers 403 error_api_feature_required for an endpoint that stopped because your developer plan ended, 404 error_team_not_found or error_org_not_found for one whose team or organization was deleted, and 400 error_league_shutdown for one whose league was shut down.
      * @param RotateSecretRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

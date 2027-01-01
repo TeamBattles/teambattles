@@ -8,6 +8,8 @@ class TournamentInviteRespondResponse implements Parsable {
     bool? accepted;
     ///  The participant row the acceptance created or reused. Present only when accepted is true; store it, because check-in and withdraw are keyed by it.
     String? participantId;
+    ///  Users of the roster who were left out because they are already on another roster in this tournament. Empty when everybody was entered.
+    Iterable<String>? skippedUserIds;
     ///  Response generation time (ISO 8601).
     String? timestamp;
     /// Creates a new instance of the appropriate class based on discriminator value
@@ -21,6 +23,7 @@ class TournamentInviteRespondResponse implements Parsable {
         var deserializerMap = <String, void Function(ParseNode)>{};
         deserializerMap['accepted'] = (node) => accepted = node.getBoolValue();
         deserializerMap['participantId'] = (node) => participantId = node.getStringValue();
+        deserializerMap['skippedUserIds'] = (node) => skippedUserIds = node.getCollectionOfPrimitiveValues<String>();
         deserializerMap['timestamp'] = (node) => timestamp = node.getStringValue();
         return deserializerMap;
     }
@@ -30,6 +33,7 @@ class TournamentInviteRespondResponse implements Parsable {
     void serialize(SerializationWriter writer) {
         writer.writeBoolValue('accepted', value:accepted);
         writer.writeStringValue('participantId', participantId);
+        writer.writeCollectionOfPrimitiveValues<String?>('skippedUserIds', skippedUserIds);
         writer.writeStringValue('timestamp', timestamp);
     }
 }

@@ -6,11 +6,13 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
 class BillingPayment_items(Parsable):
-    # Line amount as a decimal string.
+    # Line amount in the smallest unit of the currency, as a string.
     amount: Optional[str] = None
+    # What was bought, for example "Premium" or "Premium (Annual)". Left out when the product is not in the catalog.
+    name: Optional[str] = None
     # The quantity property
     quantity: Optional[int] = None
-    # Purchased item key.
+    # Key of a one-time item, or the payment provider's product id for a plan. Use name to tell plans apart.
     sku: Optional[str] = None
     
     @staticmethod
@@ -31,6 +33,7 @@ class BillingPayment_items(Parsable):
         """
         fields: dict[str, Callable[[Any], None]] = {
             "amount": lambda n : setattr(self, 'amount', n.get_str_value()),
+            "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "quantity": lambda n : setattr(self, 'quantity', n.get_int_value()),
             "sku": lambda n : setattr(self, 'sku', n.get_str_value()),
         }
@@ -45,6 +48,7 @@ class BillingPayment_items(Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_str_value("amount", self.amount)
+        writer.write_str_value("name", self.name)
         writer.write_int_value("quantity", self.quantity)
         writer.write_str_value("sku", self.sku)
     

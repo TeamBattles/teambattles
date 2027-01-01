@@ -2,7 +2,7 @@ module TeamBattlesSdk
     module Generated
         module Models
             ## 
-            # Game definition ID to set the rank for (a playable game).
+            # The game to set the rank for: the `id` of a playable game from GET /games.
             GameRankUpsertBodyGameId = {
                 Call_of_duty_black_ops_7: :Call_of_duty_black_ops_7,
                 Valorant: :Valorant,

@@ -15,4 +15,5 @@ openapi: "POST /leagues/{identifier}/ownership/transfer"
 
 - You become an admin. Only the new owner can hand the league back.
 - The new owner must already be on the staff. Otherwise you get `404 error_league_member_not_found`.
+- The new owner's plan must have room for another league. Otherwise you get `403 error_user_league_limit_reached`. If no higher plan has more room, `details` says so.
 - You, the new owner, and the league's admins and managers are notified.

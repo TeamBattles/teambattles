@@ -4,9 +4,6 @@ from dataclasses import dataclass, field
 from kiota_abstractions.serialization import Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
 
-if TYPE_CHECKING:
-    from .tournament_round_schedule_response_starts_at import TournamentRoundScheduleResponse_startsAt
-
 @dataclass
 class TournamentRoundScheduleResponse(Parsable):
     """
@@ -15,7 +12,7 @@ class TournamentRoundScheduleResponse(Parsable):
     # The roundId property
     round_id: Optional[str] = None
     # The value now stored on the round.
-    starts_at: Optional[TournamentRoundScheduleResponse_startsAt] = None
+    starts_at: Optional[int] = None
     # The success property
     success: Optional[bool] = None
     # The timestamp property
@@ -37,13 +34,9 @@ class TournamentRoundScheduleResponse(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .tournament_round_schedule_response_starts_at import TournamentRoundScheduleResponse_startsAt
-
-        from .tournament_round_schedule_response_starts_at import TournamentRoundScheduleResponse_startsAt
-
         fields: dict[str, Callable[[Any], None]] = {
             "roundId": lambda n : setattr(self, 'round_id', n.get_str_value()),
-            "startsAt": lambda n : setattr(self, 'starts_at', n.get_object_value(TournamentRoundScheduleResponse_startsAt)),
+            "startsAt": lambda n : setattr(self, 'starts_at', n.get_int_value()),
             "success": lambda n : setattr(self, 'success', n.get_bool_value()),
             "timestamp": lambda n : setattr(self, 'timestamp', n.get_str_value()),
         }
@@ -58,7 +51,7 @@ class TournamentRoundScheduleResponse(Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_str_value("roundId", self.round_id)
-        writer.write_object_value("startsAt", self.starts_at)
+        writer.write_int_value("startsAt", self.starts_at)
         writer.write_bool_value("success", self.success)
         writer.write_str_value("timestamp", self.timestamp)
     

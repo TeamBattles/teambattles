@@ -1,9 +1,8 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
 import './game_detail_team.dart';
-import './game_match_detail_accepted_team_score.dart';
-import './game_match_detail_creator_team_score.dart';
 import './match_status.dart';
+import './reached_objectives_output.dart';
 
 /// auto generated
 /// Detailed match payload returned inside the game-developer match-detail response.
@@ -11,8 +10,8 @@ class GameMatchDetail implements Parsable {
     ///  The acceptedTeam property
     GameDetailTeam? acceptedTeam;
     ///  The acceptedTeamScore property
-    GameMatchDetailAcceptedTeamScore? acceptedTeamScore;
-    ///  Number of maps in the series (1, 3, 5, or 7).
+    int? acceptedTeamScore;
+    ///  Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
     int? bestOf;
     ///  Completion time (ISO 8601).
     String? completedAt;
@@ -21,7 +20,7 @@ class GameMatchDetail implements Parsable {
     ///  The creatorTeam property
     GameDetailTeam? creatorTeam;
     ///  The creatorTeamScore property
-    GameMatchDetailCreatorTeamScore? creatorTeamScore;
+    int? creatorTeamScore;
     ///  Game ID the match belongs to.
     String? gameId;
     ///  Game mode identifier (from the match's gameModeId).
@@ -34,6 +33,8 @@ class GameMatchDetail implements Parsable {
     String? leagueSeasonId;
     ///  Losing team ID once the match completes.
     String? loserTeamId;
+    ///  The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+    ReachedObjectivesOutput? reachedObjectives;
     ///  Scheduled start time (ISO 8601).
     String? scheduledAt;
     ///  Actual start time (ISO 8601).
@@ -52,18 +53,19 @@ class GameMatchDetail implements Parsable {
     Map<String, void Function(ParseNode)> getFieldDeserializers() {
         var deserializerMap = <String, void Function(ParseNode)>{};
         deserializerMap['acceptedTeam'] = (node) => acceptedTeam = node.getObjectValue<GameDetailTeam>(GameDetailTeam.createFromDiscriminatorValue);
-        deserializerMap['acceptedTeamScore'] = (node) => acceptedTeamScore = node.getObjectValue<GameMatchDetailAcceptedTeamScore>(GameMatchDetailAcceptedTeamScore.createFromDiscriminatorValue);
+        deserializerMap['acceptedTeamScore'] = (node) => acceptedTeamScore = node.getIntValue();
         deserializerMap['bestOf'] = (node) => bestOf = node.getIntValue();
         deserializerMap['completedAt'] = (node) => completedAt = node.getStringValue();
         deserializerMap['createdAt'] = (node) => createdAt = node.getStringValue();
         deserializerMap['creatorTeam'] = (node) => creatorTeam = node.getObjectValue<GameDetailTeam>(GameDetailTeam.createFromDiscriminatorValue);
-        deserializerMap['creatorTeamScore'] = (node) => creatorTeamScore = node.getObjectValue<GameMatchDetailCreatorTeamScore>(GameMatchDetailCreatorTeamScore.createFromDiscriminatorValue);
+        deserializerMap['creatorTeamScore'] = (node) => creatorTeamScore = node.getIntValue();
         deserializerMap['gameId'] = (node) => gameId = node.getStringValue();
         deserializerMap['gameMode'] = (node) => gameMode = node.getStringValue();
         deserializerMap['id'] = (node) => id = node.getStringValue();
         deserializerMap['leagueId'] = (node) => leagueId = node.getStringValue();
         deserializerMap['leagueSeasonId'] = (node) => leagueSeasonId = node.getStringValue();
         deserializerMap['loserTeamId'] = (node) => loserTeamId = node.getStringValue();
+        deserializerMap['reachedObjectives'] = (node) => reachedObjectives = node.getObjectValue<ReachedObjectivesOutput>(ReachedObjectivesOutput.createFromDiscriminatorValue);
         deserializerMap['scheduledAt'] = (node) => scheduledAt = node.getStringValue();
         deserializerMap['startedAt'] = (node) => startedAt = node.getStringValue();
         deserializerMap['status'] = (node) => status = node.getEnumValue<MatchStatus>((stringValue) => MatchStatus.values.where((enumVal) => enumVal.value == stringValue).firstOrNull);
@@ -75,18 +77,19 @@ class GameMatchDetail implements Parsable {
     @override
     void serialize(SerializationWriter writer) {
         writer.writeObjectValue<GameDetailTeam>('acceptedTeam', acceptedTeam);
-        writer.writeObjectValue<GameMatchDetailAcceptedTeamScore>('acceptedTeamScore', acceptedTeamScore);
+        writer.writeIntValue('acceptedTeamScore', acceptedTeamScore);
         writer.writeIntValue('bestOf', bestOf);
         writer.writeStringValue('completedAt', completedAt);
         writer.writeStringValue('createdAt', createdAt);
         writer.writeObjectValue<GameDetailTeam>('creatorTeam', creatorTeam);
-        writer.writeObjectValue<GameMatchDetailCreatorTeamScore>('creatorTeamScore', creatorTeamScore);
+        writer.writeIntValue('creatorTeamScore', creatorTeamScore);
         writer.writeStringValue('gameId', gameId);
         writer.writeStringValue('gameMode', gameMode);
         writer.writeStringValue('id', id);
         writer.writeStringValue('leagueId', leagueId);
         writer.writeStringValue('leagueSeasonId', leagueSeasonId);
         writer.writeStringValue('loserTeamId', loserTeamId);
+        writer.writeObjectValue<ReachedObjectivesOutput>('reachedObjectives', reachedObjectives);
         writer.writeStringValue('scheduledAt', scheduledAt);
         writer.writeStringValue('startedAt', startedAt);
         writer.writeEnumValue<MatchStatus>('status', status, (e) => e?.value);

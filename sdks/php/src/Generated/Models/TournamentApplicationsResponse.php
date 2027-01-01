@@ -12,7 +12,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class TournamentApplicationsResponse implements Parsable 
 {
     /**
-     * @var array<TournamentApplication>|null $applications Participant rows in PENDING status only. Approved, denied, withdrawn, and disqualified entries are not applications and appear on the participants endpoint instead.
+     * @var array<TournamentApplication>|null $applications Participant rows in PENDING status only. All other entries are not open applications and appear on the participants endpoint instead.
     */
     private ?array $applications = null;
     
@@ -36,7 +36,7 @@ class TournamentApplicationsResponse implements Parsable
     }
 
     /**
-     * Gets the applications property value. Participant rows in PENDING status only. Approved, denied, withdrawn, and disqualified entries are not applications and appear on the participants endpoint instead.
+     * Gets the applications property value. Participant rows in PENDING status only. All other entries are not open applications and appear on the participants endpoint instead.
      * @return array<TournamentApplication>|null
     */
     public function getApplications(): ?array {
@@ -83,7 +83,7 @@ class TournamentApplicationsResponse implements Parsable
     }
 
     /**
-     * Sets the applications property value. Participant rows in PENDING status only. Approved, denied, withdrawn, and disqualified entries are not applications and appear on the participants endpoint instead.
+     * Sets the applications property value. Participant rows in PENDING status only. All other entries are not open applications and appear on the participants endpoint instead.
      * @param array<TournamentApplication>|null $value Value to set for the applications property.
     */
     public function setApplications(?array $value): void {

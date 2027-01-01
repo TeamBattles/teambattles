@@ -27,7 +27,7 @@ class ParticipantsRequestBuilder extends BaseRequestBuilder<ParticipantsRequestB
     ///  [rawUrl] The raw URL to use for the request builder.
     ///  [requestAdapter] The request adapter to use to execute the requests.
     ParticipantsRequestBuilder.withUrl(String rawUrl, RequestAdapter requestAdapter) : super(requestAdapter, "{+baseurl}/tournaments/{identifier}/participants", {RequestInformation.rawUrlKey : rawUrl}) ;
-    /// Returns every participating team with its tournament roster, resolved by slug. Includes pending, approved, withdrawn, and disqualified entries - filter on `status` for the active field. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
+    /// Returns the teams in the tournament with their tournament rosters, resolved by slug. Everybody gets the approved and the disqualified teams - filter on `status` for the active field. The hosts and the staff of the tournament also get the applications that are pending or were denied, and the teams that withdrew or were removed. Your own application is always at GET /tournaments/{identifier}/me. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     Future<TournamentParticipantsResponse?> getAsync([void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) async {
         var requestInfo = toGetRequestInformation(requestConfiguration);
@@ -40,7 +40,7 @@ class ParticipantsRequestBuilder extends BaseRequestBuilder<ParticipantsRequestB
         };
         return await requestAdapter.send<TournamentParticipantsResponse>(requestInfo, TournamentParticipantsResponse.createFromDiscriminatorValue, errorMapping);
     }
-    /// Returns every participating team with its tournament roster, resolved by slug. Includes pending, approved, withdrawn, and disqualified entries - filter on `status` for the active field. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
+    /// Returns the teams in the tournament with their tournament rosters, resolved by slug. Everybody gets the approved and the disqualified teams - filter on `status` for the active field. The hosts and the staff of the tournament also get the applications that are pending or were denied, and the teams that withdrew or were removed. Your own application is always at GET /tournaments/{identifier}/me. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     RequestInformation toGetRequestInformation([void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) {
         var requestInfo = RequestInformation(httpMethod : HttpMethod.get, urlTemplate : urlTemplate, pathParameters :  pathParameters);

@@ -6,6 +6,8 @@ openapi: "POST /leagues/{identifier}/tickets/{ticketId}/reply"
 
 Send `isInternal: true` for a note that only league staff see. If the ticket was `awaiting_response`, it moves to `in_progress`.
 
+A closed ticket takes no more replies or notes. You get `400 error_cannot_update_closed_ticket`.
+
 ## Access
 
 - **Permission:** `leagues.capabilities.tickets:write`

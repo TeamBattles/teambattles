@@ -11,15 +11,17 @@ Webhooks need a **Pro** or **Studio** developer plan. See [how many endpoints ea
 
 <Tabs>
   <Tab title="In settings">
-    This works for games you're approved for.
+    This works for teams you lead, organizations you run, and games you're approved for.
 
     1. Go to [Settings > Developer](https://teambattles.gg/settings/developer).
     2. In **Webhooks**, select **Add Endpoint**.
-    3. Enter your URL, choose the game, and pick your events.
+    3. Enter your URL. Under **Listens to**, choose the team, organization, or game. Then pick from the events it can get.
     4. Copy the signing secret.
+
+    For the events of a league or your own account, use the API.
   </Tab>
   <Tab title="With the API">
-    Your key needs the `webhooks.manage` scope. The type of key decides [which events you get](#which-events-you-get). This example uses a game developer key.
+    Your key needs the `webhooks.manage` scope. The type of key decides [which events you get](#which-events-you-get), unless you name a league, team, or organization in the request. This example uses a game developer key.
 
     ```bash
     curl -X POST https://teambattles.gg/api/v1/webhooks \
@@ -44,17 +46,45 @@ Your URL must start with `https://` and be reachable from the internet.
 
 ### Which events you get
 
-An endpoint only gets events about the game, account, or league it was made for:
+An endpoint only gets events about what it was made for:
 
-| How you create it                     | What it hears about                                                                                     |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| In settings, or with a game developer key | Matches, scores, and players in that game                                                           |
-| With a personal key                   | Your own account: ranks, streams, payments, support tickets, trophies, your organization memberships, and tournaments you host yourself. Not your matches or teams |
-| With a `leagueId` in the request      | That league, its matches, and its tournaments. You must be a league admin, and the league owner's plan must include webhooks |
+| It's for        | How to create it                                         | What it hears about                                                          |
+| --------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| A game          | In settings, or with a game developer key                | Matches, scores, and players in that game                                    |
+| A team          | In settings, or with a `teamId` in the request           | Everything that happens to the team, and its matches, scores, and players. Also its draft matches |
+| An organization | In settings, or with an `organizationId` in the request  | Everything that happens to the organization and its teams, and the tournaments it hosts. Not the matches of its teams |
+| A league        | With a `leagueId` in the request                         | That league, its matches, its tournaments, and the support tickets sent to it |
+| Your account    | With a personal key                                      | Your own account: ranks, streams, payments, support tickets, trophies, alerts about your API use, your organization memberships, and tournaments you host yourself. Not your matches or teams |
+
+For a team, you must be its captain or a co-captain. For an organization, you must be its owner or an admin. Both need your own **Pro** or **Studio** developer plan. For a league, you must be one of its admins, and the plan of the league's owner counts.
+
+If you lose the role or the plan, [events stop](#manage-an-endpoint). Every endpoint counts toward the number in your own plan.
 
 ### Manage an endpoint
 
-You can edit, pause, or delete an endpoint in settings or with the API.
+You can edit, pause, or delete an endpoint in settings or with the API. Settings also show the ones you made with the API.
+
+An endpoint marked **no events** in settings can't get any right now. The reason is next to it, and on its card in [API metrics](/developers/metrics#webhook-health):
+
+- [Your developer plan has ended](#when-your-developer-plan-ends)
+- You no longer run its team, organization, or league
+- The team, organization, or league is closed for good
+- The league owner's plan has no webhooks
+- Your [developer account is suspended](/developers/authentication#key-types)
+
+You can't change or test it then, but you can delete it. When the reason is gone, it gets new events again by itself. The API shows `isActive` as `false` until then. For a league's endpoint, it does so only after the league was shut down.
+
+When a team is disbanded, an organization is deleted, or a league is shut down, its endpoints still get the last events about that. They count toward your plan's limit until you delete them.
+
+### When your developer plan ends
+
+Your endpoints keep working for 7 days. Settings show the day they stop. We tell you when the plan ends, and again the day before they stop.
+
+After that, they get no events. We don't delete them. When you have a **Pro** or **Studio** plan again, they work again by themselves. Endpoints you paused stay paused.
+
+A paused plan counts as ended. A plan whose payment failed doesn't, as long as we try the payment again. Endpoints for a league go by the plan of the league's owner instead, and stop right away when it has no webhooks.
+
+### Change your signing secret
 
 If your signing secret leaks, select **Regenerate signing secret**. For the next 24 hours we sign each request with both the old and the new secret, so you have time to switch.
 
@@ -73,11 +103,13 @@ The [OpenAPI file](/api-reference/openapi.json) lists the fields each event send
 | `match.accepted`  | The match has an opponent                               |
 | `match.ready`     | The lobby code was first set, or both teams are ready   |
 | `match.started`   | The match began                                         |
-| `match.completed` | The match finished with a result                        |
+| `match.completed` | The match finished with a result. `reachedObjectives` lists the objectives each team reached |
 | `match.forfeited` | A team forfeited                                        |
-| `match.cancelled` | The match was cancelled, or nobody accepted it in time  |
+| `match.cancelled` | The match was cancelled, deleted, or taken back to a draft, the challenge was refused, or nobody accepted it in time |
 
-A draft match sends nothing until it's published, so you can get `match.published` without `match.created`. Accepting or refusing a challenge doesn't send an event.
+You also get these two when a team drops out or a league stops. If a team leaves its league or is taken out of it, or is disbanded or disabled, its accepted league matches are forfeited, and matches that can no longer be played are cancelled. A disabled team also forfeits the challenges it sent more than 24 hours ago, except in a league.
+
+Only the endpoints of the team that made a draft match hear about it. Everyone else first hears of it when it's published, so they can get `match.published` without `match.created`. A match that was taken back to a draft can be published again. You then get another `match.published` with the same `matchId`.
 
 ### Score
 
@@ -92,9 +124,11 @@ A draft match sends nothing until it's published, so you can get `match.publishe
 
 | Event                  | When it's sent                                                    |
 | ---------------------- | ----------------------------------------------------------------- |
-| `roster.updated`       | A match roster changed. Sent once the match has an opponent       |
-| `player.checked_in`    | A player checked in. Sent once the match has an opponent          |
+| `roster.updated`       | A match roster changed, also because a player left the team                 |
+| `player.checked_in`    | A player checked in                                               |
 | `player.stats_updated` | A player's match stats changed                                    |
+
+Until a match has an opponent, `roster.updated` and `player.checked_in` only go to endpoints of the team that made it.
 
 ### League
 
@@ -104,6 +138,11 @@ A draft match sends nothing until it's published, so you can get `match.publishe
 - **Teams** - `league.team_approved`, `league.team_denied`, `league.team_removed`, `league.team_banned`
 - **Staff** - `league.staff_invited`, `league.staff_removed`, `league.staff_role_changed`
 - **Moderation** - `league.penalty_issued`, `league.ban_revoked`, `league.cooldown_issued`, `league.cooldown_cleared`
+- **Standings** - `league.standings_updated`
+
+You get `league.team_removed` when a team is no longer in the league. Its `action` is `team_left` if the team left by itself, and `team_removed` if the league removed it or the team was disbanded or disabled. After a ban you get `league.team_banned` instead.
+
+You get `league.standings_updated` once for each match result, point penalty, or tournament that moved points, so you know when to [load the standings](/api-reference/leagues/standings) again. It has the `leagueId` and the `gameId`, and for a penalty also the `teamId`. The table also changes when a season starts or ends, a game is removed, or a team joins or leaves. Those changes only send their own events, such as `league.season_activated`.
 
 If an event has `actedAsStaff: true`, TeamBattles staff made the change.
 
@@ -121,23 +160,57 @@ If an event has `actedAsStaff: true`, TeamBattles staff made the change.
 | `tournament.featured`             | The tournament was featured. Has `featuredUntil`                                  |
 | `tournament.unfeatured`           | The tournament is no longer featured                                              |
 
-Tournaments hosted by an organization don't send events to webhooks yet.
+Only the host hears about a tournament: the league, the organization, or the person who hosts it.
+
+### Team
+
+For endpoints of the team, and of the organization it belongs to:
+
+| Event                      | When it's sent                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------- |
+| `team.created`             | A team was created. Only the organization can hear this                         |
+| `team.updated`             | The team's details changed, or it was disabled or enabled. Has `fields`         |
+| `team.joined`              | Somebody joined the team. Has their `userId`                                    |
+| `team.left`                | Somebody left the team, or was removed or banned. Has their `userId`            |
+| `team.member_role_changed` | Somebody became captain, co-captain, or member. Has `oldRole` and `newRole`     |
+| `team.banned`              | A league banned the team. Has `leagueId`                                        |
+| `team.disbanded`           | The team was disbanded, or its organization was deleted                         |
+
+If the organization is disabled or deleted, or removes or bans a member, its own endpoints get one event about that, and the endpoints of each team get the event about the team.
+
+### Organization
+
+For endpoints of the organization. The events about a person also go to endpoints for that person's own account:
+
+| Event                                | When it's sent                                                    |
+| ------------------------------------ | ----------------------------------------------------------------- |
+| `organization.updated`               | The organization's details changed. Has `fields`                  |
+| `organization.member_added`          | Somebody became a member. Has their `userId` and `role`           |
+| `organization.member_removed`        | Somebody left, or was removed. Has their `userId`                 |
+| `organization.member_role_changed`   | Somebody has another role. Has `oldRole` and `newRole`            |
+| `organization.ownership_transferred` | The organization has a new owner. Has `oldOwnerId` and `newOwnerId` |
+| `organization.user_banned`           | Somebody was banned. Has their `userId`, never the reason         |
+| `organization.unbanned`              | A ban was lifted. Has the person's `userId`                       |
+| `organization.disabled`              | The owner disabled the organization and its teams                 |
+| `organization.enabled`               | The owner enabled the organization again. Its teams stay disabled |
+| `organization.removed`               | The organization was deleted, and its teams with it               |
+
+`organization.created` is never sent, because nobody can have an endpoint for an organization before it exists.
 
 ### Your account
 
-- **Organization memberships** - `organization.member_added`, `organization.member_removed`, `organization.member_role_changed`, `organization.ownership_transferred`, `organization.user_banned`, `organization.unbanned`
+- **Organization memberships** - the events about a person in [Organization](#organization), when they're about you
 - **Ranks and streams** - `rank.updated`, `stream.online`, `stream.offline`
 - **Subscriptions and payments** - `subscription.created`, `subscription.updated`, `subscription.cancelled`, `payment.succeeded`, `payment.refunded`
+- **API keys and webhooks** - `apikey.limit_approached`, `apikey.anomaly_detected`, `webhook.failing`
 - **Support and reports** - `ticket.created`, `ticket.updated`, `ticket.closed`, `ticket.reopened`, `chat.message_reported`
 - **Everything else** - `custommap.scan_completed`, `achievement.unlocked`, `referral.milestone`, `trophy.awarded`
 
+The events about API keys and webhooks are the same [alerts](/developers/metrics#alerts) you get as notifications, sent at the same moment. They have the label of the key, never the key itself. An endpoint that's about to be turned off doesn't get `webhook.failing` about itself. Your other endpoints for your own account do.
+
 ### Not sent yet
 
-You can pick these events, but nothing is sent for them yet:
-
-- Every `team.*` event
-- `organization.created`, `organization.updated`, `organization.removed`, `organization.disabled`, and `organization.enabled`
-- `payment.failed` and `league.standings_updated`
+You can pick `payment.failed`, but nothing is sent for it yet.
 
 ## Payload format
 
@@ -152,7 +225,8 @@ Every request has the same outer fields. What's in `data` depends on the event.
 		"matchId": "match_123",
 		"gameId": "game_abc",
 		"winnerTeamId": "team_abc",
-		"loserTeamId": "team_def"
+		"loserTeamId": "team_def",
+		"reachedObjectives": { "creatorTeam": ["sluggish"], "acceptedTeam": [] }
 	}
 }
 ```
@@ -242,7 +316,7 @@ def verify_signature(headers, raw_body: bytes, secret: str) -> bool:
 
 If your server can't be reached, takes too long, or returns `429` or a `5xx`, we try again after 20, 40, 80, 160, and 320 seconds. That's **6 attempts** in all. Any other response that isn't `2xx` fails right away.
 
-A delivery that fails for good is marked `dead_lettered`. When your server is working again, you can [send it again](/api-reference/webhooks/replay-webhook-delivery) with the API.
+A delivery that fails for good is marked `dead_lettered`. So is one that's still waiting when you pause its endpoint or the endpoint [stops getting events](#manage-an-endpoint). Once the endpoint works again, you can [send them again](/api-reference/webhooks/replay-webhook-delivery) with the API.
 
 After **50 failed deliveries in a row**, we turn the endpoint off and notify you. One successful delivery resets the count. When your server is working, select **Resume** in settings.
 

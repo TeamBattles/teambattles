@@ -14,18 +14,18 @@ import './create_match_request_body_region.dart';
 /// auto generated
 /// Creates a new match as the API key owner.
 class CreateMatchRequestBody implements AdditionalDataHolder, Parsable {
-    ///  Active roster user IDs (must be creator-team members).
+    ///  Active roster user IDs (must be creator-team members). Players beyond `teamSize` are put at the end of the bench, and somebody listed twice counts once.
     Iterable<String>? activeRoster;
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
     Map<String, Object?> additionalData;
     ///  Optional bench roster.
     Iterable<CreateMatchRequestBodyBenchRoster>? benchRoster;
-    ///  Series length (best of N).
+    ///  Series length: 1, 3, 5, or 7, or 9 in a league that requires it.
     int? bestOf;
     ///  Challenged team ID (required when isChallenge is true).
     String? challengedTeamId;
-    ///  Game ID for the match.
+    ///  Game ID for the match. It must be the game of the creator team.
     String? gameId;
     ///  Game mode ID (client-side definition).
     String? gameModeId;

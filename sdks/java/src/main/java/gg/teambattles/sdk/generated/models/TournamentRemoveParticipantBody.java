@@ -17,7 +17,7 @@ public class TournamentRemoveParticipantBody implements AdditionalDataHolder, Pa
      */
     private Map<String, Object> additionalData;
     /**
-     * Optional reason recorded on the activity log entry.
+     * Optional reason recorded on the activity log entry. If the tournament has started, it is also quoted to the team&apos;s captain.
      */
     private String reason;
     /**
@@ -55,7 +55,7 @@ public class TournamentRemoveParticipantBody implements AdditionalDataHolder, Pa
         return deserializerMap;
     }
     /**
-     * Gets the reason property value. Optional reason recorded on the activity log entry.
+     * Gets the reason property value. Optional reason recorded on the activity log entry. If the tournament has started, it is also quoted to the team&apos;s captain.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -79,7 +79,7 @@ public class TournamentRemoveParticipantBody implements AdditionalDataHolder, Pa
         this.additionalData = value;
     }
     /**
-     * Sets the reason property value. Optional reason recorded on the activity log entry.
+     * Sets the reason property value. Optional reason recorded on the activity log entry. If the tournament has started, it is also quoted to the team&apos;s captain.
      * @param value Value to set for the reason property.
      */
     public void setReason(@jakarta.annotation.Nullable final String value) {

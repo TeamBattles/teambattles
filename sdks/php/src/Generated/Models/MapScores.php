@@ -12,6 +12,11 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class MapScores implements Parsable 
 {
     /**
+     * @var ReportedObjectives|null $reportedObjectives What was reported about the match objectives with the last score. Null without a report and once the match is over: the match itself then has the confirmed ones in reachedObjectives.
+    */
+    private ?ReportedObjectives $reportedObjectives = null;
+    
+    /**
      * @var array<MapScoreItem>|null $scores The scores property
     */
     private ?array $scores = null;
@@ -42,10 +47,19 @@ class MapScores implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'reportedObjectives' => fn(ParseNode $n) => $o->setReportedObjectives($n->getObjectValue([ReportedObjectives::class, 'createFromDiscriminatorValue'])),
             'scores' => fn(ParseNode $n) => $o->setScores($n->getCollectionOfObjectValues([MapScoreItem::class, 'createFromDiscriminatorValue'])),
             'seriesScore' => fn(ParseNode $n) => $o->setSeriesScore($n->getObjectValue([MapScores_seriesScore::class, 'createFromDiscriminatorValue'])),
             'timestamp' => fn(ParseNode $n) => $o->setTimestamp($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the reportedObjectives property value. What was reported about the match objectives with the last score. Null without a report and once the match is over: the match itself then has the confirmed ones in reachedObjectives.
+     * @return ReportedObjectives|null
+    */
+    public function getReportedObjectives(): ?ReportedObjectives {
+        return $this->reportedObjectives;
     }
 
     /**
@@ -77,9 +91,18 @@ class MapScores implements Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeObjectValue('reportedObjectives', $this->getReportedObjectives());
         $writer->writeCollectionOfObjectValues('scores', $this->getScores());
         $writer->writeObjectValue('seriesScore', $this->getSeriesScore());
         $writer->writeStringValue('timestamp', $this->getTimestamp());
+    }
+
+    /**
+     * Sets the reportedObjectives property value. What was reported about the match objectives with the last score. Null without a report and once the match is over: the match itself then has the confirmed ones in reachedObjectives.
+     * @param ReportedObjectives|null $value Value to set for the reportedObjectives property.
+    */
+    public function setReportedObjectives(?ReportedObjectives $value): void {
+        $this->reportedObjectives = $value;
     }
 
     /**

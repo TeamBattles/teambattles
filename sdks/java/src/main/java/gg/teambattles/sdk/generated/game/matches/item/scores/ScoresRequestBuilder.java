@@ -79,7 +79,7 @@ public class ScoresRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, GameScoresResponse::createFromDiscriminatorValue);
     }
     /**
-     * Submits scores for one or more maps; game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+     * Submits scores for one or more maps; game-developer scores are auto-confirmed. A map needs a winner: one with equal scores fails with error_score_is_level. Requires the game.scores:write permission.
      * @param body Request body for submitting one or more map scores in a single call.
      * @return a {@link GameBatchScoresResponse}
      * @throws Error When receiving a 400 status code
@@ -92,7 +92,7 @@ public class ScoresRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Submits scores for one or more maps; game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+     * Submits scores for one or more maps; game-developer scores are auto-confirmed. A map needs a winner: one with equal scores fails with error_score_is_level. Requires the game.scores:write permission.
      * @param body Request body for submitting one or more map scores in a single call.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link GameBatchScoresResponse}
@@ -133,7 +133,7 @@ public class ScoresRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * Submits scores for one or more maps; game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+     * Submits scores for one or more maps; game-developer scores are auto-confirmed. A map needs a winner: one with equal scores fails with error_score_is_level. Requires the game.scores:write permission.
      * @param body Request body for submitting one or more map scores in a single call.
      * @return a {@link RequestInformation}
      */
@@ -142,7 +142,7 @@ public class ScoresRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Submits scores for one or more maps; game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+     * Submits scores for one or more maps; game-developer scores are auto-confirmed. A map needs a winner: one with equal scores fails with error_score_is_level. Requires the game.scores:write permission.
      * @param body Request body for submitting one or more map scores in a single call.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

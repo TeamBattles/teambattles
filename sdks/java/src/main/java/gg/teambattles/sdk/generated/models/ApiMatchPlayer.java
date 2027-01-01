@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Player row for a participant-gated match.
+ * A player in the line-up of a match.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ApiMatchPlayer implements Parsable {

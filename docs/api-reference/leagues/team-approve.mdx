@@ -17,5 +17,6 @@ The team's captain is notified.
 
 | Response | When |
 | --- | --- |
+| `400 error_league_team_disabled` | The team is disabled |
 | `409 error_team_already_in_league` | The team has joined another league |
-| `403 error_league_team_limit_reached` | The league has reached its plan's team limit |
+| `403 error_league_team_limit_reached` | The league has reached its plan's team limit. If no higher plan has more room, `details` says so |

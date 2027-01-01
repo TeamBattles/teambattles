@@ -32,7 +32,7 @@ public class TournamentParticipant implements Parsable {
      */
     private Integer seed;
     /**
-     * PENDING, APPROVED, DENIED, WITHDRAWN, or DISQUALIFIED.
+     * APPROVED or DISQUALIFIED. The hosts and the staff of the tournament also get PENDING, DENIED, WITHDRAWN and REMOVED entries.
      */
     private String status;
     /**
@@ -116,7 +116,7 @@ public class TournamentParticipant implements Parsable {
         return this.seed;
     }
     /**
-     * Gets the status property value. PENDING, APPROVED, DENIED, WITHDRAWN, or DISQUALIFIED.
+     * Gets the status property value. APPROVED or DISQUALIFIED. The hosts and the staff of the tournament also get PENDING, DENIED, WITHDRAWN and REMOVED entries.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -199,7 +199,7 @@ public class TournamentParticipant implements Parsable {
         this.seed = value;
     }
     /**
-     * Sets the status property value. PENDING, APPROVED, DENIED, WITHDRAWN, or DISQUALIFIED.
+     * Sets the status property value. APPROVED or DISQUALIFIED. The hosts and the staff of the tournament also get PENDING, DENIED, WITHDRAWN and REMOVED entries.
      * @param value Value to set for the status property.
      */
     public void setStatus(@jakarta.annotation.Nullable final String value) {

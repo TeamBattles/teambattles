@@ -11,7 +11,7 @@ import (
 type RefuseChallengeRequestBody struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // Optional reason shown to the challenging team.
+    // Optional reason shown to the challenging team (up to 500 characters).
     reason *string
 }
 // NewRefuseChallengeRequestBody instantiates a new RefuseChallengeRequestBody and sets the default values.
@@ -47,7 +47,7 @@ func (m *RefuseChallengeRequestBody) GetFieldDeserializers()(map[string]func(i87
     }
     return res
 }
-// GetReason gets the reason property value. Optional reason shown to the challenging team.
+// GetReason gets the reason property value. Optional reason shown to the challenging team (up to 500 characters).
 // returns a *string when successful
 func (m *RefuseChallengeRequestBody) GetReason()(*string) {
     return m.reason
@@ -72,7 +72,7 @@ func (m *RefuseChallengeRequestBody) Serialize(writer i878a80d2330e89d26896388a3
 func (m *RefuseChallengeRequestBody) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetReason sets the reason property value. Optional reason shown to the challenging team.
+// SetReason sets the reason property value. Optional reason shown to the challenging team (up to 500 characters).
 func (m *RefuseChallengeRequestBody) SetReason(value *string)() {
     m.reason = value
 }

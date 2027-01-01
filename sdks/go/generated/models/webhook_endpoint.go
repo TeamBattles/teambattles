@@ -17,7 +17,7 @@ type WebhookEndpoint struct {
     failureCount *int32
     // Webhook endpoint id.
     id *string
-    // Whether the endpoint receives deliveries.
+    // Whether the endpoint is turned on. All endpoints but those for a league also read false while they can't get events: from a week after your developer plan ended, after you lost the role in the team or organization, or after that was deleted. An endpoint for a league reads false once the league is shut down.
     isActive *bool
     // Human label, or null.
     label *string
@@ -25,7 +25,7 @@ type WebhookEndpoint struct {
     lastDeliveredAt *float64
     // Epoch ms of the last failed delivery, or null.
     lastFailedAt *float64
-    // Stringified bound scope id.
+    // What it is for: the id of the user, league, team or organization, or the slug of the game.
     scopeId *string
     // The single scope dimension an endpoint is bound to.
     scopeType *WebhookEndpoint_scopeType
@@ -209,7 +209,7 @@ func (m *WebhookEndpoint) GetFieldDeserializers()(map[string]func(i878a80d2330e8
 func (m *WebhookEndpoint) GetId()(*string) {
     return m.id
 }
-// GetIsActive gets the isActive property value. Whether the endpoint receives deliveries.
+// GetIsActive gets the isActive property value. Whether the endpoint is turned on. All endpoints but those for a league also read false while they can't get events: from a week after your developer plan ended, after you lost the role in the team or organization, or after that was deleted. An endpoint for a league reads false once the league is shut down.
 // returns a *bool when successful
 func (m *WebhookEndpoint) GetIsActive()(*bool) {
     return m.isActive
@@ -229,7 +229,7 @@ func (m *WebhookEndpoint) GetLastDeliveredAt()(*float64) {
 func (m *WebhookEndpoint) GetLastFailedAt()(*float64) {
     return m.lastFailedAt
 }
-// GetScopeId gets the scopeId property value. Stringified bound scope id.
+// GetScopeId gets the scopeId property value. What it is for: the id of the user, league, team or organization, or the slug of the game.
 // returns a *string when successful
 func (m *WebhookEndpoint) GetScopeId()(*string) {
     return m.scopeId
@@ -353,7 +353,7 @@ func (m *WebhookEndpoint) SetFailureCount(value *int32)() {
 func (m *WebhookEndpoint) SetId(value *string)() {
     m.id = value
 }
-// SetIsActive sets the isActive property value. Whether the endpoint receives deliveries.
+// SetIsActive sets the isActive property value. Whether the endpoint is turned on. All endpoints but those for a league also read false while they can't get events: from a week after your developer plan ended, after you lost the role in the team or organization, or after that was deleted. An endpoint for a league reads false once the league is shut down.
 func (m *WebhookEndpoint) SetIsActive(value *bool)() {
     m.isActive = value
 }
@@ -369,7 +369,7 @@ func (m *WebhookEndpoint) SetLastDeliveredAt(value *float64)() {
 func (m *WebhookEndpoint) SetLastFailedAt(value *float64)() {
     m.lastFailedAt = value
 }
-// SetScopeId sets the scopeId property value. Stringified bound scope id.
+// SetScopeId sets the scopeId property value. What it is for: the id of the user, league, team or organization, or the slug of the game.
 func (m *WebhookEndpoint) SetScopeId(value *string)() {
     m.scopeId = value
 }

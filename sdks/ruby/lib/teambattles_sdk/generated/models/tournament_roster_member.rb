@@ -19,6 +19,9 @@ module TeamBattlesSdk
                 # Display name.
                 @name
                 ## 
+                # Roster entry ID. The endpoints that take a player off a roster ask for it.
+                @roster_entry_id
+                ## 
                 # How the member joined the tournament roster.
                 @source
                 ## 
@@ -57,6 +60,7 @@ module TeamBattlesSdk
                         "avatarUrl" => lambda {|n| @avatar_url = n.get_string_value() },
                         "id" => lambda {|n| @id = n.get_string_value() },
                         "name" => lambda {|n| @name = n.get_string_value() },
+                        "rosterEntryId" => lambda {|n| @roster_entry_id = n.get_string_value() },
                         "source" => lambda {|n| @source = n.get_string_value() },
                         "username" => lambda {|n| @username = n.get_string_value() },
                     }
@@ -92,6 +96,21 @@ module TeamBattlesSdk
                     @name = value
                 end
                 ## 
+                ## Gets the rosterEntryId property value. Roster entry ID. The endpoints that take a player off a roster ask for it.
+                ## @return a string
+                ## 
+                def roster_entry_id
+                    return @roster_entry_id
+                end
+                ## 
+                ## Sets the rosterEntryId property value. Roster entry ID. The endpoints that take a player off a roster ask for it.
+                ## @param value Value to set for the rosterEntryId property.
+                ## @return a void
+                ## 
+                def roster_entry_id=(value)
+                    @roster_entry_id = value
+                end
+                ## 
                 ## Serializes information the current object
                 ## @param writer Serialization writer to use to serialize this model
                 ## @return a void
@@ -101,6 +120,7 @@ module TeamBattlesSdk
                     writer.write_string_value("avatarUrl", @avatar_url)
                     writer.write_string_value("id", @id)
                     writer.write_string_value("name", @name)
+                    writer.write_string_value("rosterEntryId", @roster_entry_id)
                     writer.write_string_value("source", @source)
                     writer.write_string_value("username", @username)
                 end

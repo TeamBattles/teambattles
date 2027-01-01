@@ -12,12 +12,12 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class TournamentUpdateResponse implements Parsable 
 {
     /**
-     * @var TournamentUpdateResponse_applied|null $applied `direct` - the tournament has never been approved, so the edit is live immediately. `pending` - the tournament has been approved before, so the edit was staged in `pendingChanges` and the approval status flipped to AWAITING_APPROVAL; it is NOT live and the tournament is off the public listing until staff re-approve. `noop` - the tournament has been approved before and every supplied value already matched the stored one, so nothing was staged and the approval status was left alone.
+     * @var TournamentUpdateResponse_applied|null $applied `direct` - what you sent is live: the tournament has never been approved, or the edit takes back the last change that waited for review, in which case nothing waits any more and the approval status is APPROVED again. `pending` - the tournament has been approved before, so the edit was staged in `pendingChanges` and the approval status flipped to AWAITING_APPROVAL; it is NOT live. The tournament carries on with its approved settings until staff decide, and stays on the public listing if it was there. `noop` - the tournament has been approved before and every supplied value already matched the stored one, so nothing was staged and the approval status was left alone.
     */
     private ?TournamentUpdateResponse_applied $applied = null;
     
     /**
-     * @var TournamentUpdateResponse_approvalStatus|null $approvalStatus Present only when `applied` is `pending`, where it is always AWAITING_APPROVAL. Omitted otherwise, because the `direct` and `noop` arms leave the approval status untouched and echoing a pre-request snapshot would be a guess.
+     * @var TournamentUpdateResponse_approvalStatus|null $approvalStatus Present only when `applied` is `pending`, where it is always AWAITING_APPROVAL. Omitted otherwise. A `noop` leaves the approval status untouched. So does a `direct`, unless it takes back the last change that waited for review, which makes it APPROVED again.
     */
     private ?TournamentUpdateResponse_approvalStatus $approvalStatus = null;
     
@@ -41,7 +41,7 @@ class TournamentUpdateResponse implements Parsable
     }
 
     /**
-     * Gets the applied property value. `direct` - the tournament has never been approved, so the edit is live immediately. `pending` - the tournament has been approved before, so the edit was staged in `pendingChanges` and the approval status flipped to AWAITING_APPROVAL; it is NOT live and the tournament is off the public listing until staff re-approve. `noop` - the tournament has been approved before and every supplied value already matched the stored one, so nothing was staged and the approval status was left alone.
+     * Gets the applied property value. `direct` - what you sent is live: the tournament has never been approved, or the edit takes back the last change that waited for review, in which case nothing waits any more and the approval status is APPROVED again. `pending` - the tournament has been approved before, so the edit was staged in `pendingChanges` and the approval status flipped to AWAITING_APPROVAL; it is NOT live. The tournament carries on with its approved settings until staff decide, and stays on the public listing if it was there. `noop` - the tournament has been approved before and every supplied value already matched the stored one, so nothing was staged and the approval status was left alone.
      * @return TournamentUpdateResponse_applied|null
     */
     public function getApplied(): ?TournamentUpdateResponse_applied {
@@ -49,7 +49,7 @@ class TournamentUpdateResponse implements Parsable
     }
 
     /**
-     * Gets the approvalStatus property value. Present only when `applied` is `pending`, where it is always AWAITING_APPROVAL. Omitted otherwise, because the `direct` and `noop` arms leave the approval status untouched and echoing a pre-request snapshot would be a guess.
+     * Gets the approvalStatus property value. Present only when `applied` is `pending`, where it is always AWAITING_APPROVAL. Omitted otherwise. A `noop` leaves the approval status untouched. So does a `direct`, unless it takes back the last change that waited for review, which makes it APPROVED again.
      * @return TournamentUpdateResponse_approvalStatus|null
     */
     public function getApprovalStatus(): ?TournamentUpdateResponse_approvalStatus {
@@ -98,7 +98,7 @@ class TournamentUpdateResponse implements Parsable
     }
 
     /**
-     * Sets the applied property value. `direct` - the tournament has never been approved, so the edit is live immediately. `pending` - the tournament has been approved before, so the edit was staged in `pendingChanges` and the approval status flipped to AWAITING_APPROVAL; it is NOT live and the tournament is off the public listing until staff re-approve. `noop` - the tournament has been approved before and every supplied value already matched the stored one, so nothing was staged and the approval status was left alone.
+     * Sets the applied property value. `direct` - what you sent is live: the tournament has never been approved, or the edit takes back the last change that waited for review, in which case nothing waits any more and the approval status is APPROVED again. `pending` - the tournament has been approved before, so the edit was staged in `pendingChanges` and the approval status flipped to AWAITING_APPROVAL; it is NOT live. The tournament carries on with its approved settings until staff decide, and stays on the public listing if it was there. `noop` - the tournament has been approved before and every supplied value already matched the stored one, so nothing was staged and the approval status was left alone.
      * @param TournamentUpdateResponse_applied|null $value Value to set for the applied property.
     */
     public function setApplied(?TournamentUpdateResponse_applied $value): void {
@@ -106,7 +106,7 @@ class TournamentUpdateResponse implements Parsable
     }
 
     /**
-     * Sets the approvalStatus property value. Present only when `applied` is `pending`, where it is always AWAITING_APPROVAL. Omitted otherwise, because the `direct` and `noop` arms leave the approval status untouched and echoing a pre-request snapshot would be a guess.
+     * Sets the approvalStatus property value. Present only when `applied` is `pending`, where it is always AWAITING_APPROVAL. Omitted otherwise. A `noop` leaves the approval status untouched. So does a `direct`, unless it takes back the last change that waited for review, which makes it APPROVED again.
      * @param TournamentUpdateResponse_approvalStatus|null $value Value to set for the approvalStatus property.
     */
     public function setApprovalStatus(?TournamentUpdateResponse_approvalStatus $value): void {

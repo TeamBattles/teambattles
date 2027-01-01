@@ -15,7 +15,10 @@ openapi: "POST /webhooks"
 
 ## Good to know
 
-- A personal key creates a webhook for your own events, and a game-developer key one for its game. For the events of a league, send its `leagueId`. You must be an admin or the owner of the league.
+- A personal key creates a webhook for your own events, and a game-developer key one for its game. For the events of something else, send one of these:
+  - `leagueId` - you must be an admin or the owner of the league. A league that was shut down answers `400 error_league_shutdown`
+  - `teamId` - you must be captain or co-captain of the team
+  - `organizationId` - you must be the owner or an admin of the organization
 - The `url` must be public and use HTTPS.
 - `events` takes exact names, such as `match.completed`, or whole groups, such as `match.*`. See the [Webhooks guide](/developers/webhooks) for all events and for how to check signatures.
 - Your plan limits how many webhooks you can have. At the limit you get `400 error_webhook_limit_reached`.

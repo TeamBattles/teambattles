@@ -20,7 +20,7 @@ public class ApiObjective implements Parsable {
      */
     private String descriptionKey;
     /**
-     * Experience awarded by this objective.
+     * XP for each player in the line-up of a team that reached the objective, once the other team has confirmed it. A match that gives no XP gives none for its objectives either.
      */
     private Double exp;
     /**
@@ -62,7 +62,7 @@ public class ApiObjective implements Parsable {
         return this.descriptionKey;
     }
     /**
-     * Gets the exp property value. Experience awarded by this objective.
+     * Gets the exp property value. XP for each player in the line-up of a team that reached the objective, once the other team has confirmed it. A match that gives no XP gives none for its objectives either.
      * @return a {@link Double}
      */
     @jakarta.annotation.Nullable
@@ -136,7 +136,7 @@ public class ApiObjective implements Parsable {
         this.descriptionKey = value;
     }
     /**
-     * Sets the exp property value. Experience awarded by this objective.
+     * Sets the exp property value. XP for each player in the line-up of a team that reached the objective, once the other team has confirmed it. A match that gives no XP gives none for its objectives either.
      * @param value Value to set for the exp property.
      */
     public void setExp(@jakarta.annotation.Nullable final Double value) {

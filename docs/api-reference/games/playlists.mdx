@@ -4,7 +4,9 @@ description: "List the playlists of one game, with the modes in each."
 openapi: "GET /games/{id}/playlists"
 ---
 
-Put the game's `id` from [List Games](/api-reference/games/list) in the path, not its `convexId`. Playlist IDs are only unique within a game.
+Put the game's `id` from [List Games](/api-reference/games/list) in the path, not its `gameId`. The `id` of a playlist is only unique within a game.
+
+To create a team or a tournament, send the `playlistId` of the playlist. It has to be a playlist of the game that you create it for. The `playlistId` is `null` if there is nothing to send for that playlist.
 
 ## Access
 

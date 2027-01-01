@@ -18,9 +18,9 @@ class TournamentRoundScheduleRequestBody implements AdditionalDataHolder, Parsab
     private ?array $additionalData = null;
     
     /**
-     * @var TournamentRoundScheduleRequestBody_startsAt|null $startsAt Unix ms the round is scheduled to start, or null to clear the round's scheduled time. REQUIRED - there is no 'leave unchanged' value, because omitting it in the underlying mutation clears the field, and a silent clear is not something an integrator should be able to trigger by forgetting a key.
+     * @var int|null $startsAt Unix ms the round is scheduled to start, or null to clear the round's scheduled time. REQUIRED - there is no 'leave unchanged' value, because omitting it in the underlying mutation clears the field, and a silent clear is not something an integrator should be able to trigger by forgetting a key.
     */
-    private ?TournamentRoundScheduleRequestBody_startsAt $startsAt = null;
+    private ?int $startsAt = null;
     
     /**
      * Instantiates a new TournamentRoundScheduleRequestBody and sets the default values.
@@ -53,15 +53,15 @@ class TournamentRoundScheduleRequestBody implements AdditionalDataHolder, Parsab
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'startsAt' => fn(ParseNode $n) => $o->setStartsAt($n->getObjectValue([TournamentRoundScheduleRequestBody_startsAt::class, 'createFromDiscriminatorValue'])),
+            'startsAt' => fn(ParseNode $n) => $o->setStartsAt($n->getIntegerValue()),
         ];
     }
 
     /**
      * Gets the startsAt property value. Unix ms the round is scheduled to start, or null to clear the round's scheduled time. REQUIRED - there is no 'leave unchanged' value, because omitting it in the underlying mutation clears the field, and a silent clear is not something an integrator should be able to trigger by forgetting a key.
-     * @return TournamentRoundScheduleRequestBody_startsAt|null
+     * @return int|null
     */
-    public function getStartsAt(): ?TournamentRoundScheduleRequestBody_startsAt {
+    public function getStartsAt(): ?int {
         return $this->startsAt;
     }
 
@@ -70,7 +70,7 @@ class TournamentRoundScheduleRequestBody implements AdditionalDataHolder, Parsab
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('startsAt', $this->getStartsAt());
+        $writer->writeIntegerValue('startsAt', $this->getStartsAt());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -84,9 +84,9 @@ class TournamentRoundScheduleRequestBody implements AdditionalDataHolder, Parsab
 
     /**
      * Sets the startsAt property value. Unix ms the round is scheduled to start, or null to clear the round's scheduled time. REQUIRED - there is no 'leave unchanged' value, because omitting it in the underlying mutation clears the field, and a silent clear is not something an integrator should be able to trigger by forgetting a key.
-     * @param TournamentRoundScheduleRequestBody_startsAt|null $value Value to set for the startsAt property.
+     * @param int|null $value Value to set for the startsAt property.
     */
-    public function setStartsAt(?TournamentRoundScheduleRequestBody_startsAt $value): void {
+    public function setStartsAt(?int $value): void {
         $this->startsAt = $value;
     }
 

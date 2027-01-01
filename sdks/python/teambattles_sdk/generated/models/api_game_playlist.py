@@ -13,12 +13,14 @@ class ApiGamePlaylist(Parsable):
     allowed_game_mode_ids: Optional[list[str]] = None
     # The descriptionKey property
     description_key: Optional[str] = None
-    # The id property
+    # Playlist ID/slug, unique within its game.
     id: Optional[str] = None
     # The image property
     image: Optional[str] = None
     # The nameKey property
     name_key: Optional[str] = None
+    # ID to send when you create a team or create or update a tournament. Null if the game has no such playlist to send.
+    playlist_id: Optional[str] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> ApiGamePlaylist:
@@ -42,6 +44,7 @@ class ApiGamePlaylist(Parsable):
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "image": lambda n : setattr(self, 'image', n.get_str_value()),
             "nameKey": lambda n : setattr(self, 'name_key', n.get_str_value()),
+            "playlistId": lambda n : setattr(self, 'playlist_id', n.get_str_value()),
         }
         return fields
     
@@ -58,5 +61,6 @@ class ApiGamePlaylist(Parsable):
         writer.write_str_value("id", self.id)
         writer.write_str_value("image", self.image)
         writer.write_str_value("nameKey", self.name_key)
+        writer.write_str_value("playlistId", self.playlist_id)
     
 

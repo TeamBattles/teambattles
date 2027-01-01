@@ -42,6 +42,11 @@ class ApiUserStats implements Parsable
     private ?int $matchesPlayed = null;
     
     /**
+     * @var ApiUserStats_objectiveCounts|null $objectiveCounts How often each match objective has earned this player XP, keyed by objective ID. Empty if none has.
+    */
+    private ?ApiUserStats_objectiveCounts $objectiveCounts = null;
+    
+    /**
      * @var string|null $userId User ID these stats belong to.
     */
     private ?string $userId = null;
@@ -110,6 +115,7 @@ class ApiUserStats implements Parsable
             'experience' => fn(ParseNode $n) => $o->setExperience($n->getFloatValue()),
             'losses' => fn(ParseNode $n) => $o->setLosses($n->getIntegerValue()),
             'matchesPlayed' => fn(ParseNode $n) => $o->setMatchesPlayed($n->getIntegerValue()),
+            'objectiveCounts' => fn(ParseNode $n) => $o->setObjectiveCounts($n->getObjectValue([ApiUserStats_objectiveCounts::class, 'createFromDiscriminatorValue'])),
             'userId' => fn(ParseNode $n) => $o->setUserId($n->getStringValue()),
             'winRate' => fn(ParseNode $n) => $o->setWinRate($n->getFloatValue()),
             'wins' => fn(ParseNode $n) => $o->setWins($n->getIntegerValue()),
@@ -130,6 +136,14 @@ class ApiUserStats implements Parsable
     */
     public function getMatchesPlayed(): ?int {
         return $this->matchesPlayed;
+    }
+
+    /**
+     * Gets the objectiveCounts property value. How often each match objective has earned this player XP, keyed by objective ID. Empty if none has.
+     * @return ApiUserStats_objectiveCounts|null
+    */
+    public function getObjectiveCounts(): ?ApiUserStats_objectiveCounts {
+        return $this->objectiveCounts;
     }
 
     /**
@@ -167,6 +181,7 @@ class ApiUserStats implements Parsable
         $writer->writeFloatValue('experience', $this->getExperience());
         $writer->writeIntegerValue('losses', $this->getLosses());
         $writer->writeIntegerValue('matchesPlayed', $this->getMatchesPlayed());
+        $writer->writeObjectValue('objectiveCounts', $this->getObjectiveCounts());
         $writer->writeStringValue('userId', $this->getUserId());
         $writer->writeFloatValue('winRate', $this->getWinRate());
         $writer->writeIntegerValue('wins', $this->getWins());
@@ -218,6 +233,14 @@ class ApiUserStats implements Parsable
     */
     public function setMatchesPlayed(?int $value): void {
         $this->matchesPlayed = $value;
+    }
+
+    /**
+     * Sets the objectiveCounts property value. How often each match objective has earned this player XP, keyed by objective ID. Empty if none has.
+     * @param ApiUserStats_objectiveCounts|null $value Value to set for the objectiveCounts property.
+    */
+    public function setObjectiveCounts(?ApiUserStats_objectiveCounts $value): void {
+        $this->objectiveCounts = $value;
     }
 
     /**

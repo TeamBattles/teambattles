@@ -6,7 +6,7 @@ module TeamBattlesSdk
     module Generated
         module Models
             ## 
-            # Per-round best-of overrides, keyed by round key (e.g. `GF`, `R1`).
+            # Per-round best-of overrides, keyed by round key: `R1`, `R2` and so on, or `W1` and `L1` and so on in a double elimination. `GF` is the final of both elimination formats, however many entrants come. In a single elimination it wins over the number of that round, which depends on the entrant count. `GF2` is the second final of a BRACKET_RESET. A key of a round that the bracket does not get is ignored.
             class TournamentFormatConfigBestOfLadderOverrides
                 include MicrosoftKiotaAbstractions::AdditionalDataHolder, MicrosoftKiotaAbstractions::Parsable
                 ## 

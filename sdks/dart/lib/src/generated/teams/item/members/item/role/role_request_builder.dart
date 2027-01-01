@@ -20,7 +20,7 @@ class RoleRequestBuilder extends BaseRequestBuilder<RoleRequestBuilder> {
     ///  [rawUrl] The raw URL to use for the request builder.
     ///  [requestAdapter] The request adapter to use to execute the requests.
     RoleRequestBuilder.withUrl(String rawUrl, RequestAdapter requestAdapter) : super(requestAdapter, "{+baseurl}/teams/{identifier}/members/{userId}/role", {RequestInformation.rawUrlKey : rawUrl}) ;
-    /// Sets a team member's role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain or co-captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
+    /// Sets a team member's role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
     ///  [body] Set a team member's role.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     Future<SetTeamMemberRoleResponse?> patchAsync(SetTeamMemberRoleBody body, [void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) async {
@@ -35,7 +35,7 @@ class RoleRequestBuilder extends BaseRequestBuilder<RoleRequestBuilder> {
         };
         return await requestAdapter.send<SetTeamMemberRoleResponse>(requestInfo, SetTeamMemberRoleResponse.createFromDiscriminatorValue, errorMapping);
     }
-    /// Sets a team member's role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain or co-captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
+    /// Sets a team member's role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
     ///  [body] Set a team member's role.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     RequestInformation toPatchRequestInformation(SetTeamMemberRoleBody body, [void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) {

@@ -8,7 +8,7 @@ using System;
 namespace TeamBattles.Sdk.Models
 {
     /// <summary>
-    /// A new tournament. Fields this schema does not list are IGNORED rather than rejected, so a misspelled key silently does nothing - this matters most inside `defaultMatchConfig`, where a dropped key would produce a tournament whose matches cannot be generated.
+    /// A new tournament. Fields this schema does not list are IGNORED rather than rejected, so a misspelled optional key silently does nothing.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TournamentCreateRequestBody : IAdditionalDataHolder, IParsable
@@ -57,7 +57,7 @@ namespace TeamBattles.Sdk.Models
 #endif
         /// <summary>Whether unaffiliated players may join a free-agent pool. NOT editable afterwards through the update endpoint.</summary>
         public bool? FreeAgentsEnabled { get; set; }
-        /// <summary>Game ID.</summary>
+        /// <summary>Game ID. A game that does not exist or is not active answers 404 error_game_not_found.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? GameId { get; set; }
@@ -95,7 +95,7 @@ namespace TeamBattles.Sdk.Models
 #endif
         /// <summary>Entrant cap. Also bounded by the format ceiling (SINGLE_ELIMINATION and DOUBLE_ELIMINATION 128, SWISS 64, ROUND_ROBIN 32) and by the host plan&apos;s participant limit, both checked server-side.</summary>
         public int? MaxParticipants { get; set; }
-        /// <summary>The minParticipants property</summary>
+        /// <summary>The tournament cannot start with fewer teams. Not above `maxParticipants`, or the request answers 400 error_invalid_input.</summary>
         public int? MinParticipants { get; set; }
         /// <summary>Tournament name, 3-80 characters after trimming.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -105,7 +105,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Game playlist ID.</summary>
+        /// <summary>The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PlaylistId { get; set; }
@@ -173,7 +173,7 @@ namespace TeamBattles.Sdk.Models
 #endif
         /// <summary>Unix ms.</summary>
         public int? StartsAt { get; set; }
-        /// <summary>Players per side.</summary>
+        /// <summary>Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.</summary>
         public int? TeamSize { get; set; }
         /// <summary>The visibility property</summary>
         public global::TeamBattles.Sdk.Models.TournamentCreateRequestBody_visibility? Visibility { get; set; }

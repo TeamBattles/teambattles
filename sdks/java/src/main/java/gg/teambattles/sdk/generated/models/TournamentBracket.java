@@ -16,7 +16,7 @@ public class TournamentBracket implements Parsable {
      */
     private TournamentBracketDisplay display;
     /**
-     * Participant IDs currently disqualified.
+     * Participant IDs of the disqualified teams in the bracket. Each is in `display`.
      */
     private java.util.List<String> disqualified;
     /**
@@ -50,7 +50,7 @@ public class TournamentBracket implements Parsable {
         return this.display;
     }
     /**
-     * Gets the disqualified property value. Participant IDs currently disqualified.
+     * Gets the disqualified property value. Participant IDs of the disqualified teams in the bracket. Each is in `display`.
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -115,7 +115,7 @@ public class TournamentBracket implements Parsable {
         this.display = value;
     }
     /**
-     * Sets the disqualified property value. Participant IDs currently disqualified.
+     * Sets the disqualified property value. Participant IDs of the disqualified teams in the bracket. Each is in `display`.
      * @param value Value to set for the disqualified property.
      */
     public void setDisqualified(@jakarta.annotation.Nullable final java.util.List<String> value) {

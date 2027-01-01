@@ -15,9 +15,9 @@ class AcceptChallengeRequestBody(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Active roster user IDs for the challenge response.
+    # Active roster user IDs for the challenge response. Nobody from the other team's line-up. Players beyond the match's `teamSize` are put at the end of the bench, and somebody listed twice counts once.
     active_roster: Optional[list[str]] = None
-    # Optional bench roster users.
+    # Optional bench roster users. Nobody from the other team's line-up.
     bench_roster: Optional[list[AcceptChallengeRequestBody_benchRoster]] = None
     
     @staticmethod

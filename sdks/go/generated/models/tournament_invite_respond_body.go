@@ -13,7 +13,7 @@ type TournamentInviteRespondBody struct {
     accept *bool
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // User IDs to register as the team's tournament roster. REQUIRED when accept is true and ignored when it is false. Every entry must be an ACTIVE member of the invited team, and the array must hold at least the tournament's teamSize members - a shorter roster answers 400 error_roster_too_small.
+    // User IDs to register as the team's tournament roster. REQUIRED when accept is true and ignored when it is false. Every entry must be an ACTIVE member of the invited team, and the array must hold at least the tournament's teamSize members - a shorter roster answers 400 error_roster_too_small. Users already on another roster in this tournament are left out and named in skippedUserIds. If fewer than teamSize remain without them, the request answers 409 error_roster_players_taken and its details list their IDs. Everybody else must have linked the account the game asks for, or the request answers 403 error_roster_connection_required and its details list who has not.
     roster []string
 }
 // NewTournamentInviteRespondBody instantiates a new TournamentInviteRespondBody and sets the default values.
@@ -70,7 +70,7 @@ func (m *TournamentInviteRespondBody) GetFieldDeserializers()(map[string]func(i8
     }
     return res
 }
-// GetRoster gets the roster property value. User IDs to register as the team's tournament roster. REQUIRED when accept is true and ignored when it is false. Every entry must be an ACTIVE member of the invited team, and the array must hold at least the tournament's teamSize members - a shorter roster answers 400 error_roster_too_small.
+// GetRoster gets the roster property value. User IDs to register as the team's tournament roster. REQUIRED when accept is true and ignored when it is false. Every entry must be an ACTIVE member of the invited team, and the array must hold at least the tournament's teamSize members - a shorter roster answers 400 error_roster_too_small. Users already on another roster in this tournament are left out and named in skippedUserIds. If fewer than teamSize remain without them, the request answers 409 error_roster_players_taken and its details list their IDs. Everybody else must have linked the account the game asks for, or the request answers 403 error_roster_connection_required and its details list who has not.
 // returns a []string when successful
 func (m *TournamentInviteRespondBody) GetRoster()([]string) {
     return m.roster
@@ -105,7 +105,7 @@ func (m *TournamentInviteRespondBody) SetAccept(value *bool)() {
 func (m *TournamentInviteRespondBody) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetRoster sets the roster property value. User IDs to register as the team's tournament roster. REQUIRED when accept is true and ignored when it is false. Every entry must be an ACTIVE member of the invited team, and the array must hold at least the tournament's teamSize members - a shorter roster answers 400 error_roster_too_small.
+// SetRoster sets the roster property value. User IDs to register as the team's tournament roster. REQUIRED when accept is true and ignored when it is false. Every entry must be an ACTIVE member of the invited team, and the array must hold at least the tournament's teamSize members - a shorter roster answers 400 error_roster_too_small. Users already on another roster in this tournament are left out and named in skippedUserIds. If fewer than teamSize remain without them, the request answers 409 error_roster_players_taken and its details list their IDs. Everybody else must have linked the account the game asks for, or the request answers 403 error_roster_connection_required and its details list who has not.
 func (m *TournamentInviteRespondBody) SetRoster(value []string)() {
     m.roster = value
 }

@@ -18,6 +18,8 @@ class TournamentInvite(Parsable):
     id: Optional[str] = None
     # Organizer who sent the invite.
     invited_by_user_id: Optional[str] = None
+    # True while the team's captains have not been told of a PENDING invite, because only the hosts can open the tournament's page yet. They are told when registration opens.
+    is_waiting: Optional[bool] = None
     # Response time (epoch milliseconds). Absent while PENDING.
     responded_at: Optional[float] = None
     # State of a tournament team invite.
@@ -53,6 +55,7 @@ class TournamentInvite(Parsable):
             "createdAt": lambda n : setattr(self, 'created_at', n.get_float_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "invitedByUserId": lambda n : setattr(self, 'invited_by_user_id', n.get_str_value()),
+            "isWaiting": lambda n : setattr(self, 'is_waiting', n.get_bool_value()),
             "respondedAt": lambda n : setattr(self, 'responded_at', n.get_float_value()),
             "status": lambda n : setattr(self, 'status', n.get_enum_value(TournamentInviteStatus)),
             "teamAvatarUrl": lambda n : setattr(self, 'team_avatar_url', n.get_str_value()),
@@ -72,6 +75,7 @@ class TournamentInvite(Parsable):
         writer.write_float_value("createdAt", self.created_at)
         writer.write_str_value("id", self.id)
         writer.write_str_value("invitedByUserId", self.invited_by_user_id)
+        writer.write_bool_value("isWaiting", self.is_waiting)
         writer.write_float_value("respondedAt", self.responded_at)
         writer.write_enum_value("status", self.status)
         writer.write_str_value("teamAvatarUrl", self.team_avatar_url)

@@ -12,7 +12,7 @@ import java.util.Objects;
 public class WithGameItemRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the gg.teambattles.sdk.generated.user.gameRanks.item.item collection
-     * @param mode Game mode / playlist of the rank to delete.
+     * @param mode The `id` of the playlist the rank is for.
      * @return a {@link WithModeItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

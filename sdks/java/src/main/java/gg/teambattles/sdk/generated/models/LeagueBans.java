@@ -12,7 +12,7 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class LeagueBans implements Parsable {
     /**
-     * Enriched team ban records with computed status.
+     * Enriched team ban records with computed status. When TeamBattles staff banned the team or lifted the ban as Platform Staff, bannedBy or revokedBy is null and bannedAsStaff or revokedAsStaff is true.
      */
     private java.util.List<LeagueBansBans> bans;
     /**
@@ -34,7 +34,7 @@ public class LeagueBans implements Parsable {
         return new LeagueBans();
     }
     /**
-     * Gets the bans property value. Enriched team ban records with computed status.
+     * Gets the bans property value. Enriched team ban records with computed status. When TeamBattles staff banned the team or lifted the ban as Platform Staff, bannedBy or revokedBy is null and bannedAsStaff or revokedAsStaff is true.
      * @return a {@link java.util.List<LeagueBansBans>}
      */
     @jakarta.annotation.Nullable
@@ -80,7 +80,7 @@ public class LeagueBans implements Parsable {
         writer.writeStringValue("timestamp", this.getTimestamp());
     }
     /**
-     * Sets the bans property value. Enriched team ban records with computed status.
+     * Sets the bans property value. Enriched team ban records with computed status. When TeamBattles staff banned the team or lifted the ban as Platform Staff, bannedBy or revokedBy is null and bannedAsStaff or revokedAsStaff is true.
      * @param value Value to set for the bans property.
      */
     public void setBans(@jakarta.annotation.Nullable final java.util.List<LeagueBansBans> value) {

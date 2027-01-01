@@ -47,9 +47,9 @@ class ApiPrimaryStream implements Parsable
     private ?string $title = null;
     
     /**
-     * @var ApiPrimaryStream_viewerCount|null $viewerCount Current viewer count, when known.
+     * @var int|null $viewerCount Current viewer count, when known.
     */
-    private ?ApiPrimaryStream_viewerCount $viewerCount = null;
+    private ?int $viewerCount = null;
     
     /**
      * Creates a new instance of the appropriate class based on discriminator value
@@ -74,7 +74,7 @@ class ApiPrimaryStream implements Parsable
             'streamUrl' => fn(ParseNode $n) => $o->setStreamUrl($n->getStringValue()),
             'thumbnailUrl' => fn(ParseNode $n) => $o->setThumbnailUrl($n->getStringValue()),
             'title' => fn(ParseNode $n) => $o->setTitle($n->getStringValue()),
-            'viewerCount' => fn(ParseNode $n) => $o->setViewerCount($n->getObjectValue([ApiPrimaryStream_viewerCount::class, 'createFromDiscriminatorValue'])),
+            'viewerCount' => fn(ParseNode $n) => $o->setViewerCount($n->getIntegerValue()),
         ];
     }
 
@@ -136,9 +136,9 @@ class ApiPrimaryStream implements Parsable
 
     /**
      * Gets the viewerCount property value. Current viewer count, when known.
-     * @return ApiPrimaryStream_viewerCount|null
+     * @return int|null
     */
-    public function getViewerCount(): ?ApiPrimaryStream_viewerCount {
+    public function getViewerCount(): ?int {
         return $this->viewerCount;
     }
 
@@ -154,7 +154,7 @@ class ApiPrimaryStream implements Parsable
         $writer->writeStringValue('streamUrl', $this->getStreamUrl());
         $writer->writeStringValue('thumbnailUrl', $this->getThumbnailUrl());
         $writer->writeStringValue('title', $this->getTitle());
-        $writer->writeObjectValue('viewerCount', $this->getViewerCount());
+        $writer->writeIntegerValue('viewerCount', $this->getViewerCount());
     }
 
     /**
@@ -215,9 +215,9 @@ class ApiPrimaryStream implements Parsable
 
     /**
      * Sets the viewerCount property value. Current viewer count, when known.
-     * @param ApiPrimaryStream_viewerCount|null $value Value to set for the viewerCount property.
+     * @param int|null $value Value to set for the viewerCount property.
     */
-    public function setViewerCount(?ApiPrimaryStream_viewerCount $value): void {
+    public function setViewerCount(?int $value): void {
         $this->viewerCount = $value;
     }
 

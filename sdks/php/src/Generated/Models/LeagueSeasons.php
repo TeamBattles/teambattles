@@ -17,7 +17,7 @@ class LeagueSeasons implements Parsable
     private ?int $count = null;
     
     /**
-     * @var array<LeagueSeasons_seasons>|null $seasons Season documents for the league.
+     * @var array<LeagueSeasons_seasons>|null $seasons Season documents for the league. createdBy is null and createdAsStaff is true when TeamBattles staff created the season as Platform Staff.
     */
     private ?array $seasons = null;
     
@@ -57,7 +57,7 @@ class LeagueSeasons implements Parsable
     }
 
     /**
-     * Gets the seasons property value. Season documents for the league.
+     * Gets the seasons property value. Season documents for the league. createdBy is null and createdAsStaff is true when TeamBattles staff created the season as Platform Staff.
      * @return array<LeagueSeasons_seasons>|null
     */
     public function getSeasons(): ?array {
@@ -91,7 +91,7 @@ class LeagueSeasons implements Parsable
     }
 
     /**
-     * Sets the seasons property value. Season documents for the league.
+     * Sets the seasons property value. Season documents for the league. createdBy is null and createdAsStaff is true when TeamBattles staff created the season as Platform Staff.
      * @param array<LeagueSeasons_seasons>|null $value Value to set for the seasons property.
     */
     public function setSeasons(?array $value): void {

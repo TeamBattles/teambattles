@@ -5,7 +5,6 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .update_league_ticket_request_body_assigned_to import UpdateLeagueTicketRequestBody_assignedTo
     from .update_league_ticket_request_body_priority import UpdateLeagueTicketRequestBody_priority
     from .update_league_ticket_request_body_status import UpdateLeagueTicketRequestBody_status
 
@@ -18,7 +17,7 @@ class UpdateLeagueTicketRequestBody(AdditionalDataHolder, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # User ID to assign, or null to clear assignment.
-    assigned_to: Optional[UpdateLeagueTicketRequestBody_assignedTo] = None
+    assigned_to: Optional[str] = None
     # The priority property
     priority: Optional[UpdateLeagueTicketRequestBody_priority] = None
     # The status property
@@ -40,16 +39,14 @@ class UpdateLeagueTicketRequestBody(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .update_league_ticket_request_body_assigned_to import UpdateLeagueTicketRequestBody_assignedTo
         from .update_league_ticket_request_body_priority import UpdateLeagueTicketRequestBody_priority
         from .update_league_ticket_request_body_status import UpdateLeagueTicketRequestBody_status
 
-        from .update_league_ticket_request_body_assigned_to import UpdateLeagueTicketRequestBody_assignedTo
         from .update_league_ticket_request_body_priority import UpdateLeagueTicketRequestBody_priority
         from .update_league_ticket_request_body_status import UpdateLeagueTicketRequestBody_status
 
         fields: dict[str, Callable[[Any], None]] = {
-            "assignedTo": lambda n : setattr(self, 'assigned_to', n.get_object_value(UpdateLeagueTicketRequestBody_assignedTo)),
+            "assignedTo": lambda n : setattr(self, 'assigned_to', n.get_str_value()),
             "priority": lambda n : setattr(self, 'priority', n.get_enum_value(UpdateLeagueTicketRequestBody_priority)),
             "status": lambda n : setattr(self, 'status', n.get_enum_value(UpdateLeagueTicketRequestBody_status)),
         }
@@ -63,7 +60,7 @@ class UpdateLeagueTicketRequestBody(AdditionalDataHolder, Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
-        writer.write_object_value("assignedTo", self.assigned_to)
+        writer.write_str_value("assignedTo", self.assigned_to)
         writer.write_enum_value("priority", self.priority)
         writer.write_enum_value("status", self.status)
         writer.write_additional_data_value(self.additional_data)

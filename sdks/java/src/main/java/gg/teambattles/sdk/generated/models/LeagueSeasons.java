@@ -16,7 +16,7 @@ public class LeagueSeasons implements Parsable {
      */
     private Integer count;
     /**
-     * Season documents for the league.
+     * Season documents for the league. createdBy is null and createdAsStaff is true when TeamBattles staff created the season as Platform Staff.
      */
     private java.util.List<LeagueSeasonsSeasons> seasons;
     /**
@@ -54,7 +54,7 @@ public class LeagueSeasons implements Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the seasons property value. Season documents for the league.
+     * Gets the seasons property value. Season documents for the league. createdBy is null and createdAsStaff is true when TeamBattles staff created the season as Platform Staff.
      * @return a {@link java.util.List<LeagueSeasonsSeasons>}
      */
     @jakarta.annotation.Nullable
@@ -87,7 +87,7 @@ public class LeagueSeasons implements Parsable {
         this.count = value;
     }
     /**
-     * Sets the seasons property value. Season documents for the league.
+     * Sets the seasons property value. Season documents for the league. createdBy is null and createdAsStaff is true when TeamBattles staff created the season as Platform Staff.
      * @param value Value to set for the seasons property.
      */
     public void setSeasons(@jakarta.annotation.Nullable final java.util.List<LeagueSeasonsSeasons> value) {

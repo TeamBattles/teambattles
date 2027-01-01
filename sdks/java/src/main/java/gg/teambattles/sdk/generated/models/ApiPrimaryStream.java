@@ -1,9 +1,7 @@
 package gg.teambattles.sdk.generated.models;
 
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -44,7 +42,7 @@ public class ApiPrimaryStream implements Parsable {
     /**
      * Current viewer count, when known.
      */
-    private ApiPrimaryStreamViewerCount viewerCount;
+    private Integer viewerCount;
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
@@ -69,7 +67,7 @@ public class ApiPrimaryStream implements Parsable {
         deserializerMap.put("streamUrl", (n) -> { this.setStreamUrl(n.getStringValue()); });
         deserializerMap.put("thumbnailUrl", (n) -> { this.setThumbnailUrl(n.getStringValue()); });
         deserializerMap.put("title", (n) -> { this.setTitle(n.getStringValue()); });
-        deserializerMap.put("viewerCount", (n) -> { this.setViewerCount(n.getObjectValue(ApiPrimaryStreamViewerCount::createFromDiscriminatorValue)); });
+        deserializerMap.put("viewerCount", (n) -> { this.setViewerCount(n.getIntegerValue()); });
         return deserializerMap;
     }
     /**
@@ -130,10 +128,10 @@ public class ApiPrimaryStream implements Parsable {
     }
     /**
      * Gets the viewerCount property value. Current viewer count, when known.
-     * @return a {@link ApiPrimaryStreamViewerCount}
+     * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
-    public ApiPrimaryStreamViewerCount getViewerCount() {
+    public Integer getViewerCount() {
         return this.viewerCount;
     }
     /**
@@ -149,7 +147,7 @@ public class ApiPrimaryStream implements Parsable {
         writer.writeStringValue("streamUrl", this.getStreamUrl());
         writer.writeStringValue("thumbnailUrl", this.getThumbnailUrl());
         writer.writeStringValue("title", this.getTitle());
-        writer.writeObjectValue("viewerCount", this.getViewerCount());
+        writer.writeIntegerValue("viewerCount", this.getViewerCount());
     }
     /**
      * Sets the gameName property value. Game/category being streamed, when known.
@@ -204,90 +202,7 @@ public class ApiPrimaryStream implements Parsable {
      * Sets the viewerCount property value. Current viewer count, when known.
      * @param value Value to set for the viewerCount property.
      */
-    public void setViewerCount(@jakarta.annotation.Nullable final ApiPrimaryStreamViewerCount value) {
+    public void setViewerCount(@jakarta.annotation.Nullable final Integer value) {
         this.viewerCount = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link ApiPrimaryStreamViewerCountMember1}, {@link Integer}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ApiPrimaryStreamViewerCount implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ApiPrimaryStreamViewerCountMember1}
-         */
-        private ApiPrimaryStreamViewerCountMember1 apiPrimaryStreamViewerCountMember1;
-        /**
-         * Composed type representation for type {@link Integer}
-         */
-        private Integer integer;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ApiPrimaryStreamViewerCount}
-         */
-        @jakarta.annotation.Nonnull
-        public static ApiPrimaryStreamViewerCount createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ApiPrimaryStreamViewerCount result = new ApiPrimaryStreamViewerCount();
-            if (parseNode.getIntegerValue() != null) {
-                result.setInteger(parseNode.getIntegerValue());
-            } else {
-                result.setApiPrimaryStreamViewerCountMember1(new ApiPrimaryStreamViewerCountMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the ApiPrimaryStream_viewerCountMember1 property value. Composed type representation for type {@link ApiPrimaryStreamViewerCountMember1}
-         * @return a {@link ApiPrimaryStreamViewerCountMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ApiPrimaryStreamViewerCountMember1 getApiPrimaryStreamViewerCountMember1() {
-            return this.apiPrimaryStreamViewerCountMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getApiPrimaryStreamViewerCountMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getApiPrimaryStreamViewerCountMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the integer property value. Composed type representation for type {@link Integer}
-         * @return a {@link Integer}
-         */
-        @jakarta.annotation.Nullable
-        public Integer getInteger() {
-            return this.integer;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getInteger() != null) {
-                writer.writeIntegerValue(null, this.getInteger());
-            } else {
-                writer.writeObjectValue(null, this.getApiPrimaryStreamViewerCountMember1());
-            }
-        }
-        /**
-         * Sets the ApiPrimaryStream_viewerCountMember1 property value. Composed type representation for type {@link ApiPrimaryStreamViewerCountMember1}
-         * @param value Value to set for the ApiPrimaryStream_viewerCountMember1 property.
-         */
-        public void setApiPrimaryStreamViewerCountMember1(@jakarta.annotation.Nullable final ApiPrimaryStreamViewerCountMember1 value) {
-            this.apiPrimaryStreamViewerCountMember1 = value;
-        }
-        /**
-         * Sets the integer property value. Composed type representation for type {@link Integer}
-         * @param value Value to set for the integer property.
-         */
-        public void setInteger(@jakarta.annotation.Nullable final Integer value) {
-            this.integer = value;
-        }
     }
 }

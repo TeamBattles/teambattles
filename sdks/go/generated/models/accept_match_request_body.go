@@ -9,11 +9,11 @@ import (
 
 // AcceptMatchRequestBody creates a match acceptance request as the API key owner.
 type AcceptMatchRequestBody struct {
-    // Active roster user IDs for the acceptance request.
+    // Active roster user IDs for the acceptance request. Nobody from the other team's line-up. Players beyond the match's `teamSize` are put at the end of the bench, and somebody listed twice counts once.
     activeRoster []string
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // Optional bench roster users.
+    // Optional bench roster users. Nobody from the other team's line-up.
     benchRoster []AcceptMatchRequestBody_benchRosterable
     // Optional proposed rule changes, keyed by rule: series (1, 3, 5 or 7), platform, input (ALL, CONTROLLER or KB_M), scheduledAt (ISO 8601), objectives (objective IDs) and mapSelectionType (COMPETITIVE or FLEX). A value equal to the match's own is ignored. Changing a rule the match creator locked, or sending a value that cannot apply, is rejected with error_invalid_input.
     disputedRules AcceptMatchRequestBody_disputedRulesable
@@ -38,7 +38,7 @@ func NewAcceptMatchRequestBody()(*AcceptMatchRequestBody) {
 func CreateAcceptMatchRequestBodyFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
     return NewAcceptMatchRequestBody(), nil
 }
-// GetActiveRoster gets the activeRoster property value. Active roster user IDs for the acceptance request.
+// GetActiveRoster gets the activeRoster property value. Active roster user IDs for the acceptance request. Nobody from the other team's line-up. Players beyond the match's `teamSize` are put at the end of the bench, and somebody listed twice counts once.
 // returns a []string when successful
 func (m *AcceptMatchRequestBody) GetActiveRoster()([]string) {
     return m.activeRoster
@@ -48,7 +48,7 @@ func (m *AcceptMatchRequestBody) GetActiveRoster()([]string) {
 func (m *AcceptMatchRequestBody) GetAdditionalData()(map[string]any) {
     return m.additionalData
 }
-// GetBenchRoster gets the benchRoster property value. Optional bench roster users.
+// GetBenchRoster gets the benchRoster property value. Optional bench roster users. Nobody from the other team's line-up.
 // returns a []AcceptMatchRequestBody_benchRosterable when successful
 func (m *AcceptMatchRequestBody) GetBenchRoster()([]AcceptMatchRequestBody_benchRosterable) {
     return m.benchRoster
@@ -231,7 +231,7 @@ func (m *AcceptMatchRequestBody) Serialize(writer i878a80d2330e89d26896388a3f487
     }
     return nil
 }
-// SetActiveRoster sets the activeRoster property value. Active roster user IDs for the acceptance request.
+// SetActiveRoster sets the activeRoster property value. Active roster user IDs for the acceptance request. Nobody from the other team's line-up. Players beyond the match's `teamSize` are put at the end of the bench, and somebody listed twice counts once.
 func (m *AcceptMatchRequestBody) SetActiveRoster(value []string)() {
     m.activeRoster = value
 }
@@ -239,7 +239,7 @@ func (m *AcceptMatchRequestBody) SetActiveRoster(value []string)() {
 func (m *AcceptMatchRequestBody) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetBenchRoster sets the benchRoster property value. Optional bench roster users.
+// SetBenchRoster sets the benchRoster property value. Optional bench roster users. Nobody from the other team's line-up.
 func (m *AcceptMatchRequestBody) SetBenchRoster(value []AcceptMatchRequestBody_benchRosterable)() {
     m.benchRoster = value
 }

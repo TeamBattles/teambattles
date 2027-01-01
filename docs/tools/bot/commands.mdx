@@ -8,9 +8,9 @@ Type `/` in Discord or Telegram and pick a command.
 | Command | What it does |
 | --- | --- |
 | `/link` | [Links your TeamBattles account](/tools/bot#link-your-account) |
-| `/help` | Lists every command. Pick one to see how it works or run it |
+| `/help` | Lists the commands for this chat. Pick one to see how it works or run it |
 | `/match` | [Finds, creates, and manages matches](#matchmaking) |
-| `/league` | [Shows league standings, schedule, and your team](#leagues) (not available yet) |
+| `/league` | [Shows league standings, the schedule, and your team](#leagues). Discord servers only |
 | `/profile` | [Shows and edits your profile](#profile) |
 | `/team` | [Shows and manages your teams](#team) |
 | `/org` | [Shows and manages your organizations](#organization) |
@@ -19,7 +19,7 @@ Type `/` in Discord or Telegram and pick a command.
 | `/setup` | Opens the [bot settings](/tools/bot/settings) for this server. Works only in a server or group |
 | `/notifyhere` | Sends a Telegram group's [alerts to one topic](/tools/bot/telegram#alerts-in-a-group). Telegram groups only |
 
-Every command except `/link` and `/help` needs a linked account.
+Every command except `/link` and `/help` needs a linked account. In a server, `/match` and `/league` work only after someone who manages the bot [switches them on](/tools/bot/settings#turn-features-on).
 
 <Tip>
 	On Discord, some commands have an `action` option that skips the menu. For example, choose
@@ -28,34 +28,34 @@ Every command except `/link` and `/help` needs a linked account.
 
 ## Matchmaking
 
-In a server, `/match` works only after someone who manages the bot [turns on **Matchmaking**](/tools/bot/settings#turn-features-on). It always works in a direct message with the bot.
+In a server, `/match` needs [**Matchmaking** switched on](/tools/bot/settings#turn-features-on). It always works in a direct message with the bot.
 
 ### Find a match
 
 - **Browse matches** - pick a game, add filters if you like, then press **Show results**.
-- **My matches** - see the matches you are part of.
+- **My matches** - see the matches you play in. Captains, co-captains, and organization owners also see their teams' other matches here.
 
 Press **Details** on a match to see its teams, format, start time, and scores. The buttons for everything you can do in that match are there too.
 
 ### Create a match
 
-You need to be a team captain.
+You need to be the captain or a co-captain of a team, or own its organization.
 
-1. Press **Create match** and pick your team and the game.
+1. Press **Create match**, pick your team, and press **Next**. The next step shows your team's game, so press **Next** again.
 2. Choose the game mode, team size, and series length.
 3. Choose how maps are picked. Platform and region are optional.
 4. Pick a start time, or press **Set custom time** to type your own.
 5. Press **Create match**. It is published right away.
 
-The bot fills your lineup from your team's roster. On Discord you can press **Choose lineup** to pick the players yourself.
+The bot fills your lineup from your team's roster, starting with players who have linked the [account the game needs](/games#what-you-need-to-play). If you haven't linked yours, you can be left out, and the bot tells you. If too few players have linked theirs, no match is created and the bot names those who still need to. On Discord you can press **Choose lineup** to pick the players yourself.
 
 ### Accept a match or challenge
 
-Only team captains can accept matches and challenges.
+A team's captain, its co-captains, and the owner of its organization can accept matches and challenges for it.
 
 - **Open match** - open its details and press **Accept this match**. The team that created it then approves or declines you.
 - **Your own match** - press **Review acceptances** in its details to approve or decline teams.
-- **Challenge sent to your team** - press **Accept challenge** in the `/match` menu to see your open challenges, then accept or refuse.
+- **Challenge sent to your team** - press **Accept challenge** in the `/match` menu to see your open challenges, then accept or refuse. Before you refuse one, the bot tells you what it costs. Before you accept one in a league, it tells you that your team can't cancel for free afterwards.
 
 ### Enter and confirm scores
 
@@ -63,6 +63,8 @@ When the match is ready or in progress, open its details.
 
 1. Press **Enter scores** and type both teams' scores for the map. Repeat for each map.
 2. The other team presses **Confirm scores**.
+
+If the match has [objectives](/matches/scores#report-objectives), the bot asks for them after the last score. Press the ones your team reached. The other team sees them with a check mark. They press each one that wasn't reached to take the mark off, then press **Confirm scores**. If you have to confirm the last score and your own team reached an objective too, report it on the website before you confirm.
 
 Screenshots can only be added on the website.
 
@@ -78,29 +80,25 @@ Captains, co-captains, and organization owners can use:
 | **Mark ready** | After the match is accepted. Both teams have to be ready before it can start |
 | **Start match** | When both teams are ready |
 | **Forfeit** | After the match is accepted, until it ends. Your team takes the loss |
-| **Cancel match** | Until the match starts |
+| **Cancel match** | Until the match starts. A tournament match can only be forfeited |
 
-Every player in the lineup can also set their attendance until the match starts.
+Every player in the lineup can also set their attendance. From the start time on, that only tells the Captain, who can still [bring in someone from the bench on the website](/matches/settings#swap-a-player-after-the-start).
 
 <Warning>
-	Cancelling a challenge or a league match late can count as a forfeit. See
-	[Challenges](/challenges) for how long you can cancel for free.
+	Cancelling a challenge or a league match late can count as a forfeit, and so does cancelling a
+	league challenge that your team accepted. See [taking back a
+	challenge](/challenges#take-back-a-challenge) and [calling off an accepted
+	match](/matches/accepting#call-off-an-accepted-match) for how long you can cancel for free.
 </Warning>
 
 ## Leagues
 
-<Note>
-	`/league` is not available yet. The **Leagues** feature shows **Coming soon** in bot settings and
-	cannot be turned on. You can already [post league alerts](/tools/bot/settings#league-attachments) in
-	your server.
-</Note>
+`/league` works only in Discord servers. Someone who manages the bot there first has to [turn on **Leagues**](/tools/bot/settings#turn-features-on) and [attach a league](/tools/bot/settings#league-attachments). If more than one league is attached, the bot asks which one you mean.
 
-When it opens, `/league` will work in servers that have a league attached:
+- **Players** can see standings, the schedule, and their own team. Captains, co-captains, and organization owners can report scores.
+- **League staff** can press **Manage league** to send announcements, review applications, ban or penalize teams, change how points are counted, manage seasons, and transfer ownership, depending on their league role.
 
-- **Players** can see standings, the schedule, and their own team. Captains can report scores.
-- **League staff** can send announcements, review applications, ban or penalize teams, manage seasons, and transfer ownership, depending on their league role.
-
-Until then, use the league's page on the website.
+To lift a ban, use the league's page on the website.
 
 ## Your account, teams, and organizations
 
@@ -113,28 +111,24 @@ Shows your profile card. You can change your bio, pronouns, country, display nam
 Shows your teams. Pick one to manage it.
 
 - **Everyone** can create a team or leave one. To create a team you need to own or be an admin of an organization.
-- **Co-captains** can also kick members.
+- **Co-captains** can also kick members, but not other co-captains. **Remove and revoke invite links** also stops the team's open links for everybody.
 - **Captains** can also edit the team, change its visibility, promote and demote co-captains, transfer captaincy, and disband the team. A captain has to transfer captaincy or disband the team instead of leaving.
 
 ### Organization
 
 Shows your organizations. Pick one to manage it, or create a new one.
 
-- **Admins and owners** can edit the organization, choose whether it shows up in Discover, change its visibility, and add members.
+- **Managers** can invite people. Someone you invite joins as a member once they [accept the invite](/organizations/invites#invite-one-person).
+- **Admins and owners** can also edit the organization, choose whether it shows up in Discover, and change its visibility.
 - **Owners** can also change roles, transfer ownership, and delete the organization.
-- **Admins** can remove members. If you are the owner, remove members on the website.
+- **Admins** can remove members. **Remove and revoke invite links** also stops the organization's open links for everybody. If you are the owner, remove members on the website.
 - **To leave**, press **Remove member** and pick yourself. Owners have to transfer ownership first.
-
-<Warning>
-	**Leave team**, **Kick member**, and **Remove member** happen as soon as you press the button or pick
-	the person. The bot does not ask you to confirm. Transferring, disbanding, and deleting do ask first.
-</Warning>
 
 On Discord you choose people from a list. They must have linked their Discord account to TeamBattles. On Telegram, [managing members is not available](/tools/bot/telegram#what-works-differently).
 
 ### Settings
 
-Changes your own alerts. It does not affect the server. Press **Notifications** to turn [direct messages](/tools/bot/notifications#direct-messages-bot-dms) on or off, or **Connections** to see your linked accounts.
+Changes your own alerts. It does not affect the server. Press **Notifications** to turn [direct messages](/tools/bot/notifications#direct-messages-bot-dms) on or off, all of them or single ones, or **Connections** to see your linked accounts.
 
 ## Tools
 

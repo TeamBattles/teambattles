@@ -10,7 +10,7 @@ module TeamBattlesSdk
             class LeagueBans
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # Enriched team ban records with computed status.
+                # Enriched team ban records with computed status. When TeamBattles staff banned the team or lifted the ban as Platform Staff, bannedBy or revokedBy is null and bannedAsStaff or revokedAsStaff is true.
                 @bans
                 ## 
                 # Number of bans returned.
@@ -19,14 +19,14 @@ module TeamBattlesSdk
                 # Response generation time (ISO 8601).
                 @timestamp
                 ## 
-                ## Gets the bans property value. Enriched team ban records with computed status.
+                ## Gets the bans property value. Enriched team ban records with computed status. When TeamBattles staff banned the team or lifted the ban as Platform Staff, bannedBy or revokedBy is null and bannedAsStaff or revokedAsStaff is true.
                 ## @return a league_bans_bans
                 ## 
                 def bans
                     return @bans
                 end
                 ## 
-                ## Sets the bans property value. Enriched team ban records with computed status.
+                ## Sets the bans property value. Enriched team ban records with computed status. When TeamBattles staff banned the team or lifted the ban as Platform Staff, bannedBy or revokedBy is null and bannedAsStaff or revokedAsStaff is true.
                 ## @param value Value to set for the bans property.
                 ## @return a void
                 ## 

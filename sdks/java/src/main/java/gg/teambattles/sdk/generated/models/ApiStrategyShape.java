@@ -1,9 +1,7 @@
 package gg.teambattles.sdk.generated.models;
 
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.util.HashMap;
@@ -39,9 +37,9 @@ public class ApiStrategyShape implements Parsable {
      */
     private ApiStrategyShapeType type;
     /**
-     * The updatedAt property
+     * ISO 8601 timestamp.
      */
-    private ApiStrategyShapeUpdatedAt updatedAt;
+    private String updatedAt;
     /**
      * Stacking order within its layer.
      */
@@ -77,7 +75,7 @@ public class ApiStrategyShape implements Parsable {
         deserializerMap.put("shapeId", (n) -> { this.setShapeId(n.getStringValue()); });
         deserializerMap.put("stageId", (n) -> { this.setStageId(n.getStringValue()); });
         deserializerMap.put("type", (n) -> { this.setType(n.getEnumValue(ApiStrategyShapeType::forValue)); });
-        deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getObjectValue(ApiStrategyShapeUpdatedAt::createFromDiscriminatorValue)); });
+        deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getStringValue()); });
         deserializerMap.put("zIndex", (n) -> { this.setZIndex(n.getDoubleValue()); });
         return deserializerMap;
     }
@@ -122,11 +120,11 @@ public class ApiStrategyShape implements Parsable {
         return this.type;
     }
     /**
-     * Gets the updatedAt property value. The updatedAt property
-     * @return a {@link ApiStrategyShapeUpdatedAt}
+     * Gets the updatedAt property value. ISO 8601 timestamp.
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ApiStrategyShapeUpdatedAt getUpdatedAt() {
+    public String getUpdatedAt() {
         return this.updatedAt;
     }
     /**
@@ -149,7 +147,7 @@ public class ApiStrategyShape implements Parsable {
         writer.writeStringValue("shapeId", this.getShapeId());
         writer.writeStringValue("stageId", this.getStageId());
         writer.writeEnumValue("type", this.getType());
-        writer.writeObjectValue("updatedAt", this.getUpdatedAt());
+        writer.writeStringValue("updatedAt", this.getUpdatedAt());
         writer.writeDoubleValue("zIndex", this.getZIndex());
     }
     /**
@@ -195,10 +193,10 @@ public class ApiStrategyShape implements Parsable {
         this.type = value;
     }
     /**
-     * Sets the updatedAt property value. The updatedAt property
+     * Sets the updatedAt property value. ISO 8601 timestamp.
      * @param value Value to set for the updatedAt property.
      */
-    public void setUpdatedAt(@jakarta.annotation.Nullable final ApiStrategyShapeUpdatedAt value) {
+    public void setUpdatedAt(@jakarta.annotation.Nullable final String value) {
         this.updatedAt = value;
     }
     /**
@@ -207,88 +205,5 @@ public class ApiStrategyShape implements Parsable {
      */
     public void setZIndex(@jakarta.annotation.Nullable final Double value) {
         this.zIndex = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link ApiStrategyShapeUpdatedAtMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ApiStrategyShapeUpdatedAt implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ApiStrategyShapeUpdatedAtMember1}
-         */
-        private ApiStrategyShapeUpdatedAtMember1 apiStrategyShapeUpdatedAtMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ApiStrategyShapeUpdatedAt}
-         */
-        @jakarta.annotation.Nonnull
-        public static ApiStrategyShapeUpdatedAt createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ApiStrategyShapeUpdatedAt result = new ApiStrategyShapeUpdatedAt();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setApiStrategyShapeUpdatedAtMember1(new ApiStrategyShapeUpdatedAtMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the ApiStrategyShape_updatedAtMember1 property value. Composed type representation for type {@link ApiStrategyShapeUpdatedAtMember1}
-         * @return a {@link ApiStrategyShapeUpdatedAtMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ApiStrategyShapeUpdatedAtMember1 getApiStrategyShapeUpdatedAtMember1() {
-            return this.apiStrategyShapeUpdatedAtMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getApiStrategyShapeUpdatedAtMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getApiStrategyShapeUpdatedAtMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getApiStrategyShapeUpdatedAtMember1());
-            }
-        }
-        /**
-         * Sets the ApiStrategyShape_updatedAtMember1 property value. Composed type representation for type {@link ApiStrategyShapeUpdatedAtMember1}
-         * @param value Value to set for the ApiStrategyShape_updatedAtMember1 property.
-         */
-        public void setApiStrategyShapeUpdatedAtMember1(@jakarta.annotation.Nullable final ApiStrategyShapeUpdatedAtMember1 value) {
-            this.apiStrategyShapeUpdatedAtMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

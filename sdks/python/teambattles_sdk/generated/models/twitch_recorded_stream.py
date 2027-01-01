@@ -5,7 +5,6 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .twitch_recorded_stream_path_timestamp import TwitchRecordedStream_path_timestamp
     from .twitch_recorded_stream_recording import TwitchRecordedStream_recording
 
 @dataclass
@@ -24,7 +23,7 @@ class TwitchRecordedStream(Parsable):
     # Channel login when the stream ran; part of the recording path.
     login: Optional[str] = None
     # Unix second used in the recording path; null unless recording is available.
-    path_timestamp: Optional[TwitchRecordedStream_path_timestamp] = None
+    path_timestamp: Optional[int] = None
     # available: found on Twitch's video CDN. unverified: not checked yet, or not found. removed: Twitch deleted it (only sent when the index keeps removed recordings).
     recording: Optional[TwitchRecordedStream_recording] = None
     # When the recording was found removed (ISO 8601), else null.
@@ -52,10 +51,8 @@ class TwitchRecordedStream(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .twitch_recorded_stream_path_timestamp import TwitchRecordedStream_path_timestamp
         from .twitch_recorded_stream_recording import TwitchRecordedStream_recording
 
-        from .twitch_recorded_stream_path_timestamp import TwitchRecordedStream_path_timestamp
         from .twitch_recorded_stream_recording import TwitchRecordedStream_recording
 
         fields: dict[str, Callable[[Any], None]] = {
@@ -64,7 +61,7 @@ class TwitchRecordedStream(Parsable):
             "game": lambda n : setattr(self, 'game', n.get_str_value()),
             "host": lambda n : setattr(self, 'host', n.get_str_value()),
             "login": lambda n : setattr(self, 'login', n.get_str_value()),
-            "path_timestamp": lambda n : setattr(self, 'path_timestamp', n.get_object_value(TwitchRecordedStream_path_timestamp)),
+            "path_timestamp": lambda n : setattr(self, 'path_timestamp', n.get_int_value()),
             "recording": lambda n : setattr(self, 'recording', n.get_enum_value(TwitchRecordedStream_recording)),
             "removed_at": lambda n : setattr(self, 'removed_at', n.get_str_value()),
             "started_at": lambda n : setattr(self, 'started_at', n.get_str_value()),
@@ -86,7 +83,7 @@ class TwitchRecordedStream(Parsable):
         writer.write_str_value("game", self.game)
         writer.write_str_value("host", self.host)
         writer.write_str_value("login", self.login)
-        writer.write_object_value("path_timestamp", self.path_timestamp)
+        writer.write_int_value("path_timestamp", self.path_timestamp)
         writer.write_enum_value("recording", self.recording)
         writer.write_str_value("removed_at", self.removed_at)
         writer.write_str_value("started_at", self.started_at)

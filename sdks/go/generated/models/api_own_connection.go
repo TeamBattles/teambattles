@@ -9,17 +9,17 @@ import (
 
 // ApiOwnConnection aPI-safe connection for the API key owner, including private fields.
 type ApiOwnConnection struct {
-    // The connectedAt property
-    connectedAt ApiOwnConnection_ApiOwnConnection_connectedAtable
+    // ISO 8601 timestamp.
+    connectedAt *string
     // Gaming platform (e.g. pc / console), when set.
     gamingPlatform *string
     // Connection ID.
     id *string
     // The isPrimary property
     isPrimary *bool
-    // True when the connection was self-reported (ownership unverified).
+    // True when the connection was typed in by hand. Use isVerified to tell whether the account is proven: an older connection that was typed in first and linked later can have both.
     isSelfReported *bool
-    // The isVerified property
+    // True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
     isVerified *bool
     // Connected platform.
     platform *string
@@ -32,90 +32,6 @@ type ApiOwnConnection struct {
     // The username property
     username *string
 }
-// ApiOwnConnection_ApiOwnConnection_connectedAt composed type wrapper for classes ApiOwnConnection_connectedAtMember1able, string
-type ApiOwnConnection_ApiOwnConnection_connectedAt struct {
-    // Composed type representation for type ApiOwnConnection_connectedAtMember1able
-    apiOwnConnection_connectedAtMember1 ApiOwnConnection_connectedAtMember1able
-    // Composed type representation for type string
-    string *string
-}
-// NewApiOwnConnection_ApiOwnConnection_connectedAt instantiates a new ApiOwnConnection_ApiOwnConnection_connectedAt and sets the default values.
-func NewApiOwnConnection_ApiOwnConnection_connectedAt()(*ApiOwnConnection_ApiOwnConnection_connectedAt) {
-    m := &ApiOwnConnection_ApiOwnConnection_connectedAt{
-    }
-    return m
-}
-// CreateApiOwnConnection_ApiOwnConnection_connectedAtFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateApiOwnConnection_ApiOwnConnection_connectedAtFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewApiOwnConnection_ApiOwnConnection_connectedAt()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateApiOwnConnection_connectedAtMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ApiOwnConnection_connectedAtMember1able); ok {
-                result.SetApiOwnConnectionConnectedAtMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetApiOwnConnectionConnectedAtMember1 gets the ApiOwnConnection_connectedAtMember1 property value. Composed type representation for type ApiOwnConnection_connectedAtMember1able
-// returns a ApiOwnConnection_connectedAtMember1able when successful
-func (m *ApiOwnConnection_ApiOwnConnection_connectedAt) GetApiOwnConnectionConnectedAtMember1()(ApiOwnConnection_connectedAtMember1able) {
-    return m.apiOwnConnection_connectedAtMember1
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ApiOwnConnection_ApiOwnConnection_connectedAt) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *ApiOwnConnection_ApiOwnConnection_connectedAt) GetIsComposedType()(bool) {
-    return true
-}
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *ApiOwnConnection_ApiOwnConnection_connectedAt) GetString()(*string) {
-    return m.string
-}
-// Serialize serializes information the current object
-func (m *ApiOwnConnection_ApiOwnConnection_connectedAt) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetApiOwnConnectionConnectedAtMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetApiOwnConnectionConnectedAtMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetApiOwnConnectionConnectedAtMember1 sets the ApiOwnConnection_connectedAtMember1 property value. Composed type representation for type ApiOwnConnection_connectedAtMember1able
-func (m *ApiOwnConnection_ApiOwnConnection_connectedAt) SetApiOwnConnectionConnectedAtMember1(value ApiOwnConnection_connectedAtMember1able)() {
-    m.apiOwnConnection_connectedAtMember1 = value
-}
-// SetString sets the string property value. Composed type representation for type string
-func (m *ApiOwnConnection_ApiOwnConnection_connectedAt) SetString(value *string)() {
-    m.string = value
-}
-type ApiOwnConnection_ApiOwnConnection_connectedAtable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetApiOwnConnectionConnectedAtMember1()(ApiOwnConnection_connectedAtMember1able)
-    GetString()(*string)
-    SetApiOwnConnectionConnectedAtMember1(value ApiOwnConnection_connectedAtMember1able)()
-    SetString(value *string)()
-}
 // NewApiOwnConnection instantiates a new ApiOwnConnection and sets the default values.
 func NewApiOwnConnection()(*ApiOwnConnection) {
     m := &ApiOwnConnection{
@@ -127,9 +43,9 @@ func NewApiOwnConnection()(*ApiOwnConnection) {
 func CreateApiOwnConnectionFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
     return NewApiOwnConnection(), nil
 }
-// GetConnectedAt gets the connectedAt property value. The connectedAt property
-// returns a ApiOwnConnection_ApiOwnConnection_connectedAtable when successful
-func (m *ApiOwnConnection) GetConnectedAt()(ApiOwnConnection_ApiOwnConnection_connectedAtable) {
+// GetConnectedAt gets the connectedAt property value. ISO 8601 timestamp.
+// returns a *string when successful
+func (m *ApiOwnConnection) GetConnectedAt()(*string) {
     return m.connectedAt
 }
 // GetFieldDeserializers the deserialization information for the current model
@@ -137,12 +53,12 @@ func (m *ApiOwnConnection) GetConnectedAt()(ApiOwnConnection_ApiOwnConnection_co
 func (m *ApiOwnConnection) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
     res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
     res["connectedAt"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateApiOwnConnection_ApiOwnConnection_connectedAtFromDiscriminatorValue)
+        val, err := n.GetStringValue()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetConnectedAt(val.(ApiOwnConnection_ApiOwnConnection_connectedAtable))
+            m.SetConnectedAt(val)
         }
         return nil
     }
@@ -263,12 +179,12 @@ func (m *ApiOwnConnection) GetId()(*string) {
 func (m *ApiOwnConnection) GetIsPrimary()(*bool) {
     return m.isPrimary
 }
-// GetIsSelfReported gets the isSelfReported property value. True when the connection was self-reported (ownership unverified).
+// GetIsSelfReported gets the isSelfReported property value. True when the connection was typed in by hand. Use isVerified to tell whether the account is proven: an older connection that was typed in first and linked later can have both.
 // returns a *bool when successful
 func (m *ApiOwnConnection) GetIsSelfReported()(*bool) {
     return m.isSelfReported
 }
-// GetIsVerified gets the isVerified property value. The isVerified property
+// GetIsVerified gets the isVerified property value. True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
 // returns a *bool when successful
 func (m *ApiOwnConnection) GetIsVerified()(*bool) {
     return m.isVerified
@@ -301,7 +217,7 @@ func (m *ApiOwnConnection) GetUsername()(*string) {
 // Serialize serializes information the current object
 func (m *ApiOwnConnection) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
     {
-        err := writer.WriteObjectValue("connectedAt", m.GetConnectedAt())
+        err := writer.WriteStringValue("connectedAt", m.GetConnectedAt())
         if err != nil {
             return err
         }
@@ -368,8 +284,8 @@ func (m *ApiOwnConnection) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
     }
     return nil
 }
-// SetConnectedAt sets the connectedAt property value. The connectedAt property
-func (m *ApiOwnConnection) SetConnectedAt(value ApiOwnConnection_ApiOwnConnection_connectedAtable)() {
+// SetConnectedAt sets the connectedAt property value. ISO 8601 timestamp.
+func (m *ApiOwnConnection) SetConnectedAt(value *string)() {
     m.connectedAt = value
 }
 // SetGamingPlatform sets the gamingPlatform property value. Gaming platform (e.g. pc / console), when set.
@@ -384,11 +300,11 @@ func (m *ApiOwnConnection) SetId(value *string)() {
 func (m *ApiOwnConnection) SetIsPrimary(value *bool)() {
     m.isPrimary = value
 }
-// SetIsSelfReported sets the isSelfReported property value. True when the connection was self-reported (ownership unverified).
+// SetIsSelfReported sets the isSelfReported property value. True when the connection was typed in by hand. Use isVerified to tell whether the account is proven: an older connection that was typed in first and linked later can have both.
 func (m *ApiOwnConnection) SetIsSelfReported(value *bool)() {
     m.isSelfReported = value
 }
-// SetIsVerified sets the isVerified property value. The isVerified property
+// SetIsVerified sets the isVerified property value. True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
 func (m *ApiOwnConnection) SetIsVerified(value *bool)() {
     m.isVerified = value
 }
@@ -414,7 +330,7 @@ func (m *ApiOwnConnection) SetUsername(value *string)() {
 }
 type ApiOwnConnectionable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetConnectedAt()(ApiOwnConnection_ApiOwnConnection_connectedAtable)
+    GetConnectedAt()(*string)
     GetGamingPlatform()(*string)
     GetId()(*string)
     GetIsPrimary()(*bool)
@@ -425,7 +341,7 @@ type ApiOwnConnectionable interface {
     GetShowOnProfile()(*bool)
     GetUrl()(*string)
     GetUsername()(*string)
-    SetConnectedAt(value ApiOwnConnection_ApiOwnConnection_connectedAtable)()
+    SetConnectedAt(value *string)()
     SetGamingPlatform(value *string)()
     SetId(value *string)()
     SetIsPrimary(value *bool)()

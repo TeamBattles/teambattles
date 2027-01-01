@@ -28,7 +28,7 @@ public class WebhookEndpoint implements Parsable {
      */
     private String id;
     /**
-     * Whether the endpoint receives deliveries.
+     * Whether the endpoint is turned on. All endpoints but those for a league also read false while they can&apos;t get events: from a week after your developer plan ended, after you lost the role in the team or organization, or after that was deleted. An endpoint for a league reads false once the league is shut down.
      */
     private Boolean isActive;
     /**
@@ -44,7 +44,7 @@ public class WebhookEndpoint implements Parsable {
      */
     private Double lastFailedAt;
     /**
-     * Stringified bound scope id.
+     * What it is for: the id of the user, league, team or organization, or the slug of the game.
      */
     private String scopeId;
     /**
@@ -128,7 +128,7 @@ public class WebhookEndpoint implements Parsable {
         return this.id;
     }
     /**
-     * Gets the isActive property value. Whether the endpoint receives deliveries.
+     * Gets the isActive property value. Whether the endpoint is turned on. All endpoints but those for a league also read false while they can&apos;t get events: from a week after your developer plan ended, after you lost the role in the team or organization, or after that was deleted. An endpoint for a league reads false once the league is shut down.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -160,7 +160,7 @@ public class WebhookEndpoint implements Parsable {
         return this.lastFailedAt;
     }
     /**
-     * Gets the scopeId property value. Stringified bound scope id.
+     * Gets the scopeId property value. What it is for: the id of the user, league, team or organization, or the slug of the game.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -248,7 +248,7 @@ public class WebhookEndpoint implements Parsable {
         this.id = value;
     }
     /**
-     * Sets the isActive property value. Whether the endpoint receives deliveries.
+     * Sets the isActive property value. Whether the endpoint is turned on. All endpoints but those for a league also read false while they can&apos;t get events: from a week after your developer plan ended, after you lost the role in the team or organization, or after that was deleted. An endpoint for a league reads false once the league is shut down.
      * @param value Value to set for the isActive property.
      */
     public void setIsActive(@jakarta.annotation.Nullable final Boolean value) {
@@ -276,7 +276,7 @@ public class WebhookEndpoint implements Parsable {
         this.lastFailedAt = value;
     }
     /**
-     * Sets the scopeId property value. Stringified bound scope id.
+     * Sets the scopeId property value. What it is for: the id of the user, league, team or organization, or the slug of the game.
      * @param value Value to set for the scopeId property.
      */
     public void setScopeId(@jakarta.annotation.Nullable final String value) {

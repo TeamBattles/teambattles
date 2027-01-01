@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+ * One match, without its lobby code.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ApiMatchDetail implements Parsable {
@@ -67,6 +67,10 @@ public class ApiMatchDetail implements Parsable {
      * The publishStatus property
      */
     private String publishStatus;
+    /**
+     * The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+     */
+    private ReachedObjectivesOutput reachedObjectives;
     /**
      * The region property
      */
@@ -163,7 +167,7 @@ public class ApiMatchDetail implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(22);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(23);
         deserializerMap.put("acceptedTeam", (n) -> { this.setAcceptedTeam(n.getObjectValue(ApiMatchTeam::createFromDiscriminatorValue)); });
         deserializerMap.put("bestOf", (n) -> { this.setBestOf(n.getIntegerValue()); });
         deserializerMap.put("challengedTeam", (n) -> { this.setChallengedTeam(n.getObjectValue(ApiMatchTeam::createFromDiscriminatorValue)); });
@@ -178,6 +182,7 @@ public class ApiMatchDetail implements Parsable {
         deserializerMap.put("matchType", (n) -> { this.setMatchType(n.getStringValue()); });
         deserializerMap.put("platform", (n) -> { this.setPlatform(n.getStringValue()); });
         deserializerMap.put("publishStatus", (n) -> { this.setPublishStatus(n.getStringValue()); });
+        deserializerMap.put("reachedObjectives", (n) -> { this.setReachedObjectives(n.getObjectValue(ReachedObjectivesOutput::createFromDiscriminatorValue)); });
         deserializerMap.put("region", (n) -> { this.setRegion(n.getStringValue()); });
         deserializerMap.put("scheduledAt", (n) -> { this.setScheduledAt(n.getStringValue()); });
         deserializerMap.put("selectedMaps", (n) -> { this.setSelectedMaps(n.getCollectionOfPrimitiveValues(String.class)); });
@@ -251,6 +256,14 @@ public class ApiMatchDetail implements Parsable {
     @jakarta.annotation.Nullable
     public String getPublishStatus() {
         return this.publishStatus;
+    }
+    /**
+     * Gets the reachedObjectives property value. The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+     * @return a {@link ReachedObjectivesOutput}
+     */
+    @jakarta.annotation.Nullable
+    public ReachedObjectivesOutput getReachedObjectives() {
+        return this.reachedObjectives;
     }
     /**
      * Gets the region property value. The region property
@@ -336,6 +349,7 @@ public class ApiMatchDetail implements Parsable {
         writer.writeStringValue("matchType", this.getMatchType());
         writer.writeStringValue("platform", this.getPlatform());
         writer.writeStringValue("publishStatus", this.getPublishStatus());
+        writer.writeObjectValue("reachedObjectives", this.getReachedObjectives());
         writer.writeStringValue("region", this.getRegion());
         writer.writeStringValue("scheduledAt", this.getScheduledAt());
         writer.writeCollectionOfPrimitiveValues("selectedMaps", this.getSelectedMaps());
@@ -442,6 +456,13 @@ public class ApiMatchDetail implements Parsable {
      */
     public void setPublishStatus(@jakarta.annotation.Nullable final String value) {
         this.publishStatus = value;
+    }
+    /**
+     * Sets the reachedObjectives property value. The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+     * @param value Value to set for the reachedObjectives property.
+     */
+    public void setReachedObjectives(@jakarta.annotation.Nullable final ReachedObjectivesOutput value) {
+        this.reachedObjectives = value;
     }
     /**
      * Sets the region property value. The region property

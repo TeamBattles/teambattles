@@ -7,7 +7,7 @@ import './league_seasons_seasons.dart';
 class LeagueSeasons implements Parsable {
     ///  Number of seasons returned.
     int? count;
-    ///  Season documents for the league.
+    ///  Season documents for the league. createdBy is null and createdAsStaff is true when TeamBattles staff created the season as Platform Staff.
     Iterable<LeagueSeasonsSeasons>? seasons;
     ///  Response generation time (ISO 8601).
     String? timestamp;

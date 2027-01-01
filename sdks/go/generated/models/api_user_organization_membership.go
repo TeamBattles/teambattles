@@ -13,8 +13,8 @@ type ApiUserOrganizationMembership struct {
     avatarUrl *string
     // Organization ID.
     id *string
-    // The joinedAt property
-    joinedAt ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAtable
+    // ISO 8601 timestamp.
+    joinedAt *string
     // Organization name.
     name *string
     // The role property
@@ -25,90 +25,6 @@ type ApiUserOrganizationMembership struct {
     tag *string
     // Public profile visibility setting.
     visibility *ProfileVisibility
-}
-// ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAt composed type wrapper for classes ApiUserOrganizationMembership_joinedAtMember1able, string
-type ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAt struct {
-    // Composed type representation for type ApiUserOrganizationMembership_joinedAtMember1able
-    apiUserOrganizationMembership_joinedAtMember1 ApiUserOrganizationMembership_joinedAtMember1able
-    // Composed type representation for type string
-    string *string
-}
-// NewApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAt instantiates a new ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAt and sets the default values.
-func NewApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAt()(*ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAt) {
-    m := &ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAt{
-    }
-    return m
-}
-// CreateApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAtFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAtFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAt()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateApiUserOrganizationMembership_joinedAtMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ApiUserOrganizationMembership_joinedAtMember1able); ok {
-                result.SetApiUserOrganizationMembershipJoinedAtMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetApiUserOrganizationMembershipJoinedAtMember1 gets the ApiUserOrganizationMembership_joinedAtMember1 property value. Composed type representation for type ApiUserOrganizationMembership_joinedAtMember1able
-// returns a ApiUserOrganizationMembership_joinedAtMember1able when successful
-func (m *ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAt) GetApiUserOrganizationMembershipJoinedAtMember1()(ApiUserOrganizationMembership_joinedAtMember1able) {
-    return m.apiUserOrganizationMembership_joinedAtMember1
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAt) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAt) GetIsComposedType()(bool) {
-    return true
-}
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAt) GetString()(*string) {
-    return m.string
-}
-// Serialize serializes information the current object
-func (m *ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAt) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetApiUserOrganizationMembershipJoinedAtMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetApiUserOrganizationMembershipJoinedAtMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetApiUserOrganizationMembershipJoinedAtMember1 sets the ApiUserOrganizationMembership_joinedAtMember1 property value. Composed type representation for type ApiUserOrganizationMembership_joinedAtMember1able
-func (m *ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAt) SetApiUserOrganizationMembershipJoinedAtMember1(value ApiUserOrganizationMembership_joinedAtMember1able)() {
-    m.apiUserOrganizationMembership_joinedAtMember1 = value
-}
-// SetString sets the string property value. Composed type representation for type string
-func (m *ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAt) SetString(value *string)() {
-    m.string = value
-}
-type ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAtable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetApiUserOrganizationMembershipJoinedAtMember1()(ApiUserOrganizationMembership_joinedAtMember1able)
-    GetString()(*string)
-    SetApiUserOrganizationMembershipJoinedAtMember1(value ApiUserOrganizationMembership_joinedAtMember1able)()
-    SetString(value *string)()
 }
 // NewApiUserOrganizationMembership instantiates a new ApiUserOrganizationMembership and sets the default values.
 func NewApiUserOrganizationMembership()(*ApiUserOrganizationMembership) {
@@ -151,12 +67,12 @@ func (m *ApiUserOrganizationMembership) GetFieldDeserializers()(map[string]func(
         return nil
     }
     res["joinedAt"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAtFromDiscriminatorValue)
+        val, err := n.GetStringValue()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetJoinedAt(val.(ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAtable))
+            m.SetJoinedAt(val)
         }
         return nil
     }
@@ -217,9 +133,9 @@ func (m *ApiUserOrganizationMembership) GetFieldDeserializers()(map[string]func(
 func (m *ApiUserOrganizationMembership) GetId()(*string) {
     return m.id
 }
-// GetJoinedAt gets the joinedAt property value. The joinedAt property
-// returns a ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAtable when successful
-func (m *ApiUserOrganizationMembership) GetJoinedAt()(ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAtable) {
+// GetJoinedAt gets the joinedAt property value. ISO 8601 timestamp.
+// returns a *string when successful
+func (m *ApiUserOrganizationMembership) GetJoinedAt()(*string) {
     return m.joinedAt
 }
 // GetName gets the name property value. Organization name.
@@ -262,7 +178,7 @@ func (m *ApiUserOrganizationMembership) Serialize(writer i878a80d2330e89d2689638
         }
     }
     {
-        err := writer.WriteObjectValue("joinedAt", m.GetJoinedAt())
+        err := writer.WriteStringValue("joinedAt", m.GetJoinedAt())
         if err != nil {
             return err
         }
@@ -308,8 +224,8 @@ func (m *ApiUserOrganizationMembership) SetAvatarUrl(value *string)() {
 func (m *ApiUserOrganizationMembership) SetId(value *string)() {
     m.id = value
 }
-// SetJoinedAt sets the joinedAt property value. The joinedAt property
-func (m *ApiUserOrganizationMembership) SetJoinedAt(value ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAtable)() {
+// SetJoinedAt sets the joinedAt property value. ISO 8601 timestamp.
+func (m *ApiUserOrganizationMembership) SetJoinedAt(value *string)() {
     m.joinedAt = value
 }
 // SetName sets the name property value. Organization name.
@@ -336,7 +252,7 @@ type ApiUserOrganizationMembershipable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetAvatarUrl()(*string)
     GetId()(*string)
-    GetJoinedAt()(ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAtable)
+    GetJoinedAt()(*string)
     GetName()(*string)
     GetRole()(*string)
     GetSlug()(*string)
@@ -344,7 +260,7 @@ type ApiUserOrganizationMembershipable interface {
     GetVisibility()(*ProfileVisibility)
     SetAvatarUrl(value *string)()
     SetId(value *string)()
-    SetJoinedAt(value ApiUserOrganizationMembership_ApiUserOrganizationMembership_joinedAtable)()
+    SetJoinedAt(value *string)()
     SetName(value *string)()
     SetRole(value *string)()
     SetSlug(value *string)()

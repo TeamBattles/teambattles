@@ -12,7 +12,7 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class TournamentApplicationsResponse implements Parsable {
     /**
-     * Participant rows in PENDING status only. Approved, denied, withdrawn, and disqualified entries are not applications and appear on the participants endpoint instead.
+     * Participant rows in PENDING status only. All other entries are not open applications and appear on the participants endpoint instead.
      */
     private java.util.List<TournamentApplication> applications;
     /**
@@ -34,7 +34,7 @@ public class TournamentApplicationsResponse implements Parsable {
         return new TournamentApplicationsResponse();
     }
     /**
-     * Gets the applications property value. Participant rows in PENDING status only. Approved, denied, withdrawn, and disqualified entries are not applications and appear on the participants endpoint instead.
+     * Gets the applications property value. Participant rows in PENDING status only. All other entries are not open applications and appear on the participants endpoint instead.
      * @return a {@link java.util.List<TournamentApplication>}
      */
     @jakarta.annotation.Nullable
@@ -80,7 +80,7 @@ public class TournamentApplicationsResponse implements Parsable {
         writer.writeStringValue("timestamp", this.getTimestamp());
     }
     /**
-     * Sets the applications property value. Participant rows in PENDING status only. Approved, denied, withdrawn, and disqualified entries are not applications and appear on the participants endpoint instead.
+     * Sets the applications property value. Participant rows in PENDING status only. All other entries are not open applications and appear on the participants endpoint instead.
      * @param value Value to set for the applications property.
      */
     public void setApplications(@jakarta.annotation.Nullable final java.util.List<TournamentApplication> value) {

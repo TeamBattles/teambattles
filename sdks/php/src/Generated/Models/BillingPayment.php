@@ -12,7 +12,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class BillingPayment implements Parsable 
 {
     /**
-     * @var string|null $amount Total amount as a decimal string.
+     * @var string|null $amount Total amount in the smallest unit of the currency, as a string: "1999" is 19.99 USD.
     */
     private ?string $amount = null;
     
@@ -61,7 +61,7 @@ class BillingPayment implements Parsable
     }
 
     /**
-     * Gets the amount property value. Total amount as a decimal string.
+     * Gets the amount property value. Total amount in the smallest unit of the currency, as a string: "1999" is 19.99 USD.
      * @return string|null
     */
     public function getAmount(): ?string {
@@ -158,7 +158,7 @@ class BillingPayment implements Parsable
     }
 
     /**
-     * Sets the amount property value. Total amount as a decimal string.
+     * Sets the amount property value. Total amount in the smallest unit of the currency, as a string: "1999" is 19.99 USD.
      * @param string|null $value Value to set for the amount property.
     */
     public function setAmount(?string $value): void {

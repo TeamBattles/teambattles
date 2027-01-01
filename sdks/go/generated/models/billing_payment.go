@@ -9,7 +9,7 @@ import (
 
 // BillingPayment one payment made by the API key owner.
 type BillingPayment struct {
-    // Total amount as a decimal string.
+    // Total amount in the smallest unit of the currency, as a string: "1999" is 19.99 USD.
     amount *string
     // ISO 8601 timestamp.
     createdAt *string
@@ -37,7 +37,7 @@ func NewBillingPayment()(*BillingPayment) {
 func CreateBillingPaymentFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
     return NewBillingPayment(), nil
 }
-// GetAmount gets the amount property value. Total amount as a decimal string.
+// GetAmount gets the amount property value. Total amount in the smallest unit of the currency, as a string: "1999" is 19.99 USD.
 // returns a *string when successful
 func (m *BillingPayment) GetAmount()(*string) {
     return m.amount
@@ -228,7 +228,7 @@ func (m *BillingPayment) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
     }
     return nil
 }
-// SetAmount sets the amount property value. Total amount as a decimal string.
+// SetAmount sets the amount property value. Total amount in the smallest unit of the currency, as a string: "1999" is 19.99 USD.
 func (m *BillingPayment) SetAmount(value *string)() {
     m.amount = value
 }

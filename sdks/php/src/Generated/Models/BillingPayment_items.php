@@ -9,9 +9,14 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class BillingPayment_items implements Parsable 
 {
     /**
-     * @var string|null $amount Line amount as a decimal string.
+     * @var string|null $amount Line amount in the smallest unit of the currency, as a string.
     */
     private ?string $amount = null;
+    
+    /**
+     * @var string|null $name What was bought, for example "Premium" or "Premium (Annual)". Left out when the product is not in the catalog.
+    */
+    private ?string $name = null;
     
     /**
      * @var int|null $quantity The quantity property
@@ -19,7 +24,7 @@ class BillingPayment_items implements Parsable
     private ?int $quantity = null;
     
     /**
-     * @var string|null $sku Purchased item key.
+     * @var string|null $sku Key of a one-time item, or the payment provider's product id for a plan. Use name to tell plans apart.
     */
     private ?string $sku = null;
     
@@ -33,7 +38,7 @@ class BillingPayment_items implements Parsable
     }
 
     /**
-     * Gets the amount property value. Line amount as a decimal string.
+     * Gets the amount property value. Line amount in the smallest unit of the currency, as a string.
      * @return string|null
     */
     public function getAmount(): ?string {
@@ -48,9 +53,18 @@ class BillingPayment_items implements Parsable
         $o = $this;
         return  [
             'amount' => fn(ParseNode $n) => $o->setAmount($n->getStringValue()),
+            'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'quantity' => fn(ParseNode $n) => $o->setQuantity($n->getIntegerValue()),
             'sku' => fn(ParseNode $n) => $o->setSku($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the name property value. What was bought, for example "Premium" or "Premium (Annual)". Left out when the product is not in the catalog.
+     * @return string|null
+    */
+    public function getName(): ?string {
+        return $this->name;
     }
 
     /**
@@ -62,7 +76,7 @@ class BillingPayment_items implements Parsable
     }
 
     /**
-     * Gets the sku property value. Purchased item key.
+     * Gets the sku property value. Key of a one-time item, or the payment provider's product id for a plan. Use name to tell plans apart.
      * @return string|null
     */
     public function getSku(): ?string {
@@ -75,16 +89,25 @@ class BillingPayment_items implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('amount', $this->getAmount());
+        $writer->writeStringValue('name', $this->getName());
         $writer->writeIntegerValue('quantity', $this->getQuantity());
         $writer->writeStringValue('sku', $this->getSku());
     }
 
     /**
-     * Sets the amount property value. Line amount as a decimal string.
+     * Sets the amount property value. Line amount in the smallest unit of the currency, as a string.
      * @param string|null $value Value to set for the amount property.
     */
     public function setAmount(?string $value): void {
         $this->amount = $value;
+    }
+
+    /**
+     * Sets the name property value. What was bought, for example "Premium" or "Premium (Annual)". Left out when the product is not in the catalog.
+     * @param string|null $value Value to set for the name property.
+    */
+    public function setName(?string $value): void {
+        $this->name = $value;
     }
 
     /**
@@ -96,7 +119,7 @@ class BillingPayment_items implements Parsable
     }
 
     /**
-     * Sets the sku property value. Purchased item key.
+     * Sets the sku property value. Key of a one-time item, or the payment provider's product id for a plan. Use name to tell plans apart.
      * @param string|null $value Value to set for the sku property.
     */
     public function setSku(?string $value): void {

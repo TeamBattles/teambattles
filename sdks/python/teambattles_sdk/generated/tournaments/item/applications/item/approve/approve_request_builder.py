@@ -32,7 +32,7 @@ class ApproveRequestBuilder(BaseRequestBuilder):
     
     async def post(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[TournamentWriteAck]:
         """
-        Approves a PENDING application, moving the team into the tournament and incrementing the participant count. Answers 409 error_tournament_full when the tournament is at capacity and 400 error_invalid_input when the application is not pending. Requires the tournaments registration capability and MANAGER authority on the tournament - a tournament MODERATOR qualifies. A participant belonging to another tournament answers 404, identically to an unknown one.
+        Approves a PENDING application, moving the team into the tournament and incrementing the participant count. Answers 409 error_tournament_full when the tournament is at capacity, 400 error_invalid_input when the application is not pending, 403 error_roster_connection_required when a player of its roster has not linked the account the game asks for (`details` lists their IDs), and 400 error_registration_closed once the tournament has started, is over or was cancelled. A running SWISS still takes teams while another round will follow, and pairs them from the next round on. When its last round begins, it answers 400 error_registration_closed too, and the teams that still wait are denied. Requires the tournaments registration capability and MANAGER authority on the tournament - a tournament MODERATOR qualifies. A participant belonging to another tournament answers 404, identically to an unknown one.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[TournamentWriteAck]
         """
@@ -58,7 +58,7 @@ class ApproveRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Approves a PENDING application, moving the team into the tournament and incrementing the participant count. Answers 409 error_tournament_full when the tournament is at capacity and 400 error_invalid_input when the application is not pending. Requires the tournaments registration capability and MANAGER authority on the tournament - a tournament MODERATOR qualifies. A participant belonging to another tournament answers 404, identically to an unknown one.
+        Approves a PENDING application, moving the team into the tournament and incrementing the participant count. Answers 409 error_tournament_full when the tournament is at capacity, 400 error_invalid_input when the application is not pending, 403 error_roster_connection_required when a player of its roster has not linked the account the game asks for (`details` lists their IDs), and 400 error_registration_closed once the tournament has started, is over or was cancelled. A running SWISS still takes teams while another round will follow, and pairs them from the next round on. When its last round begins, it answers 400 error_registration_closed too, and the teams that still wait are denied. Requires the tournaments registration capability and MANAGER authority on the tournament - a tournament MODERATOR qualifies. A participant belonging to another tournament answers 404, identically to an unknown one.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

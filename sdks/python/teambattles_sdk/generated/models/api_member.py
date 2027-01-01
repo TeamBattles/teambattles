@@ -5,7 +5,6 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .api_member_joined_at import ApiMember_joinedAt
     from .api_user_profile import ApiUserProfile
 
 @dataclass
@@ -15,8 +14,8 @@ class ApiMember(Parsable):
     """
     # Membership row ID.
     id: Optional[str] = None
-    # The joinedAt property
-    joined_at: Optional[ApiMember_joinedAt] = None
+    # ISO 8601 timestamp.
+    joined_at: Optional[str] = None
     # Role label within the team or organization.
     role: Optional[str] = None
     # API-safe public user profile.
@@ -38,15 +37,13 @@ class ApiMember(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .api_member_joined_at import ApiMember_joinedAt
         from .api_user_profile import ApiUserProfile
 
-        from .api_member_joined_at import ApiMember_joinedAt
         from .api_user_profile import ApiUserProfile
 
         fields: dict[str, Callable[[Any], None]] = {
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
-            "joinedAt": lambda n : setattr(self, 'joined_at', n.get_object_value(ApiMember_joinedAt)),
+            "joinedAt": lambda n : setattr(self, 'joined_at', n.get_str_value()),
             "role": lambda n : setattr(self, 'role', n.get_str_value()),
             "user": lambda n : setattr(self, 'user', n.get_object_value(ApiUserProfile)),
         }
@@ -61,7 +58,7 @@ class ApiMember(Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_str_value("id", self.id)
-        writer.write_object_value("joinedAt", self.joined_at)
+        writer.write_str_value("joinedAt", self.joined_at)
         writer.write_str_value("role", self.role)
         writer.write_object_value("user", self.user)
     

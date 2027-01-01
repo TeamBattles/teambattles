@@ -70,7 +70,7 @@ module TeamBattlesSdk
                         "streamUrl" => lambda {|n| @stream_url = n.get_string_value() },
                         "thumbnailUrl" => lambda {|n| @thumbnail_url = n.get_string_value() },
                         "title" => lambda {|n| @title = n.get_string_value() },
-                        "viewerCount" => lambda {|n| @viewer_count = n.get_object_value(lambda {|pn| ApiPrimaryStream::ApiPrimaryStreamViewerCount.create_from_discriminator_value(pn) }) },
+                        "viewerCount" => lambda {|n| @viewer_count = n.get_number_value() },
                     }
                 end
                 ## 
@@ -117,7 +117,7 @@ module TeamBattlesSdk
                     writer.write_string_value("streamUrl", @stream_url)
                     writer.write_string_value("thumbnailUrl", @thumbnail_url)
                     writer.write_string_value("title", @title)
-                    writer.write_object_value("viewerCount", @viewer_count)
+                    writer.write_number_value("viewerCount", @viewer_count)
                 end
                 ## 
                 ## Gets the startedAt property value. Stream start time (platform-provided ISO timestamp), when known.
@@ -181,7 +181,7 @@ module TeamBattlesSdk
                 end
                 ## 
                 ## Gets the viewerCount property value. Current viewer count, when known.
-                ## @return a api_primary_stream_viewer_count
+                ## @return a integer
                 ## 
                 def viewer_count
                     return @viewer_count
@@ -193,77 +193,6 @@ module TeamBattlesSdk
                 ## 
                 def viewer_count=(value)
                     @viewer_count = value
-                end
-
-                ## 
-                # Composed type wrapper for classes ApiPrimaryStreamViewerCountMember1, number
-                class ApiPrimaryStreamViewerCount
-                    include MicrosoftKiotaAbstractions::Parsable
-                    ## 
-                    # Composed type representation for type ApiPrimaryStreamViewerCountMember1
-                    @api_primary_stream_viewer_count_member1
-                    ## 
-                    # Composed type representation for type number
-                    @integer
-                    ## 
-                    ## Gets the ApiPrimaryStream_viewerCountMember1 property value. Composed type representation for type ApiPrimaryStreamViewerCountMember1
-                    ## @return a api_primary_stream_viewer_count_member1
-                    ## 
-                    def api_primary_stream_viewer_count_member1
-                        return @api_primary_stream_viewer_count_member1
-                    end
-                    ## 
-                    ## Sets the ApiPrimaryStream_viewerCountMember1 property value. Composed type representation for type ApiPrimaryStreamViewerCountMember1
-                    ## @param value Value to set for the ApiPrimaryStream_viewerCountMember1 property.
-                    ## @return a void
-                    ## 
-                    def api_primary_stream_viewer_count_member1=(value)
-                        @api_primary_stream_viewer_count_member1 = value
-                    end
-                    ## 
-                    ## Creates a new instance of the appropriate class based on discriminator value
-                    ## @param parse_node The parse node to use to read the discriminator value and create the object
-                    ## @return a api_primary_stream_viewer_count
-                    ## 
-                    def self.create_from_discriminator_value(parse_node)
-                        raise StandardError, 'parse_node cannot be null' if parse_node.nil?
-                        return ApiPrimaryStreamViewerCount.new
-                    end
-                    ## 
-                    ## The deserialization information for the current model
-                    ## @return a i_dictionary
-                    ## 
-                    def get_field_deserializers()
-                        return {
-                            "ApiPrimaryStream_viewerCountMember1" => lambda {|n| @api_primary_stream_viewer_count_member1 = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::ApiPrimaryStreamViewerCountMember1.create_from_discriminator_value(pn) }) },
-                            "integer" => lambda {|n| @integer = n.get_number_value() },
-                        }
-                    end
-                    ## 
-                    ## Gets the integer property value. Composed type representation for type number
-                    ## @return a integer
-                    ## 
-                    def integer
-                        return @integer
-                    end
-                    ## 
-                    ## Sets the integer property value. Composed type representation for type number
-                    ## @param value Value to set for the integer property.
-                    ## @return a void
-                    ## 
-                    def integer=(value)
-                        @integer = value
-                    end
-                    ## 
-                    ## Serializes information the current object
-                    ## @param writer Serialization writer to use to serialize this model
-                    ## @return a void
-                    ## 
-                    def serialize(writer)
-                        raise StandardError, 'writer cannot be null' if writer.nil?
-                        writer.write_object_value("ApiPrimaryStream_viewerCountMember1", @api_primary_stream_viewer_count_member1)
-                        writer.write_number_value("integer", @integer)
-                    end
                 end
             end
         end

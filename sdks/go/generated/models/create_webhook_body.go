@@ -7,7 +7,7 @@ import (
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-// CreateWebhookBody create a webhook endpoint in the caller's scope.
+// CreateWebhookBody create a webhook endpoint in the caller's scope, or for one league, team or organization. Send at most one of leagueId, teamId and organizationId.
 type CreateWebhookBody struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
@@ -17,6 +17,10 @@ type CreateWebhookBody struct {
     label *string
     // League id - creates a league-scoped endpoint; requires current league ADMIN membership; gated on the league owner's plan.
     leagueId *string
+    // Organization id - creates an endpoint for the events of that organization, its teams and the tournaments it hosts; requires that you are its OWNER or an ADMIN.
+    organizationId *string
+    // Team id - creates an endpoint for the events of that team and its matches; requires that you are its captain or a co-captain.
+    teamId *string
     // HTTPS endpoint URL. Private/loopback/metadata hosts are rejected.
     url *string
 }
@@ -82,6 +86,26 @@ func (m *CreateWebhookBody) GetFieldDeserializers()(map[string]func(i878a80d2330
         }
         return nil
     }
+    res["organizationId"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetOrganizationId(val)
+        }
+        return nil
+    }
+    res["teamId"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetTeamId(val)
+        }
+        return nil
+    }
     res["url"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetStringValue()
         if err != nil {
@@ -104,6 +128,16 @@ func (m *CreateWebhookBody) GetLabel()(*string) {
 func (m *CreateWebhookBody) GetLeagueId()(*string) {
     return m.leagueId
 }
+// GetOrganizationId gets the organizationId property value. Organization id - creates an endpoint for the events of that organization, its teams and the tournaments it hosts; requires that you are its OWNER or an ADMIN.
+// returns a *string when successful
+func (m *CreateWebhookBody) GetOrganizationId()(*string) {
+    return m.organizationId
+}
+// GetTeamId gets the teamId property value. Team id - creates an endpoint for the events of that team and its matches; requires that you are its captain or a co-captain.
+// returns a *string when successful
+func (m *CreateWebhookBody) GetTeamId()(*string) {
+    return m.teamId
+}
 // GetUrl gets the url property value. HTTPS endpoint URL. Private/loopback/metadata hosts are rejected.
 // returns a *string when successful
 func (m *CreateWebhookBody) GetUrl()(*string) {
@@ -125,6 +159,18 @@ func (m *CreateWebhookBody) Serialize(writer i878a80d2330e89d26896388a3f487eef27
     }
     {
         err := writer.WriteStringValue("leagueId", m.GetLeagueId())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("organizationId", m.GetOrganizationId())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("teamId", m.GetTeamId())
         if err != nil {
             return err
         }
@@ -159,6 +205,14 @@ func (m *CreateWebhookBody) SetLabel(value *string)() {
 func (m *CreateWebhookBody) SetLeagueId(value *string)() {
     m.leagueId = value
 }
+// SetOrganizationId sets the organizationId property value. Organization id - creates an endpoint for the events of that organization, its teams and the tournaments it hosts; requires that you are its OWNER or an ADMIN.
+func (m *CreateWebhookBody) SetOrganizationId(value *string)() {
+    m.organizationId = value
+}
+// SetTeamId sets the teamId property value. Team id - creates an endpoint for the events of that team and its matches; requires that you are its captain or a co-captain.
+func (m *CreateWebhookBody) SetTeamId(value *string)() {
+    m.teamId = value
+}
 // SetUrl sets the url property value. HTTPS endpoint URL. Private/loopback/metadata hosts are rejected.
 func (m *CreateWebhookBody) SetUrl(value *string)() {
     m.url = value
@@ -169,9 +223,13 @@ type CreateWebhookBodyable interface {
     GetEvents()([]string)
     GetLabel()(*string)
     GetLeagueId()(*string)
+    GetOrganizationId()(*string)
+    GetTeamId()(*string)
     GetUrl()(*string)
     SetEvents(value []string)()
     SetLabel(value *string)()
     SetLeagueId(value *string)()
+    SetOrganizationId(value *string)()
+    SetTeamId(value *string)()
     SetUrl(value *string)()
 }

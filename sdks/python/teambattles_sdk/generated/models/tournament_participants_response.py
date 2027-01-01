@@ -14,7 +14,7 @@ class TournamentParticipantsResponse(Parsable):
     """
     # Number of participants returned.
     count: Optional[int] = None
-    # Every participant row for the tournament, in creation order.
+    # The entries you may see, in the order they were created.
     participants: Optional[list[TournamentParticipant]] = None
     # Response generation time (ISO 8601).
     timestamp: Optional[str] = None

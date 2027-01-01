@@ -22,7 +22,7 @@ namespace TeamBattles.Sdk.Tournaments.Item.ActivityFeed
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ActivityFeedRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/tournaments/{identifier}/activity-feed{?limit*}", pathParameters)
+        public ActivityFeedRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/tournaments/{identifier}/activity-feed{?cursor*,limit*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,11 +30,11 @@ namespace TeamBattles.Sdk.Tournaments.Item.ActivityFeed
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ActivityFeedRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/tournaments/{identifier}/activity-feed{?limit*}", rawUrl)
+        public ActivityFeedRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/tournaments/{identifier}/activity-feed{?cursor*,limit*}", rawUrl)
         {
         }
         /// <summary>
-        /// Returns the tournament&apos;s organizer audit log, newest first, resolved by slug. This is a single limit-capped window over the most recent entries and is NOT cursor-paginated - there is no way to page past the newest 100 in v1, so poll and diff on `id`. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER&apos;s personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
+        /// Returns the tournament&apos;s organizer audit log in pages, newest first, resolved by slug. Send `nextCursor` back as `cursor` while `hasMore` is true. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER&apos;s personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
         /// </summary>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Models.TournamentActivityFeedResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace TeamBattles.Sdk.Tournaments.Item.ActivityFeed
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.TournamentActivityFeedResponse>(requestInfo, global::TeamBattles.Sdk.Models.TournamentActivityFeedResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the tournament&apos;s organizer audit log, newest first, resolved by slug. This is a single limit-capped window over the most recent entries and is NOT cursor-paginated - there is no way to page past the newest 100 in v1, so poll and diff on `id`. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER&apos;s personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
+        /// Returns the tournament&apos;s organizer audit log in pages, newest first, resolved by slug. Send `nextCursor` back as `cursor` while `hasMore` is true. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER&apos;s personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -95,12 +95,22 @@ namespace TeamBattles.Sdk.Tournaments.Item.ActivityFeed
             return new global::TeamBattles.Sdk.Tournaments.Item.ActivityFeed.ActivityFeedRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns the tournament&apos;s organizer audit log, newest first, resolved by slug. This is a single limit-capped window over the most recent entries and is NOT cursor-paginated - there is no way to page past the newest 100 in v1, so poll and diff on `id`. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER&apos;s personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
+        /// Returns the tournament&apos;s organizer audit log in pages, newest first, resolved by slug. Send `nextCursor` back as `cursor` while `hasMore` is true. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER&apos;s personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ActivityFeedRequestBuilderGetQueryParameters 
         {
-            /// <summary>Maximum entries to return, 1-100. Defaults to 50.</summary>
+            /// <summary>nextCursor of the page before. Leave it out for the first page.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("cursor")]
+            public string? Cursor { get; set; }
+#nullable restore
+#else
+            [QueryParameter("cursor")]
+            public string Cursor { get; set; }
+#endif
+            /// <summary>Entries per page, 1-100. Defaults to 50.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
         }

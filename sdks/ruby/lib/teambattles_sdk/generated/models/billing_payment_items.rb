@@ -8,23 +8,26 @@ module TeamBattlesSdk
             class BillingPaymentItems
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # Line amount as a decimal string.
+                # Line amount in the smallest unit of the currency, as a string.
                 @amount
+                ## 
+                # What was bought, for example "Premium" or "Premium (Annual)". Left out when the product is not in the catalog.
+                @name
                 ## 
                 # The quantity property
                 @quantity
                 ## 
-                # Purchased item key.
+                # Key of a one-time item, or the payment provider's product id for a plan. Use name to tell plans apart.
                 @sku
                 ## 
-                ## Gets the amount property value. Line amount as a decimal string.
+                ## Gets the amount property value. Line amount in the smallest unit of the currency, as a string.
                 ## @return a string
                 ## 
                 def amount
                     return @amount
                 end
                 ## 
-                ## Sets the amount property value. Line amount as a decimal string.
+                ## Sets the amount property value. Line amount in the smallest unit of the currency, as a string.
                 ## @param value Value to set for the amount property.
                 ## @return a void
                 ## 
@@ -47,9 +50,25 @@ module TeamBattlesSdk
                 def get_field_deserializers()
                     return {
                         "amount" => lambda {|n| @amount = n.get_string_value() },
+                        "name" => lambda {|n| @name = n.get_string_value() },
                         "quantity" => lambda {|n| @quantity = n.get_number_value() },
                         "sku" => lambda {|n| @sku = n.get_string_value() },
                     }
+                end
+                ## 
+                ## Gets the name property value. What was bought, for example "Premium" or "Premium (Annual)". Left out when the product is not in the catalog.
+                ## @return a string
+                ## 
+                def name
+                    return @name
+                end
+                ## 
+                ## Sets the name property value. What was bought, for example "Premium" or "Premium (Annual)". Left out when the product is not in the catalog.
+                ## @param value Value to set for the name property.
+                ## @return a void
+                ## 
+                def name=(value)
+                    @name = value
                 end
                 ## 
                 ## Gets the quantity property value. The quantity property
@@ -74,18 +93,19 @@ module TeamBattlesSdk
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_string_value("amount", @amount)
+                    writer.write_string_value("name", @name)
                     writer.write_number_value("quantity", @quantity)
                     writer.write_string_value("sku", @sku)
                 end
                 ## 
-                ## Gets the sku property value. Purchased item key.
+                ## Gets the sku property value. Key of a one-time item, or the payment provider's product id for a plan. Use name to tell plans apart.
                 ## @return a string
                 ## 
                 def sku
                     return @sku
                 end
                 ## 
-                ## Sets the sku property value. Purchased item key.
+                ## Sets the sku property value. Key of a one-time item, or the payment provider's product id for a plan. Use name to tell plans apart.
                 ## @param value Value to set for the sku property.
                 ## @return a void
                 ## 

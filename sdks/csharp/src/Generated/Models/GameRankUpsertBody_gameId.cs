@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace TeamBattles.Sdk.Models
 {
-    /// <summary>Game definition ID to set the rank for (a playable game).</summary>
+    /// <summary>The game to set the rank for: the `id` of a playable game from GET /games.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum GameRankUpsertBody_gameId
     {

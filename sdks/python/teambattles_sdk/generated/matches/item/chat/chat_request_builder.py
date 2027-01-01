@@ -34,7 +34,7 @@ class ChatRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[ChatRequestBuilderGetQueryParameters]] = None) -> Optional[ChatGetResponse]:
         """
-        Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams); a non-participant receives 404. Requires the chat.read scope.
+        Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[ChatGetResponse]
         """
@@ -88,7 +88,7 @@ class ChatRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[ChatRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams); a non-participant receives 404. Requires the chat.read scope.
+        Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -125,7 +125,7 @@ class ChatRequestBuilder(BaseRequestBuilder):
     @dataclass
     class ChatRequestBuilderGetQueryParameters():
         """
-        Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams); a non-participant receives 404. Requires the chat.read scope.
+        Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
         """
         # Opaque continuation cursor from a prior page's nextCursor.
         cursor: Optional[str] = None

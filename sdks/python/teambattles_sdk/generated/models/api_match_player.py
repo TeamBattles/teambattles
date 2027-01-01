@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 @dataclass
 class ApiMatchPlayer(Parsable):
     """
-    Player row for a participant-gated match.
+    A player in the line-up of a match.
     """
     # The attendanceStatus property
     attendance_status: Optional[ApiMatchPlayer_attendanceStatus] = None

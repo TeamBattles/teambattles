@@ -17,11 +17,11 @@ public class TournamentFormatConfigBestOfLadder implements AdditionalDataHolder,
      */
     private Map<String, Object> additionalData;
     /**
-     * Default best-of for every round.
+     * Default best-of for every round. This and every override must be 1, 3, 5 or 7, or the request answers 400 error_invalid_best_of.
      */
     private Integer defaultEscaped;
     /**
-     * Per-round best-of overrides, keyed by round key (e.g. `GF`, `R1`).
+     * Per-round best-of overrides, keyed by round key: `R1`, `R2` and so on, or `W1` and `L1` and so on in a double elimination. `GF` is the final of both elimination formats, however many entrants come. In a single elimination it wins over the number of that round, which depends on the entrant count. `GF2` is the second final of a BRACKET_RESET. A key of a round that the bracket does not get is ignored.
      */
     private TournamentFormatConfigBestOfLadderOverrides overrides;
     /**
@@ -49,7 +49,7 @@ public class TournamentFormatConfigBestOfLadder implements AdditionalDataHolder,
         return this.additionalData;
     }
     /**
-     * Gets the default property value. Default best-of for every round.
+     * Gets the default property value. Default best-of for every round. This and every override must be 1, 3, 5 or 7, or the request answers 400 error_invalid_best_of.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -68,7 +68,7 @@ public class TournamentFormatConfigBestOfLadder implements AdditionalDataHolder,
         return deserializerMap;
     }
     /**
-     * Gets the overrides property value. Per-round best-of overrides, keyed by round key (e.g. `GF`, `R1`).
+     * Gets the overrides property value. Per-round best-of overrides, keyed by round key: `R1`, `R2` and so on, or `W1` and `L1` and so on in a double elimination. `GF` is the final of both elimination formats, however many entrants come. In a single elimination it wins over the number of that round, which depends on the entrant count. `GF2` is the second final of a BRACKET_RESET. A key of a round that the bracket does not get is ignored.
      * @return a {@link TournamentFormatConfigBestOfLadderOverrides}
      */
     @jakarta.annotation.Nullable
@@ -93,14 +93,14 @@ public class TournamentFormatConfigBestOfLadder implements AdditionalDataHolder,
         this.additionalData = value;
     }
     /**
-     * Sets the default property value. Default best-of for every round.
+     * Sets the default property value. Default best-of for every round. This and every override must be 1, 3, 5 or 7, or the request answers 400 error_invalid_best_of.
      * @param value Value to set for the default property.
      */
     public void setDefault(@jakarta.annotation.Nullable final Integer value) {
         this.defaultEscaped = value;
     }
     /**
-     * Sets the overrides property value. Per-round best-of overrides, keyed by round key (e.g. `GF`, `R1`).
+     * Sets the overrides property value. Per-round best-of overrides, keyed by round key: `R1`, `R2` and so on, or `W1` and `L1` and so on in a double elimination. `GF` is the final of both elimination formats, however many entrants come. In a single elimination it wins over the number of that round, which depends on the entrant count. `GF2` is the second final of a BRACKET_RESET. A key of a round that the bracket does not get is ignored.
      * @param value Value to set for the overrides property.
      */
     public void setOverrides(@jakarta.annotation.Nullable final TournamentFormatConfigBestOfLadderOverrides value) {

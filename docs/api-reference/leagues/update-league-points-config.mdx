@@ -13,7 +13,7 @@ openapi: "POST /leagues/{identifier}/points/update"
 
 ## Fields
 
-Only `gameId` is required. Fields you leave out keep their value. The game must be turned on in the league. `gameId` is the `convexId` of the game in [List Games](/api-reference/games/list).
+Only `gameId` is required. Fields you leave out keep their value. The game must be turned on in the league. Take the `gameId` from [List Games](/api-reference/games/list).
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Only `gameId` is required. Fields you leave out keep their value. The game must 
 | `challengedWinBonus` | number | Bonus when the challenged team wins |
 | `forfeitPenalty` | number | Points taken for a forfeit |
 | `challengeRefuseAdditionalPenalty` | number | Points taken on top of `forfeitPenalty` for refusing a challenge |
-| `challengeCancelGracePeriodHours` | number | Hours in which a challenge or an accepted match can be cancelled without a forfeit, 0 to 168 |
+| `challengeCancelGracePeriodHours` | number | Hours in which a challenge or an accepted match can be cancelled without a forfeit, 0 to 168. A team that accepted a challenge has no free time |
 | `matchupCooldownHours` | number | Hours before the same two teams can play for points again, 0 to 168 |
 | `scrimmageAwardsPoints` | boolean | Give points while no season is active |
 

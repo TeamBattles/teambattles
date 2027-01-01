@@ -16,7 +16,7 @@ public class TournamentParticipantsResponse implements Parsable {
      */
     private Integer count;
     /**
-     * Every participant row for the tournament, in creation order.
+     * The entries you may see, in the order they were created.
      */
     private java.util.List<TournamentParticipant> participants;
     /**
@@ -54,7 +54,7 @@ public class TournamentParticipantsResponse implements Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the participants property value. Every participant row for the tournament, in creation order.
+     * Gets the participants property value. The entries you may see, in the order they were created.
      * @return a {@link java.util.List<TournamentParticipant>}
      */
     @jakarta.annotation.Nullable
@@ -87,7 +87,7 @@ public class TournamentParticipantsResponse implements Parsable {
         this.count = value;
     }
     /**
-     * Sets the participants property value. Every participant row for the tournament, in creation order.
+     * Sets the participants property value. The entries you may see, in the order they were created.
      * @param value Value to set for the participants property.
      */
     public void setParticipants(@jakarta.annotation.Nullable final java.util.List<TournamentParticipant> value) {

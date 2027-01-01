@@ -11,9 +11,9 @@ import (
 type TournamentDefaultMatchConfig struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // Game mode every generated match is played in. Validated against the game's allowed modes when a match is generated, NOT here - a mode id that does not belong to `gameId` is accepted at create time and surfaces at start time as a match_generation_failed activity entry.
+    // Game mode every generated match is played in. A mode that the game does not have answers 400 error_invalid_game_mode.
     gameModeId *string
-    // The gameSpecificOptions property
+    // Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
     gameSpecificOptions TournamentDefaultMatchConfig_gameSpecificOptionsable
     // The inputDevice property
     inputDevice *TournamentDefaultMatchConfig_inputDevice
@@ -21,13 +21,13 @@ type TournamentDefaultMatchConfig struct {
     lockedRules TournamentDefaultMatchConfig_lockedRulesable
     // Overridden to MANUAL for the grand final when formatConfig.grandFinalAdvantage.type is MAP_SELECTION.
     mapPreferenceMode *TournamentDefaultMatchConfig_mapPreferenceMode
-    // The mapSelectionType property
+    // The maps to play: COMPETITIVE for those of the game mode, FLEX for all released ones. A game without map selection takes only FLEX. A type that the game does not have answers 400 error_invalid_map_selection_type.
     mapSelectionType *TournamentDefaultMatchConfig_mapSelectionType
     // The platform property
     platform *TournamentDefaultMatchConfig_platform
     // The region property
     region *TournamentDefaultMatchConfig_region
-    // Map pool for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it.
+    // The maps that `mapPreferenceMode` is about, for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it. Every map must be one that can be played with this game, mode and map selection type, or the request answers 400 error_map_not_released or error_invalid_map_selection. Leave it empty for a game without map selection (400 error_map_selection_not_supported otherwise).
     selectedMaps []string
     // The selectedObjectives property
     selectedObjectives []string
@@ -167,12 +167,12 @@ func (m *TournamentDefaultMatchConfig) GetFieldDeserializers()(map[string]func(i
     }
     return res
 }
-// GetGameModeId gets the gameModeId property value. Game mode every generated match is played in. Validated against the game's allowed modes when a match is generated, NOT here - a mode id that does not belong to `gameId` is accepted at create time and surfaces at start time as a match_generation_failed activity entry.
+// GetGameModeId gets the gameModeId property value. Game mode every generated match is played in. A mode that the game does not have answers 400 error_invalid_game_mode.
 // returns a *string when successful
 func (m *TournamentDefaultMatchConfig) GetGameModeId()(*string) {
     return m.gameModeId
 }
-// GetGameSpecificOptions gets the gameSpecificOptions property value. The gameSpecificOptions property
+// GetGameSpecificOptions gets the gameSpecificOptions property value. Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
 // returns a TournamentDefaultMatchConfig_gameSpecificOptionsable when successful
 func (m *TournamentDefaultMatchConfig) GetGameSpecificOptions()(TournamentDefaultMatchConfig_gameSpecificOptionsable) {
     return m.gameSpecificOptions
@@ -192,7 +192,7 @@ func (m *TournamentDefaultMatchConfig) GetLockedRules()(TournamentDefaultMatchCo
 func (m *TournamentDefaultMatchConfig) GetMapPreferenceMode()(*TournamentDefaultMatchConfig_mapPreferenceMode) {
     return m.mapPreferenceMode
 }
-// GetMapSelectionType gets the mapSelectionType property value. The mapSelectionType property
+// GetMapSelectionType gets the mapSelectionType property value. The maps to play: COMPETITIVE for those of the game mode, FLEX for all released ones. A game without map selection takes only FLEX. A type that the game does not have answers 400 error_invalid_map_selection_type.
 // returns a *TournamentDefaultMatchConfig_mapSelectionType when successful
 func (m *TournamentDefaultMatchConfig) GetMapSelectionType()(*TournamentDefaultMatchConfig_mapSelectionType) {
     return m.mapSelectionType
@@ -207,7 +207,7 @@ func (m *TournamentDefaultMatchConfig) GetPlatform()(*TournamentDefaultMatchConf
 func (m *TournamentDefaultMatchConfig) GetRegion()(*TournamentDefaultMatchConfig_region) {
     return m.region
 }
-// GetSelectedMaps gets the selectedMaps property value. Map pool for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it.
+// GetSelectedMaps gets the selectedMaps property value. The maps that `mapPreferenceMode` is about, for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it. Every map must be one that can be played with this game, mode and map selection type, or the request answers 400 error_map_not_released or error_invalid_map_selection. Leave it empty for a game without map selection (400 error_map_selection_not_supported otherwise).
 // returns a []string when successful
 func (m *TournamentDefaultMatchConfig) GetSelectedMaps()([]string) {
     return m.selectedMaps
@@ -296,11 +296,11 @@ func (m *TournamentDefaultMatchConfig) Serialize(writer i878a80d2330e89d26896388
 func (m *TournamentDefaultMatchConfig) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetGameModeId sets the gameModeId property value. Game mode every generated match is played in. Validated against the game's allowed modes when a match is generated, NOT here - a mode id that does not belong to `gameId` is accepted at create time and surfaces at start time as a match_generation_failed activity entry.
+// SetGameModeId sets the gameModeId property value. Game mode every generated match is played in. A mode that the game does not have answers 400 error_invalid_game_mode.
 func (m *TournamentDefaultMatchConfig) SetGameModeId(value *string)() {
     m.gameModeId = value
 }
-// SetGameSpecificOptions sets the gameSpecificOptions property value. The gameSpecificOptions property
+// SetGameSpecificOptions sets the gameSpecificOptions property value. Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
 func (m *TournamentDefaultMatchConfig) SetGameSpecificOptions(value TournamentDefaultMatchConfig_gameSpecificOptionsable)() {
     m.gameSpecificOptions = value
 }
@@ -316,7 +316,7 @@ func (m *TournamentDefaultMatchConfig) SetLockedRules(value TournamentDefaultMat
 func (m *TournamentDefaultMatchConfig) SetMapPreferenceMode(value *TournamentDefaultMatchConfig_mapPreferenceMode)() {
     m.mapPreferenceMode = value
 }
-// SetMapSelectionType sets the mapSelectionType property value. The mapSelectionType property
+// SetMapSelectionType sets the mapSelectionType property value. The maps to play: COMPETITIVE for those of the game mode, FLEX for all released ones. A game without map selection takes only FLEX. A type that the game does not have answers 400 error_invalid_map_selection_type.
 func (m *TournamentDefaultMatchConfig) SetMapSelectionType(value *TournamentDefaultMatchConfig_mapSelectionType)() {
     m.mapSelectionType = value
 }
@@ -328,7 +328,7 @@ func (m *TournamentDefaultMatchConfig) SetPlatform(value *TournamentDefaultMatch
 func (m *TournamentDefaultMatchConfig) SetRegion(value *TournamentDefaultMatchConfig_region)() {
     m.region = value
 }
-// SetSelectedMaps sets the selectedMaps property value. Map pool for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it.
+// SetSelectedMaps sets the selectedMaps property value. The maps that `mapPreferenceMode` is about, for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it. Every map must be one that can be played with this game, mode and map selection type, or the request answers 400 error_map_not_released or error_invalid_map_selection. Leave it empty for a game without map selection (400 error_map_selection_not_supported otherwise).
 func (m *TournamentDefaultMatchConfig) SetSelectedMaps(value []string)() {
     m.selectedMaps = value
 }

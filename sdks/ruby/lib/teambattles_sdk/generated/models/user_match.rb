@@ -13,7 +13,7 @@ module TeamBattlesSdk
                 # The acceptedTeam property
                 @accepted_team
                 ## 
-                # Number of maps in the series (1, 3, 5, or 7).
+                # Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
                 @best_of
                 ## 
                 # Completion time (ISO 8601).
@@ -55,14 +55,14 @@ module TeamBattlesSdk
                     @accepted_team = value
                 end
                 ## 
-                ## Gets the bestOf property value. Number of maps in the series (1, 3, 5, or 7).
+                ## Gets the bestOf property value. Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
                 ## @return a integer
                 ## 
                 def best_of
                     return @best_of
                 end
                 ## 
-                ## Sets the bestOf property value. Number of maps in the series (1, 3, 5, or 7).
+                ## Sets the bestOf property value. Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
                 ## @param value Value to set for the bestOf property.
                 ## @return a void
                 ## 

@@ -4,7 +4,7 @@ description: "List the matches of all of an organization's teams, newest first."
 openapi: "POST /orgs/{identifier}/matches"
 ---
 
-Put the organization's ID or slug in the path. The slug is the organization's name with underscores instead of spaces, such as `Esports_Org`.
+Put the organization's ID or slug in the path. The slug is the name in the web address of the organization's page, such as `esports-org`.
 
 ## Access
 
@@ -14,7 +14,7 @@ Put the organization's ID or slug in the path. The slug is the organization's na
 ## Filters and paging
 
 - `includeStatuses` wins over `excludeStatuses` if you send both. See [Match statuses](/api-reference/user/matches#match-statuses).
-- `gameId` is the `convexId` of the game in [List Games](/api-reference/games/list).
+- Take the `gameId` from [List Games](/api-reference/games/list).
 - Pass `continueCursor` back as `cursor` until `isDone` is `true`. A page can hold fewer matches than you asked for, or none, before the list ends.
 
 ## Errors

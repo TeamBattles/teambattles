@@ -22,6 +22,9 @@ module TeamBattlesSdk
                 # The checkInRequired property
                 @check_in_required
                 ## 
+                # Fields to empty. A field that you leave out keeps its value, so name it here to remove it. Do not send a value for the same field, or the request answers 400 error_invalid_input. `startsAt` cannot be emptied while `checkInRequired` is true or once the tournament has started. To empty `prizeBreakdown`, `sponsorTags` or `socialLinks`, send an empty array or object instead.
+                @clear
+                ## 
                 # The description property
                 @description
                 ## 
@@ -34,7 +37,7 @@ module TeamBattlesSdk
                 # Format-specific configuration. Sent whole - it replaces the stored object rather than merging into it.
                 @format_config
                 ## 
-                # Game ID.
+                # Game ID. The match settings of the tournament cannot be changed, so another game must have its team size, game mode, map selection type, maps and options. If not, the request answers 400 with the same codes as creating a tournament, or 404 error_game_not_found if that game does not exist or is not active. A playlist belongs to one game, so the tournament loses the one it has, unless you send `playlistId` with one of the new game.
                 @game_id
                 ## 
                 # Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
@@ -43,13 +46,13 @@ module TeamBattlesSdk
                 # Re-checked against the format entrant ceiling AND the host plan's participant limit whenever it or `format` changes.
                 @max_participants
                 ## 
-                # The minParticipants property
+                # Not above `maxParticipants`. Checked when either of the two changes, together with changes that still wait for review. Otherwise the request answers 400 error_invalid_input.
                 @min_participants
                 ## 
                 # The name property
                 @name
                 ## 
-                # Game playlist ID.
+                # The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
                 @playlist_id
                 ## 
                 # The prizeBreakdown property
@@ -85,7 +88,7 @@ module TeamBattlesSdk
                 # Unix ms.
                 @starts_at
                 ## 
-                # The teamSize property
+                # Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
                 @team_size
                 ## 
                 # The visibility property
@@ -149,6 +152,21 @@ module TeamBattlesSdk
                 ## 
                 def check_in_required=(value)
                     @check_in_required = value
+                end
+                ## 
+                ## Gets the clear property value. Fields to empty. A field that you leave out keeps its value, so name it here to remove it. Do not send a value for the same field, or the request answers 400 error_invalid_input. `startsAt` cannot be emptied while `checkInRequired` is true or once the tournament has started. To empty `prizeBreakdown`, `sponsorTags` or `socialLinks`, send an empty array or object instead.
+                ## @return a tournament_clearable_field
+                ## 
+                def clear
+                    return @clear
+                end
+                ## 
+                ## Sets the clear property value. Fields to empty. A field that you leave out keeps its value, so name it here to remove it. Do not send a value for the same field, or the request answers 400 error_invalid_input. `startsAt` cannot be emptied while `checkInRequired` is true or once the tournament has started. To empty `prizeBreakdown`, `sponsorTags` or `socialLinks`, send an empty array or object instead.
+                ## @param value Value to set for the clear property.
+                ## @return a void
+                ## 
+                def clear=(value)
+                    @clear = value
                 end
                 ## 
                 ## Instantiates a new TournamentUpdateRequestBody and sets the default values.
@@ -227,14 +245,14 @@ module TeamBattlesSdk
                     @format_config = value
                 end
                 ## 
-                ## Gets the gameId property value. Game ID.
+                ## Gets the gameId property value. Game ID. The match settings of the tournament cannot be changed, so another game must have its team size, game mode, map selection type, maps and options. If not, the request answers 400 with the same codes as creating a tournament, or 404 error_game_not_found if that game does not exist or is not active. A playlist belongs to one game, so the tournament loses the one it has, unless you send `playlistId` with one of the new game.
                 ## @return a string
                 ## 
                 def game_id
                     return @game_id
                 end
                 ## 
-                ## Sets the gameId property value. Game ID.
+                ## Sets the gameId property value. Game ID. The match settings of the tournament cannot be changed, so another game must have its team size, game mode, map selection type, maps and options. If not, the request answers 400 with the same codes as creating a tournament, or 404 error_game_not_found if that game does not exist or is not active. A playlist belongs to one game, so the tournament loses the one it has, unless you send `playlistId` with one of the new game.
                 ## @param value Value to set for the gameId property.
                 ## @return a void
                 ## 
@@ -250,6 +268,7 @@ module TeamBattlesSdk
                         "bannerStorageId" => lambda {|n| @banner_storage_id = n.get_string_value() },
                         "checkInOpensMinutesBefore" => lambda {|n| @check_in_opens_minutes_before = n.get_number_value() },
                         "checkInRequired" => lambda {|n| @check_in_required = n.get_boolean_value() },
+                        "clear" => lambda {|n| @clear = n.get_collection_of_object_values(lambda {|pn| TeamBattlesSdk::Generated::Models::TournamentClearableField.create_from_discriminator_value(pn) }) },
                         "description" => lambda {|n| @description = n.get_string_value() },
                         "endsAt" => lambda {|n| @ends_at = n.get_number_value() },
                         "format" => lambda {|n| @format = n.get_enum_value(TeamBattlesSdk::Generated::Models::TournamentUpdateRequestBodyFormat) },
@@ -306,14 +325,14 @@ module TeamBattlesSdk
                     @max_participants = value
                 end
                 ## 
-                ## Gets the minParticipants property value. The minParticipants property
+                ## Gets the minParticipants property value. Not above `maxParticipants`. Checked when either of the two changes, together with changes that still wait for review. Otherwise the request answers 400 error_invalid_input.
                 ## @return a integer
                 ## 
                 def min_participants
                     return @min_participants
                 end
                 ## 
-                ## Sets the minParticipants property value. The minParticipants property
+                ## Sets the minParticipants property value. Not above `maxParticipants`. Checked when either of the two changes, together with changes that still wait for review. Otherwise the request answers 400 error_invalid_input.
                 ## @param value Value to set for the minParticipants property.
                 ## @return a void
                 ## 
@@ -336,14 +355,14 @@ module TeamBattlesSdk
                     @name = value
                 end
                 ## 
-                ## Gets the playlistId property value. Game playlist ID.
+                ## Gets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
                 ## @return a string
                 ## 
                 def playlist_id
                     return @playlist_id
                 end
                 ## 
-                ## Sets the playlistId property value. Game playlist ID.
+                ## Sets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
                 ## @param value Value to set for the playlistId property.
                 ## @return a void
                 ## 
@@ -480,6 +499,7 @@ module TeamBattlesSdk
                     writer.write_string_value("bannerStorageId", @banner_storage_id)
                     writer.write_number_value("checkInOpensMinutesBefore", @check_in_opens_minutes_before)
                     writer.write_boolean_value("checkInRequired", @check_in_required)
+                    writer.write_collection_of_object_values("clear", @clear)
                     writer.write_string_value("description", @description)
                     writer.write_number_value("endsAt", @ends_at)
                     writer.write_enum_value("format", @format)
@@ -551,14 +571,14 @@ module TeamBattlesSdk
                     @starts_at = value
                 end
                 ## 
-                ## Gets the teamSize property value. The teamSize property
+                ## Gets the teamSize property value. Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
                 ## @return a integer
                 ## 
                 def team_size
                     return @team_size
                 end
                 ## 
-                ## Sets the teamSize property value. The teamSize property
+                ## Sets the teamSize property value. Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
                 ## @param value Value to set for the teamSize property.
                 ## @return a void
                 ## 

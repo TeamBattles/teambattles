@@ -1,17 +1,16 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
-import './api_user_connection_connected_at.dart';
 
 /// auto generated
 /// API-safe public account connection.
 class ApiUserConnection implements Parsable {
-    ///  The connectedAt property
-    ApiUserConnectionConnectedAt? connectedAt;
+    ///  ISO 8601 timestamp.
+    String? connectedAt;
     ///  Connection ID.
     String? id;
     ///  The isPrimary property
     bool? isPrimary;
-    ///  The isVerified property
+    ///  True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
     bool? isVerified;
     ///  Connected platform.
     String? platform;
@@ -28,7 +27,7 @@ class ApiUserConnection implements Parsable {
     @override
     Map<String, void Function(ParseNode)> getFieldDeserializers() {
         var deserializerMap = <String, void Function(ParseNode)>{};
-        deserializerMap['connectedAt'] = (node) => connectedAt = node.getObjectValue<ApiUserConnectionConnectedAt>(ApiUserConnectionConnectedAt.createFromDiscriminatorValue);
+        deserializerMap['connectedAt'] = (node) => connectedAt = node.getStringValue();
         deserializerMap['id'] = (node) => id = node.getStringValue();
         deserializerMap['isPrimary'] = (node) => isPrimary = node.getBoolValue();
         deserializerMap['isVerified'] = (node) => isVerified = node.getBoolValue();
@@ -41,7 +40,7 @@ class ApiUserConnection implements Parsable {
     ///  [writer] Serialization writer to use to serialize this model
     @override
     void serialize(SerializationWriter writer) {
-        writer.writeObjectValue<ApiUserConnectionConnectedAt>('connectedAt', connectedAt);
+        writer.writeStringValue('connectedAt', connectedAt);
         writer.writeStringValue('id', id);
         writer.writeBoolValue('isPrimary', value:isPrimary);
         writer.writeBoolValue('isVerified', value:isVerified);

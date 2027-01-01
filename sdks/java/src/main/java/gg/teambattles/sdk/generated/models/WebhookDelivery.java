@@ -1,9 +1,7 @@
 package gg.teambattles.sdk.generated.models;
 
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -56,7 +54,7 @@ public class WebhookDelivery implements Parsable {
     /**
      * Last HTTP response status, or null.
      */
-    private WebhookDeliveryStatusCode statusCode;
+    private Integer statusCode;
     /**
      * Last update epoch ms.
      */
@@ -128,7 +126,7 @@ public class WebhookDelivery implements Parsable {
         deserializerMap.put("isTest", (n) -> { this.setIsTest(n.getBooleanValue()); });
         deserializerMap.put("nextAttemptAt", (n) -> { this.setNextAttemptAt(n.getDoubleValue()); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(WebhookDeliveryStatus::forValue)); });
-        deserializerMap.put("statusCode", (n) -> { this.setStatusCode(n.getObjectValue(WebhookDeliveryStatusCode::createFromDiscriminatorValue)); });
+        deserializerMap.put("statusCode", (n) -> { this.setStatusCode(n.getIntegerValue()); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getDoubleValue()); });
         return deserializerMap;
     }
@@ -174,10 +172,10 @@ public class WebhookDelivery implements Parsable {
     }
     /**
      * Gets the statusCode property value. Last HTTP response status, or null.
-     * @return a {@link WebhookDeliveryStatusCode}
+     * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
-    public WebhookDeliveryStatusCode getStatusCode() {
+    public Integer getStatusCode() {
         return this.statusCode;
     }
     /**
@@ -204,7 +202,7 @@ public class WebhookDelivery implements Parsable {
         writer.writeBooleanValue("isTest", this.getIsTest());
         writer.writeDoubleValue("nextAttemptAt", this.getNextAttemptAt());
         writer.writeEnumValue("status", this.getStatus());
-        writer.writeObjectValue("statusCode", this.getStatusCode());
+        writer.writeIntegerValue("statusCode", this.getStatusCode());
         writer.writeDoubleValue("updatedAt", this.getUpdatedAt());
     }
     /**
@@ -281,7 +279,7 @@ public class WebhookDelivery implements Parsable {
      * Sets the statusCode property value. Last HTTP response status, or null.
      * @param value Value to set for the statusCode property.
      */
-    public void setStatusCode(@jakarta.annotation.Nullable final WebhookDeliveryStatusCode value) {
+    public void setStatusCode(@jakarta.annotation.Nullable final Integer value) {
         this.statusCode = value;
     }
     /**
@@ -290,88 +288,5 @@ public class WebhookDelivery implements Parsable {
      */
     public void setUpdatedAt(@jakarta.annotation.Nullable final Double value) {
         this.updatedAt = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link Integer}, {@link WebhookDeliveryStatusCodeMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class WebhookDeliveryStatusCode implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link Integer}
-         */
-        private Integer integer;
-        /**
-         * Composed type representation for type {@link WebhookDeliveryStatusCodeMember1}
-         */
-        private WebhookDeliveryStatusCodeMember1 webhookDeliveryStatusCodeMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link WebhookDeliveryStatusCode}
-         */
-        @jakarta.annotation.Nonnull
-        public static WebhookDeliveryStatusCode createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final WebhookDeliveryStatusCode result = new WebhookDeliveryStatusCode();
-            if (parseNode.getIntegerValue() != null) {
-                result.setInteger(parseNode.getIntegerValue());
-            } else {
-                result.setWebhookDeliveryStatusCodeMember1(new WebhookDeliveryStatusCodeMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getWebhookDeliveryStatusCodeMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getWebhookDeliveryStatusCodeMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the integer property value. Composed type representation for type {@link Integer}
-         * @return a {@link Integer}
-         */
-        @jakarta.annotation.Nullable
-        public Integer getInteger() {
-            return this.integer;
-        }
-        /**
-         * Gets the WebhookDelivery_statusCodeMember1 property value. Composed type representation for type {@link WebhookDeliveryStatusCodeMember1}
-         * @return a {@link WebhookDeliveryStatusCodeMember1}
-         */
-        @jakarta.annotation.Nullable
-        public WebhookDeliveryStatusCodeMember1 getWebhookDeliveryStatusCodeMember1() {
-            return this.webhookDeliveryStatusCodeMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getInteger() != null) {
-                writer.writeIntegerValue(null, this.getInteger());
-            } else {
-                writer.writeObjectValue(null, this.getWebhookDeliveryStatusCodeMember1());
-            }
-        }
-        /**
-         * Sets the integer property value. Composed type representation for type {@link Integer}
-         * @param value Value to set for the integer property.
-         */
-        public void setInteger(@jakarta.annotation.Nullable final Integer value) {
-            this.integer = value;
-        }
-        /**
-         * Sets the WebhookDelivery_statusCodeMember1 property value. Composed type representation for type {@link WebhookDeliveryStatusCodeMember1}
-         * @param value Value to set for the WebhookDelivery_statusCodeMember1 property.
-         */
-        public void setWebhookDeliveryStatusCodeMember1(@jakarta.annotation.Nullable final WebhookDeliveryStatusCodeMember1 value) {
-            this.webhookDeliveryStatusCodeMember1 = value;
-        }
     }
 }

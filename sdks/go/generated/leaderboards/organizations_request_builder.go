@@ -13,7 +13,7 @@ import (
 type OrganizationsRequestBuilder struct {
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
-// OrganizationsRequestBuilderGetQueryParameters returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+// OrganizationsRequestBuilderGetQueryParameters returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
 type OrganizationsRequestBuilderGetQueryParameters struct {
     GameSlug *string "uriparametername:\"gameSlug\""
     Limit *int32 "uriparametername:\"limit\""
@@ -55,7 +55,7 @@ func NewOrganizationsRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee
     urlParams["request-raw-url"] = rawUrl
     return NewOrganizationsRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Get returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+// Get returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
 // returns a OrganizationLeaderboardResponseable when successful
 // returns a ErrorEscaped error when the service returns a 400 status code
 // returns a ErrorEscaped error when the service returns a 401 status code
@@ -85,7 +85,7 @@ func (m *OrganizationsRequestBuilder) Get(ctx context.Context, requestConfigurat
     }
     return res.(i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.OrganizationLeaderboardResponseable), nil
 }
-// ToGetRequestInformation returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+// ToGetRequestInformation returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
 // returns a *RequestInformation when successful
 func (m *OrganizationsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *OrganizationsRequestBuilderGetRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

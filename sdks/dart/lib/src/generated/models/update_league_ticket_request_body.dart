@@ -1,6 +1,5 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
-import './update_league_ticket_request_body_assigned_to.dart';
 import './update_league_ticket_request_body_priority.dart';
 import './update_league_ticket_request_body_status.dart';
 
@@ -11,7 +10,7 @@ class UpdateLeagueTicketRequestBody implements AdditionalDataHolder, Parsable {
     @override
     Map<String, Object?> additionalData;
     ///  User ID to assign, or null to clear assignment.
-    UpdateLeagueTicketRequestBodyAssignedTo? assignedTo;
+    String? assignedTo;
     ///  The priority property
     UpdateLeagueTicketRequestBodyPriority? priority;
     ///  The status property
@@ -28,7 +27,7 @@ class UpdateLeagueTicketRequestBody implements AdditionalDataHolder, Parsable {
     @override
     Map<String, void Function(ParseNode)> getFieldDeserializers() {
         var deserializerMap = <String, void Function(ParseNode)>{};
-        deserializerMap['assignedTo'] = (node) => assignedTo = node.getObjectValue<UpdateLeagueTicketRequestBodyAssignedTo>(UpdateLeagueTicketRequestBodyAssignedTo.createFromDiscriminatorValue);
+        deserializerMap['assignedTo'] = (node) => assignedTo = node.getStringValue();
         deserializerMap['priority'] = (node) => priority = node.getEnumValue<UpdateLeagueTicketRequestBodyPriority>((stringValue) => UpdateLeagueTicketRequestBodyPriority.values.where((enumVal) => enumVal.value == stringValue).firstOrNull);
         deserializerMap['status'] = (node) => status = node.getEnumValue<UpdateLeagueTicketRequestBodyStatus>((stringValue) => UpdateLeagueTicketRequestBodyStatus.values.where((enumVal) => enumVal.value == stringValue).firstOrNull);
         return deserializerMap;
@@ -37,7 +36,7 @@ class UpdateLeagueTicketRequestBody implements AdditionalDataHolder, Parsable {
     ///  [writer] Serialization writer to use to serialize this model
     @override
     void serialize(SerializationWriter writer) {
-        writer.writeObjectValue<UpdateLeagueTicketRequestBodyAssignedTo>('assignedTo', assignedTo);
+        writer.writeStringValue('assignedTo', assignedTo);
         writer.writeEnumValue<UpdateLeagueTicketRequestBodyPriority>('priority', priority, (e) => e?.value);
         writer.writeEnumValue<UpdateLeagueTicketRequestBodyStatus>('status', status, (e) => e?.value);
         writer.writeAdditionalData(additionalData);

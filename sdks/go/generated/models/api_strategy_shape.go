@@ -21,94 +21,10 @@ type ApiStrategyShape struct {
     stageId *string
     // Shape primitive type.
     typeEscaped *ApiStrategyShape_type
-    // The updatedAt property
-    updatedAt ApiStrategyShape_ApiStrategyShape_updatedAtable
+    // ISO 8601 timestamp.
+    updatedAt *string
     // Stacking order within its layer.
     zIndex *float64
-}
-// ApiStrategyShape_ApiStrategyShape_updatedAt composed type wrapper for classes ApiStrategyShape_updatedAtMember1able, string
-type ApiStrategyShape_ApiStrategyShape_updatedAt struct {
-    // Composed type representation for type ApiStrategyShape_updatedAtMember1able
-    apiStrategyShape_updatedAtMember1 ApiStrategyShape_updatedAtMember1able
-    // Composed type representation for type string
-    string *string
-}
-// NewApiStrategyShape_ApiStrategyShape_updatedAt instantiates a new ApiStrategyShape_ApiStrategyShape_updatedAt and sets the default values.
-func NewApiStrategyShape_ApiStrategyShape_updatedAt()(*ApiStrategyShape_ApiStrategyShape_updatedAt) {
-    m := &ApiStrategyShape_ApiStrategyShape_updatedAt{
-    }
-    return m
-}
-// CreateApiStrategyShape_ApiStrategyShape_updatedAtFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateApiStrategyShape_ApiStrategyShape_updatedAtFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewApiStrategyShape_ApiStrategyShape_updatedAt()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateApiStrategyShape_updatedAtMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ApiStrategyShape_updatedAtMember1able); ok {
-                result.SetApiStrategyShapeUpdatedAtMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetApiStrategyShapeUpdatedAtMember1 gets the ApiStrategyShape_updatedAtMember1 property value. Composed type representation for type ApiStrategyShape_updatedAtMember1able
-// returns a ApiStrategyShape_updatedAtMember1able when successful
-func (m *ApiStrategyShape_ApiStrategyShape_updatedAt) GetApiStrategyShapeUpdatedAtMember1()(ApiStrategyShape_updatedAtMember1able) {
-    return m.apiStrategyShape_updatedAtMember1
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ApiStrategyShape_ApiStrategyShape_updatedAt) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *ApiStrategyShape_ApiStrategyShape_updatedAt) GetIsComposedType()(bool) {
-    return true
-}
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *ApiStrategyShape_ApiStrategyShape_updatedAt) GetString()(*string) {
-    return m.string
-}
-// Serialize serializes information the current object
-func (m *ApiStrategyShape_ApiStrategyShape_updatedAt) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetApiStrategyShapeUpdatedAtMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetApiStrategyShapeUpdatedAtMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetApiStrategyShapeUpdatedAtMember1 sets the ApiStrategyShape_updatedAtMember1 property value. Composed type representation for type ApiStrategyShape_updatedAtMember1able
-func (m *ApiStrategyShape_ApiStrategyShape_updatedAt) SetApiStrategyShapeUpdatedAtMember1(value ApiStrategyShape_updatedAtMember1able)() {
-    m.apiStrategyShape_updatedAtMember1 = value
-}
-// SetString sets the string property value. Composed type representation for type string
-func (m *ApiStrategyShape_ApiStrategyShape_updatedAt) SetString(value *string)() {
-    m.string = value
-}
-type ApiStrategyShape_ApiStrategyShape_updatedAtable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetApiStrategyShapeUpdatedAtMember1()(ApiStrategyShape_updatedAtMember1able)
-    GetString()(*string)
-    SetApiStrategyShapeUpdatedAtMember1(value ApiStrategyShape_updatedAtMember1able)()
-    SetString(value *string)()
 }
 // NewApiStrategyShape instantiates a new ApiStrategyShape and sets the default values.
 func NewApiStrategyShape()(*ApiStrategyShape) {
@@ -191,12 +107,12 @@ func (m *ApiStrategyShape) GetFieldDeserializers()(map[string]func(i878a80d2330e
         return nil
     }
     res["updatedAt"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateApiStrategyShape_ApiStrategyShape_updatedAtFromDiscriminatorValue)
+        val, err := n.GetStringValue()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetUpdatedAt(val.(ApiStrategyShape_ApiStrategyShape_updatedAtable))
+            m.SetUpdatedAt(val)
         }
         return nil
     }
@@ -237,9 +153,9 @@ func (m *ApiStrategyShape) GetStageId()(*string) {
 func (m *ApiStrategyShape) GetTypeEscaped()(*ApiStrategyShape_type) {
     return m.typeEscaped
 }
-// GetUpdatedAt gets the updatedAt property value. The updatedAt property
-// returns a ApiStrategyShape_ApiStrategyShape_updatedAtable when successful
-func (m *ApiStrategyShape) GetUpdatedAt()(ApiStrategyShape_ApiStrategyShape_updatedAtable) {
+// GetUpdatedAt gets the updatedAt property value. ISO 8601 timestamp.
+// returns a *string when successful
+func (m *ApiStrategyShape) GetUpdatedAt()(*string) {
     return m.updatedAt
 }
 // GetZIndex gets the zIndex property value. Stacking order within its layer.
@@ -288,7 +204,7 @@ func (m *ApiStrategyShape) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
         }
     }
     {
-        err := writer.WriteObjectValue("updatedAt", m.GetUpdatedAt())
+        err := writer.WriteStringValue("updatedAt", m.GetUpdatedAt())
         if err != nil {
             return err
         }
@@ -325,8 +241,8 @@ func (m *ApiStrategyShape) SetStageId(value *string)() {
 func (m *ApiStrategyShape) SetTypeEscaped(value *ApiStrategyShape_type)() {
     m.typeEscaped = value
 }
-// SetUpdatedAt sets the updatedAt property value. The updatedAt property
-func (m *ApiStrategyShape) SetUpdatedAt(value ApiStrategyShape_ApiStrategyShape_updatedAtable)() {
+// SetUpdatedAt sets the updatedAt property value. ISO 8601 timestamp.
+func (m *ApiStrategyShape) SetUpdatedAt(value *string)() {
     m.updatedAt = value
 }
 // SetZIndex sets the zIndex property value. Stacking order within its layer.
@@ -341,7 +257,7 @@ type ApiStrategyShapeable interface {
     GetShapeId()(*string)
     GetStageId()(*string)
     GetTypeEscaped()(*ApiStrategyShape_type)
-    GetUpdatedAt()(ApiStrategyShape_ApiStrategyShape_updatedAtable)
+    GetUpdatedAt()(*string)
     GetZIndex()(*float64)
     SetData(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)()
     SetId(value *string)()
@@ -349,6 +265,6 @@ type ApiStrategyShapeable interface {
     SetShapeId(value *string)()
     SetStageId(value *string)()
     SetTypeEscaped(value *ApiStrategyShape_type)()
-    SetUpdatedAt(value ApiStrategyShape_ApiStrategyShape_updatedAtable)()
+    SetUpdatedAt(value *string)()
     SetZIndex(value *float64)()
 }

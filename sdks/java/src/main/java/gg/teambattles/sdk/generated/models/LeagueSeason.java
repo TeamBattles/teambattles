@@ -12,7 +12,7 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class LeagueSeason implements Parsable {
     /**
-     * The requested league season.
+     * The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
      */
     private LeagueSeasonSeason season;
     /**
@@ -41,7 +41,7 @@ public class LeagueSeason implements Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the season property value. The requested league season.
+     * Gets the season property value. The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
      * @return a {@link LeagueSeasonSeason}
      */
     @jakarta.annotation.Nullable
@@ -66,7 +66,7 @@ public class LeagueSeason implements Parsable {
         writer.writeStringValue("timestamp", this.getTimestamp());
     }
     /**
-     * Sets the season property value. The requested league season.
+     * Sets the season property value. The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
      * @param value Value to set for the season property.
      */
     public void setSeason(@jakarta.annotation.Nullable final LeagueSeasonSeason value) {

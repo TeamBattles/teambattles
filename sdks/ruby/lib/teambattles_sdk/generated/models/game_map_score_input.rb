@@ -28,7 +28,10 @@ module TeamBattlesSdk
                 # Optional per-player stats keyed by user ID.
                 @player_stats
                 ## 
-                # Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side.
+                # Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+                @reached_objectives
+                ## 
+                # Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side. Send an ID within an hour after the upload.
                 @screenshot_storage_ids
                 ## 
                 # Optional external screenshot URLs supporting the reported score. Each must be a public https URL. Prefer screenshotStorageIds (validated blobs) where possible.
@@ -90,6 +93,7 @@ module TeamBattlesSdk
                         "mapIndex" => lambda {|n| @map_index = n.get_number_value() },
                         "opponentTeamScore" => lambda {|n| @opponent_team_score = n.get_number_value() },
                         "playerStats" => lambda {|n| @player_stats = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::GameMapScoreInputPlayerStats.create_from_discriminator_value(pn) }) },
+                        "reachedObjectives" => lambda {|n| @reached_objectives = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::ReachedObjectivesInput.create_from_discriminator_value(pn) }) },
                         "screenshotStorageIds" => lambda {|n| @screenshot_storage_ids = n.get_collection_of_primitive_values(String) },
                         "screenshotUrls" => lambda {|n| @screenshot_urls = n.get_collection_of_primitive_values(String) },
                     }
@@ -155,14 +159,29 @@ module TeamBattlesSdk
                     @player_stats = value
                 end
                 ## 
-                ## Gets the screenshotStorageIds property value. Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side.
+                ## Gets the reachedObjectives property value. Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+                ## @return a reached_objectives_input
+                ## 
+                def reached_objectives
+                    return @reached_objectives
+                end
+                ## 
+                ## Sets the reachedObjectives property value. Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+                ## @param value Value to set for the reachedObjectives property.
+                ## @return a void
+                ## 
+                def reached_objectives=(value)
+                    @reached_objectives = value
+                end
+                ## 
+                ## Gets the screenshotStorageIds property value. Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side. Send an ID within an hour after the upload.
                 ## @return a string
                 ## 
                 def screenshot_storage_ids
                     return @screenshot_storage_ids
                 end
                 ## 
-                ## Sets the screenshotStorageIds property value. Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side.
+                ## Sets the screenshotStorageIds property value. Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side. Send an ID within an hour after the upload.
                 ## @param value Value to set for the screenshotStorageIds property.
                 ## @return a void
                 ## 
@@ -196,6 +215,7 @@ module TeamBattlesSdk
                     writer.write_number_value("mapIndex", @map_index)
                     writer.write_number_value("opponentTeamScore", @opponent_team_score)
                     writer.write_object_value("playerStats", @player_stats)
+                    writer.write_object_value("reachedObjectives", @reached_objectives)
                     writer.write_collection_of_primitive_values("screenshotStorageIds", @screenshot_storage_ids)
                     writer.write_collection_of_primitive_values("screenshotUrls", @screenshot_urls)
                     writer.write_additional_data(@additional_data)

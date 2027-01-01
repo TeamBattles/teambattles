@@ -16,6 +16,10 @@ public class TournamentTeamEntryResponse implements Parsable {
      */
     private String participantId;
     /**
+     * Users of the roster who were left out because they are already on another roster in this tournament. Empty when everybody was entered.
+     */
+    private java.util.List<String> skippedUserIds;
+    /**
      * Response generation time (ISO 8601).
      */
     private String timestamp;
@@ -35,8 +39,9 @@ public class TournamentTeamEntryResponse implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
         deserializerMap.put("participantId", (n) -> { this.setParticipantId(n.getStringValue()); });
+        deserializerMap.put("skippedUserIds", (n) -> { this.setSkippedUserIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("timestamp", (n) -> { this.setTimestamp(n.getStringValue()); });
         return deserializerMap;
     }
@@ -47,6 +52,14 @@ public class TournamentTeamEntryResponse implements Parsable {
     @jakarta.annotation.Nullable
     public String getParticipantId() {
         return this.participantId;
+    }
+    /**
+     * Gets the skippedUserIds property value. Users of the roster who were left out because they are already on another roster in this tournament. Empty when everybody was entered.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getSkippedUserIds() {
+        return this.skippedUserIds;
     }
     /**
      * Gets the timestamp property value. Response generation time (ISO 8601).
@@ -63,6 +76,7 @@ public class TournamentTeamEntryResponse implements Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeStringValue("participantId", this.getParticipantId());
+        writer.writeCollectionOfPrimitiveValues("skippedUserIds", this.getSkippedUserIds());
         writer.writeStringValue("timestamp", this.getTimestamp());
     }
     /**
@@ -71,6 +85,13 @@ public class TournamentTeamEntryResponse implements Parsable {
      */
     public void setParticipantId(@jakarta.annotation.Nullable final String value) {
         this.participantId = value;
+    }
+    /**
+     * Sets the skippedUserIds property value. Users of the roster who were left out because they are already on another roster in this tournament. Empty when everybody was entered.
+     * @param value Value to set for the skippedUserIds property.
+     */
+    public void setSkippedUserIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.skippedUserIds = value;
     }
     /**
      * Sets the timestamp property value. Response generation time (ISO 8601).

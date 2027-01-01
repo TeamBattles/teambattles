@@ -14,8 +14,8 @@ description: "Fixes for common Battles Overlay problems"
 1. Check that it is turned on in the editor's **Widgets** step.
 2. For **Team Stats** or **Org Stats**, check that you picked a team or organization and that it is
    public.
-3. For your own stats, check that your profile is not **Private**. See
-   [Visibility and Privacy](/tools/battles-overlay/visibility).
+3. For your own stats, check that your profile is not **Private**. **Referral Code** needs a **Public**
+   profile. See [Visibility and Privacy](/tools/battles-overlay/visibility).
 
 **Active Match** only shows while you have a match scheduled or in progress.
 
@@ -70,12 +70,21 @@ You might see "No Deadlock data yet", "No Deadlock data for this Steam ID", or a
 
 If you asked deadlock-api.com to delete your data, there is nothing to show.
 
+## A Valorant or League of Legends widget says Unranked
+
+1. **Check that you have a rank.** You don't get one until your placement matches are done. League of
+   Legends has one rank for **Solo/Duo** and another for **Flex**, each with its own widget.
+2. **Check your Riot account.** In [Settings > Connections](https://teambattles.gg/settings/connections),
+   check that the region is the one you play in. For Valorant, also check PC or Console.
+
+After a change, it can take about 15 minutes until your new rank shows.
+
 ## The Simple Overlay can't find my rank
 
 The message says "No Valorant rank for this Riot ID", or the same for League of Legends.
 
-1. **Check the region.** Pick the one you play in. For League of Legends, **Europe** means EU West,
-   **Latin America** means LAN, and **Asia Pacific** means Oceania. Other servers don't work.
+1. **Check the region.** Pick the one you play in. For League of Legends, see
+   [which servers belong to it](/settings/game-stats#valorant-and-league-of-legends).
 2. **Check your Riot ID.** Enter your name and tag together, such as `Name#TAG`.
 3. **For Valorant**, check that you picked the right one of PC or Console.
 4. **Check that you have a rank.** You don't get one until your placement matches are done.
@@ -89,6 +98,13 @@ Then copy the new link and paste it over the old one in your streaming app.
 3. Select **Connect** again.
 
 If it still won't connect, check that your firewall or antivirus is not blocking OBS.
+
+## The OBS Dock says TeamBattles is refusing it
+
+1. Open [Settings > Developer](https://teambattles.gg/settings/developer). If **OBS Dock** is paused,
+   select **Resume key**.
+2. If it is not paused, your account is muted. The dock works again when the mute ends.
+3. Select **Retry** in the dock.
 
 ## Still stuck?
 

@@ -13,7 +13,7 @@ module TeamBattlesSdk
                 # Actor's user ID.
                 @id
                 ## 
-                # Present and true when a TeamBattles Platform Staff member took the action under audited elevation. username and name are suppressed in that case - only id is retained.
+                # Present and true when TeamBattles staff took the action as Platform Staff. Every review of the tournament counts (approved, rejected, changes_approved, changes_rejected). username and name are then left out and only id is kept.
                 @is_platform_staff
                 ## 
                 # Display name. Omitted when the action was taken by Platform Staff.
@@ -58,14 +58,14 @@ module TeamBattlesSdk
                     @id = value
                 end
                 ## 
-                ## Gets the isPlatformStaff property value. Present and true when a TeamBattles Platform Staff member took the action under audited elevation. username and name are suppressed in that case - only id is retained.
+                ## Gets the isPlatformStaff property value. Present and true when TeamBattles staff took the action as Platform Staff. Every review of the tournament counts (approved, rejected, changes_approved, changes_rejected). username and name are then left out and only id is kept.
                 ## @return a boolean
                 ## 
                 def is_platform_staff
                     return @is_platform_staff
                 end
                 ## 
-                ## Sets the isPlatformStaff property value. Present and true when a TeamBattles Platform Staff member took the action under audited elevation. username and name are suppressed in that case - only id is retained.
+                ## Sets the isPlatformStaff property value. Present and true when TeamBattles staff took the action as Platform Staff. Every review of the tournament counts (approved, rejected, changes_approved, changes_rejected). username and name are then left out and only id is kept.
                 ## @param value Value to set for the isPlatformStaff property.
                 ## @return a void
                 ## 

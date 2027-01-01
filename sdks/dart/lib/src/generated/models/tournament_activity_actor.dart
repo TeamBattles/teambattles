@@ -6,7 +6,7 @@ import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
 class TournamentActivityActor implements Parsable {
     ///  Actor's user ID.
     String? id;
-    ///  Present and true when a TeamBattles Platform Staff member took the action under audited elevation. username and name are suppressed in that case - only id is retained.
+    ///  Present and true when TeamBattles staff took the action as Platform Staff. Every review of the tournament counts (approved, rejected, changes_approved, changes_rejected). username and name are then left out and only id is kept.
     bool? isPlatformStaff;
     ///  Display name. Omitted when the action was taken by Platform Staff.
     String? name;

@@ -19,6 +19,9 @@ module TeamBattlesSdk
                 # Organizer who sent the invite.
                 @invited_by_user_id
                 ## 
+                # True while the team's captains have not been told of a PENDING invite, because only the hosts can open the tournament's page yet. They are told when registration opens.
+                @is_waiting
+                ## 
                 # Response time (epoch milliseconds). Absent while PENDING.
                 @responded_at
                 ## 
@@ -66,6 +69,7 @@ module TeamBattlesSdk
                         "createdAt" => lambda {|n| @created_at = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
                         "id" => lambda {|n| @id = n.get_string_value() },
                         "invitedByUserId" => lambda {|n| @invited_by_user_id = n.get_string_value() },
+                        "isWaiting" => lambda {|n| @is_waiting = n.get_boolean_value() },
                         "respondedAt" => lambda {|n| @responded_at = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
                         "status" => lambda {|n| @status = n.get_enum_value(TeamBattlesSdk::Generated::Models::TournamentInviteStatus) },
                         "teamAvatarUrl" => lambda {|n| @team_avatar_url = n.get_string_value() },
@@ -104,6 +108,21 @@ module TeamBattlesSdk
                     @invited_by_user_id = value
                 end
                 ## 
+                ## Gets the isWaiting property value. True while the team's captains have not been told of a PENDING invite, because only the hosts can open the tournament's page yet. They are told when registration opens.
+                ## @return a boolean
+                ## 
+                def is_waiting
+                    return @is_waiting
+                end
+                ## 
+                ## Sets the isWaiting property value. True while the team's captains have not been told of a PENDING invite, because only the hosts can open the tournament's page yet. They are told when registration opens.
+                ## @param value Value to set for the isWaiting property.
+                ## @return a void
+                ## 
+                def is_waiting=(value)
+                    @is_waiting = value
+                end
+                ## 
                 ## Gets the respondedAt property value. Response time (epoch milliseconds). Absent while PENDING.
                 ## @return a double
                 ## 
@@ -128,6 +147,7 @@ module TeamBattlesSdk
                     writer.write_object_value("createdAt", @created_at)
                     writer.write_string_value("id", @id)
                     writer.write_string_value("invitedByUserId", @invited_by_user_id)
+                    writer.write_boolean_value("isWaiting", @is_waiting)
                     writer.write_object_value("respondedAt", @responded_at)
                     writer.write_enum_value("status", @status)
                     writer.write_string_value("teamAvatarUrl", @team_avatar_url)

@@ -17,8 +17,10 @@ openapi: "POST /leagues/{identifier}/matches/{matchId}/scores"
 - The match must belong to this league and its active season, and both teams must be approved members.
 - One map can fail while the others are saved, so check every entry in `submitted`. A failed one has an `error` code.
 - A map that already has a confirmed score is refused with `error_score_already_submitted_by_game`, so retrying is safe.
-- To attach screenshots, upload them with [Get An Image Upload URL](/api-reference/uploads/create-image-upload-url) and send the IDs as `screenshotStorageIds`.
+- Every map needs a winner. Equal scores are refused with `error_score_is_level`.
+- To attach screenshots, upload them with [Get An Image Upload URL](/api-reference/uploads/create-image-upload-url) and send the IDs as `screenshotStorageIds` within an hour.
 - `playerStats` uses the format described in [Set Player Stats](/api-reference/game/submit-game-player-stats).
+- If the match has objectives, send the ones each team reached as `reachedObjectives` with the map that decides the match. See [Objectives](/developers/score-submission#objectives).
 
 ## Errors
 

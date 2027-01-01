@@ -1,5 +1,6 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
+import './reached_objectives_input.dart';
 
 /// auto generated
 /// Map score submission payload for a single map.
@@ -15,7 +16,9 @@ class SubmitScoreBody implements AdditionalDataHolder, Parsable {
     int? mapIndex;
     ///  Accepted/opponent team score (integer, 0-1000).
     int? opponentTeamScore;
-    ///  Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+    ///  Optional. The match objectives each team reached. Counts only with the score that can decide the match, and replaces an earlier report. The other team has to confirm it with the score. What both teams have already agreed on stays confirmed, whether you send it again or not, and objectives of the other team's report that you send back count as agreed. Without this field an earlier report stays. But if this score replaces the last one of the other team that still waited for you, an unconfirmed report of that team is dropped, except for what both teams have already agreed on.
+    ReachedObjectivesInput? reachedObjectives;
+    ///  Optional storage IDs from POST /api/v1/uploads/image-url (validated for size, content-type and ownership, max 10; preferred over screenshotUrls). Send an ID within an hour after the upload.
     Iterable<String>? screenshotStorageIds;
     ///  Optional external screenshot URLs (validated as public https server-side, max 10). Prefer screenshotStorageIds for validated blobs.
     Iterable<String>? screenshotUrls;
@@ -35,6 +38,7 @@ class SubmitScoreBody implements AdditionalDataHolder, Parsable {
         deserializerMap['mapId'] = (node) => mapId = node.getStringValue();
         deserializerMap['mapIndex'] = (node) => mapIndex = node.getIntValue();
         deserializerMap['opponentTeamScore'] = (node) => opponentTeamScore = node.getIntValue();
+        deserializerMap['reachedObjectives'] = (node) => reachedObjectives = node.getObjectValue<ReachedObjectivesInput>(ReachedObjectivesInput.createFromDiscriminatorValue);
         deserializerMap['screenshotStorageIds'] = (node) => screenshotStorageIds = node.getCollectionOfPrimitiveValues<String>();
         deserializerMap['screenshotUrls'] = (node) => screenshotUrls = node.getCollectionOfPrimitiveValues<String>();
         return deserializerMap;
@@ -47,6 +51,7 @@ class SubmitScoreBody implements AdditionalDataHolder, Parsable {
         writer.writeStringValue('mapId', mapId);
         writer.writeIntValue('mapIndex', mapIndex);
         writer.writeIntValue('opponentTeamScore', opponentTeamScore);
+        writer.writeObjectValue<ReachedObjectivesInput>('reachedObjectives', reachedObjectives);
         writer.writeCollectionOfPrimitiveValues<String?>('screenshotStorageIds', screenshotStorageIds);
         writer.writeCollectionOfPrimitiveValues<String?>('screenshotUrls', screenshotUrls);
         writer.writeAdditionalData(additionalData);

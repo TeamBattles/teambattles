@@ -1,6 +1,6 @@
 // ignore_for_file: type=lint
 /// auto generated
-///  Game definition ID to set the rank for (a playable game).
+///  The game to set the rank for: the `id` of a playable game from GET /games.
 enum GameRankUpsertBodyGameId {
     callOfDutyBlackOps7('call_of_duty_black_ops_7'),
     valorant('valorant'),

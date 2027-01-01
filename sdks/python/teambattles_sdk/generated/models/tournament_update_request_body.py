@@ -5,6 +5,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
+    from .tournament_clearable_field import TournamentClearableField
     from .tournament_format_config import TournamentFormatConfig
     from .tournament_prize_breakdown_entry import TournamentPrizeBreakdownEntry
     from .tournament_social_links import TournamentSocialLinks
@@ -27,6 +28,8 @@ class TournamentUpdateRequestBody(AdditionalDataHolder, Parsable):
     check_in_opens_minutes_before: Optional[int] = None
     # The checkInRequired property
     check_in_required: Optional[bool] = None
+    # Fields to empty. A field that you leave out keeps its value, so name it here to remove it. Do not send a value for the same field, or the request answers 400 error_invalid_input. `startsAt` cannot be emptied while `checkInRequired` is true or once the tournament has started. To empty `prizeBreakdown`, `sponsorTags` or `socialLinks`, send an empty array or object instead.
+    clear: Optional[list[TournamentClearableField]] = None
     # The description property
     description: Optional[str] = None
     # Unix ms.
@@ -35,17 +38,17 @@ class TournamentUpdateRequestBody(AdditionalDataHolder, Parsable):
     format: Optional[TournamentUpdateRequestBody_format] = None
     # Format-specific configuration. Sent whole - it replaces the stored object rather than merging into it.
     format_config: Optional[TournamentFormatConfig] = None
-    # Game ID.
+    # Game ID. The match settings of the tournament cannot be changed, so another game must have its team size, game mode, map selection type, maps and options. If not, the request answers 400 with the same codes as creating a tournament, or 404 error_game_not_found if that game does not exist or is not active. A playlist belongs to one game, so the tournament loses the one it has, unless you send `playlistId` with one of the new game.
     game_id: Optional[str] = None
     # Storage ID from POST /uploads/image with slot=avatar (max 1 MB). An id minted by POST /uploads/image-url carries no ownership record and is rejected with 400 error_image_blob_unbound.
     logo_storage_id: Optional[str] = None
     # Re-checked against the format entrant ceiling AND the host plan's participant limit whenever it or `format` changes.
     max_participants: Optional[int] = None
-    # The minParticipants property
+    # Not above `maxParticipants`. Checked when either of the two changes, together with changes that still wait for review. Otherwise the request answers 400 error_invalid_input.
     min_participants: Optional[int] = None
     # The name property
     name: Optional[str] = None
-    # Game playlist ID.
+    # The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
     playlist_id: Optional[str] = None
     # The prizeBreakdown property
     prize_breakdown: Optional[list[TournamentPrizeBreakdownEntry]] = None
@@ -69,7 +72,7 @@ class TournamentUpdateRequestBody(AdditionalDataHolder, Parsable):
     sponsor_tags: Optional[list[TournamentSponsorTag]] = None
     # Unix ms.
     starts_at: Optional[int] = None
-    # The teamSize property
+    # Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
     team_size: Optional[int] = None
     # The visibility property
     visibility: Optional[TournamentUpdateRequestBody_visibility] = None
@@ -90,6 +93,7 @@ class TournamentUpdateRequestBody(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
+        from .tournament_clearable_field import TournamentClearableField
         from .tournament_format_config import TournamentFormatConfig
         from .tournament_prize_breakdown_entry import TournamentPrizeBreakdownEntry
         from .tournament_social_links import TournamentSocialLinks
@@ -98,6 +102,7 @@ class TournamentUpdateRequestBody(AdditionalDataHolder, Parsable):
         from .tournament_update_request_body_registration_mode import TournamentUpdateRequestBody_registrationMode
         from .tournament_update_request_body_visibility import TournamentUpdateRequestBody_visibility
 
+        from .tournament_clearable_field import TournamentClearableField
         from .tournament_format_config import TournamentFormatConfig
         from .tournament_prize_breakdown_entry import TournamentPrizeBreakdownEntry
         from .tournament_social_links import TournamentSocialLinks
@@ -110,6 +115,7 @@ class TournamentUpdateRequestBody(AdditionalDataHolder, Parsable):
             "bannerStorageId": lambda n : setattr(self, 'banner_storage_id', n.get_str_value()),
             "checkInOpensMinutesBefore": lambda n : setattr(self, 'check_in_opens_minutes_before', n.get_int_value()),
             "checkInRequired": lambda n : setattr(self, 'check_in_required', n.get_bool_value()),
+            "clear": lambda n : setattr(self, 'clear', n.get_collection_of_enum_values(TournamentClearableField)),
             "description": lambda n : setattr(self, 'description', n.get_str_value()),
             "endsAt": lambda n : setattr(self, 'ends_at', n.get_int_value()),
             "format": lambda n : setattr(self, 'format', n.get_enum_value(TournamentUpdateRequestBody_format)),
@@ -147,6 +153,7 @@ class TournamentUpdateRequestBody(AdditionalDataHolder, Parsable):
         writer.write_str_value("bannerStorageId", self.banner_storage_id)
         writer.write_int_value("checkInOpensMinutesBefore", self.check_in_opens_minutes_before)
         writer.write_bool_value("checkInRequired", self.check_in_required)
+        writer.write_collection_of_enum_values("clear", self.clear)
         writer.write_str_value("description", self.description)
         writer.write_int_value("endsAt", self.ends_at)
         writer.write_enum_value("format", self.format)

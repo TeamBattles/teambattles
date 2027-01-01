@@ -15,6 +15,7 @@ openapi: "POST /matches/{matchId}/accept"
 
 - Challenges are not answered here. The challenged team uses `POST /matches/{matchId}/challenges/accept` or `POST /matches/{matchId}/challenges/refuse`.
 - Use `disputedRules`, `selectedMaps`, and `mapPreferenceMode` to propose other terms. Terms the creator has locked are refused with `400 error_invalid_input`.
+- If `activeRoster` has more players than the match's `teamSize`, the rest go to the end of the bench.
 - Send an [`Idempotency-Key`](/developers/idempotency) header to retry safely.
 
 ## Errors
@@ -24,5 +25,8 @@ openapi: "POST /matches/{matchId}/accept"
 | `403 error_not_team_leader` | You do not lead the team in `teamId` |
 | `403 error_not_challenged_team` | The match is a challenge |
 | `403 error_competitive_banned` | You are banned from competitive play |
+| `403 error_roster_connection_required` | A player in the line-up or on the bench has not linked the [account the game needs](/games#what-you-need-to-play). `details` lists their IDs |
 | `409 error_acceptance_already_pending` | Your team has already asked to play this match |
+| `400 error_league_team_too_small` | Your team has fewer players than the league of the match asks for. `details` has the numbers |
 | `400 error_acceptance_rejected` | The creator has already declined your team |
+| `409 error_player_conflict` | Somebody you sent is already in the other team's line-up. `details` lists their IDs |

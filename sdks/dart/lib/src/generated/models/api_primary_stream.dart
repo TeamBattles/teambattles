@@ -1,6 +1,5 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
-import './api_primary_stream_viewer_count.dart';
 import './stream_platform.dart';
 
 /// auto generated
@@ -21,7 +20,7 @@ class ApiPrimaryStream implements Parsable {
     ///  Stream title, when known.
     String? title;
     ///  Current viewer count, when known.
-    ApiPrimaryStreamViewerCount? viewerCount;
+    int? viewerCount;
     /// Creates a new instance of the appropriate class based on discriminator value
     ///  [parseNode] The parse node to use to read the discriminator value and create the object
     static ApiPrimaryStream createFromDiscriminatorValue(ParseNode parseNode) {
@@ -38,7 +37,7 @@ class ApiPrimaryStream implements Parsable {
         deserializerMap['streamUrl'] = (node) => streamUrl = node.getStringValue();
         deserializerMap['thumbnailUrl'] = (node) => thumbnailUrl = node.getStringValue();
         deserializerMap['title'] = (node) => title = node.getStringValue();
-        deserializerMap['viewerCount'] = (node) => viewerCount = node.getObjectValue<ApiPrimaryStreamViewerCount>(ApiPrimaryStreamViewerCount.createFromDiscriminatorValue);
+        deserializerMap['viewerCount'] = (node) => viewerCount = node.getIntValue();
         return deserializerMap;
     }
     /// Serializes information the current object
@@ -52,6 +51,6 @@ class ApiPrimaryStream implements Parsable {
         writer.writeStringValue('streamUrl', streamUrl);
         writer.writeStringValue('thumbnailUrl', thumbnailUrl);
         writer.writeStringValue('title', title);
-        writer.writeObjectValue<ApiPrimaryStreamViewerCount>('viewerCount', viewerCount);
+        writer.writeIntValue('viewerCount', viewerCount);
     }
 }

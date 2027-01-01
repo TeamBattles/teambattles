@@ -1,27 +1,26 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
 import './api_game_rank_source.dart';
-import './api_game_rank_top250_rank.dart';
 
 /// auto generated
 /// API-safe game rank entry for the API key owner.
 class ApiGameRank implements Parsable {
     ///  When the rank was first recorded.
     String? createdAt;
-    ///  Game definition ID this rank belongs to.
+    ///  The game of this rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
     String? gameId;
     ///  Game rank row ID.
     String? id;
     ///  Whether the player is in the Top 250 ladder.
     bool? isTop250;
-    ///  Game mode / playlist the rank is tracked for.
+    ///  The `id` of the playlist the rank is for.
     String? mode;
     ///  Origin of the rank: manual entry or an API push.
     ApiGameRankSource? source;
     ///  Skill rating, when set.
     double? sr;
     ///  Top 250 ladder position (1-250), when applicable.
-    ApiGameRankTop250Rank? top250Rank;
+    int? top250Rank;
     ///  When the rank was last updated.
     String? updatedAt;
     ///  Current win streak count.
@@ -42,7 +41,7 @@ class ApiGameRank implements Parsable {
         deserializerMap['mode'] = (node) => mode = node.getStringValue();
         deserializerMap['source'] = (node) => source = node.getEnumValue<ApiGameRankSource>((stringValue) => ApiGameRankSource.values.where((enumVal) => enumVal.value == stringValue).firstOrNull);
         deserializerMap['sr'] = (node) => sr = node.getDoubleValue();
-        deserializerMap['top250Rank'] = (node) => top250Rank = node.getObjectValue<ApiGameRankTop250Rank>(ApiGameRankTop250Rank.createFromDiscriminatorValue);
+        deserializerMap['top250Rank'] = (node) => top250Rank = node.getIntValue();
         deserializerMap['updatedAt'] = (node) => updatedAt = node.getStringValue();
         deserializerMap['winstreak'] = (node) => winstreak = node.getIntValue();
         return deserializerMap;
@@ -58,7 +57,7 @@ class ApiGameRank implements Parsable {
         writer.writeStringValue('mode', mode);
         writer.writeEnumValue<ApiGameRankSource>('source', source, (e) => e?.value);
         writer.writeDoubleValue('sr', sr);
-        writer.writeObjectValue<ApiGameRankTop250Rank>('top250Rank', top250Rank);
+        writer.writeIntValue('top250Rank', top250Rank);
         writer.writeStringValue('updatedAt', updatedAt);
         writer.writeIntValue('winstreak', winstreak);
     }

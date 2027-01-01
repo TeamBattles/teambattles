@@ -24,15 +24,15 @@ class CreateMatchRequestBody(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Active roster user IDs (must be creator-team members).
+    # Active roster user IDs (must be creator-team members). Players beyond `teamSize` are put at the end of the bench, and somebody listed twice counts once.
     active_roster: Optional[list[str]] = None
     # Optional bench roster.
     bench_roster: Optional[list[CreateMatchRequestBody_benchRoster]] = None
-    # Series length (best of N).
+    # Series length: 1, 3, 5, or 7, or 9 in a league that requires it.
     best_of: Optional[int] = None
     # Challenged team ID (required when isChallenge is true).
     challenged_team_id: Optional[str] = None
-    # Game ID for the match.
+    # Game ID for the match. It must be the game of the creator team.
     game_id: Optional[str] = None
     # Game mode ID (client-side definition).
     game_mode_id: Optional[str] = None

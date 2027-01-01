@@ -85,7 +85,7 @@ public class InvitesRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, TournamentInvitesResponse::createFromDiscriminatorValue);
     }
     /**
-     * Invites a team to the tournament and notifies its captains. Requires the tournaments invites capability and ADMIN authority - strictly higher than the MANAGER floor for reading the invite list, because in an INVITE_ONLY tournament the invite is the entry gate; a tournament MODERATOR answers 403. Re-inviting a team reuses that team&apos;s existing invite row rather than creating a second one, so retries cannot mint duplicates. Answers 400 error_invalid_input when the team does not exist, plays a different game to the tournament, or already holds a PENDING or ACCEPTED invite.
+     * Invites a team to the tournament and notifies its captains. They cannot open the page of a PUBLIC tournament before its registration opens, so an invite sent earlier waits, and they are notified once registration opens (`isWaiting` in the list). Requires the tournaments invites capability and ADMIN authority - strictly higher than the MANAGER floor for reading the invite list, because in an INVITE_ONLY tournament the invite is the entry gate; a tournament MODERATOR answers 403. Re-inviting a team reuses that team&apos;s existing invite row rather than creating a second one, so retries cannot mint duplicates. Answers 400 error_invalid_input when the team does not exist, plays a different game to the tournament, or already holds a PENDING or ACCEPTED invite, and 400 error_registration_closed once the tournament has started, is over or was cancelled.
      * @param body Tournament team invitation payload.
      * @return a {@link TournamentWriteAck}
      * @throws Error When receiving a 400 status code
@@ -100,7 +100,7 @@ public class InvitesRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Invites a team to the tournament and notifies its captains. Requires the tournaments invites capability and ADMIN authority - strictly higher than the MANAGER floor for reading the invite list, because in an INVITE_ONLY tournament the invite is the entry gate; a tournament MODERATOR answers 403. Re-inviting a team reuses that team&apos;s existing invite row rather than creating a second one, so retries cannot mint duplicates. Answers 400 error_invalid_input when the team does not exist, plays a different game to the tournament, or already holds a PENDING or ACCEPTED invite.
+     * Invites a team to the tournament and notifies its captains. They cannot open the page of a PUBLIC tournament before its registration opens, so an invite sent earlier waits, and they are notified once registration opens (`isWaiting` in the list). Requires the tournaments invites capability and ADMIN authority - strictly higher than the MANAGER floor for reading the invite list, because in an INVITE_ONLY tournament the invite is the entry gate; a tournament MODERATOR answers 403. Re-inviting a team reuses that team&apos;s existing invite row rather than creating a second one, so retries cannot mint duplicates. Answers 400 error_invalid_input when the team does not exist, plays a different game to the tournament, or already holds a PENDING or ACCEPTED invite, and 400 error_registration_closed once the tournament has started, is over or was cancelled.
      * @param body Tournament team invitation payload.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link TournamentWriteAck}
@@ -145,7 +145,7 @@ public class InvitesRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * Invites a team to the tournament and notifies its captains. Requires the tournaments invites capability and ADMIN authority - strictly higher than the MANAGER floor for reading the invite list, because in an INVITE_ONLY tournament the invite is the entry gate; a tournament MODERATOR answers 403. Re-inviting a team reuses that team&apos;s existing invite row rather than creating a second one, so retries cannot mint duplicates. Answers 400 error_invalid_input when the team does not exist, plays a different game to the tournament, or already holds a PENDING or ACCEPTED invite.
+     * Invites a team to the tournament and notifies its captains. They cannot open the page of a PUBLIC tournament before its registration opens, so an invite sent earlier waits, and they are notified once registration opens (`isWaiting` in the list). Requires the tournaments invites capability and ADMIN authority - strictly higher than the MANAGER floor for reading the invite list, because in an INVITE_ONLY tournament the invite is the entry gate; a tournament MODERATOR answers 403. Re-inviting a team reuses that team&apos;s existing invite row rather than creating a second one, so retries cannot mint duplicates. Answers 400 error_invalid_input when the team does not exist, plays a different game to the tournament, or already holds a PENDING or ACCEPTED invite, and 400 error_registration_closed once the tournament has started, is over or was cancelled.
      * @param body Tournament team invitation payload.
      * @return a {@link RequestInformation}
      */
@@ -154,7 +154,7 @@ public class InvitesRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Invites a team to the tournament and notifies its captains. Requires the tournaments invites capability and ADMIN authority - strictly higher than the MANAGER floor for reading the invite list, because in an INVITE_ONLY tournament the invite is the entry gate; a tournament MODERATOR answers 403. Re-inviting a team reuses that team&apos;s existing invite row rather than creating a second one, so retries cannot mint duplicates. Answers 400 error_invalid_input when the team does not exist, plays a different game to the tournament, or already holds a PENDING or ACCEPTED invite.
+     * Invites a team to the tournament and notifies its captains. They cannot open the page of a PUBLIC tournament before its registration opens, so an invite sent earlier waits, and they are notified once registration opens (`isWaiting` in the list). Requires the tournaments invites capability and ADMIN authority - strictly higher than the MANAGER floor for reading the invite list, because in an INVITE_ONLY tournament the invite is the entry gate; a tournament MODERATOR answers 403. Re-inviting a team reuses that team&apos;s existing invite row rather than creating a second one, so retries cannot mint duplicates. Answers 400 error_invalid_input when the team does not exist, plays a different game to the tournament, or already holds a PENDING or ACCEPTED invite, and 400 error_registration_closed once the tournament has started, is over or was cancelled.
      * @param body Tournament team invitation payload.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

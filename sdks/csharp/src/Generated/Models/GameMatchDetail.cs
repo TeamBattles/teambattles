@@ -22,14 +22,8 @@ namespace TeamBattles.Sdk.Models
         public global::TeamBattles.Sdk.Models.GameDetailTeam AcceptedTeam { get; set; }
 #endif
         /// <summary>The acceptedTeamScore property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::TeamBattles.Sdk.Models.GameMatchDetail.GameMatchDetail_acceptedTeamScore? AcceptedTeamScore { get; set; }
-#nullable restore
-#else
-        public global::TeamBattles.Sdk.Models.GameMatchDetail.GameMatchDetail_acceptedTeamScore AcceptedTeamScore { get; set; }
-#endif
-        /// <summary>Number of maps in the series (1, 3, 5, or 7).</summary>
+        public int? AcceptedTeamScore { get; set; }
+        /// <summary>Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).</summary>
         public int? BestOf { get; set; }
         /// <summary>Completion time (ISO 8601).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -56,13 +50,7 @@ namespace TeamBattles.Sdk.Models
         public global::TeamBattles.Sdk.Models.GameDetailTeam CreatorTeam { get; set; }
 #endif
         /// <summary>The creatorTeamScore property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::TeamBattles.Sdk.Models.GameMatchDetail.GameMatchDetail_creatorTeamScore? CreatorTeamScore { get; set; }
-#nullable restore
-#else
-        public global::TeamBattles.Sdk.Models.GameMatchDetail.GameMatchDetail_creatorTeamScore CreatorTeamScore { get; set; }
-#endif
+        public int? CreatorTeamScore { get; set; }
         /// <summary>Game ID the match belongs to.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -111,6 +99,14 @@ namespace TeamBattles.Sdk.Models
 #else
         public string LoserTeamId { get; set; }
 #endif
+        /// <summary>The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::TeamBattles.Sdk.Models.ReachedObjectivesOutput? ReachedObjectives { get; set; }
+#nullable restore
+#else
+        public global::TeamBattles.Sdk.Models.ReachedObjectivesOutput ReachedObjectives { get; set; }
+#endif
         /// <summary>Scheduled start time (ISO 8601).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -156,18 +152,19 @@ namespace TeamBattles.Sdk.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "acceptedTeam", n => { AcceptedTeam = n.GetObjectValue<global::TeamBattles.Sdk.Models.GameDetailTeam>(global::TeamBattles.Sdk.Models.GameDetailTeam.CreateFromDiscriminatorValue); } },
-                { "acceptedTeamScore", n => { AcceptedTeamScore = n.GetObjectValue<global::TeamBattles.Sdk.Models.GameMatchDetail.GameMatchDetail_acceptedTeamScore>(global::TeamBattles.Sdk.Models.GameMatchDetail.GameMatchDetail_acceptedTeamScore.CreateFromDiscriminatorValue); } },
+                { "acceptedTeamScore", n => { AcceptedTeamScore = n.GetIntValue(); } },
                 { "bestOf", n => { BestOf = n.GetIntValue(); } },
                 { "completedAt", n => { CompletedAt = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetStringValue(); } },
                 { "creatorTeam", n => { CreatorTeam = n.GetObjectValue<global::TeamBattles.Sdk.Models.GameDetailTeam>(global::TeamBattles.Sdk.Models.GameDetailTeam.CreateFromDiscriminatorValue); } },
-                { "creatorTeamScore", n => { CreatorTeamScore = n.GetObjectValue<global::TeamBattles.Sdk.Models.GameMatchDetail.GameMatchDetail_creatorTeamScore>(global::TeamBattles.Sdk.Models.GameMatchDetail.GameMatchDetail_creatorTeamScore.CreateFromDiscriminatorValue); } },
+                { "creatorTeamScore", n => { CreatorTeamScore = n.GetIntValue(); } },
                 { "gameId", n => { GameId = n.GetStringValue(); } },
                 { "gameMode", n => { GameMode = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "leagueId", n => { LeagueId = n.GetStringValue(); } },
                 { "leagueSeasonId", n => { LeagueSeasonId = n.GetStringValue(); } },
                 { "loserTeamId", n => { LoserTeamId = n.GetStringValue(); } },
+                { "reachedObjectives", n => { ReachedObjectives = n.GetObjectValue<global::TeamBattles.Sdk.Models.ReachedObjectivesOutput>(global::TeamBattles.Sdk.Models.ReachedObjectivesOutput.CreateFromDiscriminatorValue); } },
                 { "scheduledAt", n => { ScheduledAt = n.GetStringValue(); } },
                 { "startedAt", n => { StartedAt = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::TeamBattles.Sdk.Models.MatchStatus>(); } },
@@ -182,146 +179,23 @@ namespace TeamBattles.Sdk.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::TeamBattles.Sdk.Models.GameDetailTeam>("acceptedTeam", AcceptedTeam);
-            writer.WriteObjectValue<global::TeamBattles.Sdk.Models.GameMatchDetail.GameMatchDetail_acceptedTeamScore>("acceptedTeamScore", AcceptedTeamScore);
+            writer.WriteIntValue("acceptedTeamScore", AcceptedTeamScore);
             writer.WriteIntValue("bestOf", BestOf);
             writer.WriteStringValue("completedAt", CompletedAt);
             writer.WriteStringValue("createdAt", CreatedAt);
             writer.WriteObjectValue<global::TeamBattles.Sdk.Models.GameDetailTeam>("creatorTeam", CreatorTeam);
-            writer.WriteObjectValue<global::TeamBattles.Sdk.Models.GameMatchDetail.GameMatchDetail_creatorTeamScore>("creatorTeamScore", CreatorTeamScore);
+            writer.WriteIntValue("creatorTeamScore", CreatorTeamScore);
             writer.WriteStringValue("gameId", GameId);
             writer.WriteStringValue("gameMode", GameMode);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("leagueId", LeagueId);
             writer.WriteStringValue("leagueSeasonId", LeagueSeasonId);
             writer.WriteStringValue("loserTeamId", LoserTeamId);
+            writer.WriteObjectValue<global::TeamBattles.Sdk.Models.ReachedObjectivesOutput>("reachedObjectives", ReachedObjectives);
             writer.WriteStringValue("scheduledAt", ScheduledAt);
             writer.WriteStringValue("startedAt", StartedAt);
             writer.WriteEnumValue<global::TeamBattles.Sdk.Models.MatchStatus>("status", Status);
             writer.WriteStringValue("winnerTeamId", WinnerTeamId);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::TeamBattles.Sdk.Models.GameMatchDetail_acceptedTeamScoreMember1"/>, <see cref="int"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class GameMatchDetail_acceptedTeamScore : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::TeamBattles.Sdk.Models.GameMatchDetail_acceptedTeamScoreMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::TeamBattles.Sdk.Models.GameMatchDetail_acceptedTeamScoreMember1? GameMatchDetailAcceptedTeamScoreMember1 { get; set; }
-#nullable restore
-#else
-            public global::TeamBattles.Sdk.Models.GameMatchDetail_acceptedTeamScoreMember1 GameMatchDetailAcceptedTeamScoreMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="int"/></summary>
-            public int? Integer { get; set; }
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::TeamBattles.Sdk.Models.GameMatchDetail.GameMatchDetail_acceptedTeamScore"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::TeamBattles.Sdk.Models.GameMatchDetail.GameMatchDetail_acceptedTeamScore CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::TeamBattles.Sdk.Models.GameMatchDetail.GameMatchDetail_acceptedTeamScore();
-                if(parseNode.GetIntValue() is int integerValue)
-                {
-                    result.Integer = integerValue;
-                }
-                else {
-                    result.GameMatchDetailAcceptedTeamScoreMember1 = new global::TeamBattles.Sdk.Models.GameMatchDetail_acceptedTeamScoreMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(GameMatchDetailAcceptedTeamScoreMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(GameMatchDetailAcceptedTeamScoreMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Integer != null)
-                {
-                    writer.WriteIntValue(null, Integer);
-                }
-                else {
-                    writer.WriteObjectValue<global::TeamBattles.Sdk.Models.GameMatchDetail_acceptedTeamScoreMember1>(null, GameMatchDetailAcceptedTeamScoreMember1);
-                }
-            }
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::TeamBattles.Sdk.Models.GameMatchDetail_creatorTeamScoreMember1"/>, <see cref="int"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class GameMatchDetail_creatorTeamScore : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::TeamBattles.Sdk.Models.GameMatchDetail_creatorTeamScoreMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::TeamBattles.Sdk.Models.GameMatchDetail_creatorTeamScoreMember1? GameMatchDetailCreatorTeamScoreMember1 { get; set; }
-#nullable restore
-#else
-            public global::TeamBattles.Sdk.Models.GameMatchDetail_creatorTeamScoreMember1 GameMatchDetailCreatorTeamScoreMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="int"/></summary>
-            public int? Integer { get; set; }
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::TeamBattles.Sdk.Models.GameMatchDetail.GameMatchDetail_creatorTeamScore"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::TeamBattles.Sdk.Models.GameMatchDetail.GameMatchDetail_creatorTeamScore CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::TeamBattles.Sdk.Models.GameMatchDetail.GameMatchDetail_creatorTeamScore();
-                if(parseNode.GetIntValue() is int integerValue)
-                {
-                    result.Integer = integerValue;
-                }
-                else {
-                    result.GameMatchDetailCreatorTeamScoreMember1 = new global::TeamBattles.Sdk.Models.GameMatchDetail_creatorTeamScoreMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(GameMatchDetailCreatorTeamScoreMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(GameMatchDetailCreatorTeamScoreMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Integer != null)
-                {
-                    writer.WriteIntValue(null, Integer);
-                }
-                else {
-                    writer.WriteObjectValue<global::TeamBattles.Sdk.Models.GameMatchDetail_creatorTeamScoreMember1>(null, GameMatchDetailCreatorTeamScoreMember1);
-                }
-            }
         }
     }
 }

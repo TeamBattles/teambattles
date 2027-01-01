@@ -27,9 +27,9 @@ class ApiMatchTeam implements Parsable
     private ?string $name = null;
     
     /**
-     * @var ApiMatchTeam_score|null $score The score property
+     * @var int|null $score The score property
     */
-    private ?ApiMatchTeam_score $score = null;
+    private ?int $score = null;
     
     /**
      * @var string|null $tag Team tag (short identifier).
@@ -63,7 +63,7 @@ class ApiMatchTeam implements Parsable
             'avatarUrl' => fn(ParseNode $n) => $o->setAvatarUrl($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
-            'score' => fn(ParseNode $n) => $o->setScore($n->getObjectValue([ApiMatchTeam_score::class, 'createFromDiscriminatorValue'])),
+            'score' => fn(ParseNode $n) => $o->setScore($n->getIntegerValue()),
             'tag' => fn(ParseNode $n) => $o->setTag($n->getStringValue()),
         ];
     }
@@ -86,9 +86,9 @@ class ApiMatchTeam implements Parsable
 
     /**
      * Gets the score property value. The score property
-     * @return ApiMatchTeam_score|null
+     * @return int|null
     */
-    public function getScore(): ?ApiMatchTeam_score {
+    public function getScore(): ?int {
         return $this->score;
     }
 
@@ -108,7 +108,7 @@ class ApiMatchTeam implements Parsable
         $writer->writeStringValue('avatarUrl', $this->getAvatarUrl());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('name', $this->getName());
-        $writer->writeObjectValue('score', $this->getScore());
+        $writer->writeIntegerValue('score', $this->getScore());
         $writer->writeStringValue('tag', $this->getTag());
     }
 
@@ -138,9 +138,9 @@ class ApiMatchTeam implements Parsable
 
     /**
      * Sets the score property value. The score property
-     * @param ApiMatchTeam_score|null $value Value to set for the score property.
+     * @param int|null $value Value to set for the score property.
     */
-    public function setScore(?ApiMatchTeam_score $value): void {
+    public function setScore(?int $value): void {
         $this->score = $value;
     }
 

@@ -19,12 +19,12 @@ class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $gameModeId Game mode every generated match is played in. Validated against the game's allowed modes when a match is generated, NOT here - a mode id that does not belong to `gameId` is accepted at create time and surfaces at start time as a match_generation_failed activity entry.
+     * @var string|null $gameModeId Game mode every generated match is played in. A mode that the game does not have answers 400 error_invalid_game_mode.
     */
     private ?string $gameModeId = null;
     
     /**
-     * @var TournamentDefaultMatchConfig_gameSpecificOptions|null $gameSpecificOptions The gameSpecificOptions property
+     * @var TournamentDefaultMatchConfig_gameSpecificOptions|null $gameSpecificOptions Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
     */
     private ?TournamentDefaultMatchConfig_gameSpecificOptions $gameSpecificOptions = null;
     
@@ -44,7 +44,7 @@ class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsable
     private ?TournamentDefaultMatchConfig_mapPreferenceMode $mapPreferenceMode = null;
     
     /**
-     * @var TournamentDefaultMatchConfig_mapSelectionType|null $mapSelectionType The mapSelectionType property
+     * @var TournamentDefaultMatchConfig_mapSelectionType|null $mapSelectionType The maps to play: COMPETITIVE for those of the game mode, FLEX for all released ones. A game without map selection takes only FLEX. A type that the game does not have answers 400 error_invalid_map_selection_type.
     */
     private ?TournamentDefaultMatchConfig_mapSelectionType $mapSelectionType = null;
     
@@ -59,7 +59,7 @@ class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsable
     private ?TournamentDefaultMatchConfig_region $region = null;
     
     /**
-     * @var array<string>|null $selectedMaps Map pool for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it.
+     * @var array<string>|null $selectedMaps The maps that `mapPreferenceMode` is about, for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it. Every map must be one that can be played with this game, mode and map selection type, or the request answers 400 error_map_not_released or error_invalid_map_selection. Leave it empty for a game without map selection (400 error_map_selection_not_supported otherwise).
     */
     private ?array $selectedMaps = null;
     
@@ -127,7 +127,7 @@ class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the gameModeId property value. Game mode every generated match is played in. Validated against the game's allowed modes when a match is generated, NOT here - a mode id that does not belong to `gameId` is accepted at create time and surfaces at start time as a match_generation_failed activity entry.
+     * Gets the gameModeId property value. Game mode every generated match is played in. A mode that the game does not have answers 400 error_invalid_game_mode.
      * @return string|null
     */
     public function getGameModeId(): ?string {
@@ -135,7 +135,7 @@ class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the gameSpecificOptions property value. The gameSpecificOptions property
+     * Gets the gameSpecificOptions property value. Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
      * @return TournamentDefaultMatchConfig_gameSpecificOptions|null
     */
     public function getGameSpecificOptions(): ?TournamentDefaultMatchConfig_gameSpecificOptions {
@@ -167,7 +167,7 @@ class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the mapSelectionType property value. The mapSelectionType property
+     * Gets the mapSelectionType property value. The maps to play: COMPETITIVE for those of the game mode, FLEX for all released ones. A game without map selection takes only FLEX. A type that the game does not have answers 400 error_invalid_map_selection_type.
      * @return TournamentDefaultMatchConfig_mapSelectionType|null
     */
     public function getMapSelectionType(): ?TournamentDefaultMatchConfig_mapSelectionType {
@@ -191,7 +191,7 @@ class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the selectedMaps property value. Map pool for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it.
+     * Gets the selectedMaps property value. The maps that `mapPreferenceMode` is about, for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it. Every map must be one that can be played with this game, mode and map selection type, or the request answers 400 error_map_not_released or error_invalid_map_selection. Leave it empty for a game without map selection (400 error_map_selection_not_supported otherwise).
      * @return array<string>|null
     */
     public function getSelectedMaps(): ?array {
@@ -233,7 +233,7 @@ class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the gameModeId property value. Game mode every generated match is played in. Validated against the game's allowed modes when a match is generated, NOT here - a mode id that does not belong to `gameId` is accepted at create time and surfaces at start time as a match_generation_failed activity entry.
+     * Sets the gameModeId property value. Game mode every generated match is played in. A mode that the game does not have answers 400 error_invalid_game_mode.
      * @param string|null $value Value to set for the gameModeId property.
     */
     public function setGameModeId(?string $value): void {
@@ -241,7 +241,7 @@ class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the gameSpecificOptions property value. The gameSpecificOptions property
+     * Sets the gameSpecificOptions property value. Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
      * @param TournamentDefaultMatchConfig_gameSpecificOptions|null $value Value to set for the gameSpecificOptions property.
     */
     public function setGameSpecificOptions(?TournamentDefaultMatchConfig_gameSpecificOptions $value): void {
@@ -273,7 +273,7 @@ class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the mapSelectionType property value. The mapSelectionType property
+     * Sets the mapSelectionType property value. The maps to play: COMPETITIVE for those of the game mode, FLEX for all released ones. A game without map selection takes only FLEX. A type that the game does not have answers 400 error_invalid_map_selection_type.
      * @param TournamentDefaultMatchConfig_mapSelectionType|null $value Value to set for the mapSelectionType property.
     */
     public function setMapSelectionType(?TournamentDefaultMatchConfig_mapSelectionType $value): void {
@@ -297,7 +297,7 @@ class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the selectedMaps property value. Map pool for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it.
+     * Sets the selectedMaps property value. The maps that `mapPreferenceMode` is about, for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it. Every map must be one that can be played with this game, mode and map selection type, or the request answers 400 error_map_not_released or error_invalid_map_selection. Leave it empty for a game without map selection (400 error_map_selection_not_supported otherwise).
      * @param array<string>|null $value Value to set for the selectedMaps property.
     */
     public function setSelectedMaps(?array $value): void {

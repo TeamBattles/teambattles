@@ -17,11 +17,11 @@ public class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsa
      */
     private Map<String, Object> additionalData;
     /**
-     * Game mode every generated match is played in. Validated against the game&apos;s allowed modes when a match is generated, NOT here - a mode id that does not belong to `gameId` is accepted at create time and surfaces at start time as a match_generation_failed activity entry.
+     * Game mode every generated match is played in. A mode that the game does not have answers 400 error_invalid_game_mode.
      */
     private String gameModeId;
     /**
-     * The gameSpecificOptions property
+     * Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
      */
     private TournamentDefaultMatchConfigGameSpecificOptions gameSpecificOptions;
     /**
@@ -37,7 +37,7 @@ public class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsa
      */
     private TournamentDefaultMatchConfigMapPreferenceMode mapPreferenceMode;
     /**
-     * The mapSelectionType property
+     * The maps to play: COMPETITIVE for those of the game mode, FLEX for all released ones. A game without map selection takes only FLEX. A type that the game does not have answers 400 error_invalid_map_selection_type.
      */
     private TournamentDefaultMatchConfigMapSelectionType mapSelectionType;
     /**
@@ -49,7 +49,7 @@ public class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsa
      */
     private TournamentDefaultMatchConfigRegion region;
     /**
-     * Map pool for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it.
+     * The maps that `mapPreferenceMode` is about, for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it. Every map must be one that can be played with this game, mode and map selection type, or the request answers 400 error_map_not_released or error_invalid_map_selection. Leave it empty for a game without map selection (400 error_map_selection_not_supported otherwise).
      */
     private java.util.List<String> selectedMaps;
     /**
@@ -100,7 +100,7 @@ public class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsa
         return deserializerMap;
     }
     /**
-     * Gets the gameModeId property value. Game mode every generated match is played in. Validated against the game&apos;s allowed modes when a match is generated, NOT here - a mode id that does not belong to `gameId` is accepted at create time and surfaces at start time as a match_generation_failed activity entry.
+     * Gets the gameModeId property value. Game mode every generated match is played in. A mode that the game does not have answers 400 error_invalid_game_mode.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -108,7 +108,7 @@ public class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsa
         return this.gameModeId;
     }
     /**
-     * Gets the gameSpecificOptions property value. The gameSpecificOptions property
+     * Gets the gameSpecificOptions property value. Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
      * @return a {@link TournamentDefaultMatchConfigGameSpecificOptions}
      */
     @jakarta.annotation.Nullable
@@ -140,7 +140,7 @@ public class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsa
         return this.mapPreferenceMode;
     }
     /**
-     * Gets the mapSelectionType property value. The mapSelectionType property
+     * Gets the mapSelectionType property value. The maps to play: COMPETITIVE for those of the game mode, FLEX for all released ones. A game without map selection takes only FLEX. A type that the game does not have answers 400 error_invalid_map_selection_type.
      * @return a {@link TournamentDefaultMatchConfigMapSelectionType}
      */
     @jakarta.annotation.Nullable
@@ -164,7 +164,7 @@ public class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsa
         return this.region;
     }
     /**
-     * Gets the selectedMaps property value. Map pool for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it.
+     * Gets the selectedMaps property value. The maps that `mapPreferenceMode` is about, for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it. Every map must be one that can be played with this game, mode and map selection type, or the request answers 400 error_map_not_released or error_invalid_map_selection. Leave it empty for a game without map selection (400 error_map_selection_not_supported otherwise).
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -205,14 +205,14 @@ public class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsa
         this.additionalData = value;
     }
     /**
-     * Sets the gameModeId property value. Game mode every generated match is played in. Validated against the game&apos;s allowed modes when a match is generated, NOT here - a mode id that does not belong to `gameId` is accepted at create time and surfaces at start time as a match_generation_failed activity entry.
+     * Sets the gameModeId property value. Game mode every generated match is played in. A mode that the game does not have answers 400 error_invalid_game_mode.
      * @param value Value to set for the gameModeId property.
      */
     public void setGameModeId(@jakarta.annotation.Nullable final String value) {
         this.gameModeId = value;
     }
     /**
-     * Sets the gameSpecificOptions property value. The gameSpecificOptions property
+     * Sets the gameSpecificOptions property value. Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
      * @param value Value to set for the gameSpecificOptions property.
      */
     public void setGameSpecificOptions(@jakarta.annotation.Nullable final TournamentDefaultMatchConfigGameSpecificOptions value) {
@@ -240,7 +240,7 @@ public class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsa
         this.mapPreferenceMode = value;
     }
     /**
-     * Sets the mapSelectionType property value. The mapSelectionType property
+     * Sets the mapSelectionType property value. The maps to play: COMPETITIVE for those of the game mode, FLEX for all released ones. A game without map selection takes only FLEX. A type that the game does not have answers 400 error_invalid_map_selection_type.
      * @param value Value to set for the mapSelectionType property.
      */
     public void setMapSelectionType(@jakarta.annotation.Nullable final TournamentDefaultMatchConfigMapSelectionType value) {
@@ -261,7 +261,7 @@ public class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsa
         this.region = value;
     }
     /**
-     * Sets the selectedMaps property value. Map pool for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it.
+     * Sets the selectedMaps property value. The maps that `mapPreferenceMode` is about, for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it. Every map must be one that can be played with this game, mode and map selection type, or the request answers 400 error_map_not_released or error_invalid_map_selection. Leave it empty for a game without map selection (400 error_map_selection_not_supported otherwise).
      * @param value Value to set for the selectedMaps property.
      */
     public void setSelectedMaps(@jakarta.annotation.Nullable final java.util.List<String> value) {

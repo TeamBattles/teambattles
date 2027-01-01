@@ -34,7 +34,7 @@ namespace TeamBattles.Sdk.Matches.Item.Chat
         {
         }
         /// <summary>
-        /// Returns the messages of a match&apos;s chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match&apos;s teams); a non-participant receives 404. Requires the chat.read scope.
+        /// Returns the messages of a match&apos;s chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match&apos;s teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
         /// </summary>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Matches.Item.Chat.ChatGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace TeamBattles.Sdk.Matches.Item.Chat
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Matches.Item.Chat.ChatGetResponse>(requestInfo, global::TeamBattles.Sdk.Matches.Item.Chat.ChatGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the messages of a match&apos;s chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match&apos;s teams); a non-participant receives 404. Requires the chat.read scope.
+        /// Returns the messages of a match&apos;s chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match&apos;s teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
         /// </summary>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Matches.Item.Chat.ChatResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -138,7 +138,7 @@ namespace TeamBattles.Sdk.Matches.Item.Chat
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.SendChatMessageResponse>(requestInfo, global::TeamBattles.Sdk.Models.SendChatMessageResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the messages of a match&apos;s chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match&apos;s teams); a non-participant receives 404. Requires the chat.read scope.
+        /// Returns the messages of a match&apos;s chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match&apos;s teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -188,7 +188,7 @@ namespace TeamBattles.Sdk.Matches.Item.Chat
             return new global::TeamBattles.Sdk.Matches.Item.Chat.ChatRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns the messages of a match&apos;s chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match&apos;s teams); a non-participant receives 404. Requires the chat.read scope.
+        /// Returns the messages of a match&apos;s chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match&apos;s teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ChatRequestBuilderGetQueryParameters 

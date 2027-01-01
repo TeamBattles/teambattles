@@ -8,7 +8,7 @@ class ApiObjective implements Parsable {
     String? completionRule;
     ///  i18n key for the objective description.
     String? descriptionKey;
-    ///  Experience awarded by this objective.
+    ///  XP for each player in the line-up of a team that reached the objective, once the other team has confirmed it. A match that gives no XP gives none for its objectives either.
     double? exp;
     ///  Objective definition ID.
     String? id;

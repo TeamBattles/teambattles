@@ -13,7 +13,7 @@ namespace TeamBattles.Sdk.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class LeagueSeason : IParsable
     {
-        /// <summary>The requested league season.</summary>
+        /// <summary>The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::TeamBattles.Sdk.Models.LeagueSeason_season? Season { get; set; }

@@ -12,9 +12,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class ApiUserTrophy implements Parsable 
 {
     /**
-     * @var ApiUserTrophy_awardedAt|null $awardedAt The awardedAt property
+     * @var string|null $awardedAt ISO 8601 timestamp.
     */
-    private ?ApiUserTrophy_awardedAt $awardedAt = null;
+    private ?string $awardedAt = null;
     
     /**
      * @var string|null $description The description property
@@ -56,10 +56,10 @@ class ApiUserTrophy implements Parsable
     }
 
     /**
-     * Gets the awardedAt property value. The awardedAt property
-     * @return ApiUserTrophy_awardedAt|null
+     * Gets the awardedAt property value. ISO 8601 timestamp.
+     * @return string|null
     */
-    public function getAwardedAt(): ?ApiUserTrophy_awardedAt {
+    public function getAwardedAt(): ?string {
         return $this->awardedAt;
     }
 
@@ -78,7 +78,7 @@ class ApiUserTrophy implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'awardedAt' => fn(ParseNode $n) => $o->setAwardedAt($n->getObjectValue([ApiUserTrophy_awardedAt::class, 'createFromDiscriminatorValue'])),
+            'awardedAt' => fn(ParseNode $n) => $o->setAwardedAt($n->getStringValue()),
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'iconUrl' => fn(ParseNode $n) => $o->setIconUrl($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
@@ -133,7 +133,7 @@ class ApiUserTrophy implements Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('awardedAt', $this->getAwardedAt());
+        $writer->writeStringValue('awardedAt', $this->getAwardedAt());
         $writer->writeStringValue('description', $this->getDescription());
         $writer->writeStringValue('iconUrl', $this->getIconUrl());
         $writer->writeStringValue('id', $this->getId());
@@ -143,10 +143,10 @@ class ApiUserTrophy implements Parsable
     }
 
     /**
-     * Sets the awardedAt property value. The awardedAt property
-     * @param ApiUserTrophy_awardedAt|null $value Value to set for the awardedAt property.
+     * Sets the awardedAt property value. ISO 8601 timestamp.
+     * @param string|null $value Value to set for the awardedAt property.
     */
-    public function setAwardedAt(?ApiUserTrophy_awardedAt $value): void {
+    public function setAwardedAt(?string $value): void {
         $this->awardedAt = $value;
     }
 

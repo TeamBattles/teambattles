@@ -10,7 +10,7 @@ module TeamBattlesSdk
             class LeagueSeason
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # The requested league season.
+                # The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
                 @season
                 ## 
                 # Response generation time (ISO 8601).
@@ -35,14 +35,14 @@ module TeamBattlesSdk
                     }
                 end
                 ## 
-                ## Gets the season property value. The requested league season.
+                ## Gets the season property value. The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
                 ## @return a league_season_season
                 ## 
                 def season
                     return @season
                 end
                 ## 
-                ## Sets the season property value. The requested league season.
+                ## Sets the season property value. The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
                 ## @param value Value to set for the season property.
                 ## @return a void
                 ## 

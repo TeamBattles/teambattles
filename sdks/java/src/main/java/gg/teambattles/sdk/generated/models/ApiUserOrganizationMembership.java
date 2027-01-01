@@ -1,9 +1,7 @@
 package gg.teambattles.sdk.generated.models;
 
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,9 +20,9 @@ public class ApiUserOrganizationMembership implements Parsable {
      */
     private String id;
     /**
-     * The joinedAt property
+     * ISO 8601 timestamp.
      */
-    private ApiUserOrganizationMembershipJoinedAt joinedAt;
+    private String joinedAt;
     /**
      * Organization name.
      */
@@ -72,7 +70,7 @@ public class ApiUserOrganizationMembership implements Parsable {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
         deserializerMap.put("avatarUrl", (n) -> { this.setAvatarUrl(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
-        deserializerMap.put("joinedAt", (n) -> { this.setJoinedAt(n.getObjectValue(ApiUserOrganizationMembershipJoinedAt::createFromDiscriminatorValue)); });
+        deserializerMap.put("joinedAt", (n) -> { this.setJoinedAt(n.getStringValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("role", (n) -> { this.setRole(n.getStringValue()); });
         deserializerMap.put("slug", (n) -> { this.setSlug(n.getStringValue()); });
@@ -89,11 +87,11 @@ public class ApiUserOrganizationMembership implements Parsable {
         return this.id;
     }
     /**
-     * Gets the joinedAt property value. The joinedAt property
-     * @return a {@link ApiUserOrganizationMembershipJoinedAt}
+     * Gets the joinedAt property value. ISO 8601 timestamp.
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ApiUserOrganizationMembershipJoinedAt getJoinedAt() {
+    public String getJoinedAt() {
         return this.joinedAt;
     }
     /**
@@ -144,7 +142,7 @@ public class ApiUserOrganizationMembership implements Parsable {
         Objects.requireNonNull(writer);
         writer.writeStringValue("avatarUrl", this.getAvatarUrl());
         writer.writeStringValue("id", this.getId());
-        writer.writeObjectValue("joinedAt", this.getJoinedAt());
+        writer.writeStringValue("joinedAt", this.getJoinedAt());
         writer.writeStringValue("name", this.getName());
         writer.writeStringValue("role", this.getRole());
         writer.writeStringValue("slug", this.getSlug());
@@ -166,10 +164,10 @@ public class ApiUserOrganizationMembership implements Parsable {
         this.id = value;
     }
     /**
-     * Sets the joinedAt property value. The joinedAt property
+     * Sets the joinedAt property value. ISO 8601 timestamp.
      * @param value Value to set for the joinedAt property.
      */
-    public void setJoinedAt(@jakarta.annotation.Nullable final ApiUserOrganizationMembershipJoinedAt value) {
+    public void setJoinedAt(@jakarta.annotation.Nullable final String value) {
         this.joinedAt = value;
     }
     /**
@@ -206,88 +204,5 @@ public class ApiUserOrganizationMembership implements Parsable {
      */
     public void setVisibility(@jakarta.annotation.Nullable final ProfileVisibility value) {
         this.visibility = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link ApiUserOrganizationMembershipJoinedAtMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ApiUserOrganizationMembershipJoinedAt implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ApiUserOrganizationMembershipJoinedAtMember1}
-         */
-        private ApiUserOrganizationMembershipJoinedAtMember1 apiUserOrganizationMembershipJoinedAtMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ApiUserOrganizationMembershipJoinedAt}
-         */
-        @jakarta.annotation.Nonnull
-        public static ApiUserOrganizationMembershipJoinedAt createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ApiUserOrganizationMembershipJoinedAt result = new ApiUserOrganizationMembershipJoinedAt();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setApiUserOrganizationMembershipJoinedAtMember1(new ApiUserOrganizationMembershipJoinedAtMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the ApiUserOrganizationMembership_joinedAtMember1 property value. Composed type representation for type {@link ApiUserOrganizationMembershipJoinedAtMember1}
-         * @return a {@link ApiUserOrganizationMembershipJoinedAtMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ApiUserOrganizationMembershipJoinedAtMember1 getApiUserOrganizationMembershipJoinedAtMember1() {
-            return this.apiUserOrganizationMembershipJoinedAtMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getApiUserOrganizationMembershipJoinedAtMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getApiUserOrganizationMembershipJoinedAtMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getApiUserOrganizationMembershipJoinedAtMember1());
-            }
-        }
-        /**
-         * Sets the ApiUserOrganizationMembership_joinedAtMember1 property value. Composed type representation for type {@link ApiUserOrganizationMembershipJoinedAtMember1}
-         * @param value Value to set for the ApiUserOrganizationMembership_joinedAtMember1 property.
-         */
-        public void setApiUserOrganizationMembershipJoinedAtMember1(@jakarta.annotation.Nullable final ApiUserOrganizationMembershipJoinedAtMember1 value) {
-            this.apiUserOrganizationMembershipJoinedAtMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

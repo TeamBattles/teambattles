@@ -5,7 +5,7 @@ import './api_match_detail.dart';
 /// auto generated
 /// SP-2 match detail response.
 class ApiMatchDetailResponse implements Parsable {
-    ///  Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+    ///  One match, without its lobby code.
     ApiMatchDetail? match;
     ///  The timestamp property
     String? timestamp;

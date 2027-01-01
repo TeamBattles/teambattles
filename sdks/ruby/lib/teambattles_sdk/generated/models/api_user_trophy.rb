@@ -10,7 +10,7 @@ module TeamBattlesSdk
             class ApiUserTrophy
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # The awardedAt property
+                # ISO 8601 timestamp.
                 @awarded_at
                 ## 
                 # The description property
@@ -31,14 +31,14 @@ module TeamBattlesSdk
                 # Trophy definition ID.
                 @trophy_id
                 ## 
-                ## Gets the awardedAt property value. The awardedAt property
-                ## @return a api_user_trophy_awarded_at
+                ## Gets the awardedAt property value. ISO 8601 timestamp.
+                ## @return a string
                 ## 
                 def awarded_at
                     return @awarded_at
                 end
                 ## 
-                ## Sets the awardedAt property value. The awardedAt property
+                ## Sets the awardedAt property value. ISO 8601 timestamp.
                 ## @param value Value to set for the awardedAt property.
                 ## @return a void
                 ## 
@@ -75,7 +75,7 @@ module TeamBattlesSdk
                 ## 
                 def get_field_deserializers()
                     return {
-                        "awardedAt" => lambda {|n| @awarded_at = n.get_object_value(lambda {|pn| ApiUserTrophy::ApiUserTrophyAwardedAt.create_from_discriminator_value(pn) }) },
+                        "awardedAt" => lambda {|n| @awarded_at = n.get_string_value() },
                         "description" => lambda {|n| @description = n.get_string_value() },
                         "iconUrl" => lambda {|n| @icon_url = n.get_string_value() },
                         "id" => lambda {|n| @id = n.get_string_value() },
@@ -136,7 +136,7 @@ module TeamBattlesSdk
                 ## 
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
-                    writer.write_object_value("awardedAt", @awarded_at)
+                    writer.write_string_value("awardedAt", @awarded_at)
                     writer.write_string_value("description", @description)
                     writer.write_string_value("iconUrl", @icon_url)
                     writer.write_string_value("id", @id)
@@ -173,77 +173,6 @@ module TeamBattlesSdk
                 ## 
                 def trophy_id=(value)
                     @trophy_id = value
-                end
-
-                ## 
-                # Composed type wrapper for classes ApiUserTrophyAwardedAtMember1, string
-                class ApiUserTrophyAwardedAt
-                    include MicrosoftKiotaAbstractions::Parsable
-                    ## 
-                    # Composed type representation for type ApiUserTrophyAwardedAtMember1
-                    @api_user_trophy_awarded_at_member1
-                    ## 
-                    # Composed type representation for type string
-                    @string
-                    ## 
-                    ## Gets the ApiUserTrophy_awardedAtMember1 property value. Composed type representation for type ApiUserTrophyAwardedAtMember1
-                    ## @return a api_user_trophy_awarded_at_member1
-                    ## 
-                    def api_user_trophy_awarded_at_member1
-                        return @api_user_trophy_awarded_at_member1
-                    end
-                    ## 
-                    ## Sets the ApiUserTrophy_awardedAtMember1 property value. Composed type representation for type ApiUserTrophyAwardedAtMember1
-                    ## @param value Value to set for the ApiUserTrophy_awardedAtMember1 property.
-                    ## @return a void
-                    ## 
-                    def api_user_trophy_awarded_at_member1=(value)
-                        @api_user_trophy_awarded_at_member1 = value
-                    end
-                    ## 
-                    ## Creates a new instance of the appropriate class based on discriminator value
-                    ## @param parse_node The parse node to use to read the discriminator value and create the object
-                    ## @return a api_user_trophy_awarded_at
-                    ## 
-                    def self.create_from_discriminator_value(parse_node)
-                        raise StandardError, 'parse_node cannot be null' if parse_node.nil?
-                        return ApiUserTrophyAwardedAt.new
-                    end
-                    ## 
-                    ## The deserialization information for the current model
-                    ## @return a i_dictionary
-                    ## 
-                    def get_field_deserializers()
-                        return {
-                            "ApiUserTrophy_awardedAtMember1" => lambda {|n| @api_user_trophy_awarded_at_member1 = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::ApiUserTrophyAwardedAtMember1.create_from_discriminator_value(pn) }) },
-                            "string" => lambda {|n| @string = n.get_string_value() },
-                        }
-                    end
-                    ## 
-                    ## Serializes information the current object
-                    ## @param writer Serialization writer to use to serialize this model
-                    ## @return a void
-                    ## 
-                    def serialize(writer)
-                        raise StandardError, 'writer cannot be null' if writer.nil?
-                        writer.write_object_value("ApiUserTrophy_awardedAtMember1", @api_user_trophy_awarded_at_member1)
-                        writer.write_string_value("string", @string)
-                    end
-                    ## 
-                    ## Gets the string property value. Composed type representation for type string
-                    ## @return a string
-                    ## 
-                    def string
-                        return @string
-                    end
-                    ## 
-                    ## Sets the string property value. Composed type representation for type string
-                    ## @param value Value to set for the string property.
-                    ## @return a void
-                    ## 
-                    def string=(value)
-                        @string = value
-                    end
                 end
             end
         end

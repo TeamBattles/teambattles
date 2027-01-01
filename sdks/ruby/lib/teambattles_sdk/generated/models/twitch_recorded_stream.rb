@@ -107,7 +107,7 @@ module TeamBattlesSdk
                         "game" => lambda {|n| @game = n.get_string_value() },
                         "host" => lambda {|n| @host = n.get_string_value() },
                         "login" => lambda {|n| @login = n.get_string_value() },
-                        "path_timestamp" => lambda {|n| @path_timestamp = n.get_object_value(lambda {|pn| TwitchRecordedStream::TwitchRecordedStreamPathTimestamp.create_from_discriminator_value(pn) }) },
+                        "path_timestamp" => lambda {|n| @path_timestamp = n.get_number_value() },
                         "recording" => lambda {|n| @recording = n.get_enum_value(TeamBattlesSdk::Generated::Models::TwitchRecordedStreamRecording) },
                         "removed_at" => lambda {|n| @removed_at = n.get_string_value() },
                         "started_at" => lambda {|n| @started_at = n.get_string_value() },
@@ -147,7 +147,7 @@ module TeamBattlesSdk
                 end
                 ## 
                 ## Gets the path_timestamp property value. Unix second used in the recording path; null unless recording is available.
-                ## @return a twitch_recorded_stream_path_timestamp
+                ## @return a integer
                 ## 
                 def path_timestamp
                     return @path_timestamp
@@ -202,7 +202,7 @@ module TeamBattlesSdk
                     writer.write_string_value("game", @game)
                     writer.write_string_value("host", @host)
                     writer.write_string_value("login", @login)
-                    writer.write_object_value("path_timestamp", @path_timestamp)
+                    writer.write_number_value("path_timestamp", @path_timestamp)
                     writer.write_enum_value("recording", @recording)
                     writer.write_string_value("removed_at", @removed_at)
                     writer.write_string_value("started_at", @started_at)
@@ -253,77 +253,6 @@ module TeamBattlesSdk
                 ## 
                 def title=(value)
                     @title = value
-                end
-
-                ## 
-                # Composed type wrapper for classes number, TwitchRecordedStreamPathTimestampMember1
-                class TwitchRecordedStreamPathTimestamp
-                    include MicrosoftKiotaAbstractions::Parsable
-                    ## 
-                    # Composed type representation for type number
-                    @integer
-                    ## 
-                    # Composed type representation for type TwitchRecordedStreamPathTimestampMember1
-                    @twitch_recorded_stream_path_timestamp_member1
-                    ## 
-                    ## Creates a new instance of the appropriate class based on discriminator value
-                    ## @param parse_node The parse node to use to read the discriminator value and create the object
-                    ## @return a twitch_recorded_stream_path_timestamp
-                    ## 
-                    def self.create_from_discriminator_value(parse_node)
-                        raise StandardError, 'parse_node cannot be null' if parse_node.nil?
-                        return TwitchRecordedStreamPathTimestamp.new
-                    end
-                    ## 
-                    ## The deserialization information for the current model
-                    ## @return a i_dictionary
-                    ## 
-                    def get_field_deserializers()
-                        return {
-                            "integer" => lambda {|n| @integer = n.get_number_value() },
-                            "TwitchRecordedStream_path_timestampMember1" => lambda {|n| @twitch_recorded_stream_path_timestamp_member1 = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::TwitchRecordedStreamPathTimestampMember1.create_from_discriminator_value(pn) }) },
-                        }
-                    end
-                    ## 
-                    ## Gets the integer property value. Composed type representation for type number
-                    ## @return a integer
-                    ## 
-                    def integer
-                        return @integer
-                    end
-                    ## 
-                    ## Sets the integer property value. Composed type representation for type number
-                    ## @param value Value to set for the integer property.
-                    ## @return a void
-                    ## 
-                    def integer=(value)
-                        @integer = value
-                    end
-                    ## 
-                    ## Serializes information the current object
-                    ## @param writer Serialization writer to use to serialize this model
-                    ## @return a void
-                    ## 
-                    def serialize(writer)
-                        raise StandardError, 'writer cannot be null' if writer.nil?
-                        writer.write_number_value("integer", @integer)
-                        writer.write_object_value("TwitchRecordedStream_path_timestampMember1", @twitch_recorded_stream_path_timestamp_member1)
-                    end
-                    ## 
-                    ## Gets the TwitchRecordedStream_path_timestampMember1 property value. Composed type representation for type TwitchRecordedStreamPathTimestampMember1
-                    ## @return a twitch_recorded_stream_path_timestamp_member1
-                    ## 
-                    def twitch_recorded_stream_path_timestamp_member1
-                        return @twitch_recorded_stream_path_timestamp_member1
-                    end
-                    ## 
-                    ## Sets the TwitchRecordedStream_path_timestampMember1 property value. Composed type representation for type TwitchRecordedStreamPathTimestampMember1
-                    ## @param value Value to set for the TwitchRecordedStream_path_timestampMember1 property.
-                    ## @return a void
-                    ## 
-                    def twitch_recorded_stream_path_timestamp_member1=(value)
-                        @twitch_recorded_stream_path_timestamp_member1 = value
-                    end
                 end
             end
         end

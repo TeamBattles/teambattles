@@ -37,7 +37,7 @@ module TeamBattlesSdk
                             super(path_parameters, request_adapter, "{+baseurl}/tournaments/{identifier}/participants")
                         end
                         ## 
-                        ## Returns every participating team with its tournament roster, resolved by slug. Includes pending, approved, withdrawn, and disqualified entries - filter on `status` for the active field. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
+                        ## Returns the teams in the tournament with their tournament rosters, resolved by slug. Everybody gets the approved and the disqualified teams - filter on `status` for the active field. The hosts and the staff of the tournament also get the applications that are pending or were denied, and the teams that withdrew or were removed. Your own application is always at GET /tournaments/{identifier}/me. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                         ## @return a Fiber of tournament_participants_response
                         ## 
@@ -54,7 +54,7 @@ module TeamBattlesSdk
                             return @request_adapter.send_async(request_info, lambda {|pn| TeamBattlesSdk::Generated::Models::TournamentParticipantsResponse.create_from_discriminator_value(pn) }, error_mapping)
                         end
                         ## 
-                        ## Returns every participating team with its tournament roster, resolved by slug. Includes pending, approved, withdrawn, and disqualified entries - filter on `status` for the active field. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
+                        ## Returns the teams in the tournament with their tournament rosters, resolved by slug. Everybody gets the approved and the disqualified teams - filter on `status` for the active field. The hosts and the staff of the tournament also get the applications that are pending or were denied, and the teams that withdrew or were removed. Your own application is always at GET /tournaments/{identifier}/me. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                         ## @return a request_information
                         ## 

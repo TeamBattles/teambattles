@@ -13,7 +13,7 @@ import './tournament_social_links.dart';
 import './tournament_sponsor_tag.dart';
 
 /// auto generated
-/// A new tournament. Fields this schema does not list are IGNORED rather than rejected, so a misspelled key silently does nothing - this matters most inside `defaultMatchConfig`, where a dropped key would produce a tournament whose matches cannot be generated.
+/// A new tournament. Fields this schema does not list are IGNORED rather than rejected, so a misspelled optional key silently does nothing.
 class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable {
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
@@ -36,7 +36,7 @@ class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable {
     TournamentFormatConfig? formatConfig;
     ///  Whether unaffiliated players may join a free-agent pool. NOT editable afterwards through the update endpoint.
     bool? freeAgentsEnabled;
-    ///  Game ID.
+    ///  Game ID. A game that does not exist or is not active answers 404 error_game_not_found.
     String? gameId;
     ///  Your own user id when hostType is `user`; the organization id when `org`; the league id when `league`. You must genuinely hold that authority - see the endpoint description.
     String? hostId;
@@ -50,11 +50,11 @@ class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable {
     String? logoStorageId;
     ///  Entrant cap. Also bounded by the format ceiling (SINGLE_ELIMINATION and DOUBLE_ELIMINATION 128, SWISS 64, ROUND_ROBIN 32) and by the host plan's participant limit, both checked server-side.
     int? maxParticipants;
-    ///  The minParticipants property
+    ///  The tournament cannot start with fewer teams. Not above `maxParticipants`, or the request answers 400 error_invalid_input.
     int? minParticipants;
     ///  Tournament name, 3-80 characters after trimming.
     String? name;
-    ///  Game playlist ID.
+    ///  The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
     String? playlistId;
     ///  The prizeBreakdown property
     Iterable<TournamentPrizeBreakdownEntry>? prizeBreakdown;
@@ -80,7 +80,7 @@ class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable {
     Iterable<TournamentSponsorTag>? sponsorTags;
     ///  Unix ms.
     int? startsAt;
-    ///  Players per side.
+    ///  Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
     int? teamSize;
     ///  The visibility property
     TournamentCreateRequestBodyVisibility? visibility;

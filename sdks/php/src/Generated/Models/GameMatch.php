@@ -17,12 +17,12 @@ class GameMatch implements Parsable
     private ?Team $acceptedTeam = null;
     
     /**
-     * @var GameMatch_acceptedTeamScore|null $acceptedTeamScore The acceptedTeamScore property
+     * @var int|null $acceptedTeamScore The acceptedTeamScore property
     */
-    private ?GameMatch_acceptedTeamScore $acceptedTeamScore = null;
+    private ?int $acceptedTeamScore = null;
     
     /**
-     * @var int|null $bestOf Number of maps in the series (1, 3, 5, or 7).
+     * @var int|null $bestOf Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
     */
     private ?int $bestOf = null;
     
@@ -42,9 +42,9 @@ class GameMatch implements Parsable
     private ?Team $creatorTeam = null;
     
     /**
-     * @var GameMatch_creatorTeamScore|null $creatorTeamScore The creatorTeamScore property
+     * @var int|null $creatorTeamScore The creatorTeamScore property
     */
-    private ?GameMatch_creatorTeamScore $creatorTeamScore = null;
+    private ?int $creatorTeamScore = null;
     
     /**
      * @var string|null $gameMode Game mode identifier (from the match's gameModeId).
@@ -90,14 +90,14 @@ class GameMatch implements Parsable
 
     /**
      * Gets the acceptedTeamScore property value. The acceptedTeamScore property
-     * @return GameMatch_acceptedTeamScore|null
+     * @return int|null
     */
-    public function getAcceptedTeamScore(): ?GameMatch_acceptedTeamScore {
+    public function getAcceptedTeamScore(): ?int {
         return $this->acceptedTeamScore;
     }
 
     /**
-     * Gets the bestOf property value. Number of maps in the series (1, 3, 5, or 7).
+     * Gets the bestOf property value. Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
      * @return int|null
     */
     public function getBestOf(): ?int {
@@ -130,9 +130,9 @@ class GameMatch implements Parsable
 
     /**
      * Gets the creatorTeamScore property value. The creatorTeamScore property
-     * @return GameMatch_creatorTeamScore|null
+     * @return int|null
     */
-    public function getCreatorTeamScore(): ?GameMatch_creatorTeamScore {
+    public function getCreatorTeamScore(): ?int {
         return $this->creatorTeamScore;
     }
 
@@ -144,12 +144,12 @@ class GameMatch implements Parsable
         $o = $this;
         return  [
             'acceptedTeam' => fn(ParseNode $n) => $o->setAcceptedTeam($n->getObjectValue([Team::class, 'createFromDiscriminatorValue'])),
-            'acceptedTeamScore' => fn(ParseNode $n) => $o->setAcceptedTeamScore($n->getObjectValue([GameMatch_acceptedTeamScore::class, 'createFromDiscriminatorValue'])),
+            'acceptedTeamScore' => fn(ParseNode $n) => $o->setAcceptedTeamScore($n->getIntegerValue()),
             'bestOf' => fn(ParseNode $n) => $o->setBestOf($n->getIntegerValue()),
             'completedAt' => fn(ParseNode $n) => $o->setCompletedAt($n->getStringValue()),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getStringValue()),
             'creatorTeam' => fn(ParseNode $n) => $o->setCreatorTeam($n->getObjectValue([Team::class, 'createFromDiscriminatorValue'])),
-            'creatorTeamScore' => fn(ParseNode $n) => $o->setCreatorTeamScore($n->getObjectValue([GameMatch_creatorTeamScore::class, 'createFromDiscriminatorValue'])),
+            'creatorTeamScore' => fn(ParseNode $n) => $o->setCreatorTeamScore($n->getIntegerValue()),
             'gameMode' => fn(ParseNode $n) => $o->setGameMode($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'scheduledAt' => fn(ParseNode $n) => $o->setScheduledAt($n->getStringValue()),
@@ -204,12 +204,12 @@ class GameMatch implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeObjectValue('acceptedTeam', $this->getAcceptedTeam());
-        $writer->writeObjectValue('acceptedTeamScore', $this->getAcceptedTeamScore());
+        $writer->writeIntegerValue('acceptedTeamScore', $this->getAcceptedTeamScore());
         $writer->writeIntegerValue('bestOf', $this->getBestOf());
         $writer->writeStringValue('completedAt', $this->getCompletedAt());
         $writer->writeStringValue('createdAt', $this->getCreatedAt());
         $writer->writeObjectValue('creatorTeam', $this->getCreatorTeam());
-        $writer->writeObjectValue('creatorTeamScore', $this->getCreatorTeamScore());
+        $writer->writeIntegerValue('creatorTeamScore', $this->getCreatorTeamScore());
         $writer->writeStringValue('gameMode', $this->getGameMode());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('scheduledAt', $this->getScheduledAt());
@@ -227,14 +227,14 @@ class GameMatch implements Parsable
 
     /**
      * Sets the acceptedTeamScore property value. The acceptedTeamScore property
-     * @param GameMatch_acceptedTeamScore|null $value Value to set for the acceptedTeamScore property.
+     * @param int|null $value Value to set for the acceptedTeamScore property.
     */
-    public function setAcceptedTeamScore(?GameMatch_acceptedTeamScore $value): void {
+    public function setAcceptedTeamScore(?int $value): void {
         $this->acceptedTeamScore = $value;
     }
 
     /**
-     * Sets the bestOf property value. Number of maps in the series (1, 3, 5, or 7).
+     * Sets the bestOf property value. Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
      * @param int|null $value Value to set for the bestOf property.
     */
     public function setBestOf(?int $value): void {
@@ -267,9 +267,9 @@ class GameMatch implements Parsable
 
     /**
      * Sets the creatorTeamScore property value. The creatorTeamScore property
-     * @param GameMatch_creatorTeamScore|null $value Value to set for the creatorTeamScore property.
+     * @param int|null $value Value to set for the creatorTeamScore property.
     */
-    public function setCreatorTeamScore(?GameMatch_creatorTeamScore $value): void {
+    public function setCreatorTeamScore(?int $value): void {
         $this->creatorTeamScore = $value;
     }
 

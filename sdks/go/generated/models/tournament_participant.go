@@ -19,7 +19,7 @@ type TournamentParticipant struct {
     roster []TournamentRosterMemberable
     // Assigned seed, if seeding has run.
     seed *int32
-    // PENDING, APPROVED, DENIED, WITHDRAWN, or DISQUALIFIED.
+    // APPROVED or DISQUALIFIED. The hosts and the staff of the tournament also get PENDING, DENIED, WITHDRAWN and REMOVED entries.
     status *string
     // Team avatar URL.
     teamAvatarUrl *string
@@ -166,7 +166,7 @@ func (m *TournamentParticipant) GetRoster()([]TournamentRosterMemberable) {
 func (m *TournamentParticipant) GetSeed()(*int32) {
     return m.seed
 }
-// GetStatus gets the status property value. PENDING, APPROVED, DENIED, WITHDRAWN, or DISQUALIFIED.
+// GetStatus gets the status property value. APPROVED or DISQUALIFIED. The hosts and the staff of the tournament also get PENDING, DENIED, WITHDRAWN and REMOVED entries.
 // returns a *string when successful
 func (m *TournamentParticipant) GetStatus()(*string) {
     return m.status
@@ -270,7 +270,7 @@ func (m *TournamentParticipant) SetRoster(value []TournamentRosterMemberable)() 
 func (m *TournamentParticipant) SetSeed(value *int32)() {
     m.seed = value
 }
-// SetStatus sets the status property value. PENDING, APPROVED, DENIED, WITHDRAWN, or DISQUALIFIED.
+// SetStatus sets the status property value. APPROVED or DISQUALIFIED. The hosts and the staff of the tournament also get PENDING, DENIED, WITHDRAWN and REMOVED entries.
 func (m *TournamentParticipant) SetStatus(value *string)() {
     m.status = value
 }

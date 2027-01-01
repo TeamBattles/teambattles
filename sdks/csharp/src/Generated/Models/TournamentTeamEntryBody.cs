@@ -15,7 +15,7 @@ namespace TeamBattles.Sdk.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>User IDs to register as the team&apos;s tournament roster. Every entry must be an ACTIVE member of the team named in the path, and the array must hold at least the tournament&apos;s teamSize members - a shorter roster answers 400 error_roster_too_small. Users already rostered in this tournament are skipped rather than rejected.</summary>
+        /// <summary>User IDs to register as the team&apos;s tournament roster. Every entry must be an ACTIVE member of the team named in the path, and the array must hold at least the tournament&apos;s teamSize members - a shorter roster answers 400 error_roster_too_small. A user listed twice counts once. Users already on another roster in this tournament are left out and named in skippedUserIds. If fewer than teamSize remain without them, the request answers 409 error_roster_players_taken and its details list their IDs. Everybody else must have linked the account the game asks for, or the request answers 403 error_roster_connection_required and its details list who has not.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Roster { get; set; }

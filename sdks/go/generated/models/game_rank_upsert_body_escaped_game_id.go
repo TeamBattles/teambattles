@@ -2,7 +2,7 @@
 // Changes may cause incorrect behavior and will be lost if the code is regenerated.
 
 package models
-// Game definition ID to set the rank for (a playable game).
+// The game to set the rank for: the `id` of a playable game from GET /games.
 type GameRankUpsertBody_gameId int
 
 const (

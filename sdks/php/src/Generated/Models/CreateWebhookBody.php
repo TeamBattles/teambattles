@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
- * Create a webhook endpoint in the caller's scope.
+ * Create a webhook endpoint in the caller's scope, or for one league, team or organization. Send at most one of leagueId, teamId and organizationId.
 */
 class CreateWebhookBody implements AdditionalDataHolder, Parsable 
 {
@@ -32,6 +32,16 @@ class CreateWebhookBody implements AdditionalDataHolder, Parsable
      * @var string|null $leagueId League id - creates a league-scoped endpoint; requires current league ADMIN membership; gated on the league owner's plan.
     */
     private ?string $leagueId = null;
+    
+    /**
+     * @var string|null $organizationId Organization id - creates an endpoint for the events of that organization, its teams and the tournaments it hosts; requires that you are its OWNER or an ADMIN.
+    */
+    private ?string $organizationId = null;
+    
+    /**
+     * @var string|null $teamId Team id - creates an endpoint for the events of that team and its matches; requires that you are its captain or a co-captain.
+    */
+    private ?string $teamId = null;
     
     /**
      * @var string|null $url HTTPS endpoint URL. Private/loopback/metadata hosts are rejected.
@@ -87,6 +97,8 @@ class CreateWebhookBody implements AdditionalDataHolder, Parsable
             },
             'label' => fn(ParseNode $n) => $o->setLabel($n->getStringValue()),
             'leagueId' => fn(ParseNode $n) => $o->setLeagueId($n->getStringValue()),
+            'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
+            'teamId' => fn(ParseNode $n) => $o->setTeamId($n->getStringValue()),
             'url' => fn(ParseNode $n) => $o->setUrl($n->getStringValue()),
         ];
     }
@@ -108,6 +120,22 @@ class CreateWebhookBody implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the organizationId property value. Organization id - creates an endpoint for the events of that organization, its teams and the tournaments it hosts; requires that you are its OWNER or an ADMIN.
+     * @return string|null
+    */
+    public function getOrganizationId(): ?string {
+        return $this->organizationId;
+    }
+
+    /**
+     * Gets the teamId property value. Team id - creates an endpoint for the events of that team and its matches; requires that you are its captain or a co-captain.
+     * @return string|null
+    */
+    public function getTeamId(): ?string {
+        return $this->teamId;
+    }
+
+    /**
      * Gets the url property value. HTTPS endpoint URL. Private/loopback/metadata hosts are rejected.
      * @return string|null
     */
@@ -123,6 +151,8 @@ class CreateWebhookBody implements AdditionalDataHolder, Parsable
         $writer->writeCollectionOfPrimitiveValues('events', $this->getEvents());
         $writer->writeStringValue('label', $this->getLabel());
         $writer->writeStringValue('leagueId', $this->getLeagueId());
+        $writer->writeStringValue('organizationId', $this->getOrganizationId());
+        $writer->writeStringValue('teamId', $this->getTeamId());
         $writer->writeStringValue('url', $this->getUrl());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -157,6 +187,22 @@ class CreateWebhookBody implements AdditionalDataHolder, Parsable
     */
     public function setLeagueId(?string $value): void {
         $this->leagueId = $value;
+    }
+
+    /**
+     * Sets the organizationId property value. Organization id - creates an endpoint for the events of that organization, its teams and the tournaments it hosts; requires that you are its OWNER or an ADMIN.
+     * @param string|null $value Value to set for the organizationId property.
+    */
+    public function setOrganizationId(?string $value): void {
+        $this->organizationId = $value;
+    }
+
+    /**
+     * Sets the teamId property value. Team id - creates an endpoint for the events of that team and its matches; requires that you are its captain or a co-captain.
+     * @param string|null $value Value to set for the teamId property.
+    */
+    public function setTeamId(?string $value): void {
+        $this->teamId = $value;
     }
 
     /**

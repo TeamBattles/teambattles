@@ -26,6 +26,8 @@ openapi: "POST /uploads/image-url"
 ## Good to know
 
 - An image can have up to 5 MB and must be PNG, JPEG, GIF, WebP, or AVIF. It is checked when you attach it to a score, which answers `400 error_invalid_input` for a wrong one.
+- Use the `storageId` within an hour, and only for an image you uploaded. Any other ID answers `400 error_image_blob_unbound`.
+- A ticket image belongs to one message. A screenshot that is on one of your scores can be sent again at any time.
 - Screenshots are scanned before anyone can see them on a match.
 - For avatars, banners, and logos, use [Upload An Avatar Or Banner](/api-reference/uploads/upload-bound-image) instead.
 

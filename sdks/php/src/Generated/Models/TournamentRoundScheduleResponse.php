@@ -17,9 +17,9 @@ class TournamentRoundScheduleResponse implements Parsable
     private ?string $roundId = null;
     
     /**
-     * @var TournamentRoundScheduleResponse_startsAt|null $startsAt The value now stored on the round.
+     * @var int|null $startsAt The value now stored on the round.
     */
-    private ?TournamentRoundScheduleResponse_startsAt $startsAt = null;
+    private ?int $startsAt = null;
     
     /**
      * @var bool|null $success The success property
@@ -48,7 +48,7 @@ class TournamentRoundScheduleResponse implements Parsable
         $o = $this;
         return  [
             'roundId' => fn(ParseNode $n) => $o->setRoundId($n->getStringValue()),
-            'startsAt' => fn(ParseNode $n) => $o->setStartsAt($n->getObjectValue([TournamentRoundScheduleResponse_startsAt::class, 'createFromDiscriminatorValue'])),
+            'startsAt' => fn(ParseNode $n) => $o->setStartsAt($n->getIntegerValue()),
             'success' => fn(ParseNode $n) => $o->setSuccess($n->getBooleanValue()),
             'timestamp' => fn(ParseNode $n) => $o->setTimestamp($n->getStringValue()),
         ];
@@ -64,9 +64,9 @@ class TournamentRoundScheduleResponse implements Parsable
 
     /**
      * Gets the startsAt property value. The value now stored on the round.
-     * @return TournamentRoundScheduleResponse_startsAt|null
+     * @return int|null
     */
-    public function getStartsAt(): ?TournamentRoundScheduleResponse_startsAt {
+    public function getStartsAt(): ?int {
         return $this->startsAt;
     }
 
@@ -92,7 +92,7 @@ class TournamentRoundScheduleResponse implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('roundId', $this->getRoundId());
-        $writer->writeObjectValue('startsAt', $this->getStartsAt());
+        $writer->writeIntegerValue('startsAt', $this->getStartsAt());
         $writer->writeBooleanValue('success', $this->getSuccess());
         $writer->writeStringValue('timestamp', $this->getTimestamp());
     }
@@ -107,9 +107,9 @@ class TournamentRoundScheduleResponse implements Parsable
 
     /**
      * Sets the startsAt property value. The value now stored on the round.
-     * @param TournamentRoundScheduleResponse_startsAt|null $value Value to set for the startsAt property.
+     * @param int|null $value Value to set for the startsAt property.
     */
-    public function setStartsAt(?TournamentRoundScheduleResponse_startsAt $value): void {
+    public function setStartsAt(?int $value): void {
         $this->startsAt = $value;
     }
 

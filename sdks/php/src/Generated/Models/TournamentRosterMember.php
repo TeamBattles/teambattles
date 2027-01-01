@@ -27,6 +27,11 @@ class TournamentRosterMember implements Parsable
     private ?string $name = null;
     
     /**
+     * @var string|null $rosterEntryId Roster entry ID. The endpoints that take a player off a roster ask for it.
+    */
+    private ?string $rosterEntryId = null;
+    
+    /**
      * @var string|null $source How the member joined the tournament roster.
     */
     private ?string $source = null;
@@ -63,6 +68,7 @@ class TournamentRosterMember implements Parsable
             'avatarUrl' => fn(ParseNode $n) => $o->setAvatarUrl($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
+            'rosterEntryId' => fn(ParseNode $n) => $o->setRosterEntryId($n->getStringValue()),
             'source' => fn(ParseNode $n) => $o->setSource($n->getStringValue()),
             'username' => fn(ParseNode $n) => $o->setUsername($n->getStringValue()),
         ];
@@ -82,6 +88,14 @@ class TournamentRosterMember implements Parsable
     */
     public function getName(): ?string {
         return $this->name;
+    }
+
+    /**
+     * Gets the rosterEntryId property value. Roster entry ID. The endpoints that take a player off a roster ask for it.
+     * @return string|null
+    */
+    public function getRosterEntryId(): ?string {
+        return $this->rosterEntryId;
     }
 
     /**
@@ -108,6 +122,7 @@ class TournamentRosterMember implements Parsable
         $writer->writeStringValue('avatarUrl', $this->getAvatarUrl());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('name', $this->getName());
+        $writer->writeStringValue('rosterEntryId', $this->getRosterEntryId());
         $writer->writeStringValue('source', $this->getSource());
         $writer->writeStringValue('username', $this->getUsername());
     }
@@ -134,6 +149,14 @@ class TournamentRosterMember implements Parsable
     */
     public function setName(?string $value): void {
         $this->name = $value;
+    }
+
+    /**
+     * Sets the rosterEntryId property value. Roster entry ID. The endpoints that take a player off a roster ask for it.
+     * @param string|null $value Value to set for the rosterEntryId property.
+    */
+    public function setRosterEntryId(?string $value): void {
+        $this->rosterEntryId = $value;
     }
 
     /**

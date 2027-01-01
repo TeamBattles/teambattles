@@ -26,7 +26,7 @@ public class ActivityFeedRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public ActivityFeedRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/tournaments/{identifier}/activity-feed{?limit*}", pathParameters);
+        super(requestAdapter, "{+baseurl}/tournaments/{identifier}/activity-feed{?cursor*,limit*}", pathParameters);
     }
     /**
      * Instantiates a new {@link ActivityFeedRequestBuilder} and sets the default values.
@@ -34,10 +34,10 @@ public class ActivityFeedRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public ActivityFeedRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/tournaments/{identifier}/activity-feed{?limit*}", rawUrl);
+        super(requestAdapter, "{+baseurl}/tournaments/{identifier}/activity-feed{?cursor*,limit*}", rawUrl);
     }
     /**
-     * Returns the tournament&apos;s organizer audit log, newest first, resolved by slug. This is a single limit-capped window over the most recent entries and is NOT cursor-paginated - there is no way to page past the newest 100 in v1, so poll and diff on `id`. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER&apos;s personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
+     * Returns the tournament&apos;s organizer audit log in pages, newest first, resolved by slug. Send `nextCursor` back as `cursor` while `hasMore` is true. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER&apos;s personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
      * @return a {@link TournamentActivityFeedResponse}
      * @throws Error When receiving a 400 status code
      * @throws Error When receiving a 401 status code
@@ -51,7 +51,7 @@ public class ActivityFeedRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Returns the tournament&apos;s organizer audit log, newest first, resolved by slug. This is a single limit-capped window over the most recent entries and is NOT cursor-paginated - there is no way to page past the newest 100 in v1, so poll and diff on `id`. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER&apos;s personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
+     * Returns the tournament&apos;s organizer audit log in pages, newest first, resolved by slug. Send `nextCursor` back as `cursor` while `hasMore` is true. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER&apos;s personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link TournamentActivityFeedResponse}
      * @throws Error When receiving a 400 status code
@@ -74,7 +74,7 @@ public class ActivityFeedRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, TournamentActivityFeedResponse::createFromDiscriminatorValue);
     }
     /**
-     * Returns the tournament&apos;s organizer audit log, newest first, resolved by slug. This is a single limit-capped window over the most recent entries and is NOT cursor-paginated - there is no way to page past the newest 100 in v1, so poll and diff on `id`. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER&apos;s personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
+     * Returns the tournament&apos;s organizer audit log in pages, newest first, resolved by slug. Send `nextCursor` back as `cursor` while `hasMore` is true. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER&apos;s personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -82,7 +82,7 @@ public class ActivityFeedRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Returns the tournament&apos;s organizer audit log, newest first, resolved by slug. This is a single limit-capped window over the most recent entries and is NOT cursor-paginated - there is no way to page past the newest 100 in v1, so poll and diff on `id`. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER&apos;s personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
+     * Returns the tournament&apos;s organizer audit log in pages, newest first, resolved by slug. Send `nextCursor` back as `cursor` while `hasMore` is true. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER&apos;s personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -104,12 +104,17 @@ public class ActivityFeedRequestBuilder extends BaseRequestBuilder {
         return new ActivityFeedRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Returns the tournament&apos;s organizer audit log, newest first, resolved by slug. This is a single limit-capped window over the most recent entries and is NOT cursor-paginated - there is no way to page past the newest 100 in v1, so poll and diff on `id`. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER&apos;s personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
+     * Returns the tournament&apos;s organizer audit log in pages, newest first, resolved by slug. Send `nextCursor` back as `cursor` while `hasMore` is true. `action` is open-ended and grows with new organizer surfaces; treat an unrecognised value as informational. Requires tournaments.tournament_admin:read on the key AND that the caller manages the tournament - the host, a tournament ADMIN, or a tournament MODERATOR. Tournament API access is gated at api_pro on the tournament HOST OWNER&apos;s personal developer plan. An organization holding a consumer subscription does not satisfy this - the developer plan ladder has no organization arm.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {
         /**
-         * Maximum entries to return, 1-100. Defaults to 50.
+         * nextCursor of the page before. Leave it out for the first page.
+         */
+        @jakarta.annotation.Nullable
+        public String cursor;
+        /**
+         * Entries per page, 1-100. Defaults to 50.
          */
         @jakarta.annotation.Nullable
         public Integer limit;
@@ -120,6 +125,7 @@ public class ActivityFeedRequestBuilder extends BaseRequestBuilder {
         @jakarta.annotation.Nonnull
         public Map<String, Object> toQueryParameters() {
             final Map<String, Object> allQueryParams = new HashMap();
+            allQueryParams.put("cursor", cursor);
             allQueryParams.put("limit", limit);
             return allQueryParams;
         }

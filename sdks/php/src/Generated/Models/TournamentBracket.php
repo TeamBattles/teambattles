@@ -18,7 +18,7 @@ class TournamentBracket implements Parsable
     private ?TournamentBracket_display $display = null;
     
     /**
-     * @var array<string>|null $disqualified Participant IDs currently disqualified.
+     * @var array<string>|null $disqualified Participant IDs of the disqualified teams in the bracket. Each is in `display`.
     */
     private ?array $disqualified = null;
     
@@ -55,7 +55,7 @@ class TournamentBracket implements Parsable
     }
 
     /**
-     * Gets the disqualified property value. Participant IDs currently disqualified.
+     * Gets the disqualified property value. Participant IDs of the disqualified teams in the bracket. Each is in `display`.
      * @return array<string>|null
     */
     public function getDisqualified(): ?array {
@@ -129,7 +129,7 @@ class TournamentBracket implements Parsable
     }
 
     /**
-     * Sets the disqualified property value. Participant IDs currently disqualified.
+     * Sets the disqualified property value. Participant IDs of the disqualified teams in the bracket. Each is in `display`.
      * @param array<string>|null $value Value to set for the disqualified property.
     */
     public function setDisqualified(?array $value): void {

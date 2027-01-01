@@ -13,6 +13,10 @@ type ConfirmScoreBody struct {
     additionalData map[string]any
     // Zero-based map index to confirm. Must be a non-negative integer.
     mapIndex *int32
+    // Optional. The reported objectives your team agrees to, see reportedObjectives in GET /matches/{matchId}/scores. What you leave out is refused, and what was not reported is ignored. What both teams have already agreed on stays confirmed, whether you send it again or not. Without this field nothing new is confirmed.
+    reachedObjectives ReachedObjectivesInputable
+    // Optional. The version of the score you have seen, from GET /matches/{matchId}/scores. If the other team has sent another one since, nothing is confirmed and you get 409 error_score_changed. Without this field the current score is confirmed, whatever it is.
+    version *string
 }
 // NewConfirmScoreBody instantiates a new ConfirmScoreBody and sets the default values.
 func NewConfirmScoreBody()(*ConfirmScoreBody) {
@@ -45,6 +49,26 @@ func (m *ConfirmScoreBody) GetFieldDeserializers()(map[string]func(i878a80d2330e
         }
         return nil
     }
+    res["reachedObjectives"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetObjectValue(CreateReachedObjectivesInputFromDiscriminatorValue)
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetReachedObjectives(val.(ReachedObjectivesInputable))
+        }
+        return nil
+    }
+    res["version"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetVersion(val)
+        }
+        return nil
+    }
     return res
 }
 // GetMapIndex gets the mapIndex property value. Zero-based map index to confirm. Must be a non-negative integer.
@@ -52,10 +76,32 @@ func (m *ConfirmScoreBody) GetFieldDeserializers()(map[string]func(i878a80d2330e
 func (m *ConfirmScoreBody) GetMapIndex()(*int32) {
     return m.mapIndex
 }
+// GetReachedObjectives gets the reachedObjectives property value. Optional. The reported objectives your team agrees to, see reportedObjectives in GET /matches/{matchId}/scores. What you leave out is refused, and what was not reported is ignored. What both teams have already agreed on stays confirmed, whether you send it again or not. Without this field nothing new is confirmed.
+// returns a ReachedObjectivesInputable when successful
+func (m *ConfirmScoreBody) GetReachedObjectives()(ReachedObjectivesInputable) {
+    return m.reachedObjectives
+}
+// GetVersion gets the version property value. Optional. The version of the score you have seen, from GET /matches/{matchId}/scores. If the other team has sent another one since, nothing is confirmed and you get 409 error_score_changed. Without this field the current score is confirmed, whatever it is.
+// returns a *string when successful
+func (m *ConfirmScoreBody) GetVersion()(*string) {
+    return m.version
+}
 // Serialize serializes information the current object
 func (m *ConfirmScoreBody) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
     {
         err := writer.WriteInt32Value("mapIndex", m.GetMapIndex())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteObjectValue("reachedObjectives", m.GetReachedObjectives())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("version", m.GetVersion())
         if err != nil {
             return err
         }
@@ -76,9 +122,21 @@ func (m *ConfirmScoreBody) SetAdditionalData(value map[string]any)() {
 func (m *ConfirmScoreBody) SetMapIndex(value *int32)() {
     m.mapIndex = value
 }
+// SetReachedObjectives sets the reachedObjectives property value. Optional. The reported objectives your team agrees to, see reportedObjectives in GET /matches/{matchId}/scores. What you leave out is refused, and what was not reported is ignored. What both teams have already agreed on stays confirmed, whether you send it again or not. Without this field nothing new is confirmed.
+func (m *ConfirmScoreBody) SetReachedObjectives(value ReachedObjectivesInputable)() {
+    m.reachedObjectives = value
+}
+// SetVersion sets the version property value. Optional. The version of the score you have seen, from GET /matches/{matchId}/scores. If the other team has sent another one since, nothing is confirmed and you get 409 error_score_changed. Without this field the current score is confirmed, whatever it is.
+func (m *ConfirmScoreBody) SetVersion(value *string)() {
+    m.version = value
+}
 type ConfirmScoreBodyable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetMapIndex()(*int32)
+    GetReachedObjectives()(ReachedObjectivesInputable)
+    GetVersion()(*string)
     SetMapIndex(value *int32)()
+    SetReachedObjectives(value ReachedObjectivesInputable)()
+    SetVersion(value *string)()
 }

@@ -20,7 +20,7 @@ public class ApiGamePlaylist implements Parsable {
      */
     private String descriptionKey;
     /**
-     * The id property
+     * Playlist ID/slug, unique within its game.
      */
     private String id;
     /**
@@ -31,6 +31,10 @@ public class ApiGamePlaylist implements Parsable {
      * The nameKey property
      */
     private String nameKey;
+    /**
+     * ID to send when you create a team or create or update a tournament. Null if the game has no such playlist to send.
+     */
+    private String playlistId;
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
@@ -63,16 +67,17 @@ public class ApiGamePlaylist implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
         deserializerMap.put("allowedGameModeIds", (n) -> { this.setAllowedGameModeIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("descriptionKey", (n) -> { this.setDescriptionKey(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("image", (n) -> { this.setImage(n.getStringValue()); });
         deserializerMap.put("nameKey", (n) -> { this.setNameKey(n.getStringValue()); });
+        deserializerMap.put("playlistId", (n) -> { this.setPlaylistId(n.getStringValue()); });
         return deserializerMap;
     }
     /**
-     * Gets the id property value. The id property
+     * Gets the id property value. Playlist ID/slug, unique within its game.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -96,6 +101,14 @@ public class ApiGamePlaylist implements Parsable {
         return this.nameKey;
     }
     /**
+     * Gets the playlistId property value. ID to send when you create a team or create or update a tournament. Null if the game has no such playlist to send.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getPlaylistId() {
+        return this.playlistId;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -106,6 +119,7 @@ public class ApiGamePlaylist implements Parsable {
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("image", this.getImage());
         writer.writeStringValue("nameKey", this.getNameKey());
+        writer.writeStringValue("playlistId", this.getPlaylistId());
     }
     /**
      * Sets the allowedGameModeIds property value. The allowedGameModeIds property
@@ -122,7 +136,7 @@ public class ApiGamePlaylist implements Parsable {
         this.descriptionKey = value;
     }
     /**
-     * Sets the id property value. The id property
+     * Sets the id property value. Playlist ID/slug, unique within its game.
      * @param value Value to set for the id property.
      */
     public void setId(@jakarta.annotation.Nullable final String value) {
@@ -141,5 +155,12 @@ public class ApiGamePlaylist implements Parsable {
      */
     public void setNameKey(@jakarta.annotation.Nullable final String value) {
         this.nameKey = value;
+    }
+    /**
+     * Sets the playlistId property value. ID to send when you create a team or create or update a tournament. Null if the game has no such playlist to send.
+     * @param value Value to set for the playlistId property.
+     */
+    public void setPlaylistId(@jakarta.annotation.Nullable final String value) {
+        this.playlistId = value;
     }
 }

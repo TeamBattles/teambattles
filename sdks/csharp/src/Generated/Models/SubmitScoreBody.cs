@@ -29,7 +29,15 @@ namespace TeamBattles.Sdk.Models
         public int? MapIndex { get; set; }
         /// <summary>Accepted/opponent team score (integer, 0-1000).</summary>
         public int? OpponentTeamScore { get; set; }
-        /// <summary>Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).</summary>
+        /// <summary>Optional. The match objectives each team reached. Counts only with the score that can decide the match, and replaces an earlier report. The other team has to confirm it with the score. What both teams have already agreed on stays confirmed, whether you send it again or not, and objectives of the other team&apos;s report that you send back count as agreed. Without this field an earlier report stays. But if this score replaces the last one of the other team that still waited for you, an unconfirmed report of that team is dropped, except for what both teams have already agreed on.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::TeamBattles.Sdk.Models.ReachedObjectivesInput? ReachedObjectives { get; set; }
+#nullable restore
+#else
+        public global::TeamBattles.Sdk.Models.ReachedObjectivesInput ReachedObjectives { get; set; }
+#endif
+        /// <summary>Optional storage IDs from POST /api/v1/uploads/image-url (validated for size, content-type and ownership, max 10; preferred over screenshotUrls). Send an ID within an hour after the upload.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? ScreenshotStorageIds { get; set; }
@@ -74,6 +82,7 @@ namespace TeamBattles.Sdk.Models
                 { "mapId", n => { MapId = n.GetStringValue(); } },
                 { "mapIndex", n => { MapIndex = n.GetIntValue(); } },
                 { "opponentTeamScore", n => { OpponentTeamScore = n.GetIntValue(); } },
+                { "reachedObjectives", n => { ReachedObjectives = n.GetObjectValue<global::TeamBattles.Sdk.Models.ReachedObjectivesInput>(global::TeamBattles.Sdk.Models.ReachedObjectivesInput.CreateFromDiscriminatorValue); } },
                 { "screenshotStorageIds", n => { ScreenshotStorageIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "screenshotUrls", n => { ScreenshotUrls = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
@@ -89,6 +98,7 @@ namespace TeamBattles.Sdk.Models
             writer.WriteStringValue("mapId", MapId);
             writer.WriteIntValue("mapIndex", MapIndex);
             writer.WriteIntValue("opponentTeamScore", OpponentTeamScore);
+            writer.WriteObjectValue<global::TeamBattles.Sdk.Models.ReachedObjectivesInput>("reachedObjectives", ReachedObjectives);
             writer.WriteCollectionOfPrimitiveValues<string>("screenshotStorageIds", ScreenshotStorageIds);
             writer.WriteCollectionOfPrimitiveValues<string>("screenshotUrls", ScreenshotUrls);
             writer.WriteAdditionalData(AdditionalData);

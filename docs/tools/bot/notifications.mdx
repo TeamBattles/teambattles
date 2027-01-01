@@ -16,10 +16,14 @@ First pick what your server should hear about, in [bot settings](/tools/bot/sett
 
 | Add this | To get alerts about |
 | --- | --- |
-| [A league](/tools/bot/settings#league-attachments) | Announcements, seasons starting and ending, teams approved or banned |
-| [An organization](/tools/bot/settings#following-organizations-and-teams) | Members joining or leaving, role changes, and changes to the organization or its teams |
-| [A team](/tools/bot/settings#following-organizations-and-teams) | Players joining or leaving, a new captain, changes to the team or its match lineups, and player stats |
-| [A game](/tools/bot/settings#matchmaking-announcements) | Matches, from created to finished, and their scores |
+| [A league](/tools/bot/settings#league-attachments) | Announcements, seasons starting and ending, teams approved or banned, its matches and their scores, and the tournaments it hosts |
+| [An organization](/tools/bot/settings#following-organizations-and-teams) | Members joining or leaving, role changes, changes to the organization or its teams, and the tournaments it hosts |
+| [A team](/tools/bot/settings#following-organizations-and-teams) | Players joining or leaving, a new captain, changes to the team or its match lineups, its matches and their scores, and player stats |
+| [A game](/tools/bot/settings#matchmaking-announcements) | All matches of that game, from created to finished, and their scores |
+
+Nothing is posted until you choose where it goes. A match can reach the same channel in more than one way, for example through its game and through a team you follow. It is still posted there only once.
+
+[Unlisted tournaments](/tournaments/create) and their matches are never posted, because only people with the link should find them.
 
 ### Choose where alerts go
 
@@ -31,8 +35,8 @@ These steps are for Discord. For Telegram, see [Alerts in a group](/tools/bot/te
 		right there on the settings page.
 	</Step>
 	<Step title="Pick a default channel">
-		Alerts come in groups, such as `match` and `score`. Set **Family default** to the channel where
-		the whole group should go.
+		Alerts come in groups, such as **Matches** and **Scores**. Set **Family default** to the channel
+		where the whole group should go.
 	</Step>
 	<Step title="Change single alerts if you want">
 		Each alert in the group has three choices:
@@ -64,13 +68,16 @@ Get your own TeamBattles notifications as messages from the bot. They are off un
 ### Turn them on
 
 - **In chat** - type `/settings`, press **Notifications**, then **Turn DM notifications on**.
-- **On the website** - go to **Settings > Notifications** and switch on **Enable Discord DMs**. This switch needs a linked Discord account. If you only use Telegram, use `/settings`.
+- **On the website** - go to **Settings > Notifications** and switch on **Enable bot DMs**. This is one switch for Discord and Telegram.
 
-### Mute some of them
+Messages about [matches you follow](/notifications#matches-you-follow) stay off until you also turn on that one notification, as described below.
 
-Type `/settings`, press **Notifications**, and pick a category and then the notification to mute. To unmute it, or to mute tournament notifications, use **Settings > Notifications** on the website.
+### Choose which ones you get
 
-You cannot mute messages about completed payments, activated subscriptions, a suspended developer account, or moderation notices. To stop those too, turn direct messages off.
+- **In chat** - type `/settings`, press **Notifications**, and pick a category. Notifications with a check mark are on. Pick one to turn it off, or to turn it on again. Matches you follow are under **Matches** as **Followed match update**.
+- **On the website** - use the **Bot DM** column in **Settings > Notifications**.
+
+You cannot mute messages about completed payments, activated subscriptions, a suspended developer account, moderation notices, or security alerts. To stop those too, turn direct messages off.
 
 ### When messages stop
 

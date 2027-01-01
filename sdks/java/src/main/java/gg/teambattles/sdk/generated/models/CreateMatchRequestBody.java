@@ -13,7 +13,7 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class CreateMatchRequestBody implements AdditionalDataHolder, Parsable {
     /**
-     * Active roster user IDs (must be creator-team members).
+     * Active roster user IDs (must be creator-team members). Players beyond `teamSize` are put at the end of the bench, and somebody listed twice counts once.
      */
     private java.util.List<String> activeRoster;
     /**
@@ -25,7 +25,7 @@ public class CreateMatchRequestBody implements AdditionalDataHolder, Parsable {
      */
     private java.util.List<CreateMatchRequestBodyBenchRoster> benchRoster;
     /**
-     * Series length (best of N).
+     * Series length: 1, 3, 5, or 7, or 9 in a league that requires it.
      */
     private Integer bestOf;
     /**
@@ -33,7 +33,7 @@ public class CreateMatchRequestBody implements AdditionalDataHolder, Parsable {
      */
     private String challengedTeamId;
     /**
-     * Game ID for the match.
+     * Game ID for the match. It must be the game of the creator team.
      */
     private String gameId;
     /**
@@ -129,7 +129,7 @@ public class CreateMatchRequestBody implements AdditionalDataHolder, Parsable {
         return new CreateMatchRequestBody();
     }
     /**
-     * Gets the activeRoster property value. Active roster user IDs (must be creator-team members).
+     * Gets the activeRoster property value. Active roster user IDs (must be creator-team members). Players beyond `teamSize` are put at the end of the bench, and somebody listed twice counts once.
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -153,7 +153,7 @@ public class CreateMatchRequestBody implements AdditionalDataHolder, Parsable {
         return this.benchRoster;
     }
     /**
-     * Gets the bestOf property value. Series length (best of N).
+     * Gets the bestOf property value. Series length: 1, 3, 5, or 7, or 9 in a league that requires it.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -202,7 +202,7 @@ public class CreateMatchRequestBody implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the gameId property value. Game ID for the match.
+     * Gets the gameId property value. Game ID for the match. It must be the game of the creator team.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -394,7 +394,7 @@ public class CreateMatchRequestBody implements AdditionalDataHolder, Parsable {
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
-     * Sets the activeRoster property value. Active roster user IDs (must be creator-team members).
+     * Sets the activeRoster property value. Active roster user IDs (must be creator-team members). Players beyond `teamSize` are put at the end of the bench, and somebody listed twice counts once.
      * @param value Value to set for the activeRoster property.
      */
     public void setActiveRoster(@jakarta.annotation.Nullable final java.util.List<String> value) {
@@ -415,7 +415,7 @@ public class CreateMatchRequestBody implements AdditionalDataHolder, Parsable {
         this.benchRoster = value;
     }
     /**
-     * Sets the bestOf property value. Series length (best of N).
+     * Sets the bestOf property value. Series length: 1, 3, 5, or 7, or 9 in a league that requires it.
      * @param value Value to set for the bestOf property.
      */
     public void setBestOf(@jakarta.annotation.Nullable final Integer value) {
@@ -429,7 +429,7 @@ public class CreateMatchRequestBody implements AdditionalDataHolder, Parsable {
         this.challengedTeamId = value;
     }
     /**
-     * Sets the gameId property value. Game ID for the match.
+     * Sets the gameId property value. Game ID for the match. It must be the game of the creator team.
      * @param value Value to set for the gameId property.
      */
     public void setGameId(@jakarta.annotation.Nullable final String value) {

@@ -1,15 +1,13 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
-import './api_strategy_created_at.dart';
 import './api_strategy_stage.dart';
-import './api_strategy_updated_at.dart';
 import './strategy_visibility.dart';
 
 /// auto generated
 /// API-safe shareable strategy.
 class ApiStrategy implements Parsable {
-    ///  The createdAt property
-    ApiStrategyCreatedAt? createdAt;
+    ///  ISO 8601 timestamp.
+    String? createdAt;
     ///  Author description, when set.
     String? description;
     ///  Game slug the strategy targets.
@@ -34,8 +32,8 @@ class ApiStrategy implements Parsable {
     int? stageCount;
     ///  The stages property
     Iterable<ApiStrategyStage>? stages;
-    ///  The updatedAt property
-    ApiStrategyUpdatedAt? updatedAt;
+    ///  ISO 8601 timestamp.
+    String? updatedAt;
     ///  Strategy share visibility setting.
     StrategyVisibility? visibility;
     /// Creates a new instance of the appropriate class based on discriminator value
@@ -47,7 +45,7 @@ class ApiStrategy implements Parsable {
     @override
     Map<String, void Function(ParseNode)> getFieldDeserializers() {
         var deserializerMap = <String, void Function(ParseNode)>{};
-        deserializerMap['createdAt'] = (node) => createdAt = node.getObjectValue<ApiStrategyCreatedAt>(ApiStrategyCreatedAt.createFromDiscriminatorValue);
+        deserializerMap['createdAt'] = (node) => createdAt = node.getStringValue();
         deserializerMap['description'] = (node) => description = node.getStringValue();
         deserializerMap['game'] = (node) => game = node.getStringValue();
         deserializerMap['id'] = (node) => id = node.getStringValue();
@@ -60,7 +58,7 @@ class ApiStrategy implements Parsable {
         deserializerMap['shareSlug'] = (node) => shareSlug = node.getStringValue();
         deserializerMap['stageCount'] = (node) => stageCount = node.getIntValue();
         deserializerMap['stages'] = (node) => stages = node.getCollectionOfObjectValues<ApiStrategyStage>(ApiStrategyStage.createFromDiscriminatorValue);
-        deserializerMap['updatedAt'] = (node) => updatedAt = node.getObjectValue<ApiStrategyUpdatedAt>(ApiStrategyUpdatedAt.createFromDiscriminatorValue);
+        deserializerMap['updatedAt'] = (node) => updatedAt = node.getStringValue();
         deserializerMap['visibility'] = (node) => visibility = node.getEnumValue<StrategyVisibility>((stringValue) => StrategyVisibility.values.where((enumVal) => enumVal.value == stringValue).firstOrNull);
         return deserializerMap;
     }
@@ -68,7 +66,7 @@ class ApiStrategy implements Parsable {
     ///  [writer] Serialization writer to use to serialize this model
     @override
     void serialize(SerializationWriter writer) {
-        writer.writeObjectValue<ApiStrategyCreatedAt>('createdAt', createdAt);
+        writer.writeStringValue('createdAt', createdAt);
         writer.writeStringValue('description', description);
         writer.writeStringValue('game', game);
         writer.writeStringValue('id', id);
@@ -81,7 +79,7 @@ class ApiStrategy implements Parsable {
         writer.writeStringValue('shareSlug', shareSlug);
         writer.writeIntValue('stageCount', stageCount);
         writer.writeCollectionOfObjectValues<ApiStrategyStage>('stages', stages);
-        writer.writeObjectValue<ApiStrategyUpdatedAt>('updatedAt', updatedAt);
+        writer.writeStringValue('updatedAt', updatedAt);
         writer.writeEnumValue<StrategyVisibility>('visibility', visibility, (e) => e?.value);
     }
 }

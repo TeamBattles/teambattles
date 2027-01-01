@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface AttendanceRequestBuilder extends BaseRequestBuilder<AttendanceRequestBuilder> {
     /**
-     * Updates the personal API key owner's own attendance status for a match. The owner must already be rostered in the match; the platform may swap active and bench players automatically. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+     * Updates the personal API key owner's own attendance status for a match. The owner must already be rostered in the match; until the match's start time the platform may swap active and bench players automatically. From then on (without a start time, from when the lobby code is set or both teams are marked ready) the answer only tells the team's captain and the line-up stays as it is. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
      * @param body Updates the API key owner's own attendance status for a match.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<UpdateAttendanceResponse>}
@@ -25,7 +25,7 @@ export interface AttendanceRequestBuilder extends BaseRequestBuilder<AttendanceR
      */
      post(body: UpdateAttendanceRequestBody, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<UpdateAttendanceResponse | undefined>;
     /**
-     * Updates the personal API key owner's own attendance status for a match. The owner must already be rostered in the match; the platform may swap active and bench players automatically. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+     * Updates the personal API key owner's own attendance status for a match. The owner must already be rostered in the match; until the match's start time the platform may swap active and bench players automatically. From then on (without a start time, from when the lobby code is set or both teams are marked ready) the answer only tells the team's captain and the line-up stays as it is. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
      * @param body Updates the API key owner's own attendance status for a match.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}

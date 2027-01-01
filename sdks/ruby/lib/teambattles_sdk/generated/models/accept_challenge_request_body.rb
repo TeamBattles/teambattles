@@ -10,23 +10,23 @@ module TeamBattlesSdk
             class AcceptChallengeRequestBody
                 include MicrosoftKiotaAbstractions::AdditionalDataHolder, MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # Active roster user IDs for the challenge response.
+                # Active roster user IDs for the challenge response. Nobody from the other team's line-up. Players beyond the match's `teamSize` are put at the end of the bench, and somebody listed twice counts once.
                 @active_roster
                 ## 
                 # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
                 @additional_data
                 ## 
-                # Optional bench roster users.
+                # Optional bench roster users. Nobody from the other team's line-up.
                 @bench_roster
                 ## 
-                ## Gets the activeRoster property value. Active roster user IDs for the challenge response.
+                ## Gets the activeRoster property value. Active roster user IDs for the challenge response. Nobody from the other team's line-up. Players beyond the match's `teamSize` are put at the end of the bench, and somebody listed twice counts once.
                 ## @return a string
                 ## 
                 def active_roster
                     return @active_roster
                 end
                 ## 
-                ## Sets the activeRoster property value. Active roster user IDs for the challenge response.
+                ## Sets the activeRoster property value. Active roster user IDs for the challenge response. Nobody from the other team's line-up. Players beyond the match's `teamSize` are put at the end of the bench, and somebody listed twice counts once.
                 ## @param value Value to set for the activeRoster property.
                 ## @return a void
                 ## 
@@ -49,14 +49,14 @@ module TeamBattlesSdk
                     @additional_data = value
                 end
                 ## 
-                ## Gets the benchRoster property value. Optional bench roster users.
+                ## Gets the benchRoster property value. Optional bench roster users. Nobody from the other team's line-up.
                 ## @return a accept_challenge_request_body_bench_roster
                 ## 
                 def bench_roster
                     return @bench_roster
                 end
                 ## 
-                ## Sets the benchRoster property value. Optional bench roster users.
+                ## Sets the benchRoster property value. Optional bench roster users. Nobody from the other team's line-up.
                 ## @param value Value to set for the benchRoster property.
                 ## @return a void
                 ## 

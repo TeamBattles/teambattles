@@ -21,6 +21,14 @@ public class ConfirmScoreBody implements AdditionalDataHolder, Parsable {
      */
     private Integer mapIndex;
     /**
+     * Optional. The reported objectives your team agrees to, see reportedObjectives in GET /matches/{matchId}/scores. What you leave out is refused, and what was not reported is ignored. What both teams have already agreed on stays confirmed, whether you send it again or not. Without this field nothing new is confirmed.
+     */
+    private ReachedObjectivesInput reachedObjectives;
+    /**
+     * Optional. The version of the score you have seen, from GET /matches/{matchId}/scores. If the other team has sent another one since, nothing is confirmed and you get 409 error_score_changed. Without this field the current score is confirmed, whatever it is.
+     */
+    private String version;
+    /**
      * Instantiates a new {@link ConfirmScoreBody} and sets the default values.
      */
     public ConfirmScoreBody() {
@@ -50,8 +58,10 @@ public class ConfirmScoreBody implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(1);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
         deserializerMap.put("mapIndex", (n) -> { this.setMapIndex(n.getIntegerValue()); });
+        deserializerMap.put("reachedObjectives", (n) -> { this.setReachedObjectives(n.getObjectValue(ReachedObjectivesInput::createFromDiscriminatorValue)); });
+        deserializerMap.put("version", (n) -> { this.setVersion(n.getStringValue()); });
         return deserializerMap;
     }
     /**
@@ -63,12 +73,30 @@ public class ConfirmScoreBody implements AdditionalDataHolder, Parsable {
         return this.mapIndex;
     }
     /**
+     * Gets the reachedObjectives property value. Optional. The reported objectives your team agrees to, see reportedObjectives in GET /matches/{matchId}/scores. What you leave out is refused, and what was not reported is ignored. What both teams have already agreed on stays confirmed, whether you send it again or not. Without this field nothing new is confirmed.
+     * @return a {@link ReachedObjectivesInput}
+     */
+    @jakarta.annotation.Nullable
+    public ReachedObjectivesInput getReachedObjectives() {
+        return this.reachedObjectives;
+    }
+    /**
+     * Gets the version property value. Optional. The version of the score you have seen, from GET /matches/{matchId}/scores. If the other team has sent another one since, nothing is confirmed and you get 409 error_score_changed. Without this field the current score is confirmed, whatever it is.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getVersion() {
+        return this.version;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeIntegerValue("mapIndex", this.getMapIndex());
+        writer.writeObjectValue("reachedObjectives", this.getReachedObjectives());
+        writer.writeStringValue("version", this.getVersion());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -84,5 +112,19 @@ public class ConfirmScoreBody implements AdditionalDataHolder, Parsable {
      */
     public void setMapIndex(@jakarta.annotation.Nullable final Integer value) {
         this.mapIndex = value;
+    }
+    /**
+     * Sets the reachedObjectives property value. Optional. The reported objectives your team agrees to, see reportedObjectives in GET /matches/{matchId}/scores. What you leave out is refused, and what was not reported is ignored. What both teams have already agreed on stays confirmed, whether you send it again or not. Without this field nothing new is confirmed.
+     * @param value Value to set for the reachedObjectives property.
+     */
+    public void setReachedObjectives(@jakarta.annotation.Nullable final ReachedObjectivesInput value) {
+        this.reachedObjectives = value;
+    }
+    /**
+     * Sets the version property value. Optional. The version of the score you have seen, from GET /matches/{matchId}/scores. If the other team has sent another one since, nothing is confirmed and you get 409 error_score_changed. Without this field the current score is confirmed, whatever it is.
+     * @param value Value to set for the version property.
+     */
+    public void setVersion(@jakarta.annotation.Nullable final String value) {
+        this.version = value;
     }
 }

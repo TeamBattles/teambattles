@@ -13,12 +13,14 @@ type ApiGamePlaylist struct {
     allowedGameModeIds []string
     // The descriptionKey property
     descriptionKey *string
-    // The id property
+    // Playlist ID/slug, unique within its game.
     id *string
     // The image property
     image *string
     // The nameKey property
     nameKey *string
+    // ID to send when you create a team or create or update a tournament. Null if the game has no such playlist to send.
+    playlistId *string
 }
 // NewApiGamePlaylist instantiates a new ApiGamePlaylist and sets the default values.
 func NewApiGamePlaylist()(*ApiGamePlaylist) {
@@ -101,9 +103,19 @@ func (m *ApiGamePlaylist) GetFieldDeserializers()(map[string]func(i878a80d2330e8
         }
         return nil
     }
+    res["playlistId"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetPlaylistId(val)
+        }
+        return nil
+    }
     return res
 }
-// GetId gets the id property value. The id property
+// GetId gets the id property value. Playlist ID/slug, unique within its game.
 // returns a *string when successful
 func (m *ApiGamePlaylist) GetId()(*string) {
     return m.id
@@ -117,6 +129,11 @@ func (m *ApiGamePlaylist) GetImage()(*string) {
 // returns a *string when successful
 func (m *ApiGamePlaylist) GetNameKey()(*string) {
     return m.nameKey
+}
+// GetPlaylistId gets the playlistId property value. ID to send when you create a team or create or update a tournament. Null if the game has no such playlist to send.
+// returns a *string when successful
+func (m *ApiGamePlaylist) GetPlaylistId()(*string) {
+    return m.playlistId
 }
 // Serialize serializes information the current object
 func (m *ApiGamePlaylist) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
@@ -150,6 +167,12 @@ func (m *ApiGamePlaylist) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0
             return err
         }
     }
+    {
+        err := writer.WriteStringValue("playlistId", m.GetPlaylistId())
+        if err != nil {
+            return err
+        }
+    }
     return nil
 }
 // SetAllowedGameModeIds sets the allowedGameModeIds property value. The allowedGameModeIds property
@@ -160,7 +183,7 @@ func (m *ApiGamePlaylist) SetAllowedGameModeIds(value []string)() {
 func (m *ApiGamePlaylist) SetDescriptionKey(value *string)() {
     m.descriptionKey = value
 }
-// SetId sets the id property value. The id property
+// SetId sets the id property value. Playlist ID/slug, unique within its game.
 func (m *ApiGamePlaylist) SetId(value *string)() {
     m.id = value
 }
@@ -172,6 +195,10 @@ func (m *ApiGamePlaylist) SetImage(value *string)() {
 func (m *ApiGamePlaylist) SetNameKey(value *string)() {
     m.nameKey = value
 }
+// SetPlaylistId sets the playlistId property value. ID to send when you create a team or create or update a tournament. Null if the game has no such playlist to send.
+func (m *ApiGamePlaylist) SetPlaylistId(value *string)() {
+    m.playlistId = value
+}
 type ApiGamePlaylistable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetAllowedGameModeIds()([]string)
@@ -179,9 +206,11 @@ type ApiGamePlaylistable interface {
     GetId()(*string)
     GetImage()(*string)
     GetNameKey()(*string)
+    GetPlaylistId()(*string)
     SetAllowedGameModeIds(value []string)()
     SetDescriptionKey(value *string)()
     SetId(value *string)()
     SetImage(value *string)()
     SetNameKey(value *string)()
+    SetPlaylistId(value *string)()
 }

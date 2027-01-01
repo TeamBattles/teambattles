@@ -6,6 +6,8 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
 class UpdateAttendanceResponse(Parsable):
+    # True when the answer was saved and the captain told, but nobody was swapped because the match may have begun.
+    line_up_stays: Optional[bool] = None
     # The message property
     message: Optional[str] = None
     # The reclaimedSpot property
@@ -34,6 +36,7 @@ class UpdateAttendanceResponse(Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         fields: dict[str, Callable[[Any], None]] = {
+            "lineUpStays": lambda n : setattr(self, 'line_up_stays', n.get_bool_value()),
             "message": lambda n : setattr(self, 'message', n.get_str_value()),
             "reclaimedSpot": lambda n : setattr(self, 'reclaimed_spot', n.get_bool_value()),
             "replacedBy": lambda n : setattr(self, 'replaced_by', n.get_str_value()),
@@ -50,6 +53,7 @@ class UpdateAttendanceResponse(Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
+        writer.write_bool_value("lineUpStays", self.line_up_stays)
         writer.write_str_value("message", self.message)
         writer.write_bool_value("reclaimedSpot", self.reclaimed_spot)
         writer.write_str_value("replacedBy", self.replaced_by)

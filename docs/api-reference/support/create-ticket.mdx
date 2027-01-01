@@ -12,5 +12,5 @@ openapi: "POST /tickets"
 ## Good to know
 
 - To attach images, upload them with [Get An Image Upload URL](/api-reference/uploads/create-image-upload-url) and send the IDs as `images`.
-- Your account plan limits how many tickets you can have open. At the limit you get `403 error_user_ticket_limit_reached`.
+- Your account plan limits how many tickets you can have open. At the limit you get `403 error_user_ticket_limit_reached`. If no higher plan has more room, `details` says so.
 - Send an [`Idempotency-Key`](/developers/idempotency) header to retry safely.

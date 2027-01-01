@@ -13,7 +13,7 @@ module TeamBattlesSdk
                 # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
                 @additional_data
                 ## 
-                # Optional reason recorded on the activity log entry.
+                # Optional reason recorded on the activity log entry. If the tournament has started, it is also quoted to the team's captain.
                 @reason
                 ## 
                 ## Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -56,14 +56,14 @@ module TeamBattlesSdk
                     }
                 end
                 ## 
-                ## Gets the reason property value. Optional reason recorded on the activity log entry.
+                ## Gets the reason property value. Optional reason recorded on the activity log entry. If the tournament has started, it is also quoted to the team's captain.
                 ## @return a string
                 ## 
                 def reason
                     return @reason
                 end
                 ## 
-                ## Sets the reason property value. Optional reason recorded on the activity log entry.
+                ## Sets the reason property value. Optional reason recorded on the activity log entry. If the tournament has started, it is also quoted to the team's captain.
                 ## @param value Value to set for the reason property.
                 ## @return a void
                 ## 

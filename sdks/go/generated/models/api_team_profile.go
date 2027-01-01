@@ -13,8 +13,8 @@ type ApiTeamProfile struct {
     avatarUrl *string
     // The bannerUrl property
     bannerUrl *string
-    // The createdAt property
-    createdAt ApiTeamProfile_ApiTeamProfile_createdAtable
+    // ISO 8601 timestamp.
+    createdAt *string
     // The description property
     description *string
     // The draws property
@@ -46,90 +46,6 @@ type ApiTeamProfile struct {
     // The wins property
     wins *int32
 }
-// ApiTeamProfile_ApiTeamProfile_createdAt composed type wrapper for classes ApiTeamProfile_createdAtMember1able, string
-type ApiTeamProfile_ApiTeamProfile_createdAt struct {
-    // Composed type representation for type ApiTeamProfile_createdAtMember1able
-    apiTeamProfile_createdAtMember1 ApiTeamProfile_createdAtMember1able
-    // Composed type representation for type string
-    string *string
-}
-// NewApiTeamProfile_ApiTeamProfile_createdAt instantiates a new ApiTeamProfile_ApiTeamProfile_createdAt and sets the default values.
-func NewApiTeamProfile_ApiTeamProfile_createdAt()(*ApiTeamProfile_ApiTeamProfile_createdAt) {
-    m := &ApiTeamProfile_ApiTeamProfile_createdAt{
-    }
-    return m
-}
-// CreateApiTeamProfile_ApiTeamProfile_createdAtFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateApiTeamProfile_ApiTeamProfile_createdAtFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewApiTeamProfile_ApiTeamProfile_createdAt()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateApiTeamProfile_createdAtMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ApiTeamProfile_createdAtMember1able); ok {
-                result.SetApiTeamProfileCreatedAtMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetApiTeamProfileCreatedAtMember1 gets the ApiTeamProfile_createdAtMember1 property value. Composed type representation for type ApiTeamProfile_createdAtMember1able
-// returns a ApiTeamProfile_createdAtMember1able when successful
-func (m *ApiTeamProfile_ApiTeamProfile_createdAt) GetApiTeamProfileCreatedAtMember1()(ApiTeamProfile_createdAtMember1able) {
-    return m.apiTeamProfile_createdAtMember1
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ApiTeamProfile_ApiTeamProfile_createdAt) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *ApiTeamProfile_ApiTeamProfile_createdAt) GetIsComposedType()(bool) {
-    return true
-}
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *ApiTeamProfile_ApiTeamProfile_createdAt) GetString()(*string) {
-    return m.string
-}
-// Serialize serializes information the current object
-func (m *ApiTeamProfile_ApiTeamProfile_createdAt) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetApiTeamProfileCreatedAtMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetApiTeamProfileCreatedAtMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetApiTeamProfileCreatedAtMember1 sets the ApiTeamProfile_createdAtMember1 property value. Composed type representation for type ApiTeamProfile_createdAtMember1able
-func (m *ApiTeamProfile_ApiTeamProfile_createdAt) SetApiTeamProfileCreatedAtMember1(value ApiTeamProfile_createdAtMember1able)() {
-    m.apiTeamProfile_createdAtMember1 = value
-}
-// SetString sets the string property value. Composed type representation for type string
-func (m *ApiTeamProfile_ApiTeamProfile_createdAt) SetString(value *string)() {
-    m.string = value
-}
-type ApiTeamProfile_ApiTeamProfile_createdAtable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetApiTeamProfileCreatedAtMember1()(ApiTeamProfile_createdAtMember1able)
-    GetString()(*string)
-    SetApiTeamProfileCreatedAtMember1(value ApiTeamProfile_createdAtMember1able)()
-    SetString(value *string)()
-}
 // NewApiTeamProfile instantiates a new ApiTeamProfile and sets the default values.
 func NewApiTeamProfile()(*ApiTeamProfile) {
     m := &ApiTeamProfile{
@@ -151,9 +67,9 @@ func (m *ApiTeamProfile) GetAvatarUrl()(*string) {
 func (m *ApiTeamProfile) GetBannerUrl()(*string) {
     return m.bannerUrl
 }
-// GetCreatedAt gets the createdAt property value. The createdAt property
-// returns a ApiTeamProfile_ApiTeamProfile_createdAtable when successful
-func (m *ApiTeamProfile) GetCreatedAt()(ApiTeamProfile_ApiTeamProfile_createdAtable) {
+// GetCreatedAt gets the createdAt property value. ISO 8601 timestamp.
+// returns a *string when successful
+func (m *ApiTeamProfile) GetCreatedAt()(*string) {
     return m.createdAt
 }
 // GetDescription gets the description property value. The description property
@@ -196,12 +112,12 @@ func (m *ApiTeamProfile) GetFieldDeserializers()(map[string]func(i878a80d2330e89
         return nil
     }
     res["createdAt"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateApiTeamProfile_ApiTeamProfile_createdAtFromDiscriminatorValue)
+        val, err := n.GetStringValue()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetCreatedAt(val.(ApiTeamProfile_ApiTeamProfile_createdAtable))
+            m.SetCreatedAt(val)
         }
         return nil
     }
@@ -432,7 +348,7 @@ func (m *ApiTeamProfile) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
         }
     }
     {
-        err := writer.WriteObjectValue("createdAt", m.GetCreatedAt())
+        err := writer.WriteStringValue("createdAt", m.GetCreatedAt())
         if err != nil {
             return err
         }
@@ -538,8 +454,8 @@ func (m *ApiTeamProfile) SetAvatarUrl(value *string)() {
 func (m *ApiTeamProfile) SetBannerUrl(value *string)() {
     m.bannerUrl = value
 }
-// SetCreatedAt sets the createdAt property value. The createdAt property
-func (m *ApiTeamProfile) SetCreatedAt(value ApiTeamProfile_ApiTeamProfile_createdAtable)() {
+// SetCreatedAt sets the createdAt property value. ISO 8601 timestamp.
+func (m *ApiTeamProfile) SetCreatedAt(value *string)() {
     m.createdAt = value
 }
 // SetDescription sets the description property value. The description property
@@ -606,7 +522,7 @@ type ApiTeamProfileable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetAvatarUrl()(*string)
     GetBannerUrl()(*string)
-    GetCreatedAt()(ApiTeamProfile_ApiTeamProfile_createdAtable)
+    GetCreatedAt()(*string)
     GetDescription()(*string)
     GetDraws()(*int32)
     GetExperience()(*float64)
@@ -624,7 +540,7 @@ type ApiTeamProfileable interface {
     GetWins()(*int32)
     SetAvatarUrl(value *string)()
     SetBannerUrl(value *string)()
-    SetCreatedAt(value ApiTeamProfile_ApiTeamProfile_createdAtable)()
+    SetCreatedAt(value *string)()
     SetDescription(value *string)()
     SetDraws(value *int32)()
     SetExperience(value *float64)()

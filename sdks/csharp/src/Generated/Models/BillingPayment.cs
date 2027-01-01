@@ -13,7 +13,7 @@ namespace TeamBattles.Sdk.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BillingPayment : IParsable
     {
-        /// <summary>Total amount as a decimal string.</summary>
+        /// <summary>Total amount in the smallest unit of the currency, as a string: &quot;1999&quot; is 19.99 USD.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Amount { get; set; }

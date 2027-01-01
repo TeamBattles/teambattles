@@ -48,7 +48,7 @@ class OrganizationsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[OrganizationsRequestBuilderGetQueryParameters]] = None) -> Optional[OrganizationLeaderboardResponse]:
         """
-        Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+        Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[OrganizationLeaderboardResponse]
         """
@@ -73,7 +73,7 @@ class OrganizationsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[OrganizationsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+        Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -95,7 +95,7 @@ class OrganizationsRequestBuilder(BaseRequestBuilder):
     @dataclass
     class OrganizationsRequestBuilderGetQueryParameters():
         """
-        Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+        Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

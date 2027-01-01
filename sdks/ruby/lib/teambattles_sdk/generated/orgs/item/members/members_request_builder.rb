@@ -1,7 +1,7 @@
 require 'microsoft_kiota_abstractions'
-require_relative '../../../models/add_org_member_body'
-require_relative '../../../models/add_org_member_response'
 require_relative '../../../models/error'
+require_relative '../../../models/invite_org_member_body'
+require_relative '../../../models/invite_org_member_response'
 require_relative '../../../team_battles_sdk::_generated'
 require_relative '../../orgs'
 require_relative '../item'
@@ -55,10 +55,10 @@ module TeamBattlesSdk
                             return @request_adapter.send_async(request_info, lambda {|pn| TeamBattlesSdk::Generated::Orgs::Item::Members::MembersGetResponse.create_from_discriminator_value(pn) }, error_mapping)
                         end
                         ## 
-                        ## Adds a user to the organization with the ADMIN or MEMBER role. The caller (key owner) must be an organization admin or owner. Role ceilings and cascades are enforced exactly as in the web app. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
-                        ## @param body Add a member to the organization.
+                        ## Invites a player to the organization. They get a notification and become a MEMBER only when they accept the invite. To see who has joined, list the members with `GET /orgs/{identifier}/members`. To give them another role afterwards, use `PATCH /orgs/{identifier}/members/{userId}/role`. The caller (key owner) must be the owner, an admin, or a manager of the organization. Answers 409 error_already_org_member for a member, 409 error_user_has_pending_invite for a player who still has an open invite, and 400 error_user_banned_from_org for a banned one. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+                        ## @param body Invite a player to the organization.
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
-                        ## @return a Fiber of add_org_member_response
+                        ## @return a Fiber of invite_org_member_response
                         ## 
                         def post(body, request_configuration=nil)
                             raise StandardError, 'body cannot be null' if body.nil?
@@ -73,7 +73,7 @@ module TeamBattlesSdk
                             error_mapping["409"] = lambda {|pn| TeamBattlesSdk::Generated::Models::Error.create_from_discriminator_value(pn) }
                             error_mapping["429"] = lambda {|pn| TeamBattlesSdk::Generated::Models::Error.create_from_discriminator_value(pn) }
                             error_mapping["500"] = lambda {|pn| TeamBattlesSdk::Generated::Models::Error.create_from_discriminator_value(pn) }
-                            return @request_adapter.send_async(request_info, lambda {|pn| TeamBattlesSdk::Generated::Models::AddOrgMemberResponse.create_from_discriminator_value(pn) }, error_mapping)
+                            return @request_adapter.send_async(request_info, lambda {|pn| TeamBattlesSdk::Generated::Models::InviteOrgMemberResponse.create_from_discriminator_value(pn) }, error_mapping)
                         end
                         ## 
                         ## Returns every active member of the organization in a single response. This list is not paginated and accepts no limit or cursor parameter. Members are sorted by role (owner first, then admin, manager, and member; unrecognized roles tie with member). Each row's `id` is the membership row ID, not the user ID, and the row carries the member's API-safe user profile, role label, and join timestamp. Visible only when the organization profile is public, or when the API key owner is an active member of the organization; otherwise this returns 403. A non-existent or inactive organization returns 404. Requires orgs.profile:read.
@@ -93,8 +93,8 @@ module TeamBattlesSdk
                             return request_info
                         end
                         ## 
-                        ## Adds a user to the organization with the ADMIN or MEMBER role. The caller (key owner) must be an organization admin or owner. Role ceilings and cascades are enforced exactly as in the web app. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
-                        ## @param body Add a member to the organization.
+                        ## Invites a player to the organization. They get a notification and become a MEMBER only when they accept the invite. To see who has joined, list the members with `GET /orgs/{identifier}/members`. To give them another role afterwards, use `PATCH /orgs/{identifier}/members/{userId}/role`. The caller (key owner) must be the owner, an admin, or a manager of the organization. Answers 409 error_already_org_member for a member, 409 error_user_has_pending_invite for a player who still has an open invite, and 400 error_user_banned_from_org for a banned one. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+                        ## @param body Invite a player to the organization.
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                         ## @return a request_information
                         ## 

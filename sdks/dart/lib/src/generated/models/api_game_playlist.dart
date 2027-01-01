@@ -8,12 +8,14 @@ class ApiGamePlaylist implements Parsable {
     Iterable<String>? allowedGameModeIds;
     ///  The descriptionKey property
     String? descriptionKey;
-    ///  The id property
+    ///  Playlist ID/slug, unique within its game.
     String? id;
     ///  The image property
     String? image;
     ///  The nameKey property
     String? nameKey;
+    ///  ID to send when you create a team or create or update a tournament. Null if the game has no such playlist to send.
+    String? playlistId;
     /// Creates a new instance of the appropriate class based on discriminator value
     ///  [parseNode] The parse node to use to read the discriminator value and create the object
     static ApiGamePlaylist createFromDiscriminatorValue(ParseNode parseNode) {
@@ -28,6 +30,7 @@ class ApiGamePlaylist implements Parsable {
         deserializerMap['id'] = (node) => id = node.getStringValue();
         deserializerMap['image'] = (node) => image = node.getStringValue();
         deserializerMap['nameKey'] = (node) => nameKey = node.getStringValue();
+        deserializerMap['playlistId'] = (node) => playlistId = node.getStringValue();
         return deserializerMap;
     }
     /// Serializes information the current object
@@ -39,5 +42,6 @@ class ApiGamePlaylist implements Parsable {
         writer.writeStringValue('id', id);
         writer.writeStringValue('image', image);
         writer.writeStringValue('nameKey', nameKey);
+        writer.writeStringValue('playlistId', playlistId);
     }
 }

@@ -71,7 +71,7 @@ class ScoresRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: GameBatchScoresBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[GameBatchScoresResponse]:
         """
-        Submits scores for one or more maps; game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+        Submits scores for one or more maps; game-developer scores are auto-confirmed. A map needs a winner: one with equal scores fails with error_score_is_level. Requires the game.scores:write permission.
         param body: Request body for submitting one or more map scores in a single call.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[GameBatchScoresResponse]
@@ -108,7 +108,7 @@ class ScoresRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: GameBatchScoresBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Submits scores for one or more maps; game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+        Submits scores for one or more maps; game-developer scores are auto-confirmed. A map needs a winner: one with equal scores fails with error_score_is_level. Requires the game.scores:write permission.
         param body: Request body for submitting one or more map scores in a single call.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

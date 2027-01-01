@@ -8,7 +8,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * A new tournament. Fields this schema does not list are IGNORED rather than rejected, so a misspelled key silently does nothing - this matters most inside `defaultMatchConfig`, where a dropped key would produce a tournament whose matches cannot be generated.
+ * A new tournament. Fields this schema does not list are IGNORED rather than rejected, so a misspelled optional key silently does nothing.
 */
 class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable 
 {
@@ -63,7 +63,7 @@ class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable
     private ?bool $freeAgentsEnabled = null;
     
     /**
-     * @var string|null $gameId Game ID.
+     * @var string|null $gameId Game ID. A game that does not exist or is not active answers 404 error_game_not_found.
     */
     private ?string $gameId = null;
     
@@ -98,7 +98,7 @@ class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable
     private ?int $maxParticipants = null;
     
     /**
-     * @var int|null $minParticipants The minParticipants property
+     * @var int|null $minParticipants The tournament cannot start with fewer teams. Not above `maxParticipants`, or the request answers 400 error_invalid_input.
     */
     private ?int $minParticipants = null;
     
@@ -108,7 +108,7 @@ class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable
     private ?string $name = null;
     
     /**
-     * @var string|null $playlistId Game playlist ID.
+     * @var string|null $playlistId The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
     */
     private ?string $playlistId = null;
     
@@ -173,7 +173,7 @@ class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable
     private ?int $startsAt = null;
     
     /**
-     * @var int|null $teamSize Players per side.
+     * @var int|null $teamSize Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
     */
     private ?int $teamSize = null;
     
@@ -322,7 +322,7 @@ class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the gameId property value. Game ID.
+     * Gets the gameId property value. Game ID. A game that does not exist or is not active answers 404 error_game_not_found.
      * @return string|null
     */
     public function getGameId(): ?string {
@@ -378,7 +378,7 @@ class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the minParticipants property value. The minParticipants property
+     * Gets the minParticipants property value. The tournament cannot start with fewer teams. Not above `maxParticipants`, or the request answers 400 error_invalid_input.
      * @return int|null
     */
     public function getMinParticipants(): ?int {
@@ -394,7 +394,7 @@ class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the playlistId property value. Game playlist ID.
+     * Gets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
      * @return string|null
     */
     public function getPlaylistId(): ?string {
@@ -498,7 +498,7 @@ class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the teamSize property value. Players per side.
+     * Gets the teamSize property value. Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
      * @return int|null
     */
     public function getTeamSize(): ?int {
@@ -635,7 +635,7 @@ class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the gameId property value. Game ID.
+     * Sets the gameId property value. Game ID. A game that does not exist or is not active answers 404 error_game_not_found.
      * @param string|null $value Value to set for the gameId property.
     */
     public function setGameId(?string $value): void {
@@ -691,7 +691,7 @@ class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the minParticipants property value. The minParticipants property
+     * Sets the minParticipants property value. The tournament cannot start with fewer teams. Not above `maxParticipants`, or the request answers 400 error_invalid_input.
      * @param int|null $value Value to set for the minParticipants property.
     */
     public function setMinParticipants(?int $value): void {
@@ -707,7 +707,7 @@ class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the playlistId property value. Game playlist ID.
+     * Sets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
      * @param string|null $value Value to set for the playlistId property.
     */
     public function setPlaylistId(?string $value): void {
@@ -811,7 +811,7 @@ class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the teamSize property value. Players per side.
+     * Sets the teamSize property value. Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
      * @param int|null $value Value to set for the teamSize property.
     */
     public function setTeamSize(?int $value): void {

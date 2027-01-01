@@ -13,13 +13,20 @@ openapi: "POST /matches/{matchId}/scores"
 ## Good to know
 
 - The score stays `PENDING` until the other team [confirms it](/api-reference/matches/confirm-match-scores).
-- Submitting a map again replaces its score and sets it back to `PENDING`, even if it was already confirmed.
+- Until then, submitting the map again replaces its score.
+- A confirmed score is final. If it is wrong, open a [support ticket](https://teambattles.gg/support).
+- Every map needs a winner. If one ends in a tie, the teams play it or a deciding round again, and you send that result.
 - The first score starts a match that is ready.
-- To attach screenshots, upload them with [Get An Image Upload URL](/api-reference/uploads/create-image-upload-url) and send the IDs as `screenshotStorageIds`.
+- To attach screenshots, upload them with [Get An Image Upload URL](/api-reference/uploads/create-image-upload-url) and send the IDs as `screenshotStorageIds` within an hour.
+- With the score that decides the match, you can report the [objectives](/developers/score-submission#objectives) each team reached as `reachedObjectives`. The other team has to confirm them.
 
 ## Errors
 
 | Response | When |
 | --- | --- |
-| `409 error_match_not_in_valid_state` | The match is not ready or in progress |
+| `400 error_score_already_confirmed` | The map already has a confirmed score |
+| `409 error_match_not_in_valid_state` | The match is not ready or in progress. You also get this if the confirmed score decided the match |
 | `403 error_only_captains_can_submit_scores` | You do not lead either team |
+| `400 error_score_is_level` | Both scores are equal |
+| `400 error_image_blob_unbound` | A file in `screenshotStorageIds` was uploaded more than an hour ago or belongs to someone else. Upload the image again |
+| `400 error_invalid_input` | `reachedObjectives` names an objective that is not in the match's `selectedObjectives` |

@@ -13,7 +13,7 @@ namespace TeamBattles.Sdk.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CreateMatchRequestBody : IAdditionalDataHolder, IParsable
     {
-        /// <summary>Active roster user IDs (must be creator-team members).</summary>
+        /// <summary>Active roster user IDs (must be creator-team members). Players beyond `teamSize` are put at the end of the bench, and somebody listed twice counts once.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? ActiveRoster { get; set; }
@@ -31,7 +31,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public List<global::TeamBattles.Sdk.Models.CreateMatchRequestBody_benchRoster> BenchRoster { get; set; }
 #endif
-        /// <summary>Series length (best of N).</summary>
+        /// <summary>Series length: 1, 3, 5, or 7, or 9 in a league that requires it.</summary>
         public int? BestOf { get; set; }
         /// <summary>Challenged team ID (required when isChallenge is true).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -41,7 +41,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public string ChallengedTeamId { get; set; }
 #endif
-        /// <summary>Game ID for the match.</summary>
+        /// <summary>Game ID for the match. It must be the game of the creator team.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? GameId { get; set; }

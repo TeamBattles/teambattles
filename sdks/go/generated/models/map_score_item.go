@@ -27,6 +27,8 @@ type MapScoreItem struct {
     screenshotUrls []string
     // The submittedBy property
     submittedBy ScoreSubmitterable
+    // Names this submission of the score. It changes each time a team sends the score again. Send it along when you confirm the score, so that you confirm no other one.
+    version *string
 }
 // NewMapScoreItem instantiates a new MapScoreItem and sets the default values.
 func NewMapScoreItem()(*MapScoreItem) {
@@ -154,6 +156,16 @@ func (m *MapScoreItem) GetFieldDeserializers()(map[string]func(i878a80d2330e89d2
         }
         return nil
     }
+    res["version"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetVersion(val)
+        }
+        return nil
+    }
     return res
 }
 // GetMapId gets the mapId property value. The mapId property
@@ -185,6 +197,11 @@ func (m *MapScoreItem) GetScreenshotUrls()([]string) {
 // returns a ScoreSubmitterable when successful
 func (m *MapScoreItem) GetSubmittedBy()(ScoreSubmitterable) {
     return m.submittedBy
+}
+// GetVersion gets the version property value. Names this submission of the score. It changes each time a team sends the score again. Send it along when you confirm the score, so that you confirm no other one.
+// returns a *string when successful
+func (m *MapScoreItem) GetVersion()(*string) {
+    return m.version
 }
 // Serialize serializes information the current object
 func (m *MapScoreItem) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
@@ -242,6 +259,12 @@ func (m *MapScoreItem) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e
             return err
         }
     }
+    {
+        err := writer.WriteStringValue("version", m.GetVersion())
+        if err != nil {
+            return err
+        }
+    }
     return nil
 }
 // SetConfirmedBy sets the confirmedBy property value. The confirmedBy property
@@ -280,6 +303,10 @@ func (m *MapScoreItem) SetScreenshotUrls(value []string)() {
 func (m *MapScoreItem) SetSubmittedBy(value ScoreSubmitterable)() {
     m.submittedBy = value
 }
+// SetVersion sets the version property value. Names this submission of the score. It changes each time a team sends the score again. Send it along when you confirm the score, so that you confirm no other one.
+func (m *MapScoreItem) SetVersion(value *string)() {
+    m.version = value
+}
 type MapScoreItemable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetConfirmedBy()(ScoreConfirmerable)
@@ -291,6 +318,7 @@ type MapScoreItemable interface {
     GetScoreStatus()(*string)
     GetScreenshotUrls()([]string)
     GetSubmittedBy()(ScoreSubmitterable)
+    GetVersion()(*string)
     SetConfirmedBy(value ScoreConfirmerable)()
     SetCreatedAt(value *string)()
     SetCreatorTeamScore(value *int32)()
@@ -300,4 +328,5 @@ type MapScoreItemable interface {
     SetScoreStatus(value *string)()
     SetScreenshotUrls(value []string)()
     SetSubmittedBy(value ScoreSubmitterable)()
+    SetVersion(value *string)()
 }

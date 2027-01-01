@@ -34,7 +34,7 @@ module TeamBattlesSdk
                 # The challengesEnabled property
                 @challenges_enabled
                 ## 
-                # The forceCompetitive property
+                # Allow only the COMPETITIVE map selection. Has no effect in a game that does not have it, such as League of Legends, and is then left out of the rules you read.
                 @force_competitive
                 ## 
                 # Game ID whose league rules should change.
@@ -224,14 +224,14 @@ module TeamBattlesSdk
                     return UpdateGameRulesRequestBody.new
                 end
                 ## 
-                ## Gets the forceCompetitive property value. The forceCompetitive property
+                ## Gets the forceCompetitive property value. Allow only the COMPETITIVE map selection. Has no effect in a game that does not have it, such as League of Legends, and is then left out of the rules you read.
                 ## @return a boolean
                 ## 
                 def force_competitive
                     return @force_competitive
                 end
                 ## 
-                ## Sets the forceCompetitive property value. The forceCompetitive property
+                ## Sets the forceCompetitive property value. Allow only the COMPETITIVE map selection. Has no effect in a game that does not have it, such as League of Legends, and is then left out of the rules you read.
                 ## @param value Value to set for the forceCompetitive property.
                 ## @return a void
                 ## 

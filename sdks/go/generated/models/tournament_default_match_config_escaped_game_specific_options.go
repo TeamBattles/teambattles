@@ -7,6 +7,7 @@ import (
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
+// TournamentDefaultMatchConfig_gameSpecificOptions options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
 type TournamentDefaultMatchConfig_gameSpecificOptions struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any

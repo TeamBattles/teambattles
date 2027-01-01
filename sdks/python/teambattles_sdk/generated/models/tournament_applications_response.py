@@ -12,7 +12,7 @@ class TournamentApplicationsResponse(Parsable):
     """
     Pending tournament applications.
     """
-    # Participant rows in PENDING status only. Approved, denied, withdrawn, and disqualified entries are not applications and appear on the participants endpoint instead.
+    # Participant rows in PENDING status only. All other entries are not open applications and appear on the participants endpoint instead.
     applications: Optional[list[TournamentApplication]] = None
     # Number of applications returned.
     count: Optional[int] = None

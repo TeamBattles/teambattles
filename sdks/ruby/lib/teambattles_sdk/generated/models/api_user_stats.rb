@@ -28,6 +28,9 @@ module TeamBattlesSdk
                 # The matchesPlayed property
                 @matches_played
                 ## 
+                # How often each match objective has earned this player XP, keyed by objective ID. Empty if none has.
+                @objective_counts
+                ## 
                 # User ID these stats belong to.
                 @user_id
                 ## 
@@ -117,6 +120,7 @@ module TeamBattlesSdk
                         "experience" => lambda {|n| @experience = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
                         "losses" => lambda {|n| @losses = n.get_number_value() },
                         "matchesPlayed" => lambda {|n| @matches_played = n.get_number_value() },
+                        "objectiveCounts" => lambda {|n| @objective_counts = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::ApiUserStatsObjectiveCounts.create_from_discriminator_value(pn) }) },
                         "userId" => lambda {|n| @user_id = n.get_string_value() },
                         "winRate" => lambda {|n| @win_rate = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
                         "wins" => lambda {|n| @wins = n.get_number_value() },
@@ -153,6 +157,21 @@ module TeamBattlesSdk
                     @matches_played = value
                 end
                 ## 
+                ## Gets the objectiveCounts property value. How often each match objective has earned this player XP, keyed by objective ID. Empty if none has.
+                ## @return a api_user_stats_objective_counts
+                ## 
+                def objective_counts
+                    return @objective_counts
+                end
+                ## 
+                ## Sets the objectiveCounts property value. How often each match objective has earned this player XP, keyed by objective ID. Empty if none has.
+                ## @param value Value to set for the objectiveCounts property.
+                ## @return a void
+                ## 
+                def objective_counts=(value)
+                    @objective_counts = value
+                end
+                ## 
                 ## Serializes information the current object
                 ## @param writer Serialization writer to use to serialize this model
                 ## @return a void
@@ -165,6 +184,7 @@ module TeamBattlesSdk
                     writer.write_object_value("experience", @experience)
                     writer.write_number_value("losses", @losses)
                     writer.write_number_value("matchesPlayed", @matches_played)
+                    writer.write_object_value("objectiveCounts", @objective_counts)
                     writer.write_string_value("userId", @user_id)
                     writer.write_object_value("winRate", @win_rate)
                     writer.write_number_value("wins", @wins)

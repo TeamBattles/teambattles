@@ -11,7 +11,7 @@ import (
 type GameStatusUpdateBody struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // Target status. Allowed transitions: READY -> IN_PROGRESS, IN_PROGRESS -> COMPLETED|CANCELLED, ACCEPTED -> CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
+    // Target status. Allowed transitions: ACCEPTED -> CANCELLED, READY -> IN_PROGRESS|CANCELLED, IN_PROGRESS -> COMPLETED|CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
     status *string
 }
 // NewGameStatusUpdateBody instantiates a new GameStatusUpdateBody and sets the default values.
@@ -47,7 +47,7 @@ func (m *GameStatusUpdateBody) GetFieldDeserializers()(map[string]func(i878a80d2
     }
     return res
 }
-// GetStatus gets the status property value. Target status. Allowed transitions: READY -> IN_PROGRESS, IN_PROGRESS -> COMPLETED|CANCELLED, ACCEPTED -> CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
+// GetStatus gets the status property value. Target status. Allowed transitions: ACCEPTED -> CANCELLED, READY -> IN_PROGRESS|CANCELLED, IN_PROGRESS -> COMPLETED|CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
 // returns a *string when successful
 func (m *GameStatusUpdateBody) GetStatus()(*string) {
     return m.status
@@ -72,7 +72,7 @@ func (m *GameStatusUpdateBody) Serialize(writer i878a80d2330e89d26896388a3f487ee
 func (m *GameStatusUpdateBody) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetStatus sets the status property value. Target status. Allowed transitions: READY -> IN_PROGRESS, IN_PROGRESS -> COMPLETED|CANCELLED, ACCEPTED -> CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
+// SetStatus sets the status property value. Target status. Allowed transitions: ACCEPTED -> CANCELLED, READY -> IN_PROGRESS|CANCELLED, IN_PROGRESS -> COMPLETED|CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
 func (m *GameStatusUpdateBody) SetStatus(value *string)() {
     m.status = value
 }

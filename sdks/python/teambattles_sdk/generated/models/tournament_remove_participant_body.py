@@ -12,7 +12,7 @@ class TournamentRemoveParticipantBody(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Optional reason recorded on the activity log entry.
+    # Optional reason recorded on the activity log entry. If the tournament has started, it is also quoted to the team's captain.
     reason: Optional[str] = None
     
     @staticmethod

@@ -1,9 +1,7 @@
 package gg.teambattles.sdk.generated.models;
 
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -44,7 +42,7 @@ public class TournamentFreeAgent implements Parsable {
     /**
      * PENDING when `viewerParticipantId` was supplied AND authorized AND that participant has an open offer to this agent; null otherwise. An unauthorized or stale `viewerParticipantId` fails soft to null rather than erroring.
      */
-    private TournamentFreeAgentViewerOfferStatus viewerOfferStatus;
+    private String viewerOfferStatus;
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
@@ -85,7 +83,7 @@ public class TournamentFreeAgent implements Parsable {
         deserializerMap.put("note", (n) -> { this.setNote(n.getStringValue()); });
         deserializerMap.put("userId", (n) -> { this.setUserId(n.getStringValue()); });
         deserializerMap.put("username", (n) -> { this.setUsername(n.getStringValue()); });
-        deserializerMap.put("viewerOfferStatus", (n) -> { this.setViewerOfferStatus(n.getObjectValue(TournamentFreeAgentViewerOfferStatus::createFromDiscriminatorValue)); });
+        deserializerMap.put("viewerOfferStatus", (n) -> { this.setViewerOfferStatus(n.getStringValue()); });
         return deserializerMap;
     }
     /**
@@ -130,10 +128,10 @@ public class TournamentFreeAgent implements Parsable {
     }
     /**
      * Gets the viewerOfferStatus property value. PENDING when `viewerParticipantId` was supplied AND authorized AND that participant has an open offer to this agent; null otherwise. An unauthorized or stale `viewerParticipantId` fails soft to null rather than erroring.
-     * @return a {@link TournamentFreeAgentViewerOfferStatus}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public TournamentFreeAgentViewerOfferStatus getViewerOfferStatus() {
+    public String getViewerOfferStatus() {
         return this.viewerOfferStatus;
     }
     /**
@@ -149,7 +147,7 @@ public class TournamentFreeAgent implements Parsable {
         writer.writeStringValue("note", this.getNote());
         writer.writeStringValue("userId", this.getUserId());
         writer.writeStringValue("username", this.getUsername());
-        writer.writeObjectValue("viewerOfferStatus", this.getViewerOfferStatus());
+        writer.writeStringValue("viewerOfferStatus", this.getViewerOfferStatus());
     }
     /**
      * Sets the avatarUrl property value. Avatar image URL.
@@ -204,90 +202,7 @@ public class TournamentFreeAgent implements Parsable {
      * Sets the viewerOfferStatus property value. PENDING when `viewerParticipantId` was supplied AND authorized AND that participant has an open offer to this agent; null otherwise. An unauthorized or stale `viewerParticipantId` fails soft to null rather than erroring.
      * @param value Value to set for the viewerOfferStatus property.
      */
-    public void setViewerOfferStatus(@jakarta.annotation.Nullable final TournamentFreeAgentViewerOfferStatus value) {
+    public void setViewerOfferStatus(@jakarta.annotation.Nullable final String value) {
         this.viewerOfferStatus = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link TournamentFreeAgentViewerOfferStatusMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TournamentFreeAgentViewerOfferStatus implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link TournamentFreeAgentViewerOfferStatusMember1}
-         */
-        private TournamentFreeAgentViewerOfferStatusMember1 tournamentFreeAgentViewerOfferStatusMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TournamentFreeAgentViewerOfferStatus}
-         */
-        @jakarta.annotation.Nonnull
-        public static TournamentFreeAgentViewerOfferStatus createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TournamentFreeAgentViewerOfferStatus result = new TournamentFreeAgentViewerOfferStatus();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setTournamentFreeAgentViewerOfferStatusMember1(new TournamentFreeAgentViewerOfferStatusMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTournamentFreeAgentViewerOfferStatusMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTournamentFreeAgentViewerOfferStatusMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the TournamentFreeAgent_viewerOfferStatusMember1 property value. Composed type representation for type {@link TournamentFreeAgentViewerOfferStatusMember1}
-         * @return a {@link TournamentFreeAgentViewerOfferStatusMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TournamentFreeAgentViewerOfferStatusMember1 getTournamentFreeAgentViewerOfferStatusMember1() {
-            return this.tournamentFreeAgentViewerOfferStatusMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getTournamentFreeAgentViewerOfferStatusMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the TournamentFreeAgent_viewerOfferStatusMember1 property value. Composed type representation for type {@link TournamentFreeAgentViewerOfferStatusMember1}
-         * @param value Value to set for the TournamentFreeAgent_viewerOfferStatusMember1 property.
-         */
-        public void setTournamentFreeAgentViewerOfferStatusMember1(@jakarta.annotation.Nullable final TournamentFreeAgentViewerOfferStatusMember1 value) {
-            this.tournamentFreeAgentViewerOfferStatusMember1 = value;
-        }
     }
 }

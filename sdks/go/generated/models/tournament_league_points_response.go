@@ -12,95 +12,11 @@ type TournamentLeaguePointsResponse struct {
     // The leaguePointsEnabled property
     leaguePointsEnabled *bool
     // Number of rows in the stored curve, or null when no explicit curve is stored and the platform default applies.
-    placementCount TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCountable
+    placementCount *int32
     // The success property
     success *bool
     // The timestamp property
     timestamp *string
-}
-// TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCount composed type wrapper for classes int32, TournamentLeaguePointsResponse_placementCountMember1able
-type TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCount struct {
-    // Composed type representation for type int32
-    integer *int32
-    // Composed type representation for type TournamentLeaguePointsResponse_placementCountMember1able
-    tournamentLeaguePointsResponse_placementCountMember1 TournamentLeaguePointsResponse_placementCountMember1able
-}
-// NewTournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCount instantiates a new TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCount and sets the default values.
-func NewTournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCount()(*TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCount) {
-    m := &TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCount{
-    }
-    return m
-}
-// CreateTournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCountFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateTournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCountFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewTournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCount()
-    if parseNode != nil {
-        if val, err := parseNode.GetInt32Value(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetInteger(val)
-        } else if val, err := parseNode.GetObjectValue(CreateTournamentLeaguePointsResponse_placementCountMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(TournamentLeaguePointsResponse_placementCountMember1able); ok {
-                result.SetTournamentLeaguePointsResponsePlacementCountMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCount) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetInteger gets the integer property value. Composed type representation for type int32
-// returns a *int32 when successful
-func (m *TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCount) GetInteger()(*int32) {
-    return m.integer
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCount) GetIsComposedType()(bool) {
-    return true
-}
-// GetTournamentLeaguePointsResponsePlacementCountMember1 gets the TournamentLeaguePointsResponse_placementCountMember1 property value. Composed type representation for type TournamentLeaguePointsResponse_placementCountMember1able
-// returns a TournamentLeaguePointsResponse_placementCountMember1able when successful
-func (m *TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCount) GetTournamentLeaguePointsResponsePlacementCountMember1()(TournamentLeaguePointsResponse_placementCountMember1able) {
-    return m.tournamentLeaguePointsResponse_placementCountMember1
-}
-// Serialize serializes information the current object
-func (m *TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCount) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetInteger() != nil {
-        err := writer.WriteInt32Value("", m.GetInteger())
-        if err != nil {
-            return err
-        }
-    } else if m.GetTournamentLeaguePointsResponsePlacementCountMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetTournamentLeaguePointsResponsePlacementCountMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetInteger sets the integer property value. Composed type representation for type int32
-func (m *TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCount) SetInteger(value *int32)() {
-    m.integer = value
-}
-// SetTournamentLeaguePointsResponsePlacementCountMember1 sets the TournamentLeaguePointsResponse_placementCountMember1 property value. Composed type representation for type TournamentLeaguePointsResponse_placementCountMember1able
-func (m *TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCount) SetTournamentLeaguePointsResponsePlacementCountMember1(value TournamentLeaguePointsResponse_placementCountMember1able)() {
-    m.tournamentLeaguePointsResponse_placementCountMember1 = value
-}
-type TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCountable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetInteger()(*int32)
-    GetTournamentLeaguePointsResponsePlacementCountMember1()(TournamentLeaguePointsResponse_placementCountMember1able)
-    SetInteger(value *int32)()
-    SetTournamentLeaguePointsResponsePlacementCountMember1(value TournamentLeaguePointsResponse_placementCountMember1able)()
 }
 // NewTournamentLeaguePointsResponse instantiates a new TournamentLeaguePointsResponse and sets the default values.
 func NewTournamentLeaguePointsResponse()(*TournamentLeaguePointsResponse) {
@@ -128,12 +44,12 @@ func (m *TournamentLeaguePointsResponse) GetFieldDeserializers()(map[string]func
         return nil
     }
     res["placementCount"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateTournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCountFromDiscriminatorValue)
+        val, err := n.GetInt32Value()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetPlacementCount(val.(TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCountable))
+            m.SetPlacementCount(val)
         }
         return nil
     }
@@ -165,8 +81,8 @@ func (m *TournamentLeaguePointsResponse) GetLeaguePointsEnabled()(*bool) {
     return m.leaguePointsEnabled
 }
 // GetPlacementCount gets the placementCount property value. Number of rows in the stored curve, or null when no explicit curve is stored and the platform default applies.
-// returns a TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCountable when successful
-func (m *TournamentLeaguePointsResponse) GetPlacementCount()(TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCountable) {
+// returns a *int32 when successful
+func (m *TournamentLeaguePointsResponse) GetPlacementCount()(*int32) {
     return m.placementCount
 }
 // GetSuccess gets the success property value. The success property
@@ -188,7 +104,7 @@ func (m *TournamentLeaguePointsResponse) Serialize(writer i878a80d2330e89d268963
         }
     }
     {
-        err := writer.WriteObjectValue("placementCount", m.GetPlacementCount())
+        err := writer.WriteInt32Value("placementCount", m.GetPlacementCount())
         if err != nil {
             return err
         }
@@ -212,7 +128,7 @@ func (m *TournamentLeaguePointsResponse) SetLeaguePointsEnabled(value *bool)() {
     m.leaguePointsEnabled = value
 }
 // SetPlacementCount sets the placementCount property value. Number of rows in the stored curve, or null when no explicit curve is stored and the platform default applies.
-func (m *TournamentLeaguePointsResponse) SetPlacementCount(value TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCountable)() {
+func (m *TournamentLeaguePointsResponse) SetPlacementCount(value *int32)() {
     m.placementCount = value
 }
 // SetSuccess sets the success property value. The success property
@@ -226,11 +142,11 @@ func (m *TournamentLeaguePointsResponse) SetTimestamp(value *string)() {
 type TournamentLeaguePointsResponseable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetLeaguePointsEnabled()(*bool)
-    GetPlacementCount()(TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCountable)
+    GetPlacementCount()(*int32)
     GetSuccess()(*bool)
     GetTimestamp()(*string)
     SetLeaguePointsEnabled(value *bool)()
-    SetPlacementCount(value TournamentLeaguePointsResponse_TournamentLeaguePointsResponse_placementCountable)()
+    SetPlacementCount(value *int32)()
     SetSuccess(value *bool)()
     SetTimestamp(value *string)()
 }

@@ -21,7 +21,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public global::TeamBattles.Sdk.Models.Team AcceptedTeam { get; set; }
 #endif
-        /// <summary>Number of maps in the series (1, 3, 5, or 7).</summary>
+        /// <summary>Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).</summary>
         public int? BestOf { get; set; }
         /// <summary>Completion time (ISO 8601).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

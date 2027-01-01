@@ -1,6 +1,6 @@
 ---
 title: "Notifications"
-description: "What you get notified about and how to change it"
+description: "What you get notified about, emails included, and how to change it"
 ---
 
 {/*
@@ -14,45 +14,120 @@ Click the **bell icon** at the top to see your notifications. Click one to open 
 
 The **Invites** tab in the same menu shows invites to organizations and teams that wait for your answer. You also find them at [Your Invites](https://teambattles.gg/invites).
 
+<Note>
+	We are introducing emails step by step, so the emails described on this page may not reach you yet.
+</Note>
+
 ## What you hear about
 
 | Type | Examples |
 | --- | --- |
-| **Matches** | Challenges, requests to play, a new lobby code, scores to check, cancelled matches |
-| **Organizations and teams** | Invites, join requests, people joining or leaving |
+| **Matches** | Challenges, requests to play, a reminder before a match, a new lobby code, scores to check, cancelled matches, news about matches you follow |
+| **Organizations and teams** | Invites, join requests, people joining, leaving, or being removed, a ban, with the day it ends, and a ban that is lifted |
+| **Support** | Replies to your ticket, when it is resolved, reopened, or closed, and when someone adds you to theirs |
 | **Leagues** | Answers to your application, a season starting or ending, bans and penalties |
 | **Tournaments** | Invites, check-in, your next match, results, offers for free agents |
 | **Payments** | Payments and your plan |
-| **Other** | League announcements, referrals, and messages about your account |
+| **Security** | A new or removed way to sign in, a Telegram account linked to the Battles Bot, a new API key or secret |
+| **Developer** | Your developer application, API keys, and webhooks |
+| **Other** | League announcements, referrals, messages about your account, and changes by our staff in your league or tournament |
 
-Captains get more than other players, such as challenges and scores to check. News about a team's place in a league goes to its Captain.
+Captains get more than other players, such as challenges and scores to check. If you lead a team or an organization, you also hear when someone else is removed from it or banned. News about a team's place in a league goes to its Captain.
 
-<Note>
-	There is no reminder before a match, and no notification when we answer a support ticket. Check your
-	[calendar](/calendar) and your [tickets](/support).
-</Note>
+## Match reminder
+
+About an hour before a match starts, we remind the players in its line-up, on both teams. You don't get a reminder if you are marked as not attending. A match without a start time, or one agreed shortly before its start, gets no reminder.
+
+The reminder email shows the teams, the start time, and how many of your players are attending. Its **Add to calendar** button downloads a calendar file with the teams, the game, the start time, and a link to the match. It never includes the lobby code. The button works without signing in, until a day after the match starts.
+
+## Matches you follow
+
+[Follow a match](/matches#follow-a-match) that you don't play in to hear when it starts, when the score of a map is confirmed, and how it ends. Each of these shows once in the app.
+
+To get them by email or from the Battles Bot as well, switch on **Matches You Follow** in **Settings > Notifications**. The same row turns them off in the app. For the bot, you can also do it [with `/settings` in the bot](/tools/bot/notifications#choose-which-ones-you-get).
+
+## Emails
+
+We send emails to the confirmed address shown under [Settings > General](/settings#your-email-address).
+
+These emails are on from the start:
+
+| Type | On from the start |
+| --- | --- |
+| **Matches** | The reminder, challenges, requests to play, and the answers to both |
+| **Organizations and teams** | Invites, join requests and their answers, when you join, are removed, or are banned yourself, when your ban is lifted, and becoming or no longer being the owner of an organization |
+| **Support** | All ticket emails |
+| **Leagues** | Applications and their answers, removed teams, bans, penalties, waiting times, staff changes, a new owner, suspensions, shutdowns, and tickets passed on to our staff |
+| **Tournaments** | Everything except the news that you won |
+| **Developer** | Answers to your developer application, and alerts about your account, API keys, and webhooks |
+
+Everything else, such as match scores and cancellations, is off until you switch it on. League announcements are never emailed.
+
+If you lead a team or an organization, **Member Left** is for people who leave, are removed, or are banned. It shows in the app, and by email once you switch that on.
+
+### Emails you can't switch off
+
+| Email | Why it is always sent |
+| --- | --- |
+| Payments and your plan | They are about your money |
+| Moderation notices and a suspended developer account | They change what you can do |
+| Security alerts | You need to know if someone else got into your account |
+
+We send at most 10 security emails a day to one account. Further alerts still show in the app.
+
+The codes that confirm an email address, and a note to your old address when you change it, are always sent too. A banned account gets only moderation emails.
+
+### When emails arrive
+
+Most emails wait about 10 minutes. If you read the notification in the app in that time, we don't send it. Several waiting notifications arrive as one email.
+
+The match reminder, tournament check-in, "your tournament match is ready", lobby codes, and the emails you can't switch off are sent right away.
+
+If several of your tournament matches are ready at about the same time, they arrive together, not as one email each.
+
+You get at most 20 emails in 24 hours, and at most 8 of one kind. All emails that waited 10 minutes count as one kind, so they never use up the room for match reminders. The weekly summary and the emails you can't switch off don't count.
+
+On a very busy day an email can also arrive late or not at all. The news is still in the app, unless you switched off that notification there.
+
+### Weekly summary
+
+Turn on **Weekly summary** in **Settings > Notifications** to get one email on Monday morning, around 9:00 your time. It lists your matches in the next 7 days and your results from the last 7 days. If there is neither, we send nothing. It is off until you turn it on.
+
+We use the time zone in your profile, or else the one your browser reports.
 
 ## Choose what you get
 
 {/*
 IMAGE NEEDED: Notification preferences page
 Type: screenshot
-Shows: Notification preferences with category cards and toggles
-Notes: Show expanded category with individual type toggles
+Shows: Notification preferences with the email switches and an expanded category
+Notes: Show the In-App, Email, and Bot DM columns
 */}
 
 1. Go to **Settings > Notifications**
 2. Turn a whole group on or off, or open it to choose single notifications
 
-Turning a group back on turns on everything in it.
+Each column works on its own: switching off the in-app notification doesn't switch off its email. Turning a group back on turns on everything in that column.
 
-A few have a **lock icon** and always stay on: payments, a new plan, and warnings about your account.
+A **lock icon** marks the notifications you can't switch off.
+
+## Stop emails
+
+- **All optional ones** - turn off **Email notifications** in **Settings > Notifications**.
+- **One kind** - click **Unsubscribe** at the bottom of the email. It opens your notification settings.
+- **With your mail app** - if your mail app shows its own unsubscribe button, it turns off all emails that can be switched off, without signing in. On a weekly summary it turns off only the summary.
+
+## No email arrives
+
+- Check your address under **Settings > General**. It has to be confirmed.
+- Look in your spam folder.
+- Check that **Email notifications** is on, and the switch for that notification.
+- If **Settings > General** says that we stopped sending emails to your address, open **Settings > Notifications**. It says whether they bounced or one was reported as spam. Fix your mailbox and click **Turn emails back on**.
 
 ## Get them on Discord or Telegram
 
-The [Battles Bot](/tools/bot/notifications#direct-messages-bot-dms) can send you your notifications as direct messages. This is off until you turn it on:
+The [Battles Bot](/tools/bot/notifications#direct-messages-bot-dms) can send you your notifications as direct messages. This is off until you turn it on. [Link Discord or Telegram](/tools/bot#link-your-account), then turn on **Enable bot DMs** in **Settings > Notifications**, or turn them on with `/settings` in the bot.
 
-- **Discord** - link your account, then turn on **Enable Discord DMs** in **Settings > Notifications**
-- **Telegram** - send the bot `/settings`
+News about [matches you follow](#matches-you-follow) is the exception: the bot sends it only after you switch on its row as well, or turn it on [with `/settings` in the bot](/tools/bot/notifications#choose-which-ones-you-get).
 
-Email and browser notifications are planned, but not available yet.
+Browser notifications for these are not available yet.

@@ -1,6 +1,5 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
-import './api_member_joined_at.dart';
 import './api_user_profile.dart';
 
 /// auto generated
@@ -8,8 +7,8 @@ import './api_user_profile.dart';
 class ApiMember implements Parsable {
     ///  Membership row ID.
     String? id;
-    ///  The joinedAt property
-    ApiMemberJoinedAt? joinedAt;
+    ///  ISO 8601 timestamp.
+    String? joinedAt;
     ///  Role label within the team or organization.
     String? role;
     ///  API-safe public user profile.
@@ -24,7 +23,7 @@ class ApiMember implements Parsable {
     Map<String, void Function(ParseNode)> getFieldDeserializers() {
         var deserializerMap = <String, void Function(ParseNode)>{};
         deserializerMap['id'] = (node) => id = node.getStringValue();
-        deserializerMap['joinedAt'] = (node) => joinedAt = node.getObjectValue<ApiMemberJoinedAt>(ApiMemberJoinedAt.createFromDiscriminatorValue);
+        deserializerMap['joinedAt'] = (node) => joinedAt = node.getStringValue();
         deserializerMap['role'] = (node) => role = node.getStringValue();
         deserializerMap['user'] = (node) => user = node.getObjectValue<ApiUserProfile>(ApiUserProfile.createFromDiscriminatorValue);
         return deserializerMap;
@@ -34,7 +33,7 @@ class ApiMember implements Parsable {
     @override
     void serialize(SerializationWriter writer) {
         writer.writeStringValue('id', id);
-        writer.writeObjectValue<ApiMemberJoinedAt>('joinedAt', joinedAt);
+        writer.writeStringValue('joinedAt', joinedAt);
         writer.writeStringValue('role', role);
         writer.writeObjectValue<ApiUserProfile>('user', user);
     }

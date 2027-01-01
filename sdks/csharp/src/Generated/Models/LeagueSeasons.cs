@@ -15,7 +15,7 @@ namespace TeamBattles.Sdk.Models
     {
         /// <summary>Number of seasons returned.</summary>
         public int? Count { get; set; }
-        /// <summary>Season documents for the league.</summary>
+        /// <summary>Season documents for the league. createdBy is null and createdAsStaff is true when TeamBattles staff created the season as Platform Staff.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::TeamBattles.Sdk.Models.LeagueSeasons_seasons>? Seasons { get; set; }

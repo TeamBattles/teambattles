@@ -33,7 +33,11 @@ public class GameSingleMapScoreBody implements AdditionalDataHolder, Parsable {
      */
     private GameSingleMapScoreBodyPlayerStats playerStats;
     /**
-     * Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side.
+     * Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+     */
+    private ReachedObjectivesInput reachedObjectives;
+    /**
+     * Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side. Send an ID within an hour after the upload.
      */
     private java.util.List<String> screenshotStorageIds;
     /**
@@ -78,11 +82,12 @@ public class GameSingleMapScoreBody implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
         deserializerMap.put("creatorTeamScore", (n) -> { this.setCreatorTeamScore(n.getIntegerValue()); });
         deserializerMap.put("mapId", (n) -> { this.setMapId(n.getStringValue()); });
         deserializerMap.put("opponentTeamScore", (n) -> { this.setOpponentTeamScore(n.getIntegerValue()); });
         deserializerMap.put("playerStats", (n) -> { this.setPlayerStats(n.getObjectValue(GameSingleMapScoreBodyPlayerStats::createFromDiscriminatorValue)); });
+        deserializerMap.put("reachedObjectives", (n) -> { this.setReachedObjectives(n.getObjectValue(ReachedObjectivesInput::createFromDiscriminatorValue)); });
         deserializerMap.put("screenshotStorageIds", (n) -> { this.setScreenshotStorageIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("screenshotUrls", (n) -> { this.setScreenshotUrls(n.getCollectionOfPrimitiveValues(String.class)); });
         return deserializerMap;
@@ -112,7 +117,15 @@ public class GameSingleMapScoreBody implements AdditionalDataHolder, Parsable {
         return this.playerStats;
     }
     /**
-     * Gets the screenshotStorageIds property value. Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side.
+     * Gets the reachedObjectives property value. Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+     * @return a {@link ReachedObjectivesInput}
+     */
+    @jakarta.annotation.Nullable
+    public ReachedObjectivesInput getReachedObjectives() {
+        return this.reachedObjectives;
+    }
+    /**
+     * Gets the screenshotStorageIds property value. Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side. Send an ID within an hour after the upload.
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -137,6 +150,7 @@ public class GameSingleMapScoreBody implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("mapId", this.getMapId());
         writer.writeIntegerValue("opponentTeamScore", this.getOpponentTeamScore());
         writer.writeObjectValue("playerStats", this.getPlayerStats());
+        writer.writeObjectValue("reachedObjectives", this.getReachedObjectives());
         writer.writeCollectionOfPrimitiveValues("screenshotStorageIds", this.getScreenshotStorageIds());
         writer.writeCollectionOfPrimitiveValues("screenshotUrls", this.getScreenshotUrls());
         writer.writeAdditionalData(this.getAdditionalData());
@@ -177,7 +191,14 @@ public class GameSingleMapScoreBody implements AdditionalDataHolder, Parsable {
         this.playerStats = value;
     }
     /**
-     * Sets the screenshotStorageIds property value. Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side.
+     * Sets the reachedObjectives property value. Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+     * @param value Value to set for the reachedObjectives property.
+     */
+    public void setReachedObjectives(@jakarta.annotation.Nullable final ReachedObjectivesInput value) {
+        this.reachedObjectives = value;
+    }
+    /**
+     * Sets the screenshotStorageIds property value. Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side. Send an ID within an hour after the upload.
      * @param value Value to set for the screenshotStorageIds property.
      */
     public void setScreenshotStorageIds(@jakarta.annotation.Nullable final java.util.List<String> value) {

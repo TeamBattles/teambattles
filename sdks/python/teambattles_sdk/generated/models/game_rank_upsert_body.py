@@ -15,11 +15,11 @@ class GameRankUpsertBody(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Game definition ID to set the rank for (a playable game).
+    # The game to set the rank for: the `id` of a playable game from GET /games.
     game_id: Optional[GameRankUpsertBody_gameId] = None
     # Whether the player is in the Top 250 ladder.
     is_top250: Optional[bool] = None
-    # Game mode / playlist the rank applies to (a valid playlist ID).
+    # The `id` of the playlist the rank is for, from GET /games/{id}/playlists.
     mode: Optional[str] = None
     # Skill rating (integer, 0-100000).
     sr: Optional[int] = None

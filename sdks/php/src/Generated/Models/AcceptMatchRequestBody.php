@@ -14,7 +14,7 @@ use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 class AcceptMatchRequestBody implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var array<string>|null $activeRoster Active roster user IDs for the acceptance request.
+     * @var array<string>|null $activeRoster Active roster user IDs for the acceptance request. Nobody from the other team's line-up. Players beyond the match's `teamSize` are put at the end of the bench, and somebody listed twice counts once.
     */
     private ?array $activeRoster = null;
     
@@ -24,7 +24,7 @@ class AcceptMatchRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var array<AcceptMatchRequestBody_benchRoster>|null $benchRoster Optional bench roster users.
+     * @var array<AcceptMatchRequestBody_benchRoster>|null $benchRoster Optional bench roster users. Nobody from the other team's line-up.
     */
     private ?array $benchRoster = null;
     
@@ -70,7 +70,7 @@ class AcceptMatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the activeRoster property value. Active roster user IDs for the acceptance request.
+     * Gets the activeRoster property value. Active roster user IDs for the acceptance request. Nobody from the other team's line-up. Players beyond the match's `teamSize` are put at the end of the bench, and somebody listed twice counts once.
      * @return array<string>|null
     */
     public function getActiveRoster(): ?array {
@@ -86,7 +86,7 @@ class AcceptMatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the benchRoster property value. Optional bench roster users.
+     * Gets the benchRoster property value. Optional bench roster users. Nobody from the other team's line-up.
      * @return array<AcceptMatchRequestBody_benchRoster>|null
     */
     public function getBenchRoster(): ?array {
@@ -180,7 +180,7 @@ class AcceptMatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the activeRoster property value. Active roster user IDs for the acceptance request.
+     * Sets the activeRoster property value. Active roster user IDs for the acceptance request. Nobody from the other team's line-up. Players beyond the match's `teamSize` are put at the end of the bench, and somebody listed twice counts once.
      * @param array<string>|null $value Value to set for the activeRoster property.
     */
     public function setActiveRoster(?array $value): void {
@@ -196,7 +196,7 @@ class AcceptMatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the benchRoster property value. Optional bench roster users.
+     * Sets the benchRoster property value. Optional bench roster users. Nobody from the other team's line-up.
      * @param array<AcceptMatchRequestBody_benchRoster>|null $value Value to set for the benchRoster property.
     */
     public function setBenchRoster(?array $value): void {

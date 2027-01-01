@@ -37,6 +37,9 @@ module TeamBattlesSdk
                 # The submittedBy property
                 @submitted_by
                 ## 
+                # Names this submission of the score. It changes each time a team sends the score again. Send it along when you confirm the score, so that you confirm no other one.
+                @version
+                ## 
                 ## Gets the confirmedBy property value. The confirmedBy property
                 ## @return a score_confirmer
                 ## 
@@ -105,6 +108,7 @@ module TeamBattlesSdk
                         "scoreStatus" => lambda {|n| @score_status = n.get_string_value() },
                         "screenshotUrls" => lambda {|n| @screenshot_urls = n.get_collection_of_primitive_values(String) },
                         "submittedBy" => lambda {|n| @submitted_by = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::ScoreSubmitter.create_from_discriminator_value(pn) }) },
+                        "version" => lambda {|n| @version = n.get_string_value() },
                     }
                 end
                 ## 
@@ -198,6 +202,7 @@ module TeamBattlesSdk
                     writer.write_string_value("scoreStatus", @score_status)
                     writer.write_collection_of_primitive_values("screenshotUrls", @screenshot_urls)
                     writer.write_object_value("submittedBy", @submitted_by)
+                    writer.write_string_value("version", @version)
                 end
                 ## 
                 ## Gets the submittedBy property value. The submittedBy property
@@ -213,6 +218,21 @@ module TeamBattlesSdk
                 ## 
                 def submitted_by=(value)
                     @submitted_by = value
+                end
+                ## 
+                ## Gets the version property value. Names this submission of the score. It changes each time a team sends the score again. Send it along when you confirm the score, so that you confirm no other one.
+                ## @return a string
+                ## 
+                def version
+                    return @version
+                end
+                ## 
+                ## Sets the version property value. Names this submission of the score. It changes each time a team sends the score again. Send it along when you confirm the score, so that you confirm no other one.
+                ## @param value Value to set for the version property.
+                ## @return a void
+                ## 
+                def version=(value)
+                    @version = value
                 end
             end
         end

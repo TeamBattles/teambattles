@@ -27,6 +27,11 @@ class TournamentInvite implements Parsable
     private ?string $invitedByUserId = null;
     
     /**
+     * @var bool|null $isWaiting True while the team's captains have not been told of a PENDING invite, because only the hosts can open the tournament's page yet. They are told when registration opens.
+    */
+    private ?bool $isWaiting = null;
+    
+    /**
      * @var float|null $respondedAt Response time (epoch milliseconds). Absent while PENDING.
     */
     private ?float $respondedAt = null;
@@ -78,6 +83,7 @@ class TournamentInvite implements Parsable
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getFloatValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'invitedByUserId' => fn(ParseNode $n) => $o->setInvitedByUserId($n->getStringValue()),
+            'isWaiting' => fn(ParseNode $n) => $o->setIsWaiting($n->getBooleanValue()),
             'respondedAt' => fn(ParseNode $n) => $o->setRespondedAt($n->getFloatValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(TournamentInviteStatus::class)),
             'teamAvatarUrl' => fn(ParseNode $n) => $o->setTeamAvatarUrl($n->getStringValue()),
@@ -100,6 +106,14 @@ class TournamentInvite implements Parsable
     */
     public function getInvitedByUserId(): ?string {
         return $this->invitedByUserId;
+    }
+
+    /**
+     * Gets the isWaiting property value. True while the team's captains have not been told of a PENDING invite, because only the hosts can open the tournament's page yet. They are told when registration opens.
+     * @return bool|null
+    */
+    public function getIsWaiting(): ?bool {
+        return $this->isWaiting;
     }
 
     /**
@@ -150,6 +164,7 @@ class TournamentInvite implements Parsable
         $writer->writeFloatValue('createdAt', $this->getCreatedAt());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('invitedByUserId', $this->getInvitedByUserId());
+        $writer->writeBooleanValue('isWaiting', $this->getIsWaiting());
         $writer->writeFloatValue('respondedAt', $this->getRespondedAt());
         $writer->writeEnumValue('status', $this->getStatus());
         $writer->writeStringValue('teamAvatarUrl', $this->getTeamAvatarUrl());
@@ -179,6 +194,14 @@ class TournamentInvite implements Parsable
     */
     public function setInvitedByUserId(?string $value): void {
         $this->invitedByUserId = $value;
+    }
+
+    /**
+     * Sets the isWaiting property value. True while the team's captains have not been told of a PENDING invite, because only the hosts can open the tournament's page yet. They are told when registration opens.
+     * @param bool|null $value Value to set for the isWaiting property.
+    */
+    public function setIsWaiting(?bool $value): void {
+        $this->isWaiting = $value;
     }
 
     /**

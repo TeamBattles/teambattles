@@ -13,7 +13,7 @@ Being on a team is not enough: a match appears only if you are in its line-up.
 ## Filters and paging
 
 - `includeStatuses` wins over `excludeStatuses` if you send both.
-- `gameId` is the `convexId` of the game in [List Games](/api-reference/games/list).
+- Take the `gameId` from [List Games](/api-reference/games/list).
 - Pass `continueCursor` back as `cursor` until `isDone` is `true`. A page can hold fewer matches than you asked for, or none, before the list ends.
 
 ## Match statuses
@@ -44,7 +44,7 @@ Being on a team is not enough: a match appears only if you are in its line-up.
 {
 	"includeStatuses": ["COMPLETED", "FORFEITED"],
 	"scheduledAfter": "2026-01-01T00:00:00Z",
-	"opponentId": "Team_Alpha",
+	"opponentId": "team-alpha",
 	"numItems": 50
 }
 ```

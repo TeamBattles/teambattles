@@ -25,7 +25,7 @@ type UpdateGameRulesRequestBody struct {
     challengeCooldownMinutes *float64
     // The challengesEnabled property
     challengesEnabled *bool
-    // The forceCompetitive property
+    // Allow only the COMPETITIVE map selection. Has no effect in a game that does not have it, such as League of Legends, and is then left out of the rules you read.
     forceCompetitive *bool
     // Game ID whose league rules should change.
     gameId *string
@@ -400,7 +400,7 @@ func (m *UpdateGameRulesRequestBody) GetFieldDeserializers()(map[string]func(i87
     }
     return res
 }
-// GetForceCompetitive gets the forceCompetitive property value. The forceCompetitive property
+// GetForceCompetitive gets the forceCompetitive property value. Allow only the COMPETITIVE map selection. Has no effect in a game that does not have it, such as League of Legends, and is then left out of the rules you read.
 // returns a *bool when successful
 func (m *UpdateGameRulesRequestBody) GetForceCompetitive()(*bool) {
     return m.forceCompetitive
@@ -683,7 +683,7 @@ func (m *UpdateGameRulesRequestBody) SetChallengeCooldownMinutes(value *float64)
 func (m *UpdateGameRulesRequestBody) SetChallengesEnabled(value *bool)() {
     m.challengesEnabled = value
 }
-// SetForceCompetitive sets the forceCompetitive property value. The forceCompetitive property
+// SetForceCompetitive sets the forceCompetitive property value. Allow only the COMPETITIVE map selection. Has no effect in a game that does not have it, such as League of Legends, and is then left out of the rules you read.
 func (m *UpdateGameRulesRequestBody) SetForceCompetitive(value *bool)() {
     m.forceCompetitive = value
 }

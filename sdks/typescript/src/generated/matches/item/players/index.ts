@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface PlayersRequestBuilder extends BaseRequestBuilder<PlayersRequestBuilder> {
     /**
-     * Returns participant-gated player rows for a match, including roster type and attendance state. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
+     * Returns the line-ups of a match with roster type and attendance. Open to everybody who can read the match itself with GET /matches/{matchId}. Until the match has an opponent, only the side that made it reads them: the active members of its team and the owner of its organization, and not a team that was challenged. Everybody else receives 403 error_not_match_participant. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ApiMatchPlayersResponse>}
      * @throws {ErrorEscaped} error when the service returns a 401 status code
@@ -22,7 +22,7 @@ export interface PlayersRequestBuilder extends BaseRequestBuilder<PlayersRequest
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<ApiMatchPlayersResponse | undefined>;
     /**
-     * Returns participant-gated player rows for a match, including roster type and attendance state. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
+     * Returns the line-ups of a match with roster type and attendance. Open to everybody who can read the match itself with GET /matches/{matchId}. Until the match has an opponent, only the side that made it reads them: the active members of its team and the owner of its organization, and not a team that was challenged. Everybody else receives 403 error_not_match_participant. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

@@ -12,7 +12,7 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ApiMatchDetailResponse implements Parsable {
     /**
-     * Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+     * One match, without its lobby code.
      */
     private ApiMatchDetail match;
     /**
@@ -41,7 +41,7 @@ public class ApiMatchDetailResponse implements Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the match property value. Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+     * Gets the match property value. One match, without its lobby code.
      * @return a {@link ApiMatchDetail}
      */
     @jakarta.annotation.Nullable
@@ -66,7 +66,7 @@ public class ApiMatchDetailResponse implements Parsable {
         writer.writeStringValue("timestamp", this.getTimestamp());
     }
     /**
-     * Sets the match property value. Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+     * Sets the match property value. One match, without its lobby code.
      * @param value Value to set for the match property.
      */
     public void setMatch(@jakarta.annotation.Nullable final ApiMatchDetail value) {

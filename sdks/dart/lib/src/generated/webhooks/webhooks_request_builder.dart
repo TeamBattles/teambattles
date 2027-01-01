@@ -29,7 +29,7 @@ class WebhooksRequestBuilder extends BaseRequestBuilder<WebhooksRequestBuilder> 
     ///  [rawUrl] The raw URL to use for the request builder.
     ///  [requestAdapter] The request adapter to use to execute the requests.
     WebhooksRequestBuilder.withUrl(String rawUrl, RequestAdapter requestAdapter) : super(requestAdapter, "{+baseurl}/webhooks", {RequestInformation.rawUrlKey : rawUrl}) ;
-    /// Lists your webhook endpoints: those in the API key's derived scope, plus any league-scoped endpoints you own. Secret material is never returned. Requires the webhooks.manage permission.
+    /// Lists your webhook endpoints: those in the API key's derived scope, plus those you made for a league, team or organization. Secret material is never returned. Requires the webhooks.manage permission.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     Future<WebhookListResponse?> getAsync([void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) async {
         var requestInfo = toGetRequestInformation(requestConfiguration);
@@ -41,8 +41,8 @@ class WebhooksRequestBuilder extends BaseRequestBuilder<WebhooksRequestBuilder> 
         };
         return await requestAdapter.send<WebhookListResponse>(requestInfo, WebhookListResponse.createFromDiscriminatorValue, errorMapping);
     }
-    /// Creates a webhook endpoint. By default it is bound to the API key's derived scope (a personal key scopes to your user, a developer-app key to its game). Pass `leagueId` to create a league-scoped endpoint instead: you must be a current ADMIN of that league, and the league owner's plan must include the webhooks feature. Returns the signing secret ONCE. Requires the webhooks.manage permission and the webhooks feature.
-    ///  [body] Create a webhook endpoint in the caller's scope.
+    /// Creates a webhook endpoint. By default it is bound to the API key's derived scope (a personal key scopes to your user, a developer-app key to its game). To hear of a league, a team or an organization instead, pass one of `leagueId` (you must be a current ADMIN of that league, and the league owner's plan must include the webhooks feature), `teamId` (you must be its captain or a co-captain) or `organizationId` (you must be its OWNER or an ADMIN). Returns the signing secret ONCE. Requires the webhooks.manage permission and the webhooks feature.
+    ///  [body] Create a webhook endpoint in the caller's scope, or for one league, team or organization. Send at most one of leagueId, teamId and organizationId.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     Future<WebhookSecret?> postAsync(CreateWebhookBody body, [void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) async {
         var requestInfo = toPostRequestInformation(body, requestConfiguration);
@@ -56,7 +56,7 @@ class WebhooksRequestBuilder extends BaseRequestBuilder<WebhooksRequestBuilder> 
         };
         return await requestAdapter.send<WebhookSecret>(requestInfo, WebhookSecret.createFromDiscriminatorValue, errorMapping);
     }
-    /// Lists your webhook endpoints: those in the API key's derived scope, plus any league-scoped endpoints you own. Secret material is never returned. Requires the webhooks.manage permission.
+    /// Lists your webhook endpoints: those in the API key's derived scope, plus those you made for a league, team or organization. Secret material is never returned. Requires the webhooks.manage permission.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     RequestInformation toGetRequestInformation([void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) {
         var requestInfo = RequestInformation(httpMethod : HttpMethod.get, urlTemplate : urlTemplate, pathParameters :  pathParameters);
@@ -64,8 +64,8 @@ class WebhooksRequestBuilder extends BaseRequestBuilder<WebhooksRequestBuilder> 
         requestInfo.headers.put('Accept', 'application/json');
         return requestInfo;
     }
-    /// Creates a webhook endpoint. By default it is bound to the API key's derived scope (a personal key scopes to your user, a developer-app key to its game). Pass `leagueId` to create a league-scoped endpoint instead: you must be a current ADMIN of that league, and the league owner's plan must include the webhooks feature. Returns the signing secret ONCE. Requires the webhooks.manage permission and the webhooks feature.
-    ///  [body] Create a webhook endpoint in the caller's scope.
+    /// Creates a webhook endpoint. By default it is bound to the API key's derived scope (a personal key scopes to your user, a developer-app key to its game). To hear of a league, a team or an organization instead, pass one of `leagueId` (you must be a current ADMIN of that league, and the league owner's plan must include the webhooks feature), `teamId` (you must be its captain or a co-captain) or `organizationId` (you must be its OWNER or an ADMIN). Returns the signing secret ONCE. Requires the webhooks.manage permission and the webhooks feature.
+    ///  [body] Create a webhook endpoint in the caller's scope, or for one league, team or organization. Send at most one of leagueId, teamId and organizationId.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     RequestInformation toPostRequestInformation(CreateWebhookBody body, [void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) {
         var requestInfo = RequestInformation(httpMethod : HttpMethod.post, urlTemplate : urlTemplate, pathParameters :  pathParameters);

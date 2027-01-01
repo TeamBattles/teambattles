@@ -18,7 +18,7 @@ class GameRankUpsertBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var GameRankUpsertBody_gameId|null $gameId Game definition ID to set the rank for (a playable game).
+     * @var GameRankUpsertBody_gameId|null $gameId The game to set the rank for: the `id` of a playable game from GET /games.
     */
     private ?GameRankUpsertBody_gameId $gameId = null;
     
@@ -28,7 +28,7 @@ class GameRankUpsertBody implements AdditionalDataHolder, Parsable
     private ?bool $isTop250 = null;
     
     /**
-     * @var string|null $mode Game mode / playlist the rank applies to (a valid playlist ID).
+     * @var string|null $mode The `id` of the playlist the rank is for, from GET /games/{id}/playlists.
     */
     private ?string $mode = null;
     
@@ -88,7 +88,7 @@ class GameRankUpsertBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the gameId property value. Game definition ID to set the rank for (a playable game).
+     * Gets the gameId property value. The game to set the rank for: the `id` of a playable game from GET /games.
      * @return GameRankUpsertBody_gameId|null
     */
     public function getGameId(): ?GameRankUpsertBody_gameId {
@@ -104,7 +104,7 @@ class GameRankUpsertBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the mode property value. Game mode / playlist the rank applies to (a valid playlist ID).
+     * Gets the mode property value. The `id` of the playlist the rank is for, from GET /games/{id}/playlists.
      * @return string|null
     */
     public function getMode(): ?string {
@@ -158,7 +158,7 @@ class GameRankUpsertBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the gameId property value. Game definition ID to set the rank for (a playable game).
+     * Sets the gameId property value. The game to set the rank for: the `id` of a playable game from GET /games.
      * @param GameRankUpsertBody_gameId|null $value Value to set for the gameId property.
     */
     public function setGameId(?GameRankUpsertBody_gameId $value): void {
@@ -174,7 +174,7 @@ class GameRankUpsertBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the mode property value. Game mode / playlist the rank applies to (a valid playlist ID).
+     * Sets the mode property value. The `id` of the playlist the rank is for, from GET /games/{id}/playlists.
      * @param string|null $value Value to set for the mode property.
     */
     public function setMode(?string $value): void {

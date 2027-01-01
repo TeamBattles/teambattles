@@ -11,7 +11,7 @@ openapi: "GET /tournaments/{identifier}/me"
 
 ## Start here if you compete
 
-Most endpoints for players and captains need an ID that you only get here:
+Most endpoints for players and captains need an ID. Here you get your own:
 
 | Read from | ID | Use it to |
 | --- | --- | --- |
@@ -21,11 +21,13 @@ Most endpoints for players and captains need an ID that you only get here:
 | `offers` | `offerId` | [Answer a free-agent offer](/api-reference/tournaments/respond-to-free-agent-offer) |
 | `rosterEntries` | `rosterEntryId` | Leave a roster |
 
+To take another player off your team's roster, use their `rosterEntryId` from `GET /tournaments/{identifier}/participants`. Your team is in that list once it is approved.
+
 Call this again after every change you make.
 
 ## Good to know
 
 - Old entries, invites, and offers are included. Use `status` to find the ones you can still act on.
 - If you lead several teams, you get an entry for each of them.
-- If `requiredConnectionMissing` is `true`, connect the game account in Settings before you join the free-agent pool.
+- If `requiredConnectionMissing` is `true`, connect the game account in Settings before you join the free-agent pool or enter with a team.
 - This also works for a draft tournament you are invited to.

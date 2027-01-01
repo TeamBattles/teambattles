@@ -15,6 +15,7 @@ openapi: "POST /matches/{matchId}/attendance"
 
 - If a starter answers `NOT_ATTENDING`, a bench player can take the spot. `replacedBy` names that player.
 - If you change back to `ATTENDING`, you can get your spot back. `reclaimedSpot` is then `true`.
-- Your team's captains are notified of every change.
-- It works until the match starts. After that you get `400 error_cannot_update_attendance_state`.
+- From the match's start time on, the line-up stays as it is and the answer only tells your captain. `lineUpStays` is then `true`. Without a start time, this counts from when the lobby code is set or both teams are marked ready.
+- Your team's captain is notified of every change.
+- It works until the match is in progress. After that you get `400 error_cannot_update_attendance_state`.
 - Send an [`Idempotency-Key`](/developers/idempotency) header to retry safely.

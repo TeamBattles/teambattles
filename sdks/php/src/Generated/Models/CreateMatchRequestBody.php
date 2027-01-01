@@ -14,7 +14,7 @@ use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 class CreateMatchRequestBody implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var array<string>|null $activeRoster Active roster user IDs (must be creator-team members).
+     * @var array<string>|null $activeRoster Active roster user IDs (must be creator-team members). Players beyond `teamSize` are put at the end of the bench, and somebody listed twice counts once.
     */
     private ?array $activeRoster = null;
     
@@ -29,7 +29,7 @@ class CreateMatchRequestBody implements AdditionalDataHolder, Parsable
     private ?array $benchRoster = null;
     
     /**
-     * @var int|null $bestOf Series length (best of N).
+     * @var int|null $bestOf Series length: 1, 3, 5, or 7, or 9 in a league that requires it.
     */
     private ?int $bestOf = null;
     
@@ -39,7 +39,7 @@ class CreateMatchRequestBody implements AdditionalDataHolder, Parsable
     private ?string $challengedTeamId = null;
     
     /**
-     * @var string|null $gameId Game ID for the match.
+     * @var string|null $gameId Game ID for the match. It must be the game of the creator team.
     */
     private ?string $gameId = null;
     
@@ -155,7 +155,7 @@ class CreateMatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the activeRoster property value. Active roster user IDs (must be creator-team members).
+     * Gets the activeRoster property value. Active roster user IDs (must be creator-team members). Players beyond `teamSize` are put at the end of the bench, and somebody listed twice counts once.
      * @return array<string>|null
     */
     public function getActiveRoster(): ?array {
@@ -179,7 +179,7 @@ class CreateMatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the bestOf property value. Series length (best of N).
+     * Gets the bestOf property value. Series length: 1, 3, 5, or 7, or 9 in a league that requires it.
      * @return int|null
     */
     public function getBestOf(): ?int {
@@ -250,7 +250,7 @@ class CreateMatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the gameId property value. Game ID for the match.
+     * Gets the gameId property value. Game ID for the match. It must be the game of the creator team.
      * @return string|null
     */
     public function getGameId(): ?string {
@@ -442,7 +442,7 @@ class CreateMatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the activeRoster property value. Active roster user IDs (must be creator-team members).
+     * Sets the activeRoster property value. Active roster user IDs (must be creator-team members). Players beyond `teamSize` are put at the end of the bench, and somebody listed twice counts once.
      * @param array<string>|null $value Value to set for the activeRoster property.
     */
     public function setActiveRoster(?array $value): void {
@@ -466,7 +466,7 @@ class CreateMatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the bestOf property value. Series length (best of N).
+     * Sets the bestOf property value. Series length: 1, 3, 5, or 7, or 9 in a league that requires it.
      * @param int|null $value Value to set for the bestOf property.
     */
     public function setBestOf(?int $value): void {
@@ -482,7 +482,7 @@ class CreateMatchRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the gameId property value. Game ID for the match.
+     * Sets the gameId property value. Game ID for the match. It must be the game of the creator team.
      * @param string|null $value Value to set for the gameId property.
     */
     public function setGameId(?string $value): void {

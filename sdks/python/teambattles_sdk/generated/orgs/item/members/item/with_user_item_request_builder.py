@@ -29,11 +29,11 @@ class WithUserItemRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/orgs/{identifier}/members/{userId}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/orgs/{identifier}/members/{userId}{?revokeInviteLinks*}", path_parameters)
     
-    async def delete(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[RemoveOrgMemberResponse]:
+    async def delete(self,request_configuration: Optional[RequestConfiguration[WithUserItemRequestBuilderDeleteQueryParameters]] = None) -> Optional[RemoveOrgMemberResponse]:
         """
-        Removes a member from an organization. The caller (key owner) must be an organization admin. The organization owner cannot be removed this way - transfer ownership first. Requires orgs.roster:read-write.
+        Removes a member from an organization. The caller (key owner) must be an organization admin. The organization owner cannot be removed this way - transfer ownership first. A removed member can come back with a new invite or with an invite link that still works, unless you revoke the open links with `revokeInviteLinks=true`. Requires orgs.roster:read-write.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[RemoveOrgMemberResponse]
         """
@@ -43,6 +43,7 @@ class WithUserItemRequestBuilder(BaseRequestBuilder):
         from .....models.error import Error
 
         error_mapping: dict[str, type[ParsableFactory]] = {
+            "400": Error,
             "401": Error,
             "403": Error,
             "404": Error,
@@ -55,9 +56,9 @@ class WithUserItemRequestBuilder(BaseRequestBuilder):
 
         return await self.request_adapter.send_async(request_info, RemoveOrgMemberResponse, error_mapping)
     
-    def to_delete_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
+    def to_delete_request_information(self,request_configuration: Optional[RequestConfiguration[WithUserItemRequestBuilderDeleteQueryParameters]] = None) -> RequestInformation:
         """
-        Removes a member from an organization. The caller (key owner) must be an organization admin. The organization owner cannot be removed this way - transfer ownership first. Requires orgs.roster:read-write.
+        Removes a member from an organization. The caller (key owner) must be an organization admin. The organization owner cannot be removed this way - transfer ownership first. A removed member can come back with a new invite or with an invite link that still works, unless you revoke the open links with `revokeInviteLinks=true`. Requires orgs.roster:read-write.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -86,7 +87,28 @@ class WithUserItemRequestBuilder(BaseRequestBuilder):
         return RoleRequestBuilder(self.request_adapter, self.path_parameters)
     
     @dataclass
-    class WithUserItemRequestBuilderDeleteRequestConfiguration(RequestConfiguration[QueryParameters]):
+    class WithUserItemRequestBuilderDeleteQueryParameters():
+        """
+        Removes a member from an organization. The caller (key owner) must be an organization admin. The organization owner cannot be removed this way - transfer ownership first. A removed member can come back with a new invite or with an invite link that still works, unless you revoke the open links with `revokeInviteLinks=true`. Requires orgs.roster:read-write.
+        """
+        def get_query_parameter(self,original_name: str) -> str:
+            """
+            Maps the query parameters names to their encoded names for the URI template parsing.
+            param original_name: The original query parameter name in the class.
+            Returns: str
+            """
+            if original_name is None:
+                raise TypeError("original_name cannot be null.")
+            if original_name == "revoke_invite_links":
+                return "revokeInviteLinks"
+            return original_name
+        
+        # Set to `true` to also revoke every open invite link of the organization. Has no effect when you remove yourself.
+        revoke_invite_links: Optional[bool] = None
+
+    
+    @dataclass
+    class WithUserItemRequestBuilderDeleteRequestConfiguration(RequestConfiguration[WithUserItemRequestBuilderDeleteQueryParameters]):
         """
         Configuration for the request such as headers, query parameters, and middleware options.
         """

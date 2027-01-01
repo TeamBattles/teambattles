@@ -2,7 +2,6 @@
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
 import './api_strategy_shape_layer.dart';
 import './api_strategy_shape_type.dart';
-import './api_strategy_shape_updated_at.dart';
 
 /// auto generated
 /// API-safe strategy shape. Hidden working shapes are omitted from responses.
@@ -19,8 +18,8 @@ class ApiStrategyShape implements Parsable {
     String? stageId;
     ///  Shape primitive type.
     ApiStrategyShapeType? type_;
-    ///  The updatedAt property
-    ApiStrategyShapeUpdatedAt? updatedAt;
+    ///  ISO 8601 timestamp.
+    String? updatedAt;
     ///  Stacking order within its layer.
     double? zIndex;
     /// Creates a new instance of the appropriate class based on discriminator value
@@ -38,7 +37,7 @@ class ApiStrategyShape implements Parsable {
         deserializerMap['shapeId'] = (node) => shapeId = node.getStringValue();
         deserializerMap['stageId'] = (node) => stageId = node.getStringValue();
         deserializerMap['type'] = (node) => type_ = node.getEnumValue<ApiStrategyShapeType>((stringValue) => ApiStrategyShapeType.values.where((enumVal) => enumVal.value == stringValue).firstOrNull);
-        deserializerMap['updatedAt'] = (node) => updatedAt = node.getObjectValue<ApiStrategyShapeUpdatedAt>(ApiStrategyShapeUpdatedAt.createFromDiscriminatorValue);
+        deserializerMap['updatedAt'] = (node) => updatedAt = node.getStringValue();
         deserializerMap['zIndex'] = (node) => zIndex = node.getDoubleValue();
         return deserializerMap;
     }
@@ -52,7 +51,7 @@ class ApiStrategyShape implements Parsable {
         writer.writeStringValue('shapeId', shapeId);
         writer.writeStringValue('stageId', stageId);
         writer.writeEnumValue<ApiStrategyShapeType>('type', type_, (e) => e?.value);
-        writer.writeObjectValue<ApiStrategyShapeUpdatedAt>('updatedAt', updatedAt);
+        writer.writeStringValue('updatedAt', updatedAt);
         writer.writeDoubleValue('zIndex', zIndex);
     }
 }

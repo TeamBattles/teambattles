@@ -4,21 +4,18 @@ from dataclasses import dataclass, field
 from kiota_abstractions.serialization import Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
 
-if TYPE_CHECKING:
-    from .api_user_connection_connected_at import ApiUserConnection_connectedAt
-
 @dataclass
 class ApiUserConnection(Parsable):
     """
     API-safe public account connection.
     """
-    # The connectedAt property
-    connected_at: Optional[ApiUserConnection_connectedAt] = None
+    # ISO 8601 timestamp.
+    connected_at: Optional[str] = None
     # Connection ID.
     id: Optional[str] = None
     # The isPrimary property
     is_primary: Optional[bool] = None
-    # The isVerified property
+    # True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
     is_verified: Optional[bool] = None
     # Connected platform.
     platform: Optional[str] = None
@@ -43,12 +40,8 @@ class ApiUserConnection(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .api_user_connection_connected_at import ApiUserConnection_connectedAt
-
-        from .api_user_connection_connected_at import ApiUserConnection_connectedAt
-
         fields: dict[str, Callable[[Any], None]] = {
-            "connectedAt": lambda n : setattr(self, 'connected_at', n.get_object_value(ApiUserConnection_connectedAt)),
+            "connectedAt": lambda n : setattr(self, 'connected_at', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "isPrimary": lambda n : setattr(self, 'is_primary', n.get_bool_value()),
             "isVerified": lambda n : setattr(self, 'is_verified', n.get_bool_value()),
@@ -66,7 +59,7 @@ class ApiUserConnection(Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
-        writer.write_object_value("connectedAt", self.connected_at)
+        writer.write_str_value("connectedAt", self.connected_at)
         writer.write_str_value("id", self.id)
         writer.write_bool_value("isPrimary", self.is_primary)
         writer.write_bool_value("isVerified", self.is_verified)

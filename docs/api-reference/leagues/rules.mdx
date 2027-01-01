@@ -4,7 +4,9 @@ description: "Read the match rules and points settings of one of a league's game
 openapi: "POST /leagues/{identifier}/rules"
 ---
 
-`rules` or `pointsConfig` is `null` if the league has not set it. The fields are explained in [Update League Game Rules](/api-reference/leagues/update-league-rules) and [Update League Points Config](/api-reference/leagues/update-league-points-config). `gameId` is the `convexId` of the game in [List Games](/api-reference/games/list).
+`rules` or `pointsConfig` is `null` if the league has not set it. The fields are explained in [Update League Game Rules](/api-reference/leagues/update-league-rules) and [Update League Points Config](/api-reference/leagues/update-league-points-config). Take the `gameId` from [List Games](/api-reference/games/list).
+
+A league without the Premium plan can save other days or hours for roster changes that don't count yet. `rosterChangeWindowDays` and `rosterChangeWindowTime` have the saved ones. Until `rosterChangeWindowFrom`, the ones in `rosterChangeWindowBefore` hold, as `{ days, time, timezone }`. Both fields are `null` if the saved ones count already.
 
 ## Access
 

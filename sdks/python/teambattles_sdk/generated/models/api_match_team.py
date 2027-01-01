@@ -4,9 +4,6 @@ from dataclasses import dataclass, field
 from kiota_abstractions.serialization import Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
 
-if TYPE_CHECKING:
-    from .api_match_team_score import ApiMatchTeam_score
-
 @dataclass
 class ApiMatchTeam(Parsable):
     """
@@ -19,7 +16,7 @@ class ApiMatchTeam(Parsable):
     # Team name.
     name: Optional[str] = None
     # The score property
-    score: Optional[ApiMatchTeam_score] = None
+    score: Optional[int] = None
     # Team tag (short identifier).
     tag: Optional[str] = None
     
@@ -39,15 +36,11 @@ class ApiMatchTeam(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .api_match_team_score import ApiMatchTeam_score
-
-        from .api_match_team_score import ApiMatchTeam_score
-
         fields: dict[str, Callable[[Any], None]] = {
             "avatarUrl": lambda n : setattr(self, 'avatar_url', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
-            "score": lambda n : setattr(self, 'score', n.get_object_value(ApiMatchTeam_score)),
+            "score": lambda n : setattr(self, 'score', n.get_int_value()),
             "tag": lambda n : setattr(self, 'tag', n.get_str_value()),
         }
         return fields
@@ -63,7 +56,7 @@ class ApiMatchTeam(Parsable):
         writer.write_str_value("avatarUrl", self.avatar_url)
         writer.write_str_value("id", self.id)
         writer.write_str_value("name", self.name)
-        writer.write_object_value("score", self.score)
+        writer.write_int_value("score", self.score)
         writer.write_str_value("tag", self.tag)
     
 

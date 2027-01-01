@@ -10,7 +10,7 @@ module TeamBattlesSdk
             class ApiStrategy
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # The createdAt property
+                # ISO 8601 timestamp.
                 @created_at
                 ## 
                 # Author description, when set.
@@ -49,20 +49,20 @@ module TeamBattlesSdk
                 # The stages property
                 @stages
                 ## 
-                # The updatedAt property
+                # ISO 8601 timestamp.
                 @updated_at
                 ## 
                 # Strategy share visibility setting.
                 @visibility
                 ## 
-                ## Gets the createdAt property value. The createdAt property
-                ## @return a api_strategy_created_at
+                ## Gets the createdAt property value. ISO 8601 timestamp.
+                ## @return a string
                 ## 
                 def created_at
                     return @created_at
                 end
                 ## 
-                ## Sets the createdAt property value. The createdAt property
+                ## Sets the createdAt property value. ISO 8601 timestamp.
                 ## @param value Value to set for the createdAt property.
                 ## @return a void
                 ## 
@@ -114,7 +114,7 @@ module TeamBattlesSdk
                 ## 
                 def get_field_deserializers()
                     return {
-                        "createdAt" => lambda {|n| @created_at = n.get_object_value(lambda {|pn| ApiStrategy::ApiStrategyCreatedAt.create_from_discriminator_value(pn) }) },
+                        "createdAt" => lambda {|n| @created_at = n.get_string_value() },
                         "description" => lambda {|n| @description = n.get_string_value() },
                         "game" => lambda {|n| @game = n.get_string_value() },
                         "id" => lambda {|n| @id = n.get_string_value() },
@@ -127,7 +127,7 @@ module TeamBattlesSdk
                         "shareSlug" => lambda {|n| @share_slug = n.get_string_value() },
                         "stageCount" => lambda {|n| @stage_count = n.get_number_value() },
                         "stages" => lambda {|n| @stages = n.get_collection_of_object_values(lambda {|pn| TeamBattlesSdk::Generated::Models::ApiStrategyStage.create_from_discriminator_value(pn) }) },
-                        "updatedAt" => lambda {|n| @updated_at = n.get_object_value(lambda {|pn| ApiStrategy::ApiStrategyUpdatedAt.create_from_discriminator_value(pn) }) },
+                        "updatedAt" => lambda {|n| @updated_at = n.get_string_value() },
                         "visibility" => lambda {|n| @visibility = n.get_enum_value(TeamBattlesSdk::Generated::Models::StrategyVisibility) },
                     }
                 end
@@ -243,7 +243,7 @@ module TeamBattlesSdk
                 ## 
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
-                    writer.write_object_value("createdAt", @created_at)
+                    writer.write_string_value("createdAt", @created_at)
                     writer.write_string_value("description", @description)
                     writer.write_string_value("game", @game)
                     writer.write_string_value("id", @id)
@@ -256,7 +256,7 @@ module TeamBattlesSdk
                     writer.write_string_value("shareSlug", @share_slug)
                     writer.write_number_value("stageCount", @stage_count)
                     writer.write_collection_of_object_values("stages", @stages)
-                    writer.write_object_value("updatedAt", @updated_at)
+                    writer.write_string_value("updatedAt", @updated_at)
                     writer.write_enum_value("visibility", @visibility)
                 end
                 ## 
@@ -305,14 +305,14 @@ module TeamBattlesSdk
                     @stages = value
                 end
                 ## 
-                ## Gets the updatedAt property value. The updatedAt property
-                ## @return a api_strategy_updated_at
+                ## Gets the updatedAt property value. ISO 8601 timestamp.
+                ## @return a string
                 ## 
                 def updated_at
                     return @updated_at
                 end
                 ## 
-                ## Sets the updatedAt property value. The updatedAt property
+                ## Sets the updatedAt property value. ISO 8601 timestamp.
                 ## @param value Value to set for the updatedAt property.
                 ## @return a void
                 ## 
@@ -333,148 +333,6 @@ module TeamBattlesSdk
                 ## 
                 def visibility=(value)
                     @visibility = value
-                end
-
-                ## 
-                # Composed type wrapper for classes ApiStrategyCreatedAtMember1, string
-                class ApiStrategyCreatedAt
-                    include MicrosoftKiotaAbstractions::Parsable
-                    ## 
-                    # Composed type representation for type ApiStrategyCreatedAtMember1
-                    @api_strategy_created_at_member1
-                    ## 
-                    # Composed type representation for type string
-                    @string
-                    ## 
-                    ## Gets the ApiStrategy_createdAtMember1 property value. Composed type representation for type ApiStrategyCreatedAtMember1
-                    ## @return a api_strategy_created_at_member1
-                    ## 
-                    def api_strategy_created_at_member1
-                        return @api_strategy_created_at_member1
-                    end
-                    ## 
-                    ## Sets the ApiStrategy_createdAtMember1 property value. Composed type representation for type ApiStrategyCreatedAtMember1
-                    ## @param value Value to set for the ApiStrategy_createdAtMember1 property.
-                    ## @return a void
-                    ## 
-                    def api_strategy_created_at_member1=(value)
-                        @api_strategy_created_at_member1 = value
-                    end
-                    ## 
-                    ## Creates a new instance of the appropriate class based on discriminator value
-                    ## @param parse_node The parse node to use to read the discriminator value and create the object
-                    ## @return a api_strategy_created_at
-                    ## 
-                    def self.create_from_discriminator_value(parse_node)
-                        raise StandardError, 'parse_node cannot be null' if parse_node.nil?
-                        return ApiStrategyCreatedAt.new
-                    end
-                    ## 
-                    ## The deserialization information for the current model
-                    ## @return a i_dictionary
-                    ## 
-                    def get_field_deserializers()
-                        return {
-                            "ApiStrategy_createdAtMember1" => lambda {|n| @api_strategy_created_at_member1 = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::ApiStrategyCreatedAtMember1.create_from_discriminator_value(pn) }) },
-                            "string" => lambda {|n| @string = n.get_string_value() },
-                        }
-                    end
-                    ## 
-                    ## Serializes information the current object
-                    ## @param writer Serialization writer to use to serialize this model
-                    ## @return a void
-                    ## 
-                    def serialize(writer)
-                        raise StandardError, 'writer cannot be null' if writer.nil?
-                        writer.write_object_value("ApiStrategy_createdAtMember1", @api_strategy_created_at_member1)
-                        writer.write_string_value("string", @string)
-                    end
-                    ## 
-                    ## Gets the string property value. Composed type representation for type string
-                    ## @return a string
-                    ## 
-                    def string
-                        return @string
-                    end
-                    ## 
-                    ## Sets the string property value. Composed type representation for type string
-                    ## @param value Value to set for the string property.
-                    ## @return a void
-                    ## 
-                    def string=(value)
-                        @string = value
-                    end
-                end
-
-                ## 
-                # Composed type wrapper for classes ApiStrategyUpdatedAtMember1, string
-                class ApiStrategyUpdatedAt
-                    include MicrosoftKiotaAbstractions::Parsable
-                    ## 
-                    # Composed type representation for type ApiStrategyUpdatedAtMember1
-                    @api_strategy_updated_at_member1
-                    ## 
-                    # Composed type representation for type string
-                    @string
-                    ## 
-                    ## Gets the ApiStrategy_updatedAtMember1 property value. Composed type representation for type ApiStrategyUpdatedAtMember1
-                    ## @return a api_strategy_updated_at_member1
-                    ## 
-                    def api_strategy_updated_at_member1
-                        return @api_strategy_updated_at_member1
-                    end
-                    ## 
-                    ## Sets the ApiStrategy_updatedAtMember1 property value. Composed type representation for type ApiStrategyUpdatedAtMember1
-                    ## @param value Value to set for the ApiStrategy_updatedAtMember1 property.
-                    ## @return a void
-                    ## 
-                    def api_strategy_updated_at_member1=(value)
-                        @api_strategy_updated_at_member1 = value
-                    end
-                    ## 
-                    ## Creates a new instance of the appropriate class based on discriminator value
-                    ## @param parse_node The parse node to use to read the discriminator value and create the object
-                    ## @return a api_strategy_updated_at
-                    ## 
-                    def self.create_from_discriminator_value(parse_node)
-                        raise StandardError, 'parse_node cannot be null' if parse_node.nil?
-                        return ApiStrategyUpdatedAt.new
-                    end
-                    ## 
-                    ## The deserialization information for the current model
-                    ## @return a i_dictionary
-                    ## 
-                    def get_field_deserializers()
-                        return {
-                            "ApiStrategy_updatedAtMember1" => lambda {|n| @api_strategy_updated_at_member1 = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::ApiStrategyUpdatedAtMember1.create_from_discriminator_value(pn) }) },
-                            "string" => lambda {|n| @string = n.get_string_value() },
-                        }
-                    end
-                    ## 
-                    ## Serializes information the current object
-                    ## @param writer Serialization writer to use to serialize this model
-                    ## @return a void
-                    ## 
-                    def serialize(writer)
-                        raise StandardError, 'writer cannot be null' if writer.nil?
-                        writer.write_object_value("ApiStrategy_updatedAtMember1", @api_strategy_updated_at_member1)
-                        writer.write_string_value("string", @string)
-                    end
-                    ## 
-                    ## Gets the string property value. Composed type representation for type string
-                    ## @return a string
-                    ## 
-                    def string
-                        return @string
-                    end
-                    ## 
-                    ## Sets the string property value. Composed type representation for type string
-                    ## @param value Value to set for the string property.
-                    ## @return a void
-                    ## 
-                    def string=(value)
-                        @string = value
-                    end
                 end
             end
         end

@@ -33,6 +33,11 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     private ?bool $checkInRequired = null;
     
     /**
+     * @var array<TournamentClearableField>|null $clear Fields to empty. A field that you leave out keeps its value, so name it here to remove it. Do not send a value for the same field, or the request answers 400 error_invalid_input. `startsAt` cannot be emptied while `checkInRequired` is true or once the tournament has started. To empty `prizeBreakdown`, `sponsorTags` or `socialLinks`, send an empty array or object instead.
+    */
+    private ?array $clear = null;
+    
+    /**
      * @var string|null $description The description property
     */
     private ?string $description = null;
@@ -53,7 +58,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     private ?TournamentFormatConfig $formatConfig = null;
     
     /**
-     * @var string|null $gameId Game ID.
+     * @var string|null $gameId Game ID. The match settings of the tournament cannot be changed, so another game must have its team size, game mode, map selection type, maps and options. If not, the request answers 400 with the same codes as creating a tournament, or 404 error_game_not_found if that game does not exist or is not active. A playlist belongs to one game, so the tournament loses the one it has, unless you send `playlistId` with one of the new game.
     */
     private ?string $gameId = null;
     
@@ -68,7 +73,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     private ?int $maxParticipants = null;
     
     /**
-     * @var int|null $minParticipants The minParticipants property
+     * @var int|null $minParticipants Not above `maxParticipants`. Checked when either of the two changes, together with changes that still wait for review. Otherwise the request answers 400 error_invalid_input.
     */
     private ?int $minParticipants = null;
     
@@ -78,7 +83,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     private ?string $name = null;
     
     /**
-     * @var string|null $playlistId Game playlist ID.
+     * @var string|null $playlistId The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
     */
     private ?string $playlistId = null;
     
@@ -138,7 +143,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     private ?int $startsAt = null;
     
     /**
-     * @var int|null $teamSize The teamSize property
+     * @var int|null $teamSize Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
     */
     private ?int $teamSize = null;
     
@@ -196,6 +201,14 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the clear property value. Fields to empty. A field that you leave out keeps its value, so name it here to remove it. Do not send a value for the same field, or the request answers 400 error_invalid_input. `startsAt` cannot be emptied while `checkInRequired` is true or once the tournament has started. To empty `prizeBreakdown`, `sponsorTags` or `socialLinks`, send an empty array or object instead.
+     * @return array<TournamentClearableField>|null
+    */
+    public function getClear(): ?array {
+        return $this->clear;
+    }
+
+    /**
      * Gets the description property value. The description property
      * @return string|null
     */
@@ -221,6 +234,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
             'bannerStorageId' => fn(ParseNode $n) => $o->setBannerStorageId($n->getStringValue()),
             'checkInOpensMinutesBefore' => fn(ParseNode $n) => $o->setCheckInOpensMinutesBefore($n->getIntegerValue()),
             'checkInRequired' => fn(ParseNode $n) => $o->setCheckInRequired($n->getBooleanValue()),
+            'clear' => fn(ParseNode $n) => $o->setClear($n->getCollectionOfEnumValues(TournamentClearableField::class)),
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'endsAt' => fn(ParseNode $n) => $o->setEndsAt($n->getIntegerValue()),
             'format' => fn(ParseNode $n) => $o->setFormat($n->getEnumValue(TournamentUpdateRequestBody_format::class)),
@@ -264,7 +278,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the gameId property value. Game ID.
+     * Gets the gameId property value. Game ID. The match settings of the tournament cannot be changed, so another game must have its team size, game mode, map selection type, maps and options. If not, the request answers 400 with the same codes as creating a tournament, or 404 error_game_not_found if that game does not exist or is not active. A playlist belongs to one game, so the tournament loses the one it has, unless you send `playlistId` with one of the new game.
      * @return string|null
     */
     public function getGameId(): ?string {
@@ -288,7 +302,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the minParticipants property value. The minParticipants property
+     * Gets the minParticipants property value. Not above `maxParticipants`. Checked when either of the two changes, together with changes that still wait for review. Otherwise the request answers 400 error_invalid_input.
      * @return int|null
     */
     public function getMinParticipants(): ?int {
@@ -304,7 +318,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the playlistId property value. Game playlist ID.
+     * Gets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
      * @return string|null
     */
     public function getPlaylistId(): ?string {
@@ -400,7 +414,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the teamSize property value. The teamSize property
+     * Gets the teamSize property value. Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
      * @return int|null
     */
     public function getTeamSize(): ?int {
@@ -423,6 +437,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('bannerStorageId', $this->getBannerStorageId());
         $writer->writeIntegerValue('checkInOpensMinutesBefore', $this->getCheckInOpensMinutesBefore());
         $writer->writeBooleanValue('checkInRequired', $this->getCheckInRequired());
+        $writer->writeCollectionOfEnumValues('clear', $this->getClear());
         $writer->writeStringValue('description', $this->getDescription());
         $writer->writeIntegerValue('endsAt', $this->getEndsAt());
         $writer->writeEnumValue('format', $this->getFormat());
@@ -482,6 +497,14 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the clear property value. Fields to empty. A field that you leave out keeps its value, so name it here to remove it. Do not send a value for the same field, or the request answers 400 error_invalid_input. `startsAt` cannot be emptied while `checkInRequired` is true or once the tournament has started. To empty `prizeBreakdown`, `sponsorTags` or `socialLinks`, send an empty array or object instead.
+     * @param array<TournamentClearableField>|null $value Value to set for the clear property.
+    */
+    public function setClear(?array $value): void {
+        $this->clear = $value;
+    }
+
+    /**
      * Sets the description property value. The description property
      * @param string|null $value Value to set for the description property.
     */
@@ -514,7 +537,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the gameId property value. Game ID.
+     * Sets the gameId property value. Game ID. The match settings of the tournament cannot be changed, so another game must have its team size, game mode, map selection type, maps and options. If not, the request answers 400 with the same codes as creating a tournament, or 404 error_game_not_found if that game does not exist or is not active. A playlist belongs to one game, so the tournament loses the one it has, unless you send `playlistId` with one of the new game.
      * @param string|null $value Value to set for the gameId property.
     */
     public function setGameId(?string $value): void {
@@ -538,7 +561,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the minParticipants property value. The minParticipants property
+     * Sets the minParticipants property value. Not above `maxParticipants`. Checked when either of the two changes, together with changes that still wait for review. Otherwise the request answers 400 error_invalid_input.
      * @param int|null $value Value to set for the minParticipants property.
     */
     public function setMinParticipants(?int $value): void {
@@ -554,7 +577,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the playlistId property value. Game playlist ID.
+     * Sets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
      * @param string|null $value Value to set for the playlistId property.
     */
     public function setPlaylistId(?string $value): void {
@@ -650,7 +673,7 @@ class TournamentUpdateRequestBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the teamSize property value. The teamSize property
+     * Sets the teamSize property value. Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
      * @param int|null $value Value to set for the teamSize property.
     */
     public function setTeamSize(?int $value): void {

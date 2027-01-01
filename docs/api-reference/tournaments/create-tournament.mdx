@@ -31,14 +31,20 @@ You also need a paid account plan or an account that is at least 30 days old, an
 - The tournament starts as a draft and is not listed anywhere. Send it in with [Submit A Tournament For Approval](/api-reference/tournaments/submit-tournament-for-approval).
 - **Always send an [`Idempotency-Key`](/developers/idempotency) header.** Without it, a retry creates a second tournament. The retry must have exactly the same body, including spaces and key order, or you get `409 error_idempotency_key_conflict`.
 - Check your field names: unknown fields are ignored without an error.
-- `defaultMatchConfig` is used for every match. Its `gameModeId` is not checked now. If the mode does not belong to the game, the tournament is created, but its matches cannot be.
-- `gameId` is the `convexId` of the game in [List Games](/api-reference/games/list). Modes and maps come from the same list.
+- `defaultMatchConfig` is used for every match, and you cannot change it later. Its mode, map selection type, maps, and options must belong to the game. If they don't, you get a `400` such as `error_invalid_game_mode` or `error_invalid_map_selection`.
+- `playlistId` is optional. Take it from [Get Game Playlists](/api-reference/games/playlists). A playlist of another game answers `400 error_invalid_input`.
+- `teamSize` must be a size the game allows. Otherwise you get `400 error_invalid_team_size`, and `details` names the range.
+- Every number in `bestOfLadder` must be 1, 3, 5, or 7. Use the key `GF` for the final, because the number of the last round depends on how many teams enter.
+- `winHeadstart` must leave at least one win to play for: at most 1 for a best of 3 grand final, 2 for a best of 5, and 3 for a best of 7. Otherwise you get `400 error_invalid_input`.
+- Take the `gameId` from [List Games](/api-reference/games/list). Modes and maps come from the same list. A game that doesn't exist or isn't available answers `404 error_game_not_found`.
 
 ## Limits
 
 - **Teams:** 128 for single and double elimination, 64 for Swiss, and 32 for round robin. The host's plan can set a lower limit, which answers `403 error_tournament_size_limit_reached`.
 - **Tournaments at the same time:** set by the host's plan. Over the limit you get `403 error_tournament_host_limit_reached`.
 - **Sponsor tags:** set by the host's plan. Over the limit you get `403 error_sponsor_tag_limit_reached`.
+
+If no higher plan allows more, `details` says so.
 
 ## Example body
 

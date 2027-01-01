@@ -7,7 +7,7 @@ class RefuseChallengeRequestBody implements AdditionalDataHolder, Parsable {
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
     Map<String, Object?> additionalData;
-    ///  Optional reason shown to the challenging team.
+    ///  Optional reason shown to the challenging team (up to 500 characters).
     String? reason;
     /// Instantiates a new [RefuseChallengeRequestBody] and sets the default values.
     RefuseChallengeRequestBody() :  

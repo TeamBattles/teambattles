@@ -13,8 +13,8 @@ type ApiOrganizationProfile struct {
     avatarUrl *string
     // The bannerUrl property
     bannerUrl *string
-    // The createdAt property
-    createdAt ApiOrganizationProfile_ApiOrganizationProfile_createdAtable
+    // ISO 8601 timestamp.
+    createdAt *string
     // The description property
     description *string
     // The draws property
@@ -44,90 +44,6 @@ type ApiOrganizationProfile struct {
     // The wins property
     wins *int32
 }
-// ApiOrganizationProfile_ApiOrganizationProfile_createdAt composed type wrapper for classes ApiOrganizationProfile_createdAtMember1able, string
-type ApiOrganizationProfile_ApiOrganizationProfile_createdAt struct {
-    // Composed type representation for type ApiOrganizationProfile_createdAtMember1able
-    apiOrganizationProfile_createdAtMember1 ApiOrganizationProfile_createdAtMember1able
-    // Composed type representation for type string
-    string *string
-}
-// NewApiOrganizationProfile_ApiOrganizationProfile_createdAt instantiates a new ApiOrganizationProfile_ApiOrganizationProfile_createdAt and sets the default values.
-func NewApiOrganizationProfile_ApiOrganizationProfile_createdAt()(*ApiOrganizationProfile_ApiOrganizationProfile_createdAt) {
-    m := &ApiOrganizationProfile_ApiOrganizationProfile_createdAt{
-    }
-    return m
-}
-// CreateApiOrganizationProfile_ApiOrganizationProfile_createdAtFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateApiOrganizationProfile_ApiOrganizationProfile_createdAtFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewApiOrganizationProfile_ApiOrganizationProfile_createdAt()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateApiOrganizationProfile_createdAtMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ApiOrganizationProfile_createdAtMember1able); ok {
-                result.SetApiOrganizationProfileCreatedAtMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetApiOrganizationProfileCreatedAtMember1 gets the ApiOrganizationProfile_createdAtMember1 property value. Composed type representation for type ApiOrganizationProfile_createdAtMember1able
-// returns a ApiOrganizationProfile_createdAtMember1able when successful
-func (m *ApiOrganizationProfile_ApiOrganizationProfile_createdAt) GetApiOrganizationProfileCreatedAtMember1()(ApiOrganizationProfile_createdAtMember1able) {
-    return m.apiOrganizationProfile_createdAtMember1
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ApiOrganizationProfile_ApiOrganizationProfile_createdAt) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *ApiOrganizationProfile_ApiOrganizationProfile_createdAt) GetIsComposedType()(bool) {
-    return true
-}
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *ApiOrganizationProfile_ApiOrganizationProfile_createdAt) GetString()(*string) {
-    return m.string
-}
-// Serialize serializes information the current object
-func (m *ApiOrganizationProfile_ApiOrganizationProfile_createdAt) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetApiOrganizationProfileCreatedAtMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetApiOrganizationProfileCreatedAtMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetApiOrganizationProfileCreatedAtMember1 sets the ApiOrganizationProfile_createdAtMember1 property value. Composed type representation for type ApiOrganizationProfile_createdAtMember1able
-func (m *ApiOrganizationProfile_ApiOrganizationProfile_createdAt) SetApiOrganizationProfileCreatedAtMember1(value ApiOrganizationProfile_createdAtMember1able)() {
-    m.apiOrganizationProfile_createdAtMember1 = value
-}
-// SetString sets the string property value. Composed type representation for type string
-func (m *ApiOrganizationProfile_ApiOrganizationProfile_createdAt) SetString(value *string)() {
-    m.string = value
-}
-type ApiOrganizationProfile_ApiOrganizationProfile_createdAtable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetApiOrganizationProfileCreatedAtMember1()(ApiOrganizationProfile_createdAtMember1able)
-    GetString()(*string)
-    SetApiOrganizationProfileCreatedAtMember1(value ApiOrganizationProfile_createdAtMember1able)()
-    SetString(value *string)()
-}
 // NewApiOrganizationProfile instantiates a new ApiOrganizationProfile and sets the default values.
 func NewApiOrganizationProfile()(*ApiOrganizationProfile) {
     m := &ApiOrganizationProfile{
@@ -149,9 +65,9 @@ func (m *ApiOrganizationProfile) GetAvatarUrl()(*string) {
 func (m *ApiOrganizationProfile) GetBannerUrl()(*string) {
     return m.bannerUrl
 }
-// GetCreatedAt gets the createdAt property value. The createdAt property
-// returns a ApiOrganizationProfile_ApiOrganizationProfile_createdAtable when successful
-func (m *ApiOrganizationProfile) GetCreatedAt()(ApiOrganizationProfile_ApiOrganizationProfile_createdAtable) {
+// GetCreatedAt gets the createdAt property value. ISO 8601 timestamp.
+// returns a *string when successful
+func (m *ApiOrganizationProfile) GetCreatedAt()(*string) {
     return m.createdAt
 }
 // GetDescription gets the description property value. The description property
@@ -189,12 +105,12 @@ func (m *ApiOrganizationProfile) GetFieldDeserializers()(map[string]func(i878a80
         return nil
     }
     res["createdAt"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateApiOrganizationProfile_ApiOrganizationProfile_createdAtFromDiscriminatorValue)
+        val, err := n.GetStringValue()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetCreatedAt(val.(ApiOrganizationProfile_ApiOrganizationProfile_createdAtable))
+            m.SetCreatedAt(val)
         }
         return nil
     }
@@ -415,7 +331,7 @@ func (m *ApiOrganizationProfile) Serialize(writer i878a80d2330e89d26896388a3f487
         }
     }
     {
-        err := writer.WriteObjectValue("createdAt", m.GetCreatedAt())
+        err := writer.WriteStringValue("createdAt", m.GetCreatedAt())
         if err != nil {
             return err
         }
@@ -515,8 +431,8 @@ func (m *ApiOrganizationProfile) SetAvatarUrl(value *string)() {
 func (m *ApiOrganizationProfile) SetBannerUrl(value *string)() {
     m.bannerUrl = value
 }
-// SetCreatedAt sets the createdAt property value. The createdAt property
-func (m *ApiOrganizationProfile) SetCreatedAt(value ApiOrganizationProfile_ApiOrganizationProfile_createdAtable)() {
+// SetCreatedAt sets the createdAt property value. ISO 8601 timestamp.
+func (m *ApiOrganizationProfile) SetCreatedAt(value *string)() {
     m.createdAt = value
 }
 // SetDescription sets the description property value. The description property
@@ -579,7 +495,7 @@ type ApiOrganizationProfileable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetAvatarUrl()(*string)
     GetBannerUrl()(*string)
-    GetCreatedAt()(ApiOrganizationProfile_ApiOrganizationProfile_createdAtable)
+    GetCreatedAt()(*string)
     GetDescription()(*string)
     GetDraws()(*int32)
     GetId()(*string)
@@ -596,7 +512,7 @@ type ApiOrganizationProfileable interface {
     GetWins()(*int32)
     SetAvatarUrl(value *string)()
     SetBannerUrl(value *string)()
-    SetCreatedAt(value ApiOrganizationProfile_ApiOrganizationProfile_createdAtable)()
+    SetCreatedAt(value *string)()
     SetDescription(value *string)()
     SetDraws(value *int32)()
     SetId(value *string)()

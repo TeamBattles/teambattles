@@ -17,7 +17,7 @@ class UserMatch implements Parsable
     private ?Team $acceptedTeam = null;
     
     /**
-     * @var int|null $bestOf Number of maps in the series (1, 3, 5, or 7).
+     * @var int|null $bestOf Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
     */
     private ?int $bestOf = null;
     
@@ -79,7 +79,7 @@ class UserMatch implements Parsable
     }
 
     /**
-     * Gets the bestOf property value. Number of maps in the series (1, 3, 5, or 7).
+     * Gets the bestOf property value. Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
      * @return int|null
     */
     public function getBestOf(): ?int {
@@ -196,7 +196,7 @@ class UserMatch implements Parsable
     }
 
     /**
-     * Sets the bestOf property value. Number of maps in the series (1, 3, 5, or 7).
+     * Sets the bestOf property value. Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
      * @param int|null $value Value to set for the bestOf property.
     */
     public function setBestOf(?int $value): void {

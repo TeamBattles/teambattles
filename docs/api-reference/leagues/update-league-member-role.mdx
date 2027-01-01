@@ -15,6 +15,6 @@ openapi: "POST /leagues/{identifier}/members/{memberId}/role"
 
 - Get the `memberId` from [Get League Members](/api-reference/leagues/members).
 - Both the old and the new role must be lower than yours. Otherwise you get `403 error_cannot_modify_higher_league_role`.
-- You cannot change your own role.
+- You cannot change your own role. An admin who tries gets `403 error_cannot_modify_own_league_role`, and the owner gets `403 error_cannot_modify_higher_league_role`.
 - To make someone the owner, use [Transfer League Ownership](/api-reference/leagues/transfer-league-ownership).
 - The person is notified.

@@ -14,7 +14,7 @@ class LeagueSeasons(Parsable):
     """
     # Number of seasons returned.
     count: Optional[int] = None
-    # Season documents for the league.
+    # Season documents for the league. createdBy is null and createdAsStaff is true when TeamBattles staff created the season as Platform Staff.
     seasons: Optional[list[LeagueSeasons_seasons]] = None
     # Response generation time (ISO 8601).
     timestamp: Optional[str] = None

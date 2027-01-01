@@ -34,7 +34,7 @@ Every tournament URL uses the tournament's **slug**, which is the name in its we
 | `tournaments.capabilities.free_agents`  | `write`: remove a free agent                                                                            |
 | `tournaments.capabilities.staff`        | `write`: add, change, or remove staff                                                                   |
 | `tournaments.capabilities.invites`      | `write`: invite teams or revoke invites                                                                 |
-| `tournaments.capabilities.regenerate`   | `write`: create matches that are missing from the bracket                                               |
+| `tournaments.capabilities.regenerate`   | `write`: create matches that are missing from the bracket, apply finished matches that the bracket missed, and move on teams whose opponent can't come |
 
 **To enter a tournament**
 
@@ -59,6 +59,8 @@ An organization's own subscription doesn't count. Staff don't need a plan. Reque
 
 Creating a tournament is the exception: it uses your plan, because there is no host yet.
 
+To take part, you need a Pro or Studio plan yourself, also for `GET /tournaments/{identifier}/me`. The host's plan doesn't matter then.
+
 ## Staff roles
 
 A scope isn't enough to run a tournament. You must also host it or be on its staff, and some requests need a higher role:
@@ -69,6 +71,10 @@ A scope isn't enough to run a tournament. You must also host it or be on its sta
 | **Moderator**           | See applications, staff, invites, and the activity feed. Approve or deny applications. Remove or disqualify teams. Remove free agents |
 
 If your role is too low, you get `403 error_not_tournament_staff`.
+
+## Show the teams
+
+`GET /tournaments/{identifier}/participants` lists the approved and the disqualified teams with their players. Only the host and the staff also get open and denied applications, and teams that left again. To read your own application, use `GET /tournaments/{identifier}/me`.
 
 ## Run a tournament
 
@@ -103,13 +109,13 @@ Misspelled fields are ignored without an error. For a `pending` change, check th
 
 `start` returns `202` before the matches exist. Keep checking `GET /tournaments/{identifier}/bracket` until each bracket spot that's ready has a `matchId`.
 
-If some matches never appear, call `POST /tournaments/{identifier}/regenerate-matches`. It only creates missing matches, so you can call it more than once.
+If some matches never appear, call `POST /tournaments/{identifier}/regenerate-matches`. It creates the missing ones, and moves teams on if their match is over but the bracket missed it, or if they wait for an opponent that can't come. Matches that exist never change, so you can call it more than once.
 
-If the tournament requires check-in, starting it removes every team that hasn't checked in.
+If the tournament requires check-in, starting it removes every team that hasn't checked in. Applications you haven't answered are denied. Swiss keeps them until its last round starts.
 
 ### Remove a free agent
 
-If a team already picked up the player, remove them from the roster first with `DELETE /tournaments/{identifier}/roster-entries/{rosterEntryId}`. If you don't have the roster entry ID, remove them on the tournament's page on TeamBattles.
+If a team already picked up the player, remove them from the roster first with `DELETE /tournaments/{identifier}/roster-entries/{rosterEntryId}`. The ID is the `rosterEntryId` of the player in `GET /tournaments/{identifier}/participants`.
 
 ## Enter a tournament
 

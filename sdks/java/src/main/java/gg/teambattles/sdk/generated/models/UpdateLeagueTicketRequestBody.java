@@ -1,10 +1,8 @@
 package gg.teambattles.sdk.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -21,7 +19,7 @@ public class UpdateLeagueTicketRequestBody implements AdditionalDataHolder, Pars
     /**
      * User ID to assign, or null to clear assignment.
      */
-    private UpdateLeagueTicketRequestBodyAssignedTo assignedTo;
+    private String assignedTo;
     /**
      * The priority property
      */
@@ -56,10 +54,10 @@ public class UpdateLeagueTicketRequestBody implements AdditionalDataHolder, Pars
     }
     /**
      * Gets the assignedTo property value. User ID to assign, or null to clear assignment.
-     * @return a {@link UpdateLeagueTicketRequestBodyAssignedTo}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public UpdateLeagueTicketRequestBodyAssignedTo getAssignedTo() {
+    public String getAssignedTo() {
         return this.assignedTo;
     }
     /**
@@ -69,7 +67,7 @@ public class UpdateLeagueTicketRequestBody implements AdditionalDataHolder, Pars
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
-        deserializerMap.put("assignedTo", (n) -> { this.setAssignedTo(n.getObjectValue(UpdateLeagueTicketRequestBodyAssignedTo::createFromDiscriminatorValue)); });
+        deserializerMap.put("assignedTo", (n) -> { this.setAssignedTo(n.getStringValue()); });
         deserializerMap.put("priority", (n) -> { this.setPriority(n.getEnumValue(UpdateLeagueTicketRequestBodyPriority::forValue)); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(UpdateLeagueTicketRequestBodyStatus::forValue)); });
         return deserializerMap;
@@ -96,7 +94,7 @@ public class UpdateLeagueTicketRequestBody implements AdditionalDataHolder, Pars
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("assignedTo", this.getAssignedTo());
+        writer.writeStringValue("assignedTo", this.getAssignedTo());
         writer.writeEnumValue("priority", this.getPriority());
         writer.writeEnumValue("status", this.getStatus());
         writer.writeAdditionalData(this.getAdditionalData());
@@ -112,7 +110,7 @@ public class UpdateLeagueTicketRequestBody implements AdditionalDataHolder, Pars
      * Sets the assignedTo property value. User ID to assign, or null to clear assignment.
      * @param value Value to set for the assignedTo property.
      */
-    public void setAssignedTo(@jakarta.annotation.Nullable final UpdateLeagueTicketRequestBodyAssignedTo value) {
+    public void setAssignedTo(@jakarta.annotation.Nullable final String value) {
         this.assignedTo = value;
     }
     /**
@@ -128,88 +126,5 @@ public class UpdateLeagueTicketRequestBody implements AdditionalDataHolder, Pars
      */
     public void setStatus(@jakarta.annotation.Nullable final UpdateLeagueTicketRequestBodyStatus value) {
         this.status = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link UpdateLeagueTicketRequestBodyAssignedToMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class UpdateLeagueTicketRequestBodyAssignedTo implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link UpdateLeagueTicketRequestBodyAssignedToMember1}
-         */
-        private UpdateLeagueTicketRequestBodyAssignedToMember1 updateLeagueTicketRequestBodyAssignedToMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link UpdateLeagueTicketRequestBodyAssignedTo}
-         */
-        @jakarta.annotation.Nonnull
-        public static UpdateLeagueTicketRequestBodyAssignedTo createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final UpdateLeagueTicketRequestBodyAssignedTo result = new UpdateLeagueTicketRequestBodyAssignedTo();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setUpdateLeagueTicketRequestBodyAssignedToMember1(new UpdateLeagueTicketRequestBodyAssignedToMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getUpdateLeagueTicketRequestBodyAssignedToMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getUpdateLeagueTicketRequestBodyAssignedToMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the UpdateLeagueTicketRequestBody_assignedToMember1 property value. Composed type representation for type {@link UpdateLeagueTicketRequestBodyAssignedToMember1}
-         * @return a {@link UpdateLeagueTicketRequestBodyAssignedToMember1}
-         */
-        @jakarta.annotation.Nullable
-        public UpdateLeagueTicketRequestBodyAssignedToMember1 getUpdateLeagueTicketRequestBodyAssignedToMember1() {
-            return this.updateLeagueTicketRequestBodyAssignedToMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getUpdateLeagueTicketRequestBodyAssignedToMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the UpdateLeagueTicketRequestBody_assignedToMember1 property value. Composed type representation for type {@link UpdateLeagueTicketRequestBodyAssignedToMember1}
-         * @param value Value to set for the UpdateLeagueTicketRequestBody_assignedToMember1 property.
-         */
-        public void setUpdateLeagueTicketRequestBodyAssignedToMember1(@jakarta.annotation.Nullable final UpdateLeagueTicketRequestBodyAssignedToMember1 value) {
-            this.updateLeagueTicketRequestBodyAssignedToMember1 = value;
-        }
     }
 }

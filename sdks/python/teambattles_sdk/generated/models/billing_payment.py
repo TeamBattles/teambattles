@@ -13,7 +13,7 @@ class BillingPayment(Parsable):
     """
     One payment made by the API key owner.
     """
-    # Total amount as a decimal string.
+    # Total amount in the smallest unit of the currency, as a string: "1999" is 19.99 USD.
     amount: Optional[str] = None
     # ISO 8601 timestamp.
     created_at: Optional[str] = None

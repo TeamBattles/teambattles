@@ -9,6 +9,11 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class UpdateAttendanceResponse implements Parsable 
 {
     /**
+     * @var bool|null $lineUpStays True when the answer was saved and the captain told, but nobody was swapped because the match may have begun.
+    */
+    private ?bool $lineUpStays = null;
+    
+    /**
      * @var string|null $message The message property
     */
     private ?string $message = null;
@@ -49,12 +54,21 @@ class UpdateAttendanceResponse implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'lineUpStays' => fn(ParseNode $n) => $o->setLineUpStays($n->getBooleanValue()),
             'message' => fn(ParseNode $n) => $o->setMessage($n->getStringValue()),
             'reclaimedSpot' => fn(ParseNode $n) => $o->setReclaimedSpot($n->getBooleanValue()),
             'replacedBy' => fn(ParseNode $n) => $o->setReplacedBy($n->getStringValue()),
             'success' => fn(ParseNode $n) => $o->setSuccess($n->getBooleanValue()),
             'timestamp' => fn(ParseNode $n) => $o->setTimestamp($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the lineUpStays property value. True when the answer was saved and the captain told, but nobody was swapped because the match may have begun.
+     * @return bool|null
+    */
+    public function getLineUpStays(): ?bool {
+        return $this->lineUpStays;
     }
 
     /**
@@ -102,11 +116,20 @@ class UpdateAttendanceResponse implements Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeBooleanValue('lineUpStays', $this->getLineUpStays());
         $writer->writeStringValue('message', $this->getMessage());
         $writer->writeBooleanValue('reclaimedSpot', $this->getReclaimedSpot());
         $writer->writeStringValue('replacedBy', $this->getReplacedBy());
         $writer->writeBooleanValue('success', $this->getSuccess());
         $writer->writeStringValue('timestamp', $this->getTimestamp());
+    }
+
+    /**
+     * Sets the lineUpStays property value. True when the answer was saved and the captain told, but nobody was swapped because the match may have begun.
+     * @param bool|null $value Value to set for the lineUpStays property.
+    */
+    public function setLineUpStays(?bool $value): void {
+        $this->lineUpStays = $value;
     }
 
     /**

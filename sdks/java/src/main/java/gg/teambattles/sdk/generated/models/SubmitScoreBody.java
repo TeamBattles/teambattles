@@ -33,7 +33,11 @@ public class SubmitScoreBody implements AdditionalDataHolder, Parsable {
      */
     private Integer opponentTeamScore;
     /**
-     * Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+     * Optional. The match objectives each team reached. Counts only with the score that can decide the match, and replaces an earlier report. The other team has to confirm it with the score. What both teams have already agreed on stays confirmed, whether you send it again or not, and objectives of the other team&apos;s report that you send back count as agreed. Without this field an earlier report stays. But if this score replaces the last one of the other team that still waited for you, an unconfirmed report of that team is dropped, except for what both teams have already agreed on.
+     */
+    private ReachedObjectivesInput reachedObjectives;
+    /**
+     * Optional storage IDs from POST /api/v1/uploads/image-url (validated for size, content-type and ownership, max 10; preferred over screenshotUrls). Send an ID within an hour after the upload.
      */
     private java.util.List<String> screenshotStorageIds;
     /**
@@ -78,11 +82,12 @@ public class SubmitScoreBody implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
         deserializerMap.put("creatorTeamScore", (n) -> { this.setCreatorTeamScore(n.getIntegerValue()); });
         deserializerMap.put("mapId", (n) -> { this.setMapId(n.getStringValue()); });
         deserializerMap.put("mapIndex", (n) -> { this.setMapIndex(n.getIntegerValue()); });
         deserializerMap.put("opponentTeamScore", (n) -> { this.setOpponentTeamScore(n.getIntegerValue()); });
+        deserializerMap.put("reachedObjectives", (n) -> { this.setReachedObjectives(n.getObjectValue(ReachedObjectivesInput::createFromDiscriminatorValue)); });
         deserializerMap.put("screenshotStorageIds", (n) -> { this.setScreenshotStorageIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("screenshotUrls", (n) -> { this.setScreenshotUrls(n.getCollectionOfPrimitiveValues(String.class)); });
         return deserializerMap;
@@ -112,7 +117,15 @@ public class SubmitScoreBody implements AdditionalDataHolder, Parsable {
         return this.opponentTeamScore;
     }
     /**
-     * Gets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+     * Gets the reachedObjectives property value. Optional. The match objectives each team reached. Counts only with the score that can decide the match, and replaces an earlier report. The other team has to confirm it with the score. What both teams have already agreed on stays confirmed, whether you send it again or not, and objectives of the other team&apos;s report that you send back count as agreed. Without this field an earlier report stays. But if this score replaces the last one of the other team that still waited for you, an unconfirmed report of that team is dropped, except for what both teams have already agreed on.
+     * @return a {@link ReachedObjectivesInput}
+     */
+    @jakarta.annotation.Nullable
+    public ReachedObjectivesInput getReachedObjectives() {
+        return this.reachedObjectives;
+    }
+    /**
+     * Gets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size, content-type and ownership, max 10; preferred over screenshotUrls). Send an ID within an hour after the upload.
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -137,6 +150,7 @@ public class SubmitScoreBody implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("mapId", this.getMapId());
         writer.writeIntegerValue("mapIndex", this.getMapIndex());
         writer.writeIntegerValue("opponentTeamScore", this.getOpponentTeamScore());
+        writer.writeObjectValue("reachedObjectives", this.getReachedObjectives());
         writer.writeCollectionOfPrimitiveValues("screenshotStorageIds", this.getScreenshotStorageIds());
         writer.writeCollectionOfPrimitiveValues("screenshotUrls", this.getScreenshotUrls());
         writer.writeAdditionalData(this.getAdditionalData());
@@ -177,7 +191,14 @@ public class SubmitScoreBody implements AdditionalDataHolder, Parsable {
         this.opponentTeamScore = value;
     }
     /**
-     * Sets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+     * Sets the reachedObjectives property value. Optional. The match objectives each team reached. Counts only with the score that can decide the match, and replaces an earlier report. The other team has to confirm it with the score. What both teams have already agreed on stays confirmed, whether you send it again or not, and objectives of the other team&apos;s report that you send back count as agreed. Without this field an earlier report stays. But if this score replaces the last one of the other team that still waited for you, an unconfirmed report of that team is dropped, except for what both teams have already agreed on.
+     * @param value Value to set for the reachedObjectives property.
+     */
+    public void setReachedObjectives(@jakarta.annotation.Nullable final ReachedObjectivesInput value) {
+        this.reachedObjectives = value;
+    }
+    /**
+     * Sets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size, content-type and ownership, max 10; preferred over screenshotUrls). Send an ID within an hour after the upload.
      * @param value Value to set for the screenshotStorageIds property.
      */
     public void setScreenshotStorageIds(@jakarta.annotation.Nullable final java.util.List<String> value) {

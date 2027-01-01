@@ -33,7 +33,7 @@ func NewMatchesItemScoresWithMapIndexItemRequestBuilder(rawUrl string, requestAd
     urlParams["request-raw-url"] = rawUrl
     return NewMatchesItemScoresWithMapIndexItemRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Post submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+// Post submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. A map needs a winner: equal scores are refused with error_score_is_level. Requires the game.scores:write permission.
 // returns a GameSingleMapScoreResponseable when successful
 // returns a ErrorEscaped error when the service returns a 400 status code
 // returns a ErrorEscaped error when the service returns a 401 status code
@@ -59,7 +59,7 @@ func (m *MatchesItemScoresWithMapIndexItemRequestBuilder) Post(ctx context.Conte
     }
     return res.(i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.GameSingleMapScoreResponseable), nil
 }
-// ToPostRequestInformation submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+// ToPostRequestInformation submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. A map needs a winner: equal scores are refused with error_score_is_level. Requires the game.scores:write permission.
 // returns a *RequestInformation when successful
 func (m *MatchesItemScoresWithMapIndexItemRequestBuilder) ToPostRequestInformation(ctx context.Context, body i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.GameSingleMapScoreBodyable, requestConfiguration *MatchesItemScoresWithMapIndexItemRequestBuilderPostRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

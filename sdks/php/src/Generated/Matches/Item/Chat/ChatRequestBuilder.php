@@ -32,7 +32,7 @@ class ChatRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams); a non-participant receives 404. Requires the chat.read scope.
+     * Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
      * @param ChatRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<ChatGetResponse|null>
      * @throws Exception
@@ -72,7 +72,7 @@ class ChatRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams); a non-participant receives 404. Requires the chat.read scope.
+     * Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
      * @param ChatRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

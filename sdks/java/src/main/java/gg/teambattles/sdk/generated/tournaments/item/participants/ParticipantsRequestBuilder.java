@@ -49,7 +49,7 @@ public class ParticipantsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/tournaments/{identifier}/participants", rawUrl);
     }
     /**
-     * Returns every participating team with its tournament roster, resolved by slug. Includes pending, approved, withdrawn, and disqualified entries - filter on `status` for the active field. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
+     * Returns the teams in the tournament with their tournament rosters, resolved by slug. Everybody gets the approved and the disqualified teams - filter on `status` for the active field. The hosts and the staff of the tournament also get the applications that are pending or were denied, and the teams that withdrew or were removed. Your own application is always at GET /tournaments/{identifier}/me. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
      * @return a {@link TournamentParticipantsResponse}
      * @throws Error When receiving a 401 status code
      * @throws Error When receiving a 403 status code
@@ -62,7 +62,7 @@ public class ParticipantsRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Returns every participating team with its tournament roster, resolved by slug. Includes pending, approved, withdrawn, and disqualified entries - filter on `status` for the active field. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
+     * Returns the teams in the tournament with their tournament rosters, resolved by slug. Everybody gets the approved and the disqualified teams - filter on `status` for the active field. The hosts and the staff of the tournament also get the applications that are pending or were denied, and the teams that withdrew or were removed. Your own application is always at GET /tournaments/{identifier}/me. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link TournamentParticipantsResponse}
      * @throws Error When receiving a 401 status code
@@ -83,7 +83,7 @@ public class ParticipantsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, TournamentParticipantsResponse::createFromDiscriminatorValue);
     }
     /**
-     * Returns every participating team with its tournament roster, resolved by slug. Includes pending, approved, withdrawn, and disqualified entries - filter on `status` for the active field. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
+     * Returns the teams in the tournament with their tournament rosters, resolved by slug. Everybody gets the approved and the disqualified teams - filter on `status` for the active field. The hosts and the staff of the tournament also get the applications that are pending or were denied, and the teams that withdrew or were removed. Your own application is always at GET /tournaments/{identifier}/me. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -91,7 +91,7 @@ public class ParticipantsRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Returns every participating team with its tournament roster, resolved by slug. Includes pending, approved, withdrawn, and disqualified entries - filter on `status` for the active field. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
+     * Returns the teams in the tournament with their tournament rosters, resolved by slug. Everybody gets the approved and the disqualified teams - filter on `status` for the active field. The hosts and the staff of the tournament also get the applications that are pending or were denied, and the teams that withdrew or were removed. Your own application is always at GET /tournaments/{identifier}/me. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

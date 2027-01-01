@@ -47,7 +47,7 @@ namespace TeamBattles.Sdk.Leaderboards.Organizations
         {
         }
         /// <summary>
-        /// Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+        /// Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
         /// </summary>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Models.OrganizationLeaderboardResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -80,7 +80,7 @@ namespace TeamBattles.Sdk.Leaderboards.Organizations
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.OrganizationLeaderboardResponse>(requestInfo, global::TeamBattles.Sdk.Models.OrganizationLeaderboardResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+        /// Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -108,7 +108,7 @@ namespace TeamBattles.Sdk.Leaderboards.Organizations
             return new global::TeamBattles.Sdk.Leaderboards.Organizations.OrganizationsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+        /// Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class OrganizationsRequestBuilderGetQueryParameters 

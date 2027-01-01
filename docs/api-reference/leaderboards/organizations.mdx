@@ -4,7 +4,7 @@ description: "Rank organizations by wins, win rate, or experience."
 openapi: "GET /leaderboards/organizations"
 ---
 
-An organization's stats add up its active teams, without private or disabled ones. To get one organization's rank, call `GET /leaderboards/organizations/{identifier}/rank`.
+Only organizations that are listed in Discover are ranked, and private ones are left out. An organization's stats add up its active teams, without private or disabled ones. To get one organization's rank, call `GET /leaderboards/organizations/{identifier}/rank`. It is `null` for an organization that isn't ranked.
 
 ## Access
 

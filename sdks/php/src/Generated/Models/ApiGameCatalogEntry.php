@@ -22,11 +22,6 @@ class ApiGameCatalogEntry implements Parsable
     private ?string $category = null;
     
     /**
-     * @var string|null $convexId ID of the game to use with the match, league, and tournament endpoints, when available.
-    */
-    private ?string $convexId = null;
-    
-    /**
      * @var string|null $coverImage The coverImage property
     */
     private ?string $coverImage = null;
@@ -40,6 +35,11 @@ class ApiGameCatalogEntry implements Parsable
      * @var string|null $descriptionKey The descriptionKey property
     */
     private ?string $descriptionKey = null;
+    
+    /**
+     * @var string|null $gameId ID of the game to use with the match, league, and tournament endpoints, when available.
+    */
+    private ?string $gameId = null;
     
     /**
      * @var bool|null $hasCompetitiveMode The hasCompetitiveMode property
@@ -122,14 +122,6 @@ class ApiGameCatalogEntry implements Parsable
     }
 
     /**
-     * Gets the convexId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
-     * @return string|null
-    */
-    public function getConvexId(): ?string {
-        return $this->convexId;
-    }
-
-    /**
      * Gets the coverImage property value. The coverImage property
      * @return string|null
     */
@@ -162,10 +154,10 @@ class ApiGameCatalogEntry implements Parsable
         return  [
             'bannerImage' => fn(ParseNode $n) => $o->setBannerImage($n->getStringValue()),
             'category' => fn(ParseNode $n) => $o->setCategory($n->getStringValue()),
-            'convexId' => fn(ParseNode $n) => $o->setConvexId($n->getStringValue()),
             'coverImage' => fn(ParseNode $n) => $o->setCoverImage($n->getStringValue()),
             'defaultTeamSize' => fn(ParseNode $n) => $o->setDefaultTeamSize($n->getIntegerValue()),
             'descriptionKey' => fn(ParseNode $n) => $o->setDescriptionKey($n->getStringValue()),
+            'gameId' => fn(ParseNode $n) => $o->setGameId($n->getStringValue()),
             'hasCompetitiveMode' => fn(ParseNode $n) => $o->setHasCompetitiveMode($n->getBooleanValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'isAvailableForMatchApi' => fn(ParseNode $n) => $o->setIsAvailableForMatchApi($n->getBooleanValue()),
@@ -178,6 +170,14 @@ class ApiGameCatalogEntry implements Parsable
             'rulesLink' => fn(ParseNode $n) => $o->setRulesLink($n->getStringValue()),
             'shortNameKey' => fn(ParseNode $n) => $o->setShortNameKey($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the gameId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
+     * @return string|null
+    */
+    public function getGameId(): ?string {
+        return $this->gameId;
     }
 
     /**
@@ -275,10 +275,10 @@ class ApiGameCatalogEntry implements Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('bannerImage', $this->getBannerImage());
         $writer->writeStringValue('category', $this->getCategory());
-        $writer->writeStringValue('convexId', $this->getConvexId());
         $writer->writeStringValue('coverImage', $this->getCoverImage());
         $writer->writeIntegerValue('defaultTeamSize', $this->getDefaultTeamSize());
         $writer->writeStringValue('descriptionKey', $this->getDescriptionKey());
+        $writer->writeStringValue('gameId', $this->getGameId());
         $writer->writeBooleanValue('hasCompetitiveMode', $this->getHasCompetitiveMode());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeBooleanValue('isAvailableForMatchApi', $this->getIsAvailableForMatchApi());
@@ -309,14 +309,6 @@ class ApiGameCatalogEntry implements Parsable
     }
 
     /**
-     * Sets the convexId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
-     * @param string|null $value Value to set for the convexId property.
-    */
-    public function setConvexId(?string $value): void {
-        $this->convexId = $value;
-    }
-
-    /**
      * Sets the coverImage property value. The coverImage property
      * @param string|null $value Value to set for the coverImage property.
     */
@@ -338,6 +330,14 @@ class ApiGameCatalogEntry implements Parsable
     */
     public function setDescriptionKey(?string $value): void {
         $this->descriptionKey = $value;
+    }
+
+    /**
+     * Sets the gameId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
+     * @param string|null $value Value to set for the gameId property.
+    */
+    public function setGameId(?string $value): void {
+        $this->gameId = $value;
     }
 
     /**

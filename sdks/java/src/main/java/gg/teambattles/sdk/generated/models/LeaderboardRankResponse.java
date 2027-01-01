@@ -1,9 +1,7 @@
 package gg.teambattles.sdk.generated.models;
 
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -24,7 +22,7 @@ public class LeaderboardRankResponse implements Parsable {
     /**
      * The rank property
      */
-    private LeaderboardRankResponseRank rank;
+    private Integer rank;
     /**
      * Supported leaderboard sort field.
      */
@@ -52,7 +50,7 @@ public class LeaderboardRankResponse implements Parsable {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
         deserializerMap.put("gameSlug", (n) -> { this.setGameSlug(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
-        deserializerMap.put("rank", (n) -> { this.setRank(n.getObjectValue(LeaderboardRankResponseRank::createFromDiscriminatorValue)); });
+        deserializerMap.put("rank", (n) -> { this.setRank(n.getIntegerValue()); });
         deserializerMap.put("sortBy", (n) -> { this.setSortBy(n.getEnumValue(LeaderboardSortBy::forValue)); });
         deserializerMap.put("timestamp", (n) -> { this.setTimestamp(n.getStringValue()); });
         return deserializerMap;
@@ -75,10 +73,10 @@ public class LeaderboardRankResponse implements Parsable {
     }
     /**
      * Gets the rank property value. The rank property
-     * @return a {@link LeaderboardRankResponseRank}
+     * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
-    public LeaderboardRankResponseRank getRank() {
+    public Integer getRank() {
         return this.rank;
     }
     /**
@@ -105,7 +103,7 @@ public class LeaderboardRankResponse implements Parsable {
         Objects.requireNonNull(writer);
         writer.writeStringValue("gameSlug", this.getGameSlug());
         writer.writeStringValue("id", this.getId());
-        writer.writeObjectValue("rank", this.getRank());
+        writer.writeIntegerValue("rank", this.getRank());
         writer.writeEnumValue("sortBy", this.getSortBy());
         writer.writeStringValue("timestamp", this.getTimestamp());
     }
@@ -127,7 +125,7 @@ public class LeaderboardRankResponse implements Parsable {
      * Sets the rank property value. The rank property
      * @param value Value to set for the rank property.
      */
-    public void setRank(@jakarta.annotation.Nullable final LeaderboardRankResponseRank value) {
+    public void setRank(@jakarta.annotation.Nullable final Integer value) {
         this.rank = value;
     }
     /**
@@ -143,88 +141,5 @@ public class LeaderboardRankResponse implements Parsable {
      */
     public void setTimestamp(@jakarta.annotation.Nullable final String value) {
         this.timestamp = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link Integer}, {@link LeaderboardRankResponseRankMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class LeaderboardRankResponseRank implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link Integer}
-         */
-        private Integer integer;
-        /**
-         * Composed type representation for type {@link LeaderboardRankResponseRankMember1}
-         */
-        private LeaderboardRankResponseRankMember1 leaderboardRankResponseRankMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link LeaderboardRankResponseRank}
-         */
-        @jakarta.annotation.Nonnull
-        public static LeaderboardRankResponseRank createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final LeaderboardRankResponseRank result = new LeaderboardRankResponseRank();
-            if (parseNode.getIntegerValue() != null) {
-                result.setInteger(parseNode.getIntegerValue());
-            } else {
-                result.setLeaderboardRankResponseRankMember1(new LeaderboardRankResponseRankMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getLeaderboardRankResponseRankMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getLeaderboardRankResponseRankMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the integer property value. Composed type representation for type {@link Integer}
-         * @return a {@link Integer}
-         */
-        @jakarta.annotation.Nullable
-        public Integer getInteger() {
-            return this.integer;
-        }
-        /**
-         * Gets the LeaderboardRankResponse_rankMember1 property value. Composed type representation for type {@link LeaderboardRankResponseRankMember1}
-         * @return a {@link LeaderboardRankResponseRankMember1}
-         */
-        @jakarta.annotation.Nullable
-        public LeaderboardRankResponseRankMember1 getLeaderboardRankResponseRankMember1() {
-            return this.leaderboardRankResponseRankMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getInteger() != null) {
-                writer.writeIntegerValue(null, this.getInteger());
-            } else {
-                writer.writeObjectValue(null, this.getLeaderboardRankResponseRankMember1());
-            }
-        }
-        /**
-         * Sets the integer property value. Composed type representation for type {@link Integer}
-         * @param value Value to set for the integer property.
-         */
-        public void setInteger(@jakarta.annotation.Nullable final Integer value) {
-            this.integer = value;
-        }
-        /**
-         * Sets the LeaderboardRankResponse_rankMember1 property value. Composed type representation for type {@link LeaderboardRankResponseRankMember1}
-         * @param value Value to set for the LeaderboardRankResponse_rankMember1 property.
-         */
-        public void setLeaderboardRankResponseRankMember1(@jakarta.annotation.Nullable final LeaderboardRankResponseRankMember1 value) {
-            this.leaderboardRankResponseRankMember1 = value;
-        }
     }
 }

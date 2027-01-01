@@ -19,7 +19,7 @@ export interface ParticipantsRequestBuilder extends BaseRequestBuilder<Participa
      */
      byParticipantId(participantId: string) : WithParticipantItemRequestBuilder;
     /**
-     * Returns every participating team with its tournament roster, resolved by slug. Includes pending, approved, withdrawn, and disqualified entries - filter on `status` for the active field. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
+     * Returns the teams in the tournament with their tournament rosters, resolved by slug. Everybody gets the approved and the disqualified teams - filter on `status` for the active field. The hosts and the staff of the tournament also get the applications that are pending or were denied, and the teams that withdrew or were removed. Your own application is always at GET /tournaments/{identifier}/me. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<TournamentParticipantsResponse>}
      * @throws {ErrorEscaped} error when the service returns a 401 status code
@@ -30,7 +30,7 @@ export interface ParticipantsRequestBuilder extends BaseRequestBuilder<Participa
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<TournamentParticipantsResponse | undefined>;
     /**
-     * Returns every participating team with its tournament roster, resolved by slug. Includes pending, approved, withdrawn, and disqualified entries - filter on `status` for the active field. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
+     * Returns the teams in the tournament with their tournament rosters, resolved by slug. Everybody gets the approved and the disqualified teams - filter on `status` for the active field. The hosts and the staff of the tournament also get the applications that are pending or were denied, and the teams that withdrew or were removed. Your own application is always at GET /tournaments/{identifier}/me. A tournament you may not view answers 404. Requires tournaments.tournament_public:read.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

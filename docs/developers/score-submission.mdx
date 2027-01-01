@@ -15,7 +15,25 @@ There are three ways to submit scores. All of them need a Pro or Studio [develop
 
 You can submit scores once a match is ready or in progress. The match finishes by itself when enough maps are confirmed to decide the winner.
 
-`mapIndex` starts at 0, so the first map is `0`. Scores can be from 0 to 1000. `creatorTeamScore` is for the team that created the match, and `opponentTeamScore` is for the team that accepted it.
+`mapIndex` starts at 0, so the first map is `0`. Scores can be from 0 to 1000. Every map needs a winner, so two equal scores are refused with `error_score_is_level`. `creatorTeamScore` is for the team that created the match, and `opponentTeamScore` is for the team that accepted it.
+
+## Objectives
+
+A match can be played with objectives, see `selectedObjectives` in [Get Match Detail](/api-reference/matches/detail). Each one a team reached gives its players XP. Send them as `reachedObjectives` with the score that decides the match:
+
+```json
+{
+	"mapIndex": 2,
+	"mapId": "raid",
+	"creatorTeamScore": 6,
+	"opponentTeamScore": 3,
+	"reachedObjectives": { "creatorTeam": ["sluggish"], "acceptedTeam": [] }
+}
+```
+
+With an earlier score they are ignored. From a game server or a league admin they count right away. From a captain, the other team has to confirm them, as described in [Confirm a score](#confirm-a-score).
+
+Once the match is complete, `reachedObjectives` of the match has the confirmed ones.
 
 ## Team captain
 
@@ -35,9 +53,11 @@ POST /api/v1/matches/{matchId}/scores
 }
 ```
 
-`screenshotUrls` is optional. You can add up to 10 public `https://` links.
+`screenshotUrls` is optional. You can add up to 10 public `https://` links. To upload the images instead, use [Get An Image Upload URL](/api-reference/uploads/create-image-upload-url) and send their IDs as `screenshotStorageIds` within an hour.
 
 The score stays `PENDING` until the other team confirms it. If they disagree, they can submit their own score for the map. It replaces yours, and you must confirm it.
+
+A confirmed score is final, and sending another one returns `400 error_score_already_confirmed`. If that map decided the match, you get `409 error_match_not_in_valid_state` instead. If a confirmed score is wrong, open a [support ticket](https://teambattles.gg/support).
 
 ### Confirm a score
 
@@ -49,13 +69,30 @@ PATCH /api/v1/matches/{matchId}/scores
 
 ```json
 {
-	"mapIndex": 0
+	"mapIndex": 0,
+	"version": "k3x9a2"
 }
 ```
 
+`version` is optional. Each score in the response of [Get the scores](#get-the-scores) has one. Send the version you have seen, and no other score gets confirmed. If the other team has sent a new one since, you get `409 error_score_changed`. Read the scores again and check the new one.
+
+If objectives were reported with the score, `reportedObjectives` in the response of [Get the scores](#get-the-scores) lists them. Send the ones you agree to as well:
+
+```json
+{
+	"mapIndex": 2,
+	"version": "k3x9a2",
+	"reachedObjectives": { "creatorTeam": ["sluggish"], "acceptedTeam": [] }
+}
+```
+
+What you leave out is refused, and the score still counts. The list can also have objectives that both teams have already agreed on. They stay confirmed, whether you send them again or not. Without `reachedObjectives`, nothing new is confirmed.
+
+If you send a corrected score instead of confirming, add the reported objectives you agree to. They are confirmed then, and only what you add yourself waits for the other team. Without `reachedObjectives`, the other team's report is dropped, except for what both teams have already agreed on.
+
 ### Get the scores
 
-`GET /api/v1/matches/{matchId}/scores` returns every map's score and how many maps each team has won.
+`GET /api/v1/matches/{matchId}/scores` returns every map's score and how many maps each team has won. Everyone who can [read the match](/api-reference/matches/detail) can read them.
 
 ## Game server
 
@@ -80,7 +117,7 @@ POST /api/v1/game/matches/{matchId}/scores
 }
 ```
 
-You can also add `screenshotUrls` and `playerStats` to each map.
+You can also add `screenshotUrls` and `playerStats` to each map, and `reachedObjectives` to the last one.
 
 ```json
 {

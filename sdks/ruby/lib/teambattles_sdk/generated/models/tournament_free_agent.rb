@@ -85,7 +85,7 @@ module TeamBattlesSdk
                         "note" => lambda {|n| @note = n.get_string_value() },
                         "userId" => lambda {|n| @user_id = n.get_string_value() },
                         "username" => lambda {|n| @username = n.get_string_value() },
-                        "viewerOfferStatus" => lambda {|n| @viewer_offer_status = n.get_object_value(lambda {|pn| TournamentFreeAgent::TournamentFreeAgentViewerOfferStatus.create_from_discriminator_value(pn) }) },
+                        "viewerOfferStatus" => lambda {|n| @viewer_offer_status = n.get_string_value() },
                     }
                 end
                 ## 
@@ -147,7 +147,7 @@ module TeamBattlesSdk
                     writer.write_string_value("note", @note)
                     writer.write_string_value("userId", @user_id)
                     writer.write_string_value("username", @username)
-                    writer.write_object_value("viewerOfferStatus", @viewer_offer_status)
+                    writer.write_string_value("viewerOfferStatus", @viewer_offer_status)
                 end
                 ## 
                 ## Gets the userId property value. User ID of the free agent.
@@ -181,7 +181,7 @@ module TeamBattlesSdk
                 end
                 ## 
                 ## Gets the viewerOfferStatus property value. PENDING when `viewerParticipantId` was supplied AND authorized AND that participant has an open offer to this agent; null otherwise. An unauthorized or stale `viewerParticipantId` fails soft to null rather than erroring.
-                ## @return a tournament_free_agent_viewer_offer_status
+                ## @return a string
                 ## 
                 def viewer_offer_status
                     return @viewer_offer_status
@@ -193,77 +193,6 @@ module TeamBattlesSdk
                 ## 
                 def viewer_offer_status=(value)
                     @viewer_offer_status = value
-                end
-
-                ## 
-                # Composed type wrapper for classes string, TournamentFreeAgentViewerOfferStatusMember1
-                class TournamentFreeAgentViewerOfferStatus
-                    include MicrosoftKiotaAbstractions::Parsable
-                    ## 
-                    # Composed type representation for type string
-                    @string
-                    ## 
-                    # Composed type representation for type TournamentFreeAgentViewerOfferStatusMember1
-                    @tournament_free_agent_viewer_offer_status_member1
-                    ## 
-                    ## Creates a new instance of the appropriate class based on discriminator value
-                    ## @param parse_node The parse node to use to read the discriminator value and create the object
-                    ## @return a tournament_free_agent_viewer_offer_status
-                    ## 
-                    def self.create_from_discriminator_value(parse_node)
-                        raise StandardError, 'parse_node cannot be null' if parse_node.nil?
-                        return TournamentFreeAgentViewerOfferStatus.new
-                    end
-                    ## 
-                    ## The deserialization information for the current model
-                    ## @return a i_dictionary
-                    ## 
-                    def get_field_deserializers()
-                        return {
-                            "string" => lambda {|n| @string = n.get_string_value() },
-                            "TournamentFreeAgent_viewerOfferStatusMember1" => lambda {|n| @tournament_free_agent_viewer_offer_status_member1 = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::TournamentFreeAgentViewerOfferStatusMember1.create_from_discriminator_value(pn) }) },
-                        }
-                    end
-                    ## 
-                    ## Serializes information the current object
-                    ## @param writer Serialization writer to use to serialize this model
-                    ## @return a void
-                    ## 
-                    def serialize(writer)
-                        raise StandardError, 'writer cannot be null' if writer.nil?
-                        writer.write_string_value("string", @string)
-                        writer.write_object_value("TournamentFreeAgent_viewerOfferStatusMember1", @tournament_free_agent_viewer_offer_status_member1)
-                    end
-                    ## 
-                    ## Gets the string property value. Composed type representation for type string
-                    ## @return a string
-                    ## 
-                    def string
-                        return @string
-                    end
-                    ## 
-                    ## Sets the string property value. Composed type representation for type string
-                    ## @param value Value to set for the string property.
-                    ## @return a void
-                    ## 
-                    def string=(value)
-                        @string = value
-                    end
-                    ## 
-                    ## Gets the TournamentFreeAgent_viewerOfferStatusMember1 property value. Composed type representation for type TournamentFreeAgentViewerOfferStatusMember1
-                    ## @return a tournament_free_agent_viewer_offer_status_member1
-                    ## 
-                    def tournament_free_agent_viewer_offer_status_member1
-                        return @tournament_free_agent_viewer_offer_status_member1
-                    end
-                    ## 
-                    ## Sets the TournamentFreeAgent_viewerOfferStatusMember1 property value. Composed type representation for type TournamentFreeAgentViewerOfferStatusMember1
-                    ## @param value Value to set for the TournamentFreeAgent_viewerOfferStatusMember1 property.
-                    ## @return a void
-                    ## 
-                    def tournament_free_agent_viewer_offer_status_member1=(value)
-                        @tournament_free_agent_viewer_offer_status_member1 = value
-                    end
                 end
             end
         end

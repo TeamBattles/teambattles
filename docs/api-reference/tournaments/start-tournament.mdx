@@ -16,6 +16,10 @@ openapi: "POST /tournaments/{identifier}/start"
 - **Plan:** the host needs Pro or higher. For an organization or league, that is its owner.
 - **Tournament:** put the tournament's slug in the path, not its ID
 
+## Teams that still wait
+
+Applications you have not answered are denied when the tournament starts, and the teams are told. In `SWISS`, that happens when the last round starts. Until then you can still approve them.
+
 ## Wait for the matches
 
 The response is `202` and comes back before any match exists. Matches are created afterwards, and some can fail.

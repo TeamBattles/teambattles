@@ -13,7 +13,7 @@ namespace TeamBattles.Sdk.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ApiMatchDetailResponse : IParsable
     {
-        /// <summary>Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.</summary>
+        /// <summary>One match, without its lobby code.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::TeamBattles.Sdk.Models.ApiMatchDetail? Match { get; set; }

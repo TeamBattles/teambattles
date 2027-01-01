@@ -20,7 +20,7 @@ class AttendanceRequestBuilder extends BaseRequestBuilder<AttendanceRequestBuild
     ///  [rawUrl] The raw URL to use for the request builder.
     ///  [requestAdapter] The request adapter to use to execute the requests.
     AttendanceRequestBuilder.withUrl(String rawUrl, RequestAdapter requestAdapter) : super(requestAdapter, "{+baseurl}/matches/{matchId}/attendance", {RequestInformation.rawUrlKey : rawUrl}) ;
-    /// Updates the personal API key owner's own attendance status for a match. The owner must already be rostered in the match; the platform may swap active and bench players automatically. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+    /// Updates the personal API key owner's own attendance status for a match. The owner must already be rostered in the match; until the match's start time the platform may swap active and bench players automatically. From then on (without a start time, from when the lobby code is set or both teams are marked ready) the answer only tells the team's captain and the line-up stays as it is. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
     ///  [body] Updates the API key owner's own attendance status for a match.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     Future<UpdateAttendanceResponse?> postAsync(UpdateAttendanceRequestBody body, [void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) async {
@@ -36,7 +36,7 @@ class AttendanceRequestBuilder extends BaseRequestBuilder<AttendanceRequestBuild
         };
         return await requestAdapter.send<UpdateAttendanceResponse>(requestInfo, UpdateAttendanceResponse.createFromDiscriminatorValue, errorMapping);
     }
-    /// Updates the personal API key owner's own attendance status for a match. The owner must already be rostered in the match; the platform may swap active and bench players automatically. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+    /// Updates the personal API key owner's own attendance status for a match. The owner must already be rostered in the match; until the match's start time the platform may swap active and bench players automatically. From then on (without a start time, from when the lobby code is set or both teams are marked ready) the answer only tells the team's captain and the line-up stays as it is. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
     ///  [body] Updates the API key owner's own attendance status for a match.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     RequestInformation toPostRequestInformation(UpdateAttendanceRequestBody body, [void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) {

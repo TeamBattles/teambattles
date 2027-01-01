@@ -25,7 +25,7 @@ module TeamBattlesSdk
                 # Assigned seed, if seeding has run.
                 @seed
                 ## 
-                # PENDING, APPROVED, DENIED, WITHDRAWN, or DISQUALIFIED.
+                # APPROVED or DISQUALIFIED. The hosts and the staff of the tournament also get PENDING, DENIED, WITHDRAWN and REMOVED entries.
                 @status
                 ## 
                 # Team avatar URL.
@@ -155,14 +155,14 @@ module TeamBattlesSdk
                     writer.write_string_value("teamName", @team_name)
                 end
                 ## 
-                ## Gets the status property value. PENDING, APPROVED, DENIED, WITHDRAWN, or DISQUALIFIED.
+                ## Gets the status property value. APPROVED or DISQUALIFIED. The hosts and the staff of the tournament also get PENDING, DENIED, WITHDRAWN and REMOVED entries.
                 ## @return a string
                 ## 
                 def status
                     return @status
                 end
                 ## 
-                ## Sets the status property value. PENDING, APPROVED, DENIED, WITHDRAWN, or DISQUALIFIED.
+                ## Sets the status property value. APPROVED or DISQUALIFIED. The hosts and the staff of the tournament also get PENDING, DENIED, WITHDRAWN and REMOVED entries.
                 ## @param value Value to set for the status property.
                 ## @return a void
                 ## 

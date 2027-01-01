@@ -12,7 +12,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class ApiMatchDetailResponse implements Parsable 
 {
     /**
-     * @var ApiMatchDetail|null $match Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+     * @var ApiMatchDetail|null $match One match, without its lobby code.
     */
     private ?ApiMatchDetail $match = null;
     
@@ -43,7 +43,7 @@ class ApiMatchDetailResponse implements Parsable
     }
 
     /**
-     * Gets the match property value. Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+     * Gets the match property value. One match, without its lobby code.
      * @return ApiMatchDetail|null
     */
     public function getMatch(): ?ApiMatchDetail {
@@ -68,7 +68,7 @@ class ApiMatchDetailResponse implements Parsable
     }
 
     /**
-     * Sets the match property value. Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+     * Sets the match property value. One match, without its lobby code.
      * @param ApiMatchDetail|null $value Value to set for the match property.
     */
     public function setMatch(?ApiMatchDetail $value): void {

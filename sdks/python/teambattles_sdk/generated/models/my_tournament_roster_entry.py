@@ -16,7 +16,7 @@ class MyTournamentRosterEntry(Parsable):
     added_at: Optional[float] = None
     # Participant whose roster the caller is on.
     participant_id: Optional[str] = None
-    # Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from the participants endpoint instead.
+    # Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from GET /tournaments/{identifier}/participants instead, once the team is approved.
     roster_entry_id: Optional[str] = None
     # How a player reached a participant's tournament roster.
     source: Optional[TournamentRosterSource] = None

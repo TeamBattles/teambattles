@@ -12,7 +12,7 @@ type LeagueRules struct {
     // Points configuration document for the league + game, or null if unset.
     pointsConfig i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
     // Game rules document for the league + game, or null if unset.
-    rules i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+    rules LeagueGameRulesable
     // Response generation time (ISO 8601).
     timestamp *string
 }
@@ -42,12 +42,12 @@ func (m *LeagueRules) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26
         return nil
     }
     res["rules"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+        val, err := n.GetObjectValue(CreateLeagueGameRulesFromDiscriminatorValue)
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetRules(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+            m.SetRules(val.(LeagueGameRulesable))
         }
         return nil
     }
@@ -69,8 +69,8 @@ func (m *LeagueRules) GetPointsConfig()(i878a80d2330e89d26896388a3f487eef27b0a0e
     return m.pointsConfig
 }
 // GetRules gets the rules property value. Game rules document for the league + game, or null if unset.
-// returns a UntypedNodeable when successful
-func (m *LeagueRules) GetRules()(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+// returns a LeagueGameRulesable when successful
+func (m *LeagueRules) GetRules()(LeagueGameRulesable) {
     return m.rules
 }
 // GetTimestamp gets the timestamp property value. Response generation time (ISO 8601).
@@ -105,7 +105,7 @@ func (m *LeagueRules) SetPointsConfig(value i878a80d2330e89d26896388a3f487eef27b
     m.pointsConfig = value
 }
 // SetRules sets the rules property value. Game rules document for the league + game, or null if unset.
-func (m *LeagueRules) SetRules(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)() {
+func (m *LeagueRules) SetRules(value LeagueGameRulesable)() {
     m.rules = value
 }
 // SetTimestamp sets the timestamp property value. Response generation time (ISO 8601).
@@ -115,9 +115,9 @@ func (m *LeagueRules) SetTimestamp(value *string)() {
 type LeagueRulesable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetPointsConfig()(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-    GetRules()(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+    GetRules()(LeagueGameRulesable)
     GetTimestamp()(*string)
     SetPointsConfig(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)()
-    SetRules(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)()
+    SetRules(value LeagueGameRulesable)()
     SetTimestamp(value *string)()
 }

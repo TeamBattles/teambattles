@@ -40,7 +40,7 @@ class ScoresRequestBuilder extends BaseRequestBuilder<ScoresRequestBuilder> {
         };
         return await requestAdapter.send<GameScoresResponse>(requestInfo, GameScoresResponse.createFromDiscriminatorValue, errorMapping);
     }
-    /// Submits scores for one or more maps; game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+    /// Submits scores for one or more maps; game-developer scores are auto-confirmed. A map needs a winner: one with equal scores fails with error_score_is_level. Requires the game.scores:write permission.
     ///  [body] Request body for submitting one or more map scores in a single call.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     Future<GameBatchScoresResponse?> postAsync(GameBatchScoresBody body, [void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) async {
@@ -61,7 +61,7 @@ class ScoresRequestBuilder extends BaseRequestBuilder<ScoresRequestBuilder> {
         requestInfo.headers.put('Accept', 'application/json');
         return requestInfo;
     }
-    /// Submits scores for one or more maps; game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+    /// Submits scores for one or more maps; game-developer scores are auto-confirmed. A map needs a winner: one with equal scores fails with error_score_is_level. Requires the game.scores:write permission.
     ///  [body] Request body for submitting one or more map scores in a single call.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     RequestInformation toPostRequestInformation(GameBatchScoresBody body, [void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) {

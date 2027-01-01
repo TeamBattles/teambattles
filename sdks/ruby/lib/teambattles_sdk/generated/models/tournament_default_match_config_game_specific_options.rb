@@ -5,6 +5,8 @@ require_relative './models'
 module TeamBattlesSdk
     module Generated
         module Models
+            ## 
+            # Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
             class TournamentDefaultMatchConfigGameSpecificOptions
                 include MicrosoftKiotaAbstractions::AdditionalDataHolder, MicrosoftKiotaAbstractions::Parsable
                 ## 

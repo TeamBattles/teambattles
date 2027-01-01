@@ -28,7 +28,7 @@ class OrganizationsRequestBuilder extends BaseRequestBuilder<OrganizationsReques
     ///  [rawUrl] The raw URL to use for the request builder.
     ///  [requestAdapter] The request adapter to use to execute the requests.
     OrganizationsRequestBuilder.withUrl(String rawUrl, RequestAdapter requestAdapter) : super(requestAdapter, "{+baseurl}/leaderboards/organizations{?gameSlug*,limit*,sortBy*}", {RequestInformation.rawUrlKey : rawUrl}) ;
-    /// Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+    /// Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     Future<OrganizationLeaderboardResponse?> getAsync([void Function(RequestConfiguration<OrganizationsRequestBuilderGetQueryParameters>)? requestConfiguration]) async {
         var requestInfo = toGetRequestInformation(requestConfiguration);
@@ -42,7 +42,7 @@ class OrganizationsRequestBuilder extends BaseRequestBuilder<OrganizationsReques
         };
         return await requestAdapter.send<OrganizationLeaderboardResponse>(requestInfo, OrganizationLeaderboardResponse.createFromDiscriminatorValue, errorMapping);
     }
-    /// Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+    /// Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     RequestInformation toGetRequestInformation([void Function(RequestConfiguration<OrganizationsRequestBuilderGetQueryParameters>)? requestConfiguration]) {
         var requestInfo = RequestInformation(httpMethod : HttpMethod.get, urlTemplate : urlTemplate, pathParameters :  pathParameters);

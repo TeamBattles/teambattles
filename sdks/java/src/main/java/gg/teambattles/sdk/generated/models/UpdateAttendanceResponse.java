@@ -9,6 +9,10 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class UpdateAttendanceResponse implements Parsable {
     /**
+     * True when the answer was saved and the captain told, but nobody was swapped because the match may have begun.
+     */
+    private Boolean lineUpStays;
+    /**
      * The message property
      */
     private String message;
@@ -44,13 +48,22 @@ public class UpdateAttendanceResponse implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
+        deserializerMap.put("lineUpStays", (n) -> { this.setLineUpStays(n.getBooleanValue()); });
         deserializerMap.put("message", (n) -> { this.setMessage(n.getStringValue()); });
         deserializerMap.put("reclaimedSpot", (n) -> { this.setReclaimedSpot(n.getBooleanValue()); });
         deserializerMap.put("replacedBy", (n) -> { this.setReplacedBy(n.getStringValue()); });
         deserializerMap.put("success", (n) -> { this.setSuccess(n.getBooleanValue()); });
         deserializerMap.put("timestamp", (n) -> { this.setTimestamp(n.getStringValue()); });
         return deserializerMap;
+    }
+    /**
+     * Gets the lineUpStays property value. True when the answer was saved and the captain told, but nobody was swapped because the match may have begun.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getLineUpStays() {
+        return this.lineUpStays;
     }
     /**
      * Gets the message property value. The message property
@@ -98,11 +111,19 @@ public class UpdateAttendanceResponse implements Parsable {
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
+        writer.writeBooleanValue("lineUpStays", this.getLineUpStays());
         writer.writeStringValue("message", this.getMessage());
         writer.writeBooleanValue("reclaimedSpot", this.getReclaimedSpot());
         writer.writeStringValue("replacedBy", this.getReplacedBy());
         writer.writeBooleanValue("success", this.getSuccess());
         writer.writeStringValue("timestamp", this.getTimestamp());
+    }
+    /**
+     * Sets the lineUpStays property value. True when the answer was saved and the captain told, but nobody was swapped because the match may have begun.
+     * @param value Value to set for the lineUpStays property.
+     */
+    public void setLineUpStays(@jakarta.annotation.Nullable final Boolean value) {
+        this.lineUpStays = value;
     }
     /**
      * Sets the message property value. The message property

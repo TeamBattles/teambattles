@@ -16,7 +16,7 @@ module TeamBattlesSdk
                 # The acceptedTeamScore property
                 @accepted_team_score
                 ## 
-                # Number of maps in the series (1, 3, 5, or 7).
+                # Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
                 @best_of
                 ## 
                 # Completion time (ISO 8601).
@@ -49,6 +49,9 @@ module TeamBattlesSdk
                 # Losing team ID once the match completes.
                 @loser_team_id
                 ## 
+                # The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+                @reached_objectives
+                ## 
                 # Scheduled start time (ISO 8601).
                 @scheduled_at
                 ## 
@@ -77,7 +80,7 @@ module TeamBattlesSdk
                 end
                 ## 
                 ## Gets the acceptedTeamScore property value. The acceptedTeamScore property
-                ## @return a game_match_detail_accepted_team_score
+                ## @return a integer
                 ## 
                 def accepted_team_score
                     return @accepted_team_score
@@ -91,14 +94,14 @@ module TeamBattlesSdk
                     @accepted_team_score = value
                 end
                 ## 
-                ## Gets the bestOf property value. Number of maps in the series (1, 3, 5, or 7).
+                ## Gets the bestOf property value. Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
                 ## @return a integer
                 ## 
                 def best_of
                     return @best_of
                 end
                 ## 
-                ## Sets the bestOf property value. Number of maps in the series (1, 3, 5, or 7).
+                ## Sets the bestOf property value. Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
                 ## @param value Value to set for the bestOf property.
                 ## @return a void
                 ## 
@@ -161,7 +164,7 @@ module TeamBattlesSdk
                 end
                 ## 
                 ## Gets the creatorTeamScore property value. The creatorTeamScore property
-                ## @return a game_match_detail_creator_team_score
+                ## @return a integer
                 ## 
                 def creator_team_score
                     return @creator_team_score
@@ -211,18 +214,19 @@ module TeamBattlesSdk
                 def get_field_deserializers()
                     return {
                         "acceptedTeam" => lambda {|n| @accepted_team = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::GameDetailTeam.create_from_discriminator_value(pn) }) },
-                        "acceptedTeamScore" => lambda {|n| @accepted_team_score = n.get_object_value(lambda {|pn| GameMatchDetail::GameMatchDetailAcceptedTeamScore.create_from_discriminator_value(pn) }) },
+                        "acceptedTeamScore" => lambda {|n| @accepted_team_score = n.get_number_value() },
                         "bestOf" => lambda {|n| @best_of = n.get_number_value() },
                         "completedAt" => lambda {|n| @completed_at = n.get_string_value() },
                         "createdAt" => lambda {|n| @created_at = n.get_string_value() },
                         "creatorTeam" => lambda {|n| @creator_team = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::GameDetailTeam.create_from_discriminator_value(pn) }) },
-                        "creatorTeamScore" => lambda {|n| @creator_team_score = n.get_object_value(lambda {|pn| GameMatchDetail::GameMatchDetailCreatorTeamScore.create_from_discriminator_value(pn) }) },
+                        "creatorTeamScore" => lambda {|n| @creator_team_score = n.get_number_value() },
                         "gameId" => lambda {|n| @game_id = n.get_string_value() },
                         "gameMode" => lambda {|n| @game_mode = n.get_string_value() },
                         "id" => lambda {|n| @id = n.get_string_value() },
                         "leagueId" => lambda {|n| @league_id = n.get_string_value() },
                         "leagueSeasonId" => lambda {|n| @league_season_id = n.get_string_value() },
                         "loserTeamId" => lambda {|n| @loser_team_id = n.get_string_value() },
+                        "reachedObjectives" => lambda {|n| @reached_objectives = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::ReachedObjectivesOutput.create_from_discriminator_value(pn) }) },
                         "scheduledAt" => lambda {|n| @scheduled_at = n.get_string_value() },
                         "startedAt" => lambda {|n| @started_at = n.get_string_value() },
                         "status" => lambda {|n| @status = n.get_enum_value(TeamBattlesSdk::Generated::Models::MatchStatus) },
@@ -290,6 +294,21 @@ module TeamBattlesSdk
                     @loser_team_id = value
                 end
                 ## 
+                ## Gets the reachedObjectives property value. The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+                ## @return a reached_objectives_output
+                ## 
+                def reached_objectives
+                    return @reached_objectives
+                end
+                ## 
+                ## Sets the reachedObjectives property value. The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+                ## @param value Value to set for the reachedObjectives property.
+                ## @return a void
+                ## 
+                def reached_objectives=(value)
+                    @reached_objectives = value
+                end
+                ## 
                 ## Gets the scheduledAt property value. Scheduled start time (ISO 8601).
                 ## @return a string
                 ## 
@@ -312,18 +331,19 @@ module TeamBattlesSdk
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_object_value("acceptedTeam", @accepted_team)
-                    writer.write_object_value("acceptedTeamScore", @accepted_team_score)
+                    writer.write_number_value("acceptedTeamScore", @accepted_team_score)
                     writer.write_number_value("bestOf", @best_of)
                     writer.write_string_value("completedAt", @completed_at)
                     writer.write_string_value("createdAt", @created_at)
                     writer.write_object_value("creatorTeam", @creator_team)
-                    writer.write_object_value("creatorTeamScore", @creator_team_score)
+                    writer.write_number_value("creatorTeamScore", @creator_team_score)
                     writer.write_string_value("gameId", @game_id)
                     writer.write_string_value("gameMode", @game_mode)
                     writer.write_string_value("id", @id)
                     writer.write_string_value("leagueId", @league_id)
                     writer.write_string_value("leagueSeasonId", @league_season_id)
                     writer.write_string_value("loserTeamId", @loser_team_id)
+                    writer.write_object_value("reachedObjectives", @reached_objectives)
                     writer.write_string_value("scheduledAt", @scheduled_at)
                     writer.write_string_value("startedAt", @started_at)
                     writer.write_enum_value("status", @status)
@@ -373,148 +393,6 @@ module TeamBattlesSdk
                 ## 
                 def winner_team_id=(value)
                     @winner_team_id = value
-                end
-
-                ## 
-                # Composed type wrapper for classes GameMatchDetailAcceptedTeamScoreMember1, number
-                class GameMatchDetailAcceptedTeamScore
-                    include MicrosoftKiotaAbstractions::Parsable
-                    ## 
-                    # Composed type representation for type GameMatchDetailAcceptedTeamScoreMember1
-                    @game_match_detail_accepted_team_score_member1
-                    ## 
-                    # Composed type representation for type number
-                    @integer
-                    ## 
-                    ## Creates a new instance of the appropriate class based on discriminator value
-                    ## @param parse_node The parse node to use to read the discriminator value and create the object
-                    ## @return a game_match_detail_accepted_team_score
-                    ## 
-                    def self.create_from_discriminator_value(parse_node)
-                        raise StandardError, 'parse_node cannot be null' if parse_node.nil?
-                        return GameMatchDetailAcceptedTeamScore.new
-                    end
-                    ## 
-                    ## Gets the GameMatchDetail_acceptedTeamScoreMember1 property value. Composed type representation for type GameMatchDetailAcceptedTeamScoreMember1
-                    ## @return a game_match_detail_accepted_team_score_member1
-                    ## 
-                    def game_match_detail_accepted_team_score_member1
-                        return @game_match_detail_accepted_team_score_member1
-                    end
-                    ## 
-                    ## Sets the GameMatchDetail_acceptedTeamScoreMember1 property value. Composed type representation for type GameMatchDetailAcceptedTeamScoreMember1
-                    ## @param value Value to set for the GameMatchDetail_acceptedTeamScoreMember1 property.
-                    ## @return a void
-                    ## 
-                    def game_match_detail_accepted_team_score_member1=(value)
-                        @game_match_detail_accepted_team_score_member1 = value
-                    end
-                    ## 
-                    ## The deserialization information for the current model
-                    ## @return a i_dictionary
-                    ## 
-                    def get_field_deserializers()
-                        return {
-                            "GameMatchDetail_acceptedTeamScoreMember1" => lambda {|n| @game_match_detail_accepted_team_score_member1 = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::GameMatchDetailAcceptedTeamScoreMember1.create_from_discriminator_value(pn) }) },
-                            "integer" => lambda {|n| @integer = n.get_number_value() },
-                        }
-                    end
-                    ## 
-                    ## Gets the integer property value. Composed type representation for type number
-                    ## @return a integer
-                    ## 
-                    def integer
-                        return @integer
-                    end
-                    ## 
-                    ## Sets the integer property value. Composed type representation for type number
-                    ## @param value Value to set for the integer property.
-                    ## @return a void
-                    ## 
-                    def integer=(value)
-                        @integer = value
-                    end
-                    ## 
-                    ## Serializes information the current object
-                    ## @param writer Serialization writer to use to serialize this model
-                    ## @return a void
-                    ## 
-                    def serialize(writer)
-                        raise StandardError, 'writer cannot be null' if writer.nil?
-                        writer.write_object_value("GameMatchDetail_acceptedTeamScoreMember1", @game_match_detail_accepted_team_score_member1)
-                        writer.write_number_value("integer", @integer)
-                    end
-                end
-
-                ## 
-                # Composed type wrapper for classes GameMatchDetailCreatorTeamScoreMember1, number
-                class GameMatchDetailCreatorTeamScore
-                    include MicrosoftKiotaAbstractions::Parsable
-                    ## 
-                    # Composed type representation for type GameMatchDetailCreatorTeamScoreMember1
-                    @game_match_detail_creator_team_score_member1
-                    ## 
-                    # Composed type representation for type number
-                    @integer
-                    ## 
-                    ## Creates a new instance of the appropriate class based on discriminator value
-                    ## @param parse_node The parse node to use to read the discriminator value and create the object
-                    ## @return a game_match_detail_creator_team_score
-                    ## 
-                    def self.create_from_discriminator_value(parse_node)
-                        raise StandardError, 'parse_node cannot be null' if parse_node.nil?
-                        return GameMatchDetailCreatorTeamScore.new
-                    end
-                    ## 
-                    ## Gets the GameMatchDetail_creatorTeamScoreMember1 property value. Composed type representation for type GameMatchDetailCreatorTeamScoreMember1
-                    ## @return a game_match_detail_creator_team_score_member1
-                    ## 
-                    def game_match_detail_creator_team_score_member1
-                        return @game_match_detail_creator_team_score_member1
-                    end
-                    ## 
-                    ## Sets the GameMatchDetail_creatorTeamScoreMember1 property value. Composed type representation for type GameMatchDetailCreatorTeamScoreMember1
-                    ## @param value Value to set for the GameMatchDetail_creatorTeamScoreMember1 property.
-                    ## @return a void
-                    ## 
-                    def game_match_detail_creator_team_score_member1=(value)
-                        @game_match_detail_creator_team_score_member1 = value
-                    end
-                    ## 
-                    ## The deserialization information for the current model
-                    ## @return a i_dictionary
-                    ## 
-                    def get_field_deserializers()
-                        return {
-                            "GameMatchDetail_creatorTeamScoreMember1" => lambda {|n| @game_match_detail_creator_team_score_member1 = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::GameMatchDetailCreatorTeamScoreMember1.create_from_discriminator_value(pn) }) },
-                            "integer" => lambda {|n| @integer = n.get_number_value() },
-                        }
-                    end
-                    ## 
-                    ## Gets the integer property value. Composed type representation for type number
-                    ## @return a integer
-                    ## 
-                    def integer
-                        return @integer
-                    end
-                    ## 
-                    ## Sets the integer property value. Composed type representation for type number
-                    ## @param value Value to set for the integer property.
-                    ## @return a void
-                    ## 
-                    def integer=(value)
-                        @integer = value
-                    end
-                    ## 
-                    ## Serializes information the current object
-                    ## @param writer Serialization writer to use to serialize this model
-                    ## @return a void
-                    ## 
-                    def serialize(writer)
-                        raise StandardError, 'writer cannot be null' if writer.nil?
-                        writer.write_object_value("GameMatchDetail_creatorTeamScoreMember1", @game_match_detail_creator_team_score_member1)
-                        writer.write_number_value("integer", @integer)
-                    end
                 end
             end
         end

@@ -6,7 +6,7 @@ module TeamBattlesSdk
     module Generated
         module Models
             ## 
-            # Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+            # One match, without its lobby code.
             class ApiMatchDetail
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
@@ -51,6 +51,9 @@ module TeamBattlesSdk
                 ## 
                 # The publishStatus property
                 @publish_status
+                ## 
+                # The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+                @reached_objectives
                 ## 
                 # The region property
                 @region
@@ -224,6 +227,7 @@ module TeamBattlesSdk
                         "matchType" => lambda {|n| @match_type = n.get_string_value() },
                         "platform" => lambda {|n| @platform = n.get_string_value() },
                         "publishStatus" => lambda {|n| @publish_status = n.get_string_value() },
+                        "reachedObjectives" => lambda {|n| @reached_objectives = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::ReachedObjectivesOutput.create_from_discriminator_value(pn) }) },
                         "region" => lambda {|n| @region = n.get_string_value() },
                         "scheduledAt" => lambda {|n| @scheduled_at = n.get_string_value() },
                         "selectedMaps" => lambda {|n| @selected_maps = n.get_collection_of_primitive_values(String) },
@@ -325,6 +329,21 @@ module TeamBattlesSdk
                     @publish_status = value
                 end
                 ## 
+                ## Gets the reachedObjectives property value. The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+                ## @return a reached_objectives_output
+                ## 
+                def reached_objectives
+                    return @reached_objectives
+                end
+                ## 
+                ## Sets the reachedObjectives property value. The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+                ## @param value Value to set for the reachedObjectives property.
+                ## @return a void
+                ## 
+                def reached_objectives=(value)
+                    @reached_objectives = value
+                end
+                ## 
                 ## Gets the region property value. The region property
                 ## @return a string
                 ## 
@@ -405,6 +424,7 @@ module TeamBattlesSdk
                     writer.write_string_value("matchType", @match_type)
                     writer.write_string_value("platform", @platform)
                     writer.write_string_value("publishStatus", @publish_status)
+                    writer.write_object_value("reachedObjectives", @reached_objectives)
                     writer.write_string_value("region", @region)
                     writer.write_string_value("scheduledAt", @scheduled_at)
                     writer.write_collection_of_primitive_values("selectedMaps", @selected_maps)

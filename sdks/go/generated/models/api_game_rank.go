@@ -11,108 +11,24 @@ import (
 type ApiGameRank struct {
     // When the rank was first recorded.
     createdAt *string
-    // Game definition ID this rank belongs to.
+    // The game of this rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
     gameId *string
     // Game rank row ID.
     id *string
     // Whether the player is in the Top 250 ladder.
     isTop250 *bool
-    // Game mode / playlist the rank is tracked for.
+    // The `id` of the playlist the rank is for.
     mode *string
     // Origin of the rank: manual entry or an API push.
     source *ApiGameRank_source
     // Skill rating, when set.
     sr *float64
     // Top 250 ladder position (1-250), when applicable.
-    top250Rank ApiGameRank_ApiGameRank_top250Rankable
+    top250Rank *int32
     // When the rank was last updated.
     updatedAt *string
     // Current win streak count.
     winstreak *int32
-}
-// ApiGameRank_ApiGameRank_top250Rank composed type wrapper for classes ApiGameRank_top250RankMember1able, int32
-type ApiGameRank_ApiGameRank_top250Rank struct {
-    // Composed type representation for type ApiGameRank_top250RankMember1able
-    apiGameRank_top250RankMember1 ApiGameRank_top250RankMember1able
-    // Composed type representation for type int32
-    integer *int32
-}
-// NewApiGameRank_ApiGameRank_top250Rank instantiates a new ApiGameRank_ApiGameRank_top250Rank and sets the default values.
-func NewApiGameRank_ApiGameRank_top250Rank()(*ApiGameRank_ApiGameRank_top250Rank) {
-    m := &ApiGameRank_ApiGameRank_top250Rank{
-    }
-    return m
-}
-// CreateApiGameRank_ApiGameRank_top250RankFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateApiGameRank_ApiGameRank_top250RankFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewApiGameRank_ApiGameRank_top250Rank()
-    if parseNode != nil {
-        if val, err := parseNode.GetInt32Value(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetInteger(val)
-        } else if val, err := parseNode.GetObjectValue(CreateApiGameRank_top250RankMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ApiGameRank_top250RankMember1able); ok {
-                result.SetApiGameRankTop250RankMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetApiGameRankTop250RankMember1 gets the ApiGameRank_top250RankMember1 property value. Composed type representation for type ApiGameRank_top250RankMember1able
-// returns a ApiGameRank_top250RankMember1able when successful
-func (m *ApiGameRank_ApiGameRank_top250Rank) GetApiGameRankTop250RankMember1()(ApiGameRank_top250RankMember1able) {
-    return m.apiGameRank_top250RankMember1
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ApiGameRank_ApiGameRank_top250Rank) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetInteger gets the integer property value. Composed type representation for type int32
-// returns a *int32 when successful
-func (m *ApiGameRank_ApiGameRank_top250Rank) GetInteger()(*int32) {
-    return m.integer
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *ApiGameRank_ApiGameRank_top250Rank) GetIsComposedType()(bool) {
-    return true
-}
-// Serialize serializes information the current object
-func (m *ApiGameRank_ApiGameRank_top250Rank) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetInteger() != nil {
-        err := writer.WriteInt32Value("", m.GetInteger())
-        if err != nil {
-            return err
-        }
-    } else if m.GetApiGameRankTop250RankMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetApiGameRankTop250RankMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetApiGameRankTop250RankMember1 sets the ApiGameRank_top250RankMember1 property value. Composed type representation for type ApiGameRank_top250RankMember1able
-func (m *ApiGameRank_ApiGameRank_top250Rank) SetApiGameRankTop250RankMember1(value ApiGameRank_top250RankMember1able)() {
-    m.apiGameRank_top250RankMember1 = value
-}
-// SetInteger sets the integer property value. Composed type representation for type int32
-func (m *ApiGameRank_ApiGameRank_top250Rank) SetInteger(value *int32)() {
-    m.integer = value
-}
-type ApiGameRank_ApiGameRank_top250Rankable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetApiGameRankTop250RankMember1()(ApiGameRank_top250RankMember1able)
-    GetInteger()(*int32)
-    SetApiGameRankTop250RankMember1(value ApiGameRank_top250RankMember1able)()
-    SetInteger(value *int32)()
 }
 // NewApiGameRank instantiates a new ApiGameRank and sets the default values.
 func NewApiGameRank()(*ApiGameRank) {
@@ -205,12 +121,12 @@ func (m *ApiGameRank) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26
         return nil
     }
     res["top250Rank"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateApiGameRank_ApiGameRank_top250RankFromDiscriminatorValue)
+        val, err := n.GetInt32Value()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetTop250Rank(val.(ApiGameRank_ApiGameRank_top250Rankable))
+            m.SetTop250Rank(val)
         }
         return nil
     }
@@ -236,7 +152,7 @@ func (m *ApiGameRank) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26
     }
     return res
 }
-// GetGameId gets the gameId property value. Game definition ID this rank belongs to.
+// GetGameId gets the gameId property value. The game of this rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
 // returns a *string when successful
 func (m *ApiGameRank) GetGameId()(*string) {
     return m.gameId
@@ -251,7 +167,7 @@ func (m *ApiGameRank) GetId()(*string) {
 func (m *ApiGameRank) GetIsTop250()(*bool) {
     return m.isTop250
 }
-// GetMode gets the mode property value. Game mode / playlist the rank is tracked for.
+// GetMode gets the mode property value. The `id` of the playlist the rank is for.
 // returns a *string when successful
 func (m *ApiGameRank) GetMode()(*string) {
     return m.mode
@@ -267,8 +183,8 @@ func (m *ApiGameRank) GetSr()(*float64) {
     return m.sr
 }
 // GetTop250Rank gets the top250Rank property value. Top 250 ladder position (1-250), when applicable.
-// returns a ApiGameRank_ApiGameRank_top250Rankable when successful
-func (m *ApiGameRank) GetTop250Rank()(ApiGameRank_ApiGameRank_top250Rankable) {
+// returns a *int32 when successful
+func (m *ApiGameRank) GetTop250Rank()(*int32) {
     return m.top250Rank
 }
 // GetUpdatedAt gets the updatedAt property value. When the rank was last updated.
@@ -327,7 +243,7 @@ func (m *ApiGameRank) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6
         }
     }
     {
-        err := writer.WriteObjectValue("top250Rank", m.GetTop250Rank())
+        err := writer.WriteInt32Value("top250Rank", m.GetTop250Rank())
         if err != nil {
             return err
         }
@@ -350,7 +266,7 @@ func (m *ApiGameRank) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6
 func (m *ApiGameRank) SetCreatedAt(value *string)() {
     m.createdAt = value
 }
-// SetGameId sets the gameId property value. Game definition ID this rank belongs to.
+// SetGameId sets the gameId property value. The game of this rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
 func (m *ApiGameRank) SetGameId(value *string)() {
     m.gameId = value
 }
@@ -362,7 +278,7 @@ func (m *ApiGameRank) SetId(value *string)() {
 func (m *ApiGameRank) SetIsTop250(value *bool)() {
     m.isTop250 = value
 }
-// SetMode sets the mode property value. Game mode / playlist the rank is tracked for.
+// SetMode sets the mode property value. The `id` of the playlist the rank is for.
 func (m *ApiGameRank) SetMode(value *string)() {
     m.mode = value
 }
@@ -375,7 +291,7 @@ func (m *ApiGameRank) SetSr(value *float64)() {
     m.sr = value
 }
 // SetTop250Rank sets the top250Rank property value. Top 250 ladder position (1-250), when applicable.
-func (m *ApiGameRank) SetTop250Rank(value ApiGameRank_ApiGameRank_top250Rankable)() {
+func (m *ApiGameRank) SetTop250Rank(value *int32)() {
     m.top250Rank = value
 }
 // SetUpdatedAt sets the updatedAt property value. When the rank was last updated.
@@ -395,7 +311,7 @@ type ApiGameRankable interface {
     GetMode()(*string)
     GetSource()(*ApiGameRank_source)
     GetSr()(*float64)
-    GetTop250Rank()(ApiGameRank_ApiGameRank_top250Rankable)
+    GetTop250Rank()(*int32)
     GetUpdatedAt()(*string)
     GetWinstreak()(*int32)
     SetCreatedAt(value *string)()
@@ -405,7 +321,7 @@ type ApiGameRankable interface {
     SetMode(value *string)()
     SetSource(value *ApiGameRank_source)()
     SetSr(value *float64)()
-    SetTop250Rank(value ApiGameRank_ApiGameRank_top250Rankable)()
+    SetTop250Rank(value *int32)()
     SetUpdatedAt(value *string)()
     SetWinstreak(value *int32)()
 }

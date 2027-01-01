@@ -84,7 +84,7 @@ class WithMatchItemRequestBuilder extends BaseRequestBuilder<WithMatchItemReques
     ///  [rawUrl] The raw URL to use for the request builder.
     ///  [requestAdapter] The request adapter to use to execute the requests.
     WithMatchItemRequestBuilder.withUrl(String rawUrl, RequestAdapter requestAdapter) : super(requestAdapter, "{+baseurl}/matches/{matchId}", {RequestInformation.rawUrlKey : rawUrl}) ;
-    /// Returns a participant-gated match detail projection. Lobby codes and raw match documents are intentionally omitted. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
+    /// Returns one match, without its lobby code. The key owner must be an active member of one of the match's two teams, a free agent whom one of them drafted for the tournament and who is in the line-up of this match, or the owner of one team's organization. An open challenge can also be read by the members of the challenged team and the owner of its organization, and a draft only by a captain or co-captain of the team that made it or the owner of that team's organization. Everybody else receives 403 error_not_match_participant. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     Future<ApiMatchDetailResponse?> getAsync([void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) async {
         var requestInfo = toGetRequestInformation(requestConfiguration);
@@ -97,7 +97,7 @@ class WithMatchItemRequestBuilder extends BaseRequestBuilder<WithMatchItemReques
         };
         return await requestAdapter.send<ApiMatchDetailResponse>(requestInfo, ApiMatchDetailResponse.createFromDiscriminatorValue, errorMapping);
     }
-    /// Returns a participant-gated match detail projection. Lobby codes and raw match documents are intentionally omitted. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
+    /// Returns one match, without its lobby code. The key owner must be an active member of one of the match's two teams, a free agent whom one of them drafted for the tournament and who is in the line-up of this match, or the owner of one team's organization. An open challenge can also be read by the members of the challenged team and the owner of its organization, and a draft only by a captain or co-captain of the team that made it or the owner of that team's organization. Everybody else receives 403 error_not_match_participant. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     RequestInformation toGetRequestInformation([void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) {
         var requestInfo = RequestInformation(httpMethod : HttpMethod.get, urlTemplate : urlTemplate, pathParameters :  pathParameters);

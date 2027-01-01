@@ -30,93 +30,9 @@ type WebhookDelivery struct {
     // Lifecycle status of one logical delivery (endpoint x idempotency id).
     status *WebhookDelivery_status
     // Last HTTP response status, or null.
-    statusCode WebhookDelivery_WebhookDelivery_statusCodeable
+    statusCode *int32
     // Last update epoch ms.
     updatedAt *float64
-}
-// WebhookDelivery_WebhookDelivery_statusCode composed type wrapper for classes int32, WebhookDelivery_statusCodeMember1able
-type WebhookDelivery_WebhookDelivery_statusCode struct {
-    // Composed type representation for type int32
-    integer *int32
-    // Composed type representation for type WebhookDelivery_statusCodeMember1able
-    webhookDelivery_statusCodeMember1 WebhookDelivery_statusCodeMember1able
-}
-// NewWebhookDelivery_WebhookDelivery_statusCode instantiates a new WebhookDelivery_WebhookDelivery_statusCode and sets the default values.
-func NewWebhookDelivery_WebhookDelivery_statusCode()(*WebhookDelivery_WebhookDelivery_statusCode) {
-    m := &WebhookDelivery_WebhookDelivery_statusCode{
-    }
-    return m
-}
-// CreateWebhookDelivery_WebhookDelivery_statusCodeFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateWebhookDelivery_WebhookDelivery_statusCodeFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewWebhookDelivery_WebhookDelivery_statusCode()
-    if parseNode != nil {
-        if val, err := parseNode.GetInt32Value(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetInteger(val)
-        } else if val, err := parseNode.GetObjectValue(CreateWebhookDelivery_statusCodeMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(WebhookDelivery_statusCodeMember1able); ok {
-                result.SetWebhookDeliveryStatusCodeMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *WebhookDelivery_WebhookDelivery_statusCode) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetInteger gets the integer property value. Composed type representation for type int32
-// returns a *int32 when successful
-func (m *WebhookDelivery_WebhookDelivery_statusCode) GetInteger()(*int32) {
-    return m.integer
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *WebhookDelivery_WebhookDelivery_statusCode) GetIsComposedType()(bool) {
-    return true
-}
-// GetWebhookDeliveryStatusCodeMember1 gets the WebhookDelivery_statusCodeMember1 property value. Composed type representation for type WebhookDelivery_statusCodeMember1able
-// returns a WebhookDelivery_statusCodeMember1able when successful
-func (m *WebhookDelivery_WebhookDelivery_statusCode) GetWebhookDeliveryStatusCodeMember1()(WebhookDelivery_statusCodeMember1able) {
-    return m.webhookDelivery_statusCodeMember1
-}
-// Serialize serializes information the current object
-func (m *WebhookDelivery_WebhookDelivery_statusCode) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetInteger() != nil {
-        err := writer.WriteInt32Value("", m.GetInteger())
-        if err != nil {
-            return err
-        }
-    } else if m.GetWebhookDeliveryStatusCodeMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetWebhookDeliveryStatusCodeMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetInteger sets the integer property value. Composed type representation for type int32
-func (m *WebhookDelivery_WebhookDelivery_statusCode) SetInteger(value *int32)() {
-    m.integer = value
-}
-// SetWebhookDeliveryStatusCodeMember1 sets the WebhookDelivery_statusCodeMember1 property value. Composed type representation for type WebhookDelivery_statusCodeMember1able
-func (m *WebhookDelivery_WebhookDelivery_statusCode) SetWebhookDeliveryStatusCodeMember1(value WebhookDelivery_statusCodeMember1able)() {
-    m.webhookDelivery_statusCodeMember1 = value
-}
-type WebhookDelivery_WebhookDelivery_statusCodeable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetInteger()(*int32)
-    GetWebhookDeliveryStatusCodeMember1()(WebhookDelivery_statusCodeMember1able)
-    SetInteger(value *int32)()
-    SetWebhookDeliveryStatusCodeMember1(value WebhookDelivery_statusCodeMember1able)()
 }
 // NewWebhookDelivery instantiates a new WebhookDelivery and sets the default values.
 func NewWebhookDelivery()(*WebhookDelivery) {
@@ -259,12 +175,12 @@ func (m *WebhookDelivery) GetFieldDeserializers()(map[string]func(i878a80d2330e8
         return nil
     }
     res["statusCode"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateWebhookDelivery_WebhookDelivery_statusCodeFromDiscriminatorValue)
+        val, err := n.GetInt32Value()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetStatusCode(val.(WebhookDelivery_WebhookDelivery_statusCodeable))
+            m.SetStatusCode(val)
         }
         return nil
     }
@@ -306,8 +222,8 @@ func (m *WebhookDelivery) GetStatus()(*WebhookDelivery_status) {
     return m.status
 }
 // GetStatusCode gets the statusCode property value. Last HTTP response status, or null.
-// returns a WebhookDelivery_WebhookDelivery_statusCodeable when successful
-func (m *WebhookDelivery) GetStatusCode()(WebhookDelivery_WebhookDelivery_statusCodeable) {
+// returns a *int32 when successful
+func (m *WebhookDelivery) GetStatusCode()(*int32) {
     return m.statusCode
 }
 // GetUpdatedAt gets the updatedAt property value. Last update epoch ms.
@@ -379,7 +295,7 @@ func (m *WebhookDelivery) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0
         }
     }
     {
-        err := writer.WriteObjectValue("statusCode", m.GetStatusCode())
+        err := writer.WriteInt32Value("statusCode", m.GetStatusCode())
         if err != nil {
             return err
         }
@@ -433,7 +349,7 @@ func (m *WebhookDelivery) SetStatus(value *WebhookDelivery_status)() {
     m.status = value
 }
 // SetStatusCode sets the statusCode property value. Last HTTP response status, or null.
-func (m *WebhookDelivery) SetStatusCode(value WebhookDelivery_WebhookDelivery_statusCodeable)() {
+func (m *WebhookDelivery) SetStatusCode(value *int32)() {
     m.statusCode = value
 }
 // SetUpdatedAt sets the updatedAt property value. Last update epoch ms.
@@ -452,7 +368,7 @@ type WebhookDeliveryable interface {
     GetIsTest()(*bool)
     GetNextAttemptAt()(*float64)
     GetStatus()(*WebhookDelivery_status)
-    GetStatusCode()(WebhookDelivery_WebhookDelivery_statusCodeable)
+    GetStatusCode()(*int32)
     GetUpdatedAt()(*float64)
     SetAttemptCount(value *int32)()
     SetCreatedAt(value *float64)()
@@ -464,6 +380,6 @@ type WebhookDeliveryable interface {
     SetIsTest(value *bool)()
     SetNextAttemptAt(value *float64)()
     SetStatus(value *WebhookDelivery_status)()
-    SetStatusCode(value WebhookDelivery_WebhookDelivery_statusCodeable)()
+    SetStatusCode(value *int32)()
     SetUpdatedAt(value *float64)()
 }

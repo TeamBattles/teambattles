@@ -1,5 +1,6 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
+import './league_game_rules.dart';
 
 /// auto generated
 /// Game rules and points config for a league.
@@ -7,7 +8,7 @@ class LeagueRules implements Parsable {
     ///  Points configuration document for the league + game, or null if unset.
     UntypedNode? pointsConfig;
     ///  Game rules document for the league + game, or null if unset.
-    UntypedNode? rules;
+    LeagueGameRules? rules;
     ///  Response generation time (ISO 8601).
     String? timestamp;
     /// Creates a new instance of the appropriate class based on discriminator value
@@ -20,7 +21,7 @@ class LeagueRules implements Parsable {
     Map<String, void Function(ParseNode)> getFieldDeserializers() {
         var deserializerMap = <String, void Function(ParseNode)>{};
         deserializerMap['pointsConfig'] = (node) => pointsConfig = node.getObjectValue<UntypedNode>(UntypedNode.createFromDiscriminatorValue);
-        deserializerMap['rules'] = (node) => rules = node.getObjectValue<UntypedNode>(UntypedNode.createFromDiscriminatorValue);
+        deserializerMap['rules'] = (node) => rules = node.getObjectValue<LeagueGameRules>(LeagueGameRules.createFromDiscriminatorValue);
         deserializerMap['timestamp'] = (node) => timestamp = node.getStringValue();
         return deserializerMap;
     }
@@ -29,7 +30,7 @@ class LeagueRules implements Parsable {
     @override
     void serialize(SerializationWriter writer) {
         writer.writeObjectValue<UntypedNode>('pointsConfig', pointsConfig);
-        writer.writeObjectValue<UntypedNode>('rules', rules);
+        writer.writeObjectValue<LeagueGameRules>('rules', rules);
         writer.writeStringValue('timestamp', timestamp);
     }
 }

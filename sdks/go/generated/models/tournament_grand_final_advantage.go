@@ -11,7 +11,7 @@ import (
 type TournamentGrandFinalAdvantage struct {
     // Which advantage the winners-bracket champion carries into the grand final.
     typeEscaped *TournamentGrandFinalAdvantage_type
-    // Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing.
+    // Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing. A tournament from before there was a limit can carry as many wins as the grand final needs, or more. One fewer than it needs is credited then.
     winHeadstart *float64
 }
 // NewTournamentGrandFinalAdvantage instantiates a new TournamentGrandFinalAdvantage and sets the default values.
@@ -56,7 +56,7 @@ func (m *TournamentGrandFinalAdvantage) GetFieldDeserializers()(map[string]func(
 func (m *TournamentGrandFinalAdvantage) GetTypeEscaped()(*TournamentGrandFinalAdvantage_type) {
     return m.typeEscaped
 }
-// GetWinHeadstart gets the winHeadstart property value. Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing.
+// GetWinHeadstart gets the winHeadstart property value. Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing. A tournament from before there was a limit can carry as many wins as the grand final needs, or more. One fewer than it needs is credited then.
 // returns a *float64 when successful
 func (m *TournamentGrandFinalAdvantage) GetWinHeadstart()(*float64) {
     return m.winHeadstart
@@ -82,7 +82,7 @@ func (m *TournamentGrandFinalAdvantage) Serialize(writer i878a80d2330e89d2689638
 func (m *TournamentGrandFinalAdvantage) SetTypeEscaped(value *TournamentGrandFinalAdvantage_type)() {
     m.typeEscaped = value
 }
-// SetWinHeadstart sets the winHeadstart property value. Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing.
+// SetWinHeadstart sets the winHeadstart property value. Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing. A tournament from before there was a limit can carry as many wins as the grand final needs, or more. One fewer than it needs is credited then.
 func (m *TournamentGrandFinalAdvantage) SetWinHeadstart(value *float64)() {
     m.winHeadstart = value
 }

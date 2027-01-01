@@ -4,7 +4,7 @@ import './api_match_player_attendance_status.dart';
 import './api_match_player_roster_type.dart';
 
 /// auto generated
-/// Player row for a participant-gated match.
+/// A player in the line-up of a match.
 class ApiMatchPlayer implements Parsable {
     ///  The attendanceStatus property
     ApiMatchPlayerAttendanceStatus? attendanceStatus;

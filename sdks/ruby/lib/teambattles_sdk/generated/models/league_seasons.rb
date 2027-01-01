@@ -13,7 +13,7 @@ module TeamBattlesSdk
                 # Number of seasons returned.
                 @count
                 ## 
-                # Season documents for the league.
+                # Season documents for the league. createdBy is null and createdAsStaff is true when TeamBattles staff created the season as Platform Staff.
                 @seasons
                 ## 
                 # Response generation time (ISO 8601).
@@ -54,14 +54,14 @@ module TeamBattlesSdk
                     }
                 end
                 ## 
-                ## Gets the seasons property value. Season documents for the league.
+                ## Gets the seasons property value. Season documents for the league. createdBy is null and createdAsStaff is true when TeamBattles staff created the season as Platform Staff.
                 ## @return a league_seasons_seasons
                 ## 
                 def seasons
                     return @seasons
                 end
                 ## 
-                ## Sets the seasons property value. Season documents for the league.
+                ## Sets the seasons property value. Season documents for the league. createdBy is null and createdAsStaff is true when TeamBattles staff created the season as Platform Staff.
                 ## @param value Value to set for the seasons property.
                 ## @return a void
                 ## 

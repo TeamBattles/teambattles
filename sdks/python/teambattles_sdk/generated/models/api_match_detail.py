@@ -8,11 +8,12 @@ if TYPE_CHECKING:
     from .api_match_team import ApiMatchTeam
     from .game import Game
     from .match_status import MatchStatus
+    from .reached_objectives_output import ReachedObjectivesOutput
 
 @dataclass
 class ApiMatchDetail(Parsable):
     """
-    Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+    One match, without its lobby code.
     """
     # The acceptedTeam property
     accepted_team: Optional[ApiMatchTeam] = None
@@ -42,6 +43,8 @@ class ApiMatchDetail(Parsable):
     platform: Optional[str] = None
     # The publishStatus property
     publish_status: Optional[str] = None
+    # The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+    reached_objectives: Optional[ReachedObjectivesOutput] = None
     # The region property
     region: Optional[str] = None
     # The scheduledAt property
@@ -78,10 +81,12 @@ class ApiMatchDetail(Parsable):
         from .api_match_team import ApiMatchTeam
         from .game import Game
         from .match_status import MatchStatus
+        from .reached_objectives_output import ReachedObjectivesOutput
 
         from .api_match_team import ApiMatchTeam
         from .game import Game
         from .match_status import MatchStatus
+        from .reached_objectives_output import ReachedObjectivesOutput
 
         fields: dict[str, Callable[[Any], None]] = {
             "acceptedTeam": lambda n : setattr(self, 'accepted_team', n.get_object_value(ApiMatchTeam)),
@@ -98,6 +103,7 @@ class ApiMatchDetail(Parsable):
             "matchType": lambda n : setattr(self, 'match_type', n.get_str_value()),
             "platform": lambda n : setattr(self, 'platform', n.get_str_value()),
             "publishStatus": lambda n : setattr(self, 'publish_status', n.get_str_value()),
+            "reachedObjectives": lambda n : setattr(self, 'reached_objectives', n.get_object_value(ReachedObjectivesOutput)),
             "region": lambda n : setattr(self, 'region', n.get_str_value()),
             "scheduledAt": lambda n : setattr(self, 'scheduled_at', n.get_str_value()),
             "selectedMaps": lambda n : setattr(self, 'selected_maps', n.get_collection_of_primitive_values(str)),
@@ -131,6 +137,7 @@ class ApiMatchDetail(Parsable):
         writer.write_str_value("matchType", self.match_type)
         writer.write_str_value("platform", self.platform)
         writer.write_str_value("publishStatus", self.publish_status)
+        writer.write_object_value("reachedObjectives", self.reached_objectives)
         writer.write_str_value("region", self.region)
         writer.write_str_value("scheduledAt", self.scheduled_at)
         writer.write_collection_of_primitive_values("selectedMaps", self.selected_maps)

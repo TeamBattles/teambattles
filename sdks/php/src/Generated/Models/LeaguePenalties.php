@@ -12,7 +12,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class LeaguePenalties implements Parsable 
 {
     /**
-     * @var array<LeaguePenalties_cooldowns>|null $cooldowns Enriched member cooldown records (empty when type is penalties).
+     * @var array<LeaguePenalties_cooldowns>|null $cooldowns Enriched member cooldown records (empty when type is penalties). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the cooldown as Platform Staff.
     */
     private ?array $cooldowns = null;
     
@@ -22,7 +22,7 @@ class LeaguePenalties implements Parsable
     private ?int $count = null;
     
     /**
-     * @var array<LeaguePenalties_penalties>|null $penalties Enriched penalty records (empty when type is cooldowns).
+     * @var array<LeaguePenalties_penalties>|null $penalties Enriched penalty records (empty when type is cooldowns). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the penalty as Platform Staff.
     */
     private ?array $penalties = null;
     
@@ -41,7 +41,7 @@ class LeaguePenalties implements Parsable
     }
 
     /**
-     * Gets the cooldowns property value. Enriched member cooldown records (empty when type is penalties).
+     * Gets the cooldowns property value. Enriched member cooldown records (empty when type is penalties). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the cooldown as Platform Staff.
      * @return array<LeaguePenalties_cooldowns>|null
     */
     public function getCooldowns(): ?array {
@@ -71,7 +71,7 @@ class LeaguePenalties implements Parsable
     }
 
     /**
-     * Gets the penalties property value. Enriched penalty records (empty when type is cooldowns).
+     * Gets the penalties property value. Enriched penalty records (empty when type is cooldowns). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the penalty as Platform Staff.
      * @return array<LeaguePenalties_penalties>|null
     */
     public function getPenalties(): ?array {
@@ -98,7 +98,7 @@ class LeaguePenalties implements Parsable
     }
 
     /**
-     * Sets the cooldowns property value. Enriched member cooldown records (empty when type is penalties).
+     * Sets the cooldowns property value. Enriched member cooldown records (empty when type is penalties). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the cooldown as Platform Staff.
      * @param array<LeaguePenalties_cooldowns>|null $value Value to set for the cooldowns property.
     */
     public function setCooldowns(?array $value): void {
@@ -114,7 +114,7 @@ class LeaguePenalties implements Parsable
     }
 
     /**
-     * Sets the penalties property value. Enriched penalty records (empty when type is cooldowns).
+     * Sets the penalties property value. Enriched penalty records (empty when type is cooldowns). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the penalty as Platform Staff.
      * @param array<LeaguePenalties_penalties>|null $value Value to set for the penalties property.
     */
     public function setPenalties(?array $value): void {

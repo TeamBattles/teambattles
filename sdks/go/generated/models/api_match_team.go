@@ -16,93 +16,9 @@ type ApiMatchTeam struct {
     // Team name.
     name *string
     // The score property
-    score ApiMatchTeam_ApiMatchTeam_scoreable
+    score *int32
     // Team tag (short identifier).
     tag *string
-}
-// ApiMatchTeam_ApiMatchTeam_score composed type wrapper for classes ApiMatchTeam_scoreMember1able, int32
-type ApiMatchTeam_ApiMatchTeam_score struct {
-    // Composed type representation for type ApiMatchTeam_scoreMember1able
-    apiMatchTeam_scoreMember1 ApiMatchTeam_scoreMember1able
-    // Composed type representation for type int32
-    integer *int32
-}
-// NewApiMatchTeam_ApiMatchTeam_score instantiates a new ApiMatchTeam_ApiMatchTeam_score and sets the default values.
-func NewApiMatchTeam_ApiMatchTeam_score()(*ApiMatchTeam_ApiMatchTeam_score) {
-    m := &ApiMatchTeam_ApiMatchTeam_score{
-    }
-    return m
-}
-// CreateApiMatchTeam_ApiMatchTeam_scoreFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateApiMatchTeam_ApiMatchTeam_scoreFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewApiMatchTeam_ApiMatchTeam_score()
-    if parseNode != nil {
-        if val, err := parseNode.GetInt32Value(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetInteger(val)
-        } else if val, err := parseNode.GetObjectValue(CreateApiMatchTeam_scoreMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ApiMatchTeam_scoreMember1able); ok {
-                result.SetApiMatchTeamScoreMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetApiMatchTeamScoreMember1 gets the ApiMatchTeam_scoreMember1 property value. Composed type representation for type ApiMatchTeam_scoreMember1able
-// returns a ApiMatchTeam_scoreMember1able when successful
-func (m *ApiMatchTeam_ApiMatchTeam_score) GetApiMatchTeamScoreMember1()(ApiMatchTeam_scoreMember1able) {
-    return m.apiMatchTeam_scoreMember1
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ApiMatchTeam_ApiMatchTeam_score) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetInteger gets the integer property value. Composed type representation for type int32
-// returns a *int32 when successful
-func (m *ApiMatchTeam_ApiMatchTeam_score) GetInteger()(*int32) {
-    return m.integer
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *ApiMatchTeam_ApiMatchTeam_score) GetIsComposedType()(bool) {
-    return true
-}
-// Serialize serializes information the current object
-func (m *ApiMatchTeam_ApiMatchTeam_score) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetInteger() != nil {
-        err := writer.WriteInt32Value("", m.GetInteger())
-        if err != nil {
-            return err
-        }
-    } else if m.GetApiMatchTeamScoreMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetApiMatchTeamScoreMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetApiMatchTeamScoreMember1 sets the ApiMatchTeam_scoreMember1 property value. Composed type representation for type ApiMatchTeam_scoreMember1able
-func (m *ApiMatchTeam_ApiMatchTeam_score) SetApiMatchTeamScoreMember1(value ApiMatchTeam_scoreMember1able)() {
-    m.apiMatchTeam_scoreMember1 = value
-}
-// SetInteger sets the integer property value. Composed type representation for type int32
-func (m *ApiMatchTeam_ApiMatchTeam_score) SetInteger(value *int32)() {
-    m.integer = value
-}
-type ApiMatchTeam_ApiMatchTeam_scoreable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetApiMatchTeamScoreMember1()(ApiMatchTeam_scoreMember1able)
-    GetInteger()(*int32)
-    SetApiMatchTeamScoreMember1(value ApiMatchTeam_scoreMember1able)()
-    SetInteger(value *int32)()
 }
 // NewApiMatchTeam instantiates a new ApiMatchTeam and sets the default values.
 func NewApiMatchTeam()(*ApiMatchTeam) {
@@ -155,12 +71,12 @@ func (m *ApiMatchTeam) GetFieldDeserializers()(map[string]func(i878a80d2330e89d2
         return nil
     }
     res["score"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateApiMatchTeam_ApiMatchTeam_scoreFromDiscriminatorValue)
+        val, err := n.GetInt32Value()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetScore(val.(ApiMatchTeam_ApiMatchTeam_scoreable))
+            m.SetScore(val)
         }
         return nil
     }
@@ -187,8 +103,8 @@ func (m *ApiMatchTeam) GetName()(*string) {
     return m.name
 }
 // GetScore gets the score property value. The score property
-// returns a ApiMatchTeam_ApiMatchTeam_scoreable when successful
-func (m *ApiMatchTeam) GetScore()(ApiMatchTeam_ApiMatchTeam_scoreable) {
+// returns a *int32 when successful
+func (m *ApiMatchTeam) GetScore()(*int32) {
     return m.score
 }
 // GetTag gets the tag property value. Team tag (short identifier).
@@ -217,7 +133,7 @@ func (m *ApiMatchTeam) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e
         }
     }
     {
-        err := writer.WriteObjectValue("score", m.GetScore())
+        err := writer.WriteInt32Value("score", m.GetScore())
         if err != nil {
             return err
         }
@@ -243,7 +159,7 @@ func (m *ApiMatchTeam) SetName(value *string)() {
     m.name = value
 }
 // SetScore sets the score property value. The score property
-func (m *ApiMatchTeam) SetScore(value ApiMatchTeam_ApiMatchTeam_scoreable)() {
+func (m *ApiMatchTeam) SetScore(value *int32)() {
     m.score = value
 }
 // SetTag sets the tag property value. Team tag (short identifier).
@@ -255,11 +171,11 @@ type ApiMatchTeamable interface {
     GetAvatarUrl()(*string)
     GetId()(*string)
     GetName()(*string)
-    GetScore()(ApiMatchTeam_ApiMatchTeam_scoreable)
+    GetScore()(*int32)
     GetTag()(*string)
     SetAvatarUrl(value *string)()
     SetId(value *string)()
     SetName(value *string)()
-    SetScore(value ApiMatchTeam_ApiMatchTeam_scoreable)()
+    SetScore(value *int32)()
     SetTag(value *string)()
 }

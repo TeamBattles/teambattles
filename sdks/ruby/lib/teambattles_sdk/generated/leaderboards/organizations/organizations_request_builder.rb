@@ -36,7 +36,7 @@ module TeamBattlesSdk
                         super(path_parameters, request_adapter, "{+baseurl}/leaderboards/organizations{?gameSlug*,limit*,sortBy*}")
                     end
                     ## 
-                    ## Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+                    ## Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
                     ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                     ## @return a Fiber of organization_leaderboard_response
                     ## 
@@ -54,7 +54,7 @@ module TeamBattlesSdk
                         return @request_adapter.send_async(request_info, lambda {|pn| TeamBattlesSdk::Generated::Models::OrganizationLeaderboardResponse.create_from_discriminator_value(pn) }, error_mapping)
                     end
                     ## 
-                    ## Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+                    ## Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
                     ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                     ## @return a request_information
                     ## 
@@ -82,7 +82,7 @@ module TeamBattlesSdk
                     end
 
                     ## 
-                    # Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+                    # Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
                     class OrganizationsRequestBuilderGetQueryParameters
                         
                         attr_accessor :game_slug

@@ -1,7 +1,6 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
 import './webhook_delivery_status.dart';
-import './webhook_delivery_status_code.dart';
 
 /// auto generated
 /// A single webhook delivery-log row.
@@ -27,7 +26,7 @@ class WebhookDelivery implements Parsable {
     ///  Lifecycle status of one logical delivery (endpoint x idempotency id).
     WebhookDeliveryStatus? status;
     ///  Last HTTP response status, or null.
-    WebhookDeliveryStatusCode? statusCode;
+    int? statusCode;
     ///  Last update epoch ms.
     double? updatedAt;
     /// Creates a new instance of the appropriate class based on discriminator value
@@ -49,7 +48,7 @@ class WebhookDelivery implements Parsable {
         deserializerMap['isTest'] = (node) => isTest = node.getBoolValue();
         deserializerMap['nextAttemptAt'] = (node) => nextAttemptAt = node.getDoubleValue();
         deserializerMap['status'] = (node) => status = node.getEnumValue<WebhookDeliveryStatus>((stringValue) => WebhookDeliveryStatus.values.where((enumVal) => enumVal.value == stringValue).firstOrNull);
-        deserializerMap['statusCode'] = (node) => statusCode = node.getObjectValue<WebhookDeliveryStatusCode>(WebhookDeliveryStatusCode.createFromDiscriminatorValue);
+        deserializerMap['statusCode'] = (node) => statusCode = node.getIntValue();
         deserializerMap['updatedAt'] = (node) => updatedAt = node.getDoubleValue();
         return deserializerMap;
     }
@@ -67,7 +66,7 @@ class WebhookDelivery implements Parsable {
         writer.writeBoolValue('isTest', value:isTest);
         writer.writeDoubleValue('nextAttemptAt', nextAttemptAt);
         writer.writeEnumValue<WebhookDeliveryStatus>('status', status, (e) => e?.value);
-        writer.writeObjectValue<WebhookDeliveryStatusCode>('statusCode', statusCode);
+        writer.writeIntValue('statusCode', statusCode);
         writer.writeDoubleValue('updatedAt', updatedAt);
     }
 }

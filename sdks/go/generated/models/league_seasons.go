@@ -11,7 +11,7 @@ import (
 type LeagueSeasons struct {
     // Number of seasons returned.
     count *int32
-    // Season documents for the league.
+    // Season documents for the league. createdBy is null and createdAsStaff is true when TeamBattles staff created the season as Platform Staff.
     seasons []LeagueSeasons_seasonsable
     // Response generation time (ISO 8601).
     timestamp *string
@@ -74,7 +74,7 @@ func (m *LeagueSeasons) GetFieldDeserializers()(map[string]func(i878a80d2330e89d
     }
     return res
 }
-// GetSeasons gets the seasons property value. Season documents for the league.
+// GetSeasons gets the seasons property value. Season documents for the league. createdBy is null and createdAsStaff is true when TeamBattles staff created the season as Platform Staff.
 // returns a []LeagueSeasons_seasonsable when successful
 func (m *LeagueSeasons) GetSeasons()([]LeagueSeasons_seasonsable) {
     return m.seasons
@@ -116,7 +116,7 @@ func (m *LeagueSeasons) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 func (m *LeagueSeasons) SetCount(value *int32)() {
     m.count = value
 }
-// SetSeasons sets the seasons property value. Season documents for the league.
+// SetSeasons sets the seasons property value. Season documents for the league. createdBy is null and createdAsStaff is true when TeamBattles staff created the season as Platform Staff.
 func (m *LeagueSeasons) SetSeasons(value []LeagueSeasons_seasonsable)() {
     m.seasons = value
 }

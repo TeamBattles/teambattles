@@ -9,13 +9,13 @@ import (
 
 // ApiUserConnection aPI-safe public account connection.
 type ApiUserConnection struct {
-    // The connectedAt property
-    connectedAt ApiUserConnection_ApiUserConnection_connectedAtable
+    // ISO 8601 timestamp.
+    connectedAt *string
     // Connection ID.
     id *string
     // The isPrimary property
     isPrimary *bool
-    // The isVerified property
+    // True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
     isVerified *bool
     // Connected platform.
     platform *string
@@ -23,90 +23,6 @@ type ApiUserConnection struct {
     url *string
     // The username property
     username *string
-}
-// ApiUserConnection_ApiUserConnection_connectedAt composed type wrapper for classes ApiUserConnection_connectedAtMember1able, string
-type ApiUserConnection_ApiUserConnection_connectedAt struct {
-    // Composed type representation for type ApiUserConnection_connectedAtMember1able
-    apiUserConnection_connectedAtMember1 ApiUserConnection_connectedAtMember1able
-    // Composed type representation for type string
-    string *string
-}
-// NewApiUserConnection_ApiUserConnection_connectedAt instantiates a new ApiUserConnection_ApiUserConnection_connectedAt and sets the default values.
-func NewApiUserConnection_ApiUserConnection_connectedAt()(*ApiUserConnection_ApiUserConnection_connectedAt) {
-    m := &ApiUserConnection_ApiUserConnection_connectedAt{
-    }
-    return m
-}
-// CreateApiUserConnection_ApiUserConnection_connectedAtFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateApiUserConnection_ApiUserConnection_connectedAtFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewApiUserConnection_ApiUserConnection_connectedAt()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateApiUserConnection_connectedAtMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ApiUserConnection_connectedAtMember1able); ok {
-                result.SetApiUserConnectionConnectedAtMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetApiUserConnectionConnectedAtMember1 gets the ApiUserConnection_connectedAtMember1 property value. Composed type representation for type ApiUserConnection_connectedAtMember1able
-// returns a ApiUserConnection_connectedAtMember1able when successful
-func (m *ApiUserConnection_ApiUserConnection_connectedAt) GetApiUserConnectionConnectedAtMember1()(ApiUserConnection_connectedAtMember1able) {
-    return m.apiUserConnection_connectedAtMember1
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ApiUserConnection_ApiUserConnection_connectedAt) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *ApiUserConnection_ApiUserConnection_connectedAt) GetIsComposedType()(bool) {
-    return true
-}
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *ApiUserConnection_ApiUserConnection_connectedAt) GetString()(*string) {
-    return m.string
-}
-// Serialize serializes information the current object
-func (m *ApiUserConnection_ApiUserConnection_connectedAt) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetApiUserConnectionConnectedAtMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetApiUserConnectionConnectedAtMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetApiUserConnectionConnectedAtMember1 sets the ApiUserConnection_connectedAtMember1 property value. Composed type representation for type ApiUserConnection_connectedAtMember1able
-func (m *ApiUserConnection_ApiUserConnection_connectedAt) SetApiUserConnectionConnectedAtMember1(value ApiUserConnection_connectedAtMember1able)() {
-    m.apiUserConnection_connectedAtMember1 = value
-}
-// SetString sets the string property value. Composed type representation for type string
-func (m *ApiUserConnection_ApiUserConnection_connectedAt) SetString(value *string)() {
-    m.string = value
-}
-type ApiUserConnection_ApiUserConnection_connectedAtable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetApiUserConnectionConnectedAtMember1()(ApiUserConnection_connectedAtMember1able)
-    GetString()(*string)
-    SetApiUserConnectionConnectedAtMember1(value ApiUserConnection_connectedAtMember1able)()
-    SetString(value *string)()
 }
 // NewApiUserConnection instantiates a new ApiUserConnection and sets the default values.
 func NewApiUserConnection()(*ApiUserConnection) {
@@ -119,9 +35,9 @@ func NewApiUserConnection()(*ApiUserConnection) {
 func CreateApiUserConnectionFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
     return NewApiUserConnection(), nil
 }
-// GetConnectedAt gets the connectedAt property value. The connectedAt property
-// returns a ApiUserConnection_ApiUserConnection_connectedAtable when successful
-func (m *ApiUserConnection) GetConnectedAt()(ApiUserConnection_ApiUserConnection_connectedAtable) {
+// GetConnectedAt gets the connectedAt property value. ISO 8601 timestamp.
+// returns a *string when successful
+func (m *ApiUserConnection) GetConnectedAt()(*string) {
     return m.connectedAt
 }
 // GetFieldDeserializers the deserialization information for the current model
@@ -129,12 +45,12 @@ func (m *ApiUserConnection) GetConnectedAt()(ApiUserConnection_ApiUserConnection
 func (m *ApiUserConnection) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
     res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
     res["connectedAt"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateApiUserConnection_ApiUserConnection_connectedAtFromDiscriminatorValue)
+        val, err := n.GetStringValue()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetConnectedAt(val.(ApiUserConnection_ApiUserConnection_connectedAtable))
+            m.SetConnectedAt(val)
         }
         return nil
     }
@@ -210,7 +126,7 @@ func (m *ApiUserConnection) GetId()(*string) {
 func (m *ApiUserConnection) GetIsPrimary()(*bool) {
     return m.isPrimary
 }
-// GetIsVerified gets the isVerified property value. The isVerified property
+// GetIsVerified gets the isVerified property value. True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
 // returns a *bool when successful
 func (m *ApiUserConnection) GetIsVerified()(*bool) {
     return m.isVerified
@@ -233,7 +149,7 @@ func (m *ApiUserConnection) GetUsername()(*string) {
 // Serialize serializes information the current object
 func (m *ApiUserConnection) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
     {
-        err := writer.WriteObjectValue("connectedAt", m.GetConnectedAt())
+        err := writer.WriteStringValue("connectedAt", m.GetConnectedAt())
         if err != nil {
             return err
         }
@@ -276,8 +192,8 @@ func (m *ApiUserConnection) Serialize(writer i878a80d2330e89d26896388a3f487eef27
     }
     return nil
 }
-// SetConnectedAt sets the connectedAt property value. The connectedAt property
-func (m *ApiUserConnection) SetConnectedAt(value ApiUserConnection_ApiUserConnection_connectedAtable)() {
+// SetConnectedAt sets the connectedAt property value. ISO 8601 timestamp.
+func (m *ApiUserConnection) SetConnectedAt(value *string)() {
     m.connectedAt = value
 }
 // SetId sets the id property value. Connection ID.
@@ -288,7 +204,7 @@ func (m *ApiUserConnection) SetId(value *string)() {
 func (m *ApiUserConnection) SetIsPrimary(value *bool)() {
     m.isPrimary = value
 }
-// SetIsVerified sets the isVerified property value. The isVerified property
+// SetIsVerified sets the isVerified property value. True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
 func (m *ApiUserConnection) SetIsVerified(value *bool)() {
     m.isVerified = value
 }
@@ -306,14 +222,14 @@ func (m *ApiUserConnection) SetUsername(value *string)() {
 }
 type ApiUserConnectionable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetConnectedAt()(ApiUserConnection_ApiUserConnection_connectedAtable)
+    GetConnectedAt()(*string)
     GetId()(*string)
     GetIsPrimary()(*bool)
     GetIsVerified()(*bool)
     GetPlatform()(*string)
     GetUrl()(*string)
     GetUsername()(*string)
-    SetConnectedAt(value ApiUserConnection_ApiUserConnection_connectedAtable)()
+    SetConnectedAt(value *string)()
     SetId(value *string)()
     SetIsPrimary(value *bool)()
     SetIsVerified(value *bool)()

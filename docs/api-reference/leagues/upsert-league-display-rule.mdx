@@ -15,16 +15,18 @@ openapi: "POST /leagues/{identifier}/display-rules/upsert"
 
 - A category is found by its name. If it exists, its settings and `content` are **replaced**, so send every section you want to keep.
 - These texts are not enforced. To limit what can be played, use [Update League Game Rules](/api-reference/leagues/update-league-rules).
-- The game must be turned on in the league. `gameId` is the `convexId` of the game in [List Games](/api-reference/games/list).
+- The built-in categories are `privateMatchSettings`, `restrictions`, `behavioralRules`, `mapSpecificRules`, `matchPolicies` and `penalties`. Your text for one of them appears in the place of that category, on the league's rules page for the game and under **View Rules** on the league's matches.
+- To hide a built-in category without a text of your own, send `isOverride: true` with an empty `sections` list.
+- The game must be turned on in the league. Take the `gameId` from [List Games](/api-reference/games/list).
 
 ## Fields
 
 | Field | Meaning |
 | --- | --- |
-| `categoryOrder` | Position in the list. Lower comes first |
+| `categoryOrder` | Position among your own categories. Lower comes first. The built-in ones have a fixed place |
 | `isCustomCategory` | `true` for your own category, `false` for one of the built-in ones |
 | `isOverride` | `true` replaces the built-in text of the category, `false` adds yours after it |
-| `scope` | Limit the category to certain `modes` or `playlists` |
+| `scope` | Limit the category to certain `modes` or `playlists`. Send their IDs, for example `hardpoint` or `hardcore`. On the league's rules page, players see the limit next to your text. With `isOverride`, the built-in text stays there, because it still counts for the rest, and the page says that yours replaces or hides it within the limit. On a match they only see what counts for its mode and playlist |
 | `content` | Up to 50 sections and 200 items in total. An item can have 1000 characters |
 
 ## Example body

@@ -8,11 +8,13 @@ import (
 )
 
 type BillingPayment_items struct {
-    // Line amount as a decimal string.
+    // Line amount in the smallest unit of the currency, as a string.
     amount *string
+    // What was bought, for example "Premium" or "Premium (Annual)". Left out when the product is not in the catalog.
+    name *string
     // The quantity property
     quantity *int32
-    // Purchased item key.
+    // Key of a one-time item, or the payment provider's product id for a plan. Use name to tell plans apart.
     sku *string
 }
 // NewBillingPayment_items instantiates a new BillingPayment_items and sets the default values.
@@ -26,7 +28,7 @@ func NewBillingPayment_items()(*BillingPayment_items) {
 func CreateBillingPayment_itemsFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
     return NewBillingPayment_items(), nil
 }
-// GetAmount gets the amount property value. Line amount as a decimal string.
+// GetAmount gets the amount property value. Line amount in the smallest unit of the currency, as a string.
 // returns a *string when successful
 func (m *BillingPayment_items) GetAmount()(*string) {
     return m.amount
@@ -42,6 +44,16 @@ func (m *BillingPayment_items) GetFieldDeserializers()(map[string]func(i878a80d2
         }
         if val != nil {
             m.SetAmount(val)
+        }
+        return nil
+    }
+    res["name"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetName(val)
         }
         return nil
     }
@@ -67,12 +79,17 @@ func (m *BillingPayment_items) GetFieldDeserializers()(map[string]func(i878a80d2
     }
     return res
 }
+// GetName gets the name property value. What was bought, for example "Premium" or "Premium (Annual)". Left out when the product is not in the catalog.
+// returns a *string when successful
+func (m *BillingPayment_items) GetName()(*string) {
+    return m.name
+}
 // GetQuantity gets the quantity property value. The quantity property
 // returns a *int32 when successful
 func (m *BillingPayment_items) GetQuantity()(*int32) {
     return m.quantity
 }
-// GetSku gets the sku property value. Purchased item key.
+// GetSku gets the sku property value. Key of a one-time item, or the payment provider's product id for a plan. Use name to tell plans apart.
 // returns a *string when successful
 func (m *BillingPayment_items) GetSku()(*string) {
     return m.sku
@@ -81,6 +98,12 @@ func (m *BillingPayment_items) GetSku()(*string) {
 func (m *BillingPayment_items) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
     {
         err := writer.WriteStringValue("amount", m.GetAmount())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("name", m.GetName())
         if err != nil {
             return err
         }
@@ -99,24 +122,30 @@ func (m *BillingPayment_items) Serialize(writer i878a80d2330e89d26896388a3f487ee
     }
     return nil
 }
-// SetAmount sets the amount property value. Line amount as a decimal string.
+// SetAmount sets the amount property value. Line amount in the smallest unit of the currency, as a string.
 func (m *BillingPayment_items) SetAmount(value *string)() {
     m.amount = value
+}
+// SetName sets the name property value. What was bought, for example "Premium" or "Premium (Annual)". Left out when the product is not in the catalog.
+func (m *BillingPayment_items) SetName(value *string)() {
+    m.name = value
 }
 // SetQuantity sets the quantity property value. The quantity property
 func (m *BillingPayment_items) SetQuantity(value *int32)() {
     m.quantity = value
 }
-// SetSku sets the sku property value. Purchased item key.
+// SetSku sets the sku property value. Key of a one-time item, or the payment provider's product id for a plan. Use name to tell plans apart.
 func (m *BillingPayment_items) SetSku(value *string)() {
     m.sku = value
 }
 type BillingPayment_itemsable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetAmount()(*string)
+    GetName()(*string)
     GetQuantity()(*int32)
     GetSku()(*string)
     SetAmount(value *string)()
+    SetName(value *string)()
     SetQuantity(value *int32)()
     SetSku(value *string)()
 }

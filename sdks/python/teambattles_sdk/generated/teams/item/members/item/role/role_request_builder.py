@@ -33,7 +33,7 @@ class RoleRequestBuilder(BaseRequestBuilder):
     
     async def patch(self,body: SetTeamMemberRoleBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[SetTeamMemberRoleResponse]:
         """
-        Sets a team member's role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain or co-captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
+        Sets a team member's role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
         param body: Set a team member's role.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[SetTeamMemberRoleResponse]
@@ -61,7 +61,7 @@ class RoleRequestBuilder(BaseRequestBuilder):
     
     def to_patch_request_information(self,body: SetTeamMemberRoleBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Sets a team member's role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain or co-captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
+        Sets a team member's role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
         param body: Set a team member's role.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

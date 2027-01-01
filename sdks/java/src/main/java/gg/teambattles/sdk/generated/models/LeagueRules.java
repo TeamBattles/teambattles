@@ -19,7 +19,7 @@ public class LeagueRules implements Parsable {
     /**
      * Game rules document for the league + game, or null if unset.
      */
-    private UntypedNode rules;
+    private LeagueGameRules rules;
     /**
      * Response generation time (ISO 8601).
      */
@@ -42,7 +42,7 @@ public class LeagueRules implements Parsable {
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
         deserializerMap.put("pointsConfig", (n) -> { this.setPointsConfig(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
-        deserializerMap.put("rules", (n) -> { this.setRules(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("rules", (n) -> { this.setRules(n.getObjectValue(LeagueGameRules::createFromDiscriminatorValue)); });
         deserializerMap.put("timestamp", (n) -> { this.setTimestamp(n.getStringValue()); });
         return deserializerMap;
     }
@@ -56,10 +56,10 @@ public class LeagueRules implements Parsable {
     }
     /**
      * Gets the rules property value. Game rules document for the league + game, or null if unset.
-     * @return a {@link UntypedNode}
+     * @return a {@link LeagueGameRules}
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getRules() {
+    public LeagueGameRules getRules() {
         return this.rules;
     }
     /**
@@ -91,7 +91,7 @@ public class LeagueRules implements Parsable {
      * Sets the rules property value. Game rules document for the league + game, or null if unset.
      * @param value Value to set for the rules property.
      */
-    public void setRules(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setRules(@jakarta.annotation.Nullable final LeagueGameRules value) {
         this.rules = value;
     }
     /**

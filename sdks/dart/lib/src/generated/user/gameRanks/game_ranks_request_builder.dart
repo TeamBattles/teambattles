@@ -10,7 +10,7 @@ import './item/with_game_item_request_builder.dart';
 /// Builds and executes requests for operations under \user\game-ranks
 class GameRanksRequestBuilder extends BaseRequestBuilder<GameRanksRequestBuilder> {
     /// Gets an item from the teambattles.user.gameRanks.item collection
-    ///  [gameId] Game definition ID of the rank to delete.
+    ///  [gameId] The game of the rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
     WithGameItemRequestBuilder byGameId(String gameId) {
         var urlTplParams = Map.of(pathParameters);
         urlTplParams.putIfAbsent('gameId', () => gameId);

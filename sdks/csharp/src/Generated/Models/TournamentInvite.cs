@@ -31,6 +31,8 @@ namespace TeamBattles.Sdk.Models
 #else
         public string InvitedByUserId { get; set; }
 #endif
+        /// <summary>True while the team&apos;s captains have not been told of a PENDING invite, because only the hosts can open the tournament&apos;s page yet. They are told when registration opens.</summary>
+        public bool? IsWaiting { get; set; }
         /// <summary>Response time (epoch milliseconds). Absent while PENDING.</summary>
         public double? RespondedAt { get; set; }
         /// <summary>State of a tournament team invite.</summary>
@@ -80,6 +82,7 @@ namespace TeamBattles.Sdk.Models
                 { "createdAt", n => { CreatedAt = n.GetDoubleValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "invitedByUserId", n => { InvitedByUserId = n.GetStringValue(); } },
+                { "isWaiting", n => { IsWaiting = n.GetBoolValue(); } },
                 { "respondedAt", n => { RespondedAt = n.GetDoubleValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::TeamBattles.Sdk.Models.TournamentInviteStatus>(); } },
                 { "teamAvatarUrl", n => { TeamAvatarUrl = n.GetStringValue(); } },
@@ -97,6 +100,7 @@ namespace TeamBattles.Sdk.Models
             writer.WriteDoubleValue("createdAt", CreatedAt);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("invitedByUserId", InvitedByUserId);
+            writer.WriteBoolValue("isWaiting", IsWaiting);
             writer.WriteDoubleValue("respondedAt", RespondedAt);
             writer.WriteEnumValue<global::TeamBattles.Sdk.Models.TournamentInviteStatus>("status", Status);
             writer.WriteStringValue("teamAvatarUrl", TeamAvatarUrl);

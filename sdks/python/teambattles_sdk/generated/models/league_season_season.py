@@ -7,7 +7,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 @dataclass
 class LeagueSeason_season(AdditionalDataHolder, Parsable):
     """
-    The requested league season.
+    The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)

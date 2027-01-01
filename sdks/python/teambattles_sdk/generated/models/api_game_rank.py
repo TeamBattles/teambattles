@@ -6,7 +6,6 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
     from .api_game_rank_source import ApiGameRank_source
-    from .api_game_rank_top250_rank import ApiGameRank_top250Rank
 
 @dataclass
 class ApiGameRank(Parsable):
@@ -15,20 +14,20 @@ class ApiGameRank(Parsable):
     """
     # When the rank was first recorded.
     created_at: Optional[str] = None
-    # Game definition ID this rank belongs to.
+    # The game of this rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
     game_id: Optional[str] = None
     # Game rank row ID.
     id: Optional[str] = None
     # Whether the player is in the Top 250 ladder.
     is_top250: Optional[bool] = None
-    # Game mode / playlist the rank is tracked for.
+    # The `id` of the playlist the rank is for.
     mode: Optional[str] = None
     # Origin of the rank: manual entry or an API push.
     source: Optional[ApiGameRank_source] = None
     # Skill rating, when set.
     sr: Optional[float] = None
     # Top 250 ladder position (1-250), when applicable.
-    top250_rank: Optional[ApiGameRank_top250Rank] = None
+    top250_rank: Optional[int] = None
     # When the rank was last updated.
     updated_at: Optional[str] = None
     # Current win streak count.
@@ -51,10 +50,8 @@ class ApiGameRank(Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         from .api_game_rank_source import ApiGameRank_source
-        from .api_game_rank_top250_rank import ApiGameRank_top250Rank
 
         from .api_game_rank_source import ApiGameRank_source
-        from .api_game_rank_top250_rank import ApiGameRank_top250Rank
 
         fields: dict[str, Callable[[Any], None]] = {
             "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
@@ -64,7 +61,7 @@ class ApiGameRank(Parsable):
             "mode": lambda n : setattr(self, 'mode', n.get_str_value()),
             "source": lambda n : setattr(self, 'source', n.get_enum_value(ApiGameRank_source)),
             "sr": lambda n : setattr(self, 'sr', n.get_float_value()),
-            "top250Rank": lambda n : setattr(self, 'top250_rank', n.get_object_value(ApiGameRank_top250Rank)),
+            "top250Rank": lambda n : setattr(self, 'top250_rank', n.get_int_value()),
             "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),
             "winstreak": lambda n : setattr(self, 'winstreak', n.get_int_value()),
         }
@@ -85,7 +82,7 @@ class ApiGameRank(Parsable):
         writer.write_str_value("mode", self.mode)
         writer.write_enum_value("source", self.source)
         writer.write_float_value("sr", self.sr)
-        writer.write_object_value("top250Rank", self.top250_rank)
+        writer.write_int_value("top250Rank", self.top250_rank)
         writer.write_str_value("updatedAt", self.updated_at)
         writer.write_int_value("winstreak", self.winstreak)
     

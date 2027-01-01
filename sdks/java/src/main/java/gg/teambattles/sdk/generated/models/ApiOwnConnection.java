@@ -1,9 +1,7 @@
 package gg.teambattles.sdk.generated.models;
 
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -14,9 +12,9 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ApiOwnConnection implements Parsable {
     /**
-     * The connectedAt property
+     * ISO 8601 timestamp.
      */
-    private ApiOwnConnectionConnectedAt connectedAt;
+    private String connectedAt;
     /**
      * Gaming platform (e.g. pc / console), when set.
      */
@@ -30,11 +28,11 @@ public class ApiOwnConnection implements Parsable {
      */
     private Boolean isPrimary;
     /**
-     * True when the connection was self-reported (ownership unverified).
+     * True when the connection was typed in by hand. Use isVerified to tell whether the account is proven: an older connection that was typed in first and linked later can have both.
      */
     private Boolean isSelfReported;
     /**
-     * The isVerified property
+     * True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
      */
     private Boolean isVerified;
     /**
@@ -68,11 +66,11 @@ public class ApiOwnConnection implements Parsable {
         return new ApiOwnConnection();
     }
     /**
-     * Gets the connectedAt property value. The connectedAt property
-     * @return a {@link ApiOwnConnectionConnectedAt}
+     * Gets the connectedAt property value. ISO 8601 timestamp.
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ApiOwnConnectionConnectedAt getConnectedAt() {
+    public String getConnectedAt() {
         return this.connectedAt;
     }
     /**
@@ -82,7 +80,7 @@ public class ApiOwnConnection implements Parsable {
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(11);
-        deserializerMap.put("connectedAt", (n) -> { this.setConnectedAt(n.getObjectValue(ApiOwnConnectionConnectedAt::createFromDiscriminatorValue)); });
+        deserializerMap.put("connectedAt", (n) -> { this.setConnectedAt(n.getStringValue()); });
         deserializerMap.put("gamingPlatform", (n) -> { this.setGamingPlatform(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("isPrimary", (n) -> { this.setIsPrimary(n.getBooleanValue()); });
@@ -120,7 +118,7 @@ public class ApiOwnConnection implements Parsable {
         return this.isPrimary;
     }
     /**
-     * Gets the isSelfReported property value. True when the connection was self-reported (ownership unverified).
+     * Gets the isSelfReported property value. True when the connection was typed in by hand. Use isVerified to tell whether the account is proven: an older connection that was typed in first and linked later can have both.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -128,7 +126,7 @@ public class ApiOwnConnection implements Parsable {
         return this.isSelfReported;
     }
     /**
-     * Gets the isVerified property value. The isVerified property
+     * Gets the isVerified property value. True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -181,7 +179,7 @@ public class ApiOwnConnection implements Parsable {
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("connectedAt", this.getConnectedAt());
+        writer.writeStringValue("connectedAt", this.getConnectedAt());
         writer.writeStringValue("gamingPlatform", this.getGamingPlatform());
         writer.writeStringValue("id", this.getId());
         writer.writeBooleanValue("isPrimary", this.getIsPrimary());
@@ -194,10 +192,10 @@ public class ApiOwnConnection implements Parsable {
         writer.writeStringValue("username", this.getUsername());
     }
     /**
-     * Sets the connectedAt property value. The connectedAt property
+     * Sets the connectedAt property value. ISO 8601 timestamp.
      * @param value Value to set for the connectedAt property.
      */
-    public void setConnectedAt(@jakarta.annotation.Nullable final ApiOwnConnectionConnectedAt value) {
+    public void setConnectedAt(@jakarta.annotation.Nullable final String value) {
         this.connectedAt = value;
     }
     /**
@@ -222,14 +220,14 @@ public class ApiOwnConnection implements Parsable {
         this.isPrimary = value;
     }
     /**
-     * Sets the isSelfReported property value. True when the connection was self-reported (ownership unverified).
+     * Sets the isSelfReported property value. True when the connection was typed in by hand. Use isVerified to tell whether the account is proven: an older connection that was typed in first and linked later can have both.
      * @param value Value to set for the isSelfReported property.
      */
     public void setIsSelfReported(@jakarta.annotation.Nullable final Boolean value) {
         this.isSelfReported = value;
     }
     /**
-     * Sets the isVerified property value. The isVerified property
+     * Sets the isVerified property value. True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
      * @param value Value to set for the isVerified property.
      */
     public void setIsVerified(@jakarta.annotation.Nullable final Boolean value) {
@@ -269,88 +267,5 @@ public class ApiOwnConnection implements Parsable {
      */
     public void setUsername(@jakarta.annotation.Nullable final String value) {
         this.username = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link ApiOwnConnectionConnectedAtMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ApiOwnConnectionConnectedAt implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ApiOwnConnectionConnectedAtMember1}
-         */
-        private ApiOwnConnectionConnectedAtMember1 apiOwnConnectionConnectedAtMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ApiOwnConnectionConnectedAt}
-         */
-        @jakarta.annotation.Nonnull
-        public static ApiOwnConnectionConnectedAt createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ApiOwnConnectionConnectedAt result = new ApiOwnConnectionConnectedAt();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setApiOwnConnectionConnectedAtMember1(new ApiOwnConnectionConnectedAtMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the ApiOwnConnection_connectedAtMember1 property value. Composed type representation for type {@link ApiOwnConnectionConnectedAtMember1}
-         * @return a {@link ApiOwnConnectionConnectedAtMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ApiOwnConnectionConnectedAtMember1 getApiOwnConnectionConnectedAtMember1() {
-            return this.apiOwnConnectionConnectedAtMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getApiOwnConnectionConnectedAtMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getApiOwnConnectionConnectedAtMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getApiOwnConnectionConnectedAtMember1());
-            }
-        }
-        /**
-         * Sets the ApiOwnConnection_connectedAtMember1 property value. Composed type representation for type {@link ApiOwnConnectionConnectedAtMember1}
-         * @param value Value to set for the ApiOwnConnection_connectedAtMember1 property.
-         */
-        public void setApiOwnConnectionConnectedAtMember1(@jakarta.annotation.Nullable final ApiOwnConnectionConnectedAtMember1 value) {
-            this.apiOwnConnectionConnectedAtMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

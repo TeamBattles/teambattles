@@ -12,6 +12,14 @@ namespace TeamBattles.Sdk.Models
     public partial class ApplyRuleTemplateResponse : IParsable
     #pragma warning restore CS1591
     {
+        /// <summary>When the saved roster change window starts to count (ISO 8601). Null if it counts already. Without the Premium plan of the league&apos;s owner, other days or hours count only after the ones before have come around once more.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RosterChangeWindowFrom { get; set; }
+#nullable restore
+#else
+        public string RosterChangeWindowFrom { get; set; }
+#endif
         /// <summary>The rulesId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -48,6 +56,7 @@ namespace TeamBattles.Sdk.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "rosterChangeWindowFrom", n => { RosterChangeWindowFrom = n.GetStringValue(); } },
                 { "rulesId", n => { RulesId = n.GetStringValue(); } },
                 { "success", n => { Success = n.GetBoolValue(); } },
                 { "timestamp", n => { Timestamp = n.GetStringValue(); } },
@@ -60,6 +69,7 @@ namespace TeamBattles.Sdk.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("rosterChangeWindowFrom", RosterChangeWindowFrom);
             writer.WriteStringValue("rulesId", RulesId);
             writer.WriteBoolValue("success", Success);
             writer.WriteStringValue("timestamp", Timestamp);

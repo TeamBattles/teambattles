@@ -6,6 +6,8 @@ import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
 class TournamentTeamEntryResponse implements Parsable {
     ///  The team's participant ID. This is the handle the check-in and withdraw endpoints are keyed by, so store it - it is otherwise only rediscoverable through GET /tournaments/{identifier}/me.
     String? participantId;
+    ///  Users of the roster who were left out because they are already on another roster in this tournament. Empty when everybody was entered.
+    Iterable<String>? skippedUserIds;
     ///  Response generation time (ISO 8601).
     String? timestamp;
     /// Creates a new instance of the appropriate class based on discriminator value
@@ -18,6 +20,7 @@ class TournamentTeamEntryResponse implements Parsable {
     Map<String, void Function(ParseNode)> getFieldDeserializers() {
         var deserializerMap = <String, void Function(ParseNode)>{};
         deserializerMap['participantId'] = (node) => participantId = node.getStringValue();
+        deserializerMap['skippedUserIds'] = (node) => skippedUserIds = node.getCollectionOfPrimitiveValues<String>();
         deserializerMap['timestamp'] = (node) => timestamp = node.getStringValue();
         return deserializerMap;
     }
@@ -26,6 +29,7 @@ class TournamentTeamEntryResponse implements Parsable {
     @override
     void serialize(SerializationWriter writer) {
         writer.writeStringValue('participantId', participantId);
+        writer.writeCollectionOfPrimitiveValues<String?>('skippedUserIds', skippedUserIds);
         writer.writeStringValue('timestamp', timestamp);
     }
 }

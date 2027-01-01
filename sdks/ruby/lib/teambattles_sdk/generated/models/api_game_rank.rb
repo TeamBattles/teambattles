@@ -13,7 +13,7 @@ module TeamBattlesSdk
                 # When the rank was first recorded.
                 @created_at
                 ## 
-                # Game definition ID this rank belongs to.
+                # The game of this rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
                 @game_id
                 ## 
                 # Game rank row ID.
@@ -22,7 +22,7 @@ module TeamBattlesSdk
                 # Whether the player is in the Top 250 ladder.
                 @is_top250
                 ## 
-                # Game mode / playlist the rank is tracked for.
+                # The `id` of the playlist the rank is for.
                 @mode
                 ## 
                 # Origin of the rank: manual entry or an API push.
@@ -64,14 +64,14 @@ module TeamBattlesSdk
                     return ApiGameRank.new
                 end
                 ## 
-                ## Gets the gameId property value. Game definition ID this rank belongs to.
+                ## Gets the gameId property value. The game of this rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
                 ## @return a string
                 ## 
                 def game_id
                     return @game_id
                 end
                 ## 
-                ## Sets the gameId property value. Game definition ID this rank belongs to.
+                ## Sets the gameId property value. The game of this rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
                 ## @param value Value to set for the gameId property.
                 ## @return a void
                 ## 
@@ -91,7 +91,7 @@ module TeamBattlesSdk
                         "mode" => lambda {|n| @mode = n.get_string_value() },
                         "source" => lambda {|n| @source = n.get_enum_value(TeamBattlesSdk::Generated::Models::ApiGameRankSource) },
                         "sr" => lambda {|n| @sr = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
-                        "top250Rank" => lambda {|n| @top250_rank = n.get_object_value(lambda {|pn| ApiGameRank::ApiGameRankTop250Rank.create_from_discriminator_value(pn) }) },
+                        "top250Rank" => lambda {|n| @top250_rank = n.get_number_value() },
                         "updatedAt" => lambda {|n| @updated_at = n.get_string_value() },
                         "winstreak" => lambda {|n| @winstreak = n.get_number_value() },
                     }
@@ -127,14 +127,14 @@ module TeamBattlesSdk
                     @is_top250 = value
                 end
                 ## 
-                ## Gets the mode property value. Game mode / playlist the rank is tracked for.
+                ## Gets the mode property value. The `id` of the playlist the rank is for.
                 ## @return a string
                 ## 
                 def mode
                     return @mode
                 end
                 ## 
-                ## Sets the mode property value. Game mode / playlist the rank is tracked for.
+                ## Sets the mode property value. The `id` of the playlist the rank is for.
                 ## @param value Value to set for the mode property.
                 ## @return a void
                 ## 
@@ -155,7 +155,7 @@ module TeamBattlesSdk
                     writer.write_string_value("mode", @mode)
                     writer.write_enum_value("source", @source)
                     writer.write_object_value("sr", @sr)
-                    writer.write_object_value("top250Rank", @top250_rank)
+                    writer.write_number_value("top250Rank", @top250_rank)
                     writer.write_string_value("updatedAt", @updated_at)
                     writer.write_number_value("winstreak", @winstreak)
                 end
@@ -191,7 +191,7 @@ module TeamBattlesSdk
                 end
                 ## 
                 ## Gets the top250Rank property value. Top 250 ladder position (1-250), when applicable.
-                ## @return a api_game_rank_top250_rank
+                ## @return a integer
                 ## 
                 def top250_rank
                     return @top250_rank
@@ -233,77 +233,6 @@ module TeamBattlesSdk
                 ## 
                 def winstreak=(value)
                     @winstreak = value
-                end
-
-                ## 
-                # Composed type wrapper for classes ApiGameRankTop250RankMember1, number
-                class ApiGameRankTop250Rank
-                    include MicrosoftKiotaAbstractions::Parsable
-                    ## 
-                    # Composed type representation for type ApiGameRankTop250RankMember1
-                    @api_game_rank_top250_rank_member1
-                    ## 
-                    # Composed type representation for type number
-                    @integer
-                    ## 
-                    ## Gets the ApiGameRank_top250RankMember1 property value. Composed type representation for type ApiGameRankTop250RankMember1
-                    ## @return a api_game_rank_top250_rank_member1
-                    ## 
-                    def api_game_rank_top250_rank_member1
-                        return @api_game_rank_top250_rank_member1
-                    end
-                    ## 
-                    ## Sets the ApiGameRank_top250RankMember1 property value. Composed type representation for type ApiGameRankTop250RankMember1
-                    ## @param value Value to set for the ApiGameRank_top250RankMember1 property.
-                    ## @return a void
-                    ## 
-                    def api_game_rank_top250_rank_member1=(value)
-                        @api_game_rank_top250_rank_member1 = value
-                    end
-                    ## 
-                    ## Creates a new instance of the appropriate class based on discriminator value
-                    ## @param parse_node The parse node to use to read the discriminator value and create the object
-                    ## @return a api_game_rank_top250_rank
-                    ## 
-                    def self.create_from_discriminator_value(parse_node)
-                        raise StandardError, 'parse_node cannot be null' if parse_node.nil?
-                        return ApiGameRankTop250Rank.new
-                    end
-                    ## 
-                    ## The deserialization information for the current model
-                    ## @return a i_dictionary
-                    ## 
-                    def get_field_deserializers()
-                        return {
-                            "ApiGameRank_top250RankMember1" => lambda {|n| @api_game_rank_top250_rank_member1 = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::ApiGameRankTop250RankMember1.create_from_discriminator_value(pn) }) },
-                            "integer" => lambda {|n| @integer = n.get_number_value() },
-                        }
-                    end
-                    ## 
-                    ## Gets the integer property value. Composed type representation for type number
-                    ## @return a integer
-                    ## 
-                    def integer
-                        return @integer
-                    end
-                    ## 
-                    ## Sets the integer property value. Composed type representation for type number
-                    ## @param value Value to set for the integer property.
-                    ## @return a void
-                    ## 
-                    def integer=(value)
-                        @integer = value
-                    end
-                    ## 
-                    ## Serializes information the current object
-                    ## @param writer Serialization writer to use to serialize this model
-                    ## @return a void
-                    ## 
-                    def serialize(writer)
-                        raise StandardError, 'writer cannot be null' if writer.nil?
-                        writer.write_object_value("ApiGameRank_top250RankMember1", @api_game_rank_top250_rank_member1)
-                        writer.write_number_value("integer", @integer)
-                    end
                 end
             end
         end

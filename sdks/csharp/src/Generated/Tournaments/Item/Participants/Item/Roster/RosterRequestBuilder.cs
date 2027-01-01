@@ -34,7 +34,7 @@ namespace TeamBattles.Sdk.Tournaments.Item.Participants.Item.Roster
         {
         }
         /// <summary>
-        /// Adds a user to the named participant&apos;s tournament roster as the organizer. Requires ADMIN authority on the tournament - a tournament MODERATOR is NOT sufficient here, because editing any participant&apos;s roster carries the same weight as issuing an invite; a moderator edits only rosters for teams they lead, via the competitor roster endpoint. Answers 400 error_invalid_input when the user is not an active member of that team or is already rostered in this tournament. Requires the tournaments registration capability.
+        /// Adds a user to the named participant&apos;s tournament roster as the organizer. Requires ADMIN authority on the tournament - a tournament MODERATOR is NOT sufficient here, because editing any participant&apos;s roster carries the same weight as issuing an invite; a moderator edits only rosters for teams they lead, via the competitor roster endpoint. Answers 400 error_invalid_input when the user is not an active member of that team or is already rostered in this tournament. The roster of a team that was denied, was removed or has withdrawn does not count: the user moves from it to this one. Answers 403 error_roster_connection_required when the user has not linked the account the game asks for. Requires the tournaments registration capability.
         /// </summary>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Models.TournamentWriteAck"/></returns>
         /// <param name="body">Organizer roster addition payload.</param>
@@ -69,7 +69,7 @@ namespace TeamBattles.Sdk.Tournaments.Item.Participants.Item.Roster
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.TournamentWriteAck>(requestInfo, global::TeamBattles.Sdk.Models.TournamentWriteAck.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Adds a user to the named participant&apos;s tournament roster as the organizer. Requires ADMIN authority on the tournament - a tournament MODERATOR is NOT sufficient here, because editing any participant&apos;s roster carries the same weight as issuing an invite; a moderator edits only rosters for teams they lead, via the competitor roster endpoint. Answers 400 error_invalid_input when the user is not an active member of that team or is already rostered in this tournament. Requires the tournaments registration capability.
+        /// Adds a user to the named participant&apos;s tournament roster as the organizer. Requires ADMIN authority on the tournament - a tournament MODERATOR is NOT sufficient here, because editing any participant&apos;s roster carries the same weight as issuing an invite; a moderator edits only rosters for teams they lead, via the competitor roster endpoint. Answers 400 error_invalid_input when the user is not an active member of that team or is already rostered in this tournament. The roster of a team that was denied, was removed or has withdrawn does not count: the user moves from it to this one. Answers 403 error_roster_connection_required when the user has not linked the account the game asks for. Requires the tournaments registration capability.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Organizer roster addition payload.</param>

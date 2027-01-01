@@ -11,7 +11,7 @@ import (
 type TournamentBracket struct {
     // Participant ID -> { name, avatarUrl, seed } display map.
     display TournamentBracket_displayable
-    // Participant IDs currently disqualified.
+    // Participant IDs of the disqualified teams in the bracket. Each is in `display`.
     disqualified []string
     // Grand-final advantage rule, copied verbatim from the tournament's `formatConfig`. Absent only when the tournament carries no `formatConfig` at all. NOT display data: WIN_HEADSTART pre-credits grand-final slot 1 at generation time, so any client re-deriving a walkover score pair must apply this rule or it zeroes the credit out.
     grandFinalAdvantage TournamentGrandFinalAdvantageable
@@ -36,7 +36,7 @@ func CreateTournamentBracketFromDiscriminatorValue(parseNode i878a80d2330e89d268
 func (m *TournamentBracket) GetDisplay()(TournamentBracket_displayable) {
     return m.display
 }
-// GetDisqualified gets the disqualified property value. Participant IDs currently disqualified.
+// GetDisqualified gets the disqualified property value. Participant IDs of the disqualified teams in the bracket. Each is in `display`.
 // returns a []string when successful
 func (m *TournamentBracket) GetDisqualified()([]string) {
     return m.disqualified
@@ -180,7 +180,7 @@ func (m *TournamentBracket) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 func (m *TournamentBracket) SetDisplay(value TournamentBracket_displayable)() {
     m.display = value
 }
-// SetDisqualified sets the disqualified property value. Participant IDs currently disqualified.
+// SetDisqualified sets the disqualified property value. Participant IDs of the disqualified teams in the bracket. Each is in `display`.
 func (m *TournamentBracket) SetDisqualified(value []string)() {
     m.disqualified = value
 }

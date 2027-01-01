@@ -17,5 +17,5 @@ Offers that teams have sent the player expire. Get the `freeAgentId` from `GET /
 
 You get `400 error_invalid_input` with "Remove the player from the team roster first", and nothing changes. Then:
 
-1. Take the player off the team with `DELETE /tournaments/{identifier}/roster-entries/{rosterEntryId}`. The API does not give organizers this ID, so use the tournament's management page if you do not have it.
+1. Take the player off the team with `DELETE /tournaments/{identifier}/roster-entries/{rosterEntryId}`. The ID is the `rosterEntryId` of the player in `GET /tournaments/{identifier}/participants`.
 2. Call this endpoint again.

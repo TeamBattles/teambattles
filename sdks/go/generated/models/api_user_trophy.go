@@ -9,8 +9,8 @@ import (
 
 // ApiUserTrophy aPI-safe user trophy. Event linkage fields are intentionally omitted.
 type ApiUserTrophy struct {
-    // The awardedAt property
-    awardedAt ApiUserTrophy_ApiUserTrophy_awardedAtable
+    // ISO 8601 timestamp.
+    awardedAt *string
     // The description property
     description *string
     // The iconUrl property
@@ -24,90 +24,6 @@ type ApiUserTrophy struct {
     // Trophy definition ID.
     trophyId *string
 }
-// ApiUserTrophy_ApiUserTrophy_awardedAt composed type wrapper for classes ApiUserTrophy_awardedAtMember1able, string
-type ApiUserTrophy_ApiUserTrophy_awardedAt struct {
-    // Composed type representation for type ApiUserTrophy_awardedAtMember1able
-    apiUserTrophy_awardedAtMember1 ApiUserTrophy_awardedAtMember1able
-    // Composed type representation for type string
-    string *string
-}
-// NewApiUserTrophy_ApiUserTrophy_awardedAt instantiates a new ApiUserTrophy_ApiUserTrophy_awardedAt and sets the default values.
-func NewApiUserTrophy_ApiUserTrophy_awardedAt()(*ApiUserTrophy_ApiUserTrophy_awardedAt) {
-    m := &ApiUserTrophy_ApiUserTrophy_awardedAt{
-    }
-    return m
-}
-// CreateApiUserTrophy_ApiUserTrophy_awardedAtFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateApiUserTrophy_ApiUserTrophy_awardedAtFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewApiUserTrophy_ApiUserTrophy_awardedAt()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateApiUserTrophy_awardedAtMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ApiUserTrophy_awardedAtMember1able); ok {
-                result.SetApiUserTrophyAwardedAtMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetApiUserTrophyAwardedAtMember1 gets the ApiUserTrophy_awardedAtMember1 property value. Composed type representation for type ApiUserTrophy_awardedAtMember1able
-// returns a ApiUserTrophy_awardedAtMember1able when successful
-func (m *ApiUserTrophy_ApiUserTrophy_awardedAt) GetApiUserTrophyAwardedAtMember1()(ApiUserTrophy_awardedAtMember1able) {
-    return m.apiUserTrophy_awardedAtMember1
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ApiUserTrophy_ApiUserTrophy_awardedAt) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *ApiUserTrophy_ApiUserTrophy_awardedAt) GetIsComposedType()(bool) {
-    return true
-}
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *ApiUserTrophy_ApiUserTrophy_awardedAt) GetString()(*string) {
-    return m.string
-}
-// Serialize serializes information the current object
-func (m *ApiUserTrophy_ApiUserTrophy_awardedAt) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetApiUserTrophyAwardedAtMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetApiUserTrophyAwardedAtMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetApiUserTrophyAwardedAtMember1 sets the ApiUserTrophy_awardedAtMember1 property value. Composed type representation for type ApiUserTrophy_awardedAtMember1able
-func (m *ApiUserTrophy_ApiUserTrophy_awardedAt) SetApiUserTrophyAwardedAtMember1(value ApiUserTrophy_awardedAtMember1able)() {
-    m.apiUserTrophy_awardedAtMember1 = value
-}
-// SetString sets the string property value. Composed type representation for type string
-func (m *ApiUserTrophy_ApiUserTrophy_awardedAt) SetString(value *string)() {
-    m.string = value
-}
-type ApiUserTrophy_ApiUserTrophy_awardedAtable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetApiUserTrophyAwardedAtMember1()(ApiUserTrophy_awardedAtMember1able)
-    GetString()(*string)
-    SetApiUserTrophyAwardedAtMember1(value ApiUserTrophy_awardedAtMember1able)()
-    SetString(value *string)()
-}
 // NewApiUserTrophy instantiates a new ApiUserTrophy and sets the default values.
 func NewApiUserTrophy()(*ApiUserTrophy) {
     m := &ApiUserTrophy{
@@ -119,9 +35,9 @@ func NewApiUserTrophy()(*ApiUserTrophy) {
 func CreateApiUserTrophyFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
     return NewApiUserTrophy(), nil
 }
-// GetAwardedAt gets the awardedAt property value. The awardedAt property
-// returns a ApiUserTrophy_ApiUserTrophy_awardedAtable when successful
-func (m *ApiUserTrophy) GetAwardedAt()(ApiUserTrophy_ApiUserTrophy_awardedAtable) {
+// GetAwardedAt gets the awardedAt property value. ISO 8601 timestamp.
+// returns a *string when successful
+func (m *ApiUserTrophy) GetAwardedAt()(*string) {
     return m.awardedAt
 }
 // GetDescription gets the description property value. The description property
@@ -134,12 +50,12 @@ func (m *ApiUserTrophy) GetDescription()(*string) {
 func (m *ApiUserTrophy) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
     res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
     res["awardedAt"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateApiUserTrophy_ApiUserTrophy_awardedAtFromDiscriminatorValue)
+        val, err := n.GetStringValue()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetAwardedAt(val.(ApiUserTrophy_ApiUserTrophy_awardedAtable))
+            m.SetAwardedAt(val)
         }
         return nil
     }
@@ -233,7 +149,7 @@ func (m *ApiUserTrophy) GetTrophyId()(*string) {
 // Serialize serializes information the current object
 func (m *ApiUserTrophy) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
     {
-        err := writer.WriteObjectValue("awardedAt", m.GetAwardedAt())
+        err := writer.WriteStringValue("awardedAt", m.GetAwardedAt())
         if err != nil {
             return err
         }
@@ -276,8 +192,8 @@ func (m *ApiUserTrophy) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
     }
     return nil
 }
-// SetAwardedAt sets the awardedAt property value. The awardedAt property
-func (m *ApiUserTrophy) SetAwardedAt(value ApiUserTrophy_ApiUserTrophy_awardedAtable)() {
+// SetAwardedAt sets the awardedAt property value. ISO 8601 timestamp.
+func (m *ApiUserTrophy) SetAwardedAt(value *string)() {
     m.awardedAt = value
 }
 // SetDescription sets the description property value. The description property
@@ -306,14 +222,14 @@ func (m *ApiUserTrophy) SetTrophyId(value *string)() {
 }
 type ApiUserTrophyable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetAwardedAt()(ApiUserTrophy_ApiUserTrophy_awardedAtable)
+    GetAwardedAt()(*string)
     GetDescription()(*string)
     GetIconUrl()(*string)
     GetId()(*string)
     GetRarity()(*string)
     GetTitle()(*string)
     GetTrophyId()(*string)
-    SetAwardedAt(value ApiUserTrophy_ApiUserTrophy_awardedAtable)()
+    SetAwardedAt(value *string)()
     SetDescription(value *string)()
     SetIconUrl(value *string)()
     SetId(value *string)()

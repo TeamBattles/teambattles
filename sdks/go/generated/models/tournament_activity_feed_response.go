@@ -9,10 +9,14 @@ import (
 
 // TournamentActivityFeedResponse the tournament organizer activity feed.
 type TournamentActivityFeedResponse struct {
-    // Activity entries newest first. Not cursor-paginated: this is a single `limit`-capped window over the most recent rows, so there is no way to page past the newest 100.
+    // Activity entries of this page, newest first.
     activities []TournamentActivityEntryable
-    // Number of entries returned.
+    // Number of entries on this page.
     count *int32
+    // Whether there are older entries.
+    hasMore *bool
+    // Send it back as `cursor` for the next page. Null on the last one.
+    nextCursor *string
     // Response generation time (ISO 8601).
     timestamp *string
 }
@@ -27,12 +31,12 @@ func NewTournamentActivityFeedResponse()(*TournamentActivityFeedResponse) {
 func CreateTournamentActivityFeedResponseFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
     return NewTournamentActivityFeedResponse(), nil
 }
-// GetActivities gets the activities property value. Activity entries newest first. Not cursor-paginated: this is a single `limit`-capped window over the most recent rows, so there is no way to page past the newest 100.
+// GetActivities gets the activities property value. Activity entries of this page, newest first.
 // returns a []TournamentActivityEntryable when successful
 func (m *TournamentActivityFeedResponse) GetActivities()([]TournamentActivityEntryable) {
     return m.activities
 }
-// GetCount gets the count property value. Number of entries returned.
+// GetCount gets the count property value. Number of entries on this page.
 // returns a *int32 when successful
 func (m *TournamentActivityFeedResponse) GetCount()(*int32) {
     return m.count
@@ -67,6 +71,26 @@ func (m *TournamentActivityFeedResponse) GetFieldDeserializers()(map[string]func
         }
         return nil
     }
+    res["hasMore"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetBoolValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetHasMore(val)
+        }
+        return nil
+    }
+    res["nextCursor"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetNextCursor(val)
+        }
+        return nil
+    }
     res["timestamp"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetStringValue()
         if err != nil {
@@ -78,6 +102,16 @@ func (m *TournamentActivityFeedResponse) GetFieldDeserializers()(map[string]func
         return nil
     }
     return res
+}
+// GetHasMore gets the hasMore property value. Whether there are older entries.
+// returns a *bool when successful
+func (m *TournamentActivityFeedResponse) GetHasMore()(*bool) {
+    return m.hasMore
+}
+// GetNextCursor gets the nextCursor property value. Send it back as `cursor` for the next page. Null on the last one.
+// returns a *string when successful
+func (m *TournamentActivityFeedResponse) GetNextCursor()(*string) {
+    return m.nextCursor
 }
 // GetTimestamp gets the timestamp property value. Response generation time (ISO 8601).
 // returns a *string when successful
@@ -105,6 +139,18 @@ func (m *TournamentActivityFeedResponse) Serialize(writer i878a80d2330e89d268963
         }
     }
     {
+        err := writer.WriteBoolValue("hasMore", m.GetHasMore())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("nextCursor", m.GetNextCursor())
+        if err != nil {
+            return err
+        }
+    }
+    {
         err := writer.WriteStringValue("timestamp", m.GetTimestamp())
         if err != nil {
             return err
@@ -112,13 +158,21 @@ func (m *TournamentActivityFeedResponse) Serialize(writer i878a80d2330e89d268963
     }
     return nil
 }
-// SetActivities sets the activities property value. Activity entries newest first. Not cursor-paginated: this is a single `limit`-capped window over the most recent rows, so there is no way to page past the newest 100.
+// SetActivities sets the activities property value. Activity entries of this page, newest first.
 func (m *TournamentActivityFeedResponse) SetActivities(value []TournamentActivityEntryable)() {
     m.activities = value
 }
-// SetCount sets the count property value. Number of entries returned.
+// SetCount sets the count property value. Number of entries on this page.
 func (m *TournamentActivityFeedResponse) SetCount(value *int32)() {
     m.count = value
+}
+// SetHasMore sets the hasMore property value. Whether there are older entries.
+func (m *TournamentActivityFeedResponse) SetHasMore(value *bool)() {
+    m.hasMore = value
+}
+// SetNextCursor sets the nextCursor property value. Send it back as `cursor` for the next page. Null on the last one.
+func (m *TournamentActivityFeedResponse) SetNextCursor(value *string)() {
+    m.nextCursor = value
 }
 // SetTimestamp sets the timestamp property value. Response generation time (ISO 8601).
 func (m *TournamentActivityFeedResponse) SetTimestamp(value *string)() {
@@ -128,8 +182,12 @@ type TournamentActivityFeedResponseable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetActivities()([]TournamentActivityEntryable)
     GetCount()(*int32)
+    GetHasMore()(*bool)
+    GetNextCursor()(*string)
     GetTimestamp()(*string)
     SetActivities(value []TournamentActivityEntryable)()
     SetCount(value *int32)()
+    SetHasMore(value *bool)()
+    SetNextCursor(value *string)()
     SetTimestamp(value *string)()
 }

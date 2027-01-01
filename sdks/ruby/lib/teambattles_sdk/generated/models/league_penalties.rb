@@ -10,26 +10,26 @@ module TeamBattlesSdk
             class LeaguePenalties
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # Enriched member cooldown records (empty when type is penalties).
+                # Enriched member cooldown records (empty when type is penalties). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the cooldown as Platform Staff.
                 @cooldowns
                 ## 
                 # Combined number of penalties and cooldowns returned.
                 @count
                 ## 
-                # Enriched penalty records (empty when type is cooldowns).
+                # Enriched penalty records (empty when type is cooldowns). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the penalty as Platform Staff.
                 @penalties
                 ## 
                 # Response generation time (ISO 8601).
                 @timestamp
                 ## 
-                ## Gets the cooldowns property value. Enriched member cooldown records (empty when type is penalties).
+                ## Gets the cooldowns property value. Enriched member cooldown records (empty when type is penalties). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the cooldown as Platform Staff.
                 ## @return a league_penalties_cooldowns
                 ## 
                 def cooldowns
                     return @cooldowns
                 end
                 ## 
-                ## Sets the cooldowns property value. Enriched member cooldown records (empty when type is penalties).
+                ## Sets the cooldowns property value. Enriched member cooldown records (empty when type is penalties). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the cooldown as Platform Staff.
                 ## @param value Value to set for the cooldowns property.
                 ## @return a void
                 ## 
@@ -73,14 +73,14 @@ module TeamBattlesSdk
                     }
                 end
                 ## 
-                ## Gets the penalties property value. Enriched penalty records (empty when type is cooldowns).
+                ## Gets the penalties property value. Enriched penalty records (empty when type is cooldowns). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the penalty as Platform Staff.
                 ## @return a league_penalties_penalties
                 ## 
                 def penalties
                     return @penalties
                 end
                 ## 
-                ## Sets the penalties property value. Enriched penalty records (empty when type is cooldowns).
+                ## Sets the penalties property value. Enriched penalty records (empty when type is cooldowns). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the penalty as Platform Staff.
                 ## @param value Value to set for the penalties property.
                 ## @return a void
                 ## 

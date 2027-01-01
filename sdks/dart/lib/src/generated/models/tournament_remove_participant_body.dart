@@ -7,7 +7,7 @@ class TournamentRemoveParticipantBody implements AdditionalDataHolder, Parsable 
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
     Map<String, Object?> additionalData;
-    ///  Optional reason recorded on the activity log entry.
+    ///  Optional reason recorded on the activity log entry. If the tournament has started, it is also quoted to the team's captain.
     String? reason;
     /// Instantiates a new [TournamentRemoveParticipantBody] and sets the default values.
     TournamentRemoveParticipantBody() :  

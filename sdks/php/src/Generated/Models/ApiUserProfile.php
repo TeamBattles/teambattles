@@ -27,9 +27,9 @@ class ApiUserProfile implements Parsable
     private ?string $bio = null;
     
     /**
-     * @var ApiUserProfile_createdAt|null $createdAt The createdAt property
+     * @var string|null $createdAt ISO 8601 timestamp.
     */
-    private ?ApiUserProfile_createdAt $createdAt = null;
+    private ?string $createdAt = null;
     
     /**
      * @var string|null $id User ID.
@@ -90,10 +90,10 @@ class ApiUserProfile implements Parsable
     }
 
     /**
-     * Gets the createdAt property value. The createdAt property
-     * @return ApiUserProfile_createdAt|null
+     * Gets the createdAt property value. ISO 8601 timestamp.
+     * @return string|null
     */
-    public function getCreatedAt(): ?ApiUserProfile_createdAt {
+    public function getCreatedAt(): ?string {
         return $this->createdAt;
     }
 
@@ -107,7 +107,7 @@ class ApiUserProfile implements Parsable
             'avatarUrl' => fn(ParseNode $n) => $o->setAvatarUrl($n->getStringValue()),
             'bannerUrl' => fn(ParseNode $n) => $o->setBannerUrl($n->getStringValue()),
             'bio' => fn(ParseNode $n) => $o->setBio($n->getStringValue()),
-            'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getObjectValue([ApiUserProfile_createdAt::class, 'createFromDiscriminatorValue'])),
+            'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'isVerified' => fn(ParseNode $n) => $o->setIsVerified($n->getBooleanValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
@@ -164,7 +164,7 @@ class ApiUserProfile implements Parsable
         $writer->writeStringValue('avatarUrl', $this->getAvatarUrl());
         $writer->writeStringValue('bannerUrl', $this->getBannerUrl());
         $writer->writeStringValue('bio', $this->getBio());
-        $writer->writeObjectValue('createdAt', $this->getCreatedAt());
+        $writer->writeStringValue('createdAt', $this->getCreatedAt());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeBooleanValue('isVerified', $this->getIsVerified());
         $writer->writeStringValue('name', $this->getName());
@@ -197,10 +197,10 @@ class ApiUserProfile implements Parsable
     }
 
     /**
-     * Sets the createdAt property value. The createdAt property
-     * @param ApiUserProfile_createdAt|null $value Value to set for the createdAt property.
+     * Sets the createdAt property value. ISO 8601 timestamp.
+     * @param string|null $value Value to set for the createdAt property.
     */
-    public function setCreatedAt(?ApiUserProfile_createdAt $value): void {
+    public function setCreatedAt(?string $value): void {
         $this->createdAt = $value;
     }
 

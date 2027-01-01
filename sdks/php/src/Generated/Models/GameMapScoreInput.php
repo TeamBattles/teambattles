@@ -44,7 +44,12 @@ class GameMapScoreInput implements AdditionalDataHolder, Parsable
     private ?GameMapScoreInput_playerStats $playerStats = null;
     
     /**
-     * @var array<string>|null $screenshotStorageIds Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side.
+     * @var ReachedObjectivesInput|null $reachedObjectives Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+    */
+    private ?ReachedObjectivesInput $reachedObjectives = null;
+    
+    /**
+     * @var array<string>|null $screenshotStorageIds Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side. Send an ID within an hour after the upload.
     */
     private ?array $screenshotStorageIds = null;
     
@@ -97,6 +102,7 @@ class GameMapScoreInput implements AdditionalDataHolder, Parsable
             'mapIndex' => fn(ParseNode $n) => $o->setMapIndex($n->getIntegerValue()),
             'opponentTeamScore' => fn(ParseNode $n) => $o->setOpponentTeamScore($n->getIntegerValue()),
             'playerStats' => fn(ParseNode $n) => $o->setPlayerStats($n->getObjectValue([GameMapScoreInput_playerStats::class, 'createFromDiscriminatorValue'])),
+            'reachedObjectives' => fn(ParseNode $n) => $o->setReachedObjectives($n->getObjectValue([ReachedObjectivesInput::class, 'createFromDiscriminatorValue'])),
             'screenshotStorageIds' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
                 if (is_array($val)) {
@@ -149,7 +155,15 @@ class GameMapScoreInput implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the screenshotStorageIds property value. Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side.
+     * Gets the reachedObjectives property value. Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+     * @return ReachedObjectivesInput|null
+    */
+    public function getReachedObjectives(): ?ReachedObjectivesInput {
+        return $this->reachedObjectives;
+    }
+
+    /**
+     * Gets the screenshotStorageIds property value. Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side. Send an ID within an hour after the upload.
      * @return array<string>|null
     */
     public function getScreenshotStorageIds(): ?array {
@@ -174,6 +188,7 @@ class GameMapScoreInput implements AdditionalDataHolder, Parsable
         $writer->writeIntegerValue('mapIndex', $this->getMapIndex());
         $writer->writeIntegerValue('opponentTeamScore', $this->getOpponentTeamScore());
         $writer->writeObjectValue('playerStats', $this->getPlayerStats());
+        $writer->writeObjectValue('reachedObjectives', $this->getReachedObjectives());
         $writer->writeCollectionOfPrimitiveValues('screenshotStorageIds', $this->getScreenshotStorageIds());
         $writer->writeCollectionOfPrimitiveValues('screenshotUrls', $this->getScreenshotUrls());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -228,7 +243,15 @@ class GameMapScoreInput implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the screenshotStorageIds property value. Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side.
+     * Sets the reachedObjectives property value. Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+     * @param ReachedObjectivesInput|null $value Value to set for the reachedObjectives property.
+    */
+    public function setReachedObjectives(?ReachedObjectivesInput $value): void {
+        $this->reachedObjectives = $value;
+    }
+
+    /**
+     * Sets the screenshotStorageIds property value. Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side. Send an ID within an hour after the upload.
      * @param array<string>|null $value Value to set for the screenshotStorageIds property.
     */
     public function setScreenshotStorageIds(?array $value): void {

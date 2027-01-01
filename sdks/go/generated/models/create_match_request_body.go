@@ -9,17 +9,17 @@ import (
 
 // CreateMatchRequestBody creates a new match as the API key owner.
 type CreateMatchRequestBody struct {
-    // Active roster user IDs (must be creator-team members).
+    // Active roster user IDs (must be creator-team members). Players beyond `teamSize` are put at the end of the bench, and somebody listed twice counts once.
     activeRoster []string
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
     // Optional bench roster.
     benchRoster []CreateMatchRequestBody_benchRosterable
-    // Series length (best of N).
+    // Series length: 1, 3, 5, or 7, or 9 in a league that requires it.
     bestOf *int32
     // Challenged team ID (required when isChallenge is true).
     challengedTeamId *string
-    // Game ID for the match.
+    // Game ID for the match. It must be the game of the creator team.
     gameId *string
     // Game mode ID (client-side definition).
     gameModeId *string
@@ -72,7 +72,7 @@ func NewCreateMatchRequestBody()(*CreateMatchRequestBody) {
 func CreateCreateMatchRequestBodyFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
     return NewCreateMatchRequestBody(), nil
 }
-// GetActiveRoster gets the activeRoster property value. Active roster user IDs (must be creator-team members).
+// GetActiveRoster gets the activeRoster property value. Active roster user IDs (must be creator-team members). Players beyond `teamSize` are put at the end of the bench, and somebody listed twice counts once.
 // returns a []string when successful
 func (m *CreateMatchRequestBody) GetActiveRoster()([]string) {
     return m.activeRoster
@@ -87,7 +87,7 @@ func (m *CreateMatchRequestBody) GetAdditionalData()(map[string]any) {
 func (m *CreateMatchRequestBody) GetBenchRoster()([]CreateMatchRequestBody_benchRosterable) {
     return m.benchRoster
 }
-// GetBestOf gets the bestOf property value. Series length (best of N).
+// GetBestOf gets the bestOf property value. Series length: 1, 3, 5, or 7, or 9 in a league that requires it.
 // returns a *int32 when successful
 func (m *CreateMatchRequestBody) GetBestOf()(*int32) {
     return m.bestOf
@@ -367,7 +367,7 @@ func (m *CreateMatchRequestBody) GetFieldDeserializers()(map[string]func(i878a80
     }
     return res
 }
-// GetGameId gets the gameId property value. Game ID for the match.
+// GetGameId gets the gameId property value. Game ID for the match. It must be the game of the creator team.
 // returns a *string when successful
 func (m *CreateMatchRequestBody) GetGameId()(*string) {
     return m.gameId
@@ -634,7 +634,7 @@ func (m *CreateMatchRequestBody) Serialize(writer i878a80d2330e89d26896388a3f487
     }
     return nil
 }
-// SetActiveRoster sets the activeRoster property value. Active roster user IDs (must be creator-team members).
+// SetActiveRoster sets the activeRoster property value. Active roster user IDs (must be creator-team members). Players beyond `teamSize` are put at the end of the bench, and somebody listed twice counts once.
 func (m *CreateMatchRequestBody) SetActiveRoster(value []string)() {
     m.activeRoster = value
 }
@@ -646,7 +646,7 @@ func (m *CreateMatchRequestBody) SetAdditionalData(value map[string]any)() {
 func (m *CreateMatchRequestBody) SetBenchRoster(value []CreateMatchRequestBody_benchRosterable)() {
     m.benchRoster = value
 }
-// SetBestOf sets the bestOf property value. Series length (best of N).
+// SetBestOf sets the bestOf property value. Series length: 1, 3, 5, or 7, or 9 in a league that requires it.
 func (m *CreateMatchRequestBody) SetBestOf(value *int32)() {
     m.bestOf = value
 }
@@ -654,7 +654,7 @@ func (m *CreateMatchRequestBody) SetBestOf(value *int32)() {
 func (m *CreateMatchRequestBody) SetChallengedTeamId(value *string)() {
     m.challengedTeamId = value
 }
-// SetGameId sets the gameId property value. Game ID for the match.
+// SetGameId sets the gameId property value. Game ID for the match. It must be the game of the creator team.
 func (m *CreateMatchRequestBody) SetGameId(value *string)() {
     m.gameId = value
 }

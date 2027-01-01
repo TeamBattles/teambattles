@@ -26,7 +26,7 @@ module TeamBattlesSdk
                             super(path_parameters, request_adapter, "")
                         end
                         ## 
-                        ## Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams); a non-participant receives 404. Requires the chat.read scope.
+                        ## Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                         ## @return a Fiber of chat_get_response
                         ## 
@@ -65,7 +65,7 @@ module TeamBattlesSdk
                             return @request_adapter.send_async(request_info, lambda {|pn| TeamBattlesSdk::Generated::Models::SendChatMessageResponse.create_from_discriminator_value(pn) }, error_mapping)
                         end
                         ## 
-                        ## Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams); a non-participant receives 404. Requires the chat.read scope.
+                        ## Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                         ## @return a request_information
                         ## 
@@ -113,7 +113,7 @@ module TeamBattlesSdk
                         end
 
                         ## 
-                        # Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams); a non-participant receives 404. Requires the chat.read scope.
+                        # Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
                         class ChatRequestBuilderGetQueryParameters
                             
                             ## 

@@ -21,6 +21,14 @@ namespace TeamBattles.Sdk.Models
 #else
         public string ParticipantId { get; set; }
 #endif
+        /// <summary>Users of the roster who were left out because they are already on another roster in this tournament. Empty when everybody was entered.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? SkippedUserIds { get; set; }
+#nullable restore
+#else
+        public List<string> SkippedUserIds { get; set; }
+#endif
         /// <summary>Response generation time (ISO 8601).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -48,6 +56,7 @@ namespace TeamBattles.Sdk.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "participantId", n => { ParticipantId = n.GetStringValue(); } },
+                { "skippedUserIds", n => { SkippedUserIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "timestamp", n => { Timestamp = n.GetStringValue(); } },
             };
         }
@@ -59,6 +68,7 @@ namespace TeamBattles.Sdk.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("participantId", ParticipantId);
+            writer.WriteCollectionOfPrimitiveValues<string>("skippedUserIds", SkippedUserIds);
             writer.WriteStringValue("timestamp", Timestamp);
         }
     }

@@ -22,7 +22,7 @@ class ChatRequestBuilder extends BaseRequestBuilder<ChatRequestBuilder> {
     ///  [rawUrl] The raw URL to use for the request builder.
     ///  [requestAdapter] The request adapter to use to execute the requests.
     ChatRequestBuilder.withUrl(String rawUrl, RequestAdapter requestAdapter) : super(requestAdapter, "", {RequestInformation.rawUrlKey : rawUrl}) ;
-    /// Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams); a non-participant receives 404. Requires the chat.read scope.
+    /// Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     Future<ChatGetResponse?> getAsync([void Function(RequestConfiguration<ChatRequestBuilderGetQueryParameters>)? requestConfiguration]) async {
         var requestInfo = toGetRequestInformation(requestConfiguration);
@@ -52,7 +52,7 @@ class ChatRequestBuilder extends BaseRequestBuilder<ChatRequestBuilder> {
         };
         return await requestAdapter.send<SendChatMessageResponse>(requestInfo, SendChatMessageResponse.createFromDiscriminatorValue, errorMapping);
     }
-    /// Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams); a non-participant receives 404. Requires the chat.read scope.
+    /// Returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     RequestInformation toGetRequestInformation([void Function(RequestConfiguration<ChatRequestBuilderGetQueryParameters>)? requestConfiguration]) {
         var requestInfo = RequestInformation(httpMethod : HttpMethod.get, urlTemplate : urlTemplate, pathParameters :  pathParameters);

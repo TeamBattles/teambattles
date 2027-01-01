@@ -6,9 +6,8 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
     from .game_detail_team import GameDetailTeam
-    from .game_match_detail_accepted_team_score import GameMatchDetail_acceptedTeamScore
-    from .game_match_detail_creator_team_score import GameMatchDetail_creatorTeamScore
     from .match_status import MatchStatus
+    from .reached_objectives_output import ReachedObjectivesOutput
 
 @dataclass
 class GameMatchDetail(Parsable):
@@ -18,8 +17,8 @@ class GameMatchDetail(Parsable):
     # The acceptedTeam property
     accepted_team: Optional[GameDetailTeam] = None
     # The acceptedTeamScore property
-    accepted_team_score: Optional[GameMatchDetail_acceptedTeamScore] = None
-    # Number of maps in the series (1, 3, 5, or 7).
+    accepted_team_score: Optional[int] = None
+    # Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
     best_of: Optional[int] = None
     # Completion time (ISO 8601).
     completed_at: Optional[str] = None
@@ -28,7 +27,7 @@ class GameMatchDetail(Parsable):
     # The creatorTeam property
     creator_team: Optional[GameDetailTeam] = None
     # The creatorTeamScore property
-    creator_team_score: Optional[GameMatchDetail_creatorTeamScore] = None
+    creator_team_score: Optional[int] = None
     # Game ID the match belongs to.
     game_id: Optional[str] = None
     # Game mode identifier (from the match's gameModeId).
@@ -41,6 +40,8 @@ class GameMatchDetail(Parsable):
     league_season_id: Optional[str] = None
     # Losing team ID once the match completes.
     loser_team_id: Optional[str] = None
+    # The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+    reached_objectives: Optional[ReachedObjectivesOutput] = None
     # Scheduled start time (ISO 8601).
     scheduled_at: Optional[str] = None
     # Actual start time (ISO 8601).
@@ -67,29 +68,28 @@ class GameMatchDetail(Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         from .game_detail_team import GameDetailTeam
-        from .game_match_detail_accepted_team_score import GameMatchDetail_acceptedTeamScore
-        from .game_match_detail_creator_team_score import GameMatchDetail_creatorTeamScore
         from .match_status import MatchStatus
+        from .reached_objectives_output import ReachedObjectivesOutput
 
         from .game_detail_team import GameDetailTeam
-        from .game_match_detail_accepted_team_score import GameMatchDetail_acceptedTeamScore
-        from .game_match_detail_creator_team_score import GameMatchDetail_creatorTeamScore
         from .match_status import MatchStatus
+        from .reached_objectives_output import ReachedObjectivesOutput
 
         fields: dict[str, Callable[[Any], None]] = {
             "acceptedTeam": lambda n : setattr(self, 'accepted_team', n.get_object_value(GameDetailTeam)),
-            "acceptedTeamScore": lambda n : setattr(self, 'accepted_team_score', n.get_object_value(GameMatchDetail_acceptedTeamScore)),
+            "acceptedTeamScore": lambda n : setattr(self, 'accepted_team_score', n.get_int_value()),
             "bestOf": lambda n : setattr(self, 'best_of', n.get_int_value()),
             "completedAt": lambda n : setattr(self, 'completed_at', n.get_str_value()),
             "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
             "creatorTeam": lambda n : setattr(self, 'creator_team', n.get_object_value(GameDetailTeam)),
-            "creatorTeamScore": lambda n : setattr(self, 'creator_team_score', n.get_object_value(GameMatchDetail_creatorTeamScore)),
+            "creatorTeamScore": lambda n : setattr(self, 'creator_team_score', n.get_int_value()),
             "gameId": lambda n : setattr(self, 'game_id', n.get_str_value()),
             "gameMode": lambda n : setattr(self, 'game_mode', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "leagueId": lambda n : setattr(self, 'league_id', n.get_str_value()),
             "leagueSeasonId": lambda n : setattr(self, 'league_season_id', n.get_str_value()),
             "loserTeamId": lambda n : setattr(self, 'loser_team_id', n.get_str_value()),
+            "reachedObjectives": lambda n : setattr(self, 'reached_objectives', n.get_object_value(ReachedObjectivesOutput)),
             "scheduledAt": lambda n : setattr(self, 'scheduled_at', n.get_str_value()),
             "startedAt": lambda n : setattr(self, 'started_at', n.get_str_value()),
             "status": lambda n : setattr(self, 'status', n.get_enum_value(MatchStatus)),
@@ -106,18 +106,19 @@ class GameMatchDetail(Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_object_value("acceptedTeam", self.accepted_team)
-        writer.write_object_value("acceptedTeamScore", self.accepted_team_score)
+        writer.write_int_value("acceptedTeamScore", self.accepted_team_score)
         writer.write_int_value("bestOf", self.best_of)
         writer.write_str_value("completedAt", self.completed_at)
         writer.write_str_value("createdAt", self.created_at)
         writer.write_object_value("creatorTeam", self.creator_team)
-        writer.write_object_value("creatorTeamScore", self.creator_team_score)
+        writer.write_int_value("creatorTeamScore", self.creator_team_score)
         writer.write_str_value("gameId", self.game_id)
         writer.write_str_value("gameMode", self.game_mode)
         writer.write_str_value("id", self.id)
         writer.write_str_value("leagueId", self.league_id)
         writer.write_str_value("leagueSeasonId", self.league_season_id)
         writer.write_str_value("loserTeamId", self.loser_team_id)
+        writer.write_object_value("reachedObjectives", self.reached_objectives)
         writer.write_str_value("scheduledAt", self.scheduled_at)
         writer.write_str_value("startedAt", self.started_at)
         writer.write_enum_value("status", self.status)

@@ -12,9 +12,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class ApiOwnConnection implements Parsable 
 {
     /**
-     * @var ApiOwnConnection_connectedAt|null $connectedAt The connectedAt property
+     * @var string|null $connectedAt ISO 8601 timestamp.
     */
-    private ?ApiOwnConnection_connectedAt $connectedAt = null;
+    private ?string $connectedAt = null;
     
     /**
      * @var string|null $gamingPlatform Gaming platform (e.g. pc / console), when set.
@@ -32,12 +32,12 @@ class ApiOwnConnection implements Parsable
     private ?bool $isPrimary = null;
     
     /**
-     * @var bool|null $isSelfReported True when the connection was self-reported (ownership unverified).
+     * @var bool|null $isSelfReported True when the connection was typed in by hand. Use isVerified to tell whether the account is proven: an older connection that was typed in first and linked later can have both.
     */
     private ?bool $isSelfReported = null;
     
     /**
-     * @var bool|null $isVerified The isVerified property
+     * @var bool|null $isVerified True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
     */
     private ?bool $isVerified = null;
     
@@ -76,10 +76,10 @@ class ApiOwnConnection implements Parsable
     }
 
     /**
-     * Gets the connectedAt property value. The connectedAt property
-     * @return ApiOwnConnection_connectedAt|null
+     * Gets the connectedAt property value. ISO 8601 timestamp.
+     * @return string|null
     */
-    public function getConnectedAt(): ?ApiOwnConnection_connectedAt {
+    public function getConnectedAt(): ?string {
         return $this->connectedAt;
     }
 
@@ -90,7 +90,7 @@ class ApiOwnConnection implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'connectedAt' => fn(ParseNode $n) => $o->setConnectedAt($n->getObjectValue([ApiOwnConnection_connectedAt::class, 'createFromDiscriminatorValue'])),
+            'connectedAt' => fn(ParseNode $n) => $o->setConnectedAt($n->getStringValue()),
             'gamingPlatform' => fn(ParseNode $n) => $o->setGamingPlatform($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'isPrimary' => fn(ParseNode $n) => $o->setIsPrimary($n->getBooleanValue()),
@@ -129,7 +129,7 @@ class ApiOwnConnection implements Parsable
     }
 
     /**
-     * Gets the isSelfReported property value. True when the connection was self-reported (ownership unverified).
+     * Gets the isSelfReported property value. True when the connection was typed in by hand. Use isVerified to tell whether the account is proven: an older connection that was typed in first and linked later can have both.
      * @return bool|null
     */
     public function getIsSelfReported(): ?bool {
@@ -137,7 +137,7 @@ class ApiOwnConnection implements Parsable
     }
 
     /**
-     * Gets the isVerified property value. The isVerified property
+     * Gets the isVerified property value. True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
      * @return bool|null
     */
     public function getIsVerified(): ?bool {
@@ -189,7 +189,7 @@ class ApiOwnConnection implements Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('connectedAt', $this->getConnectedAt());
+        $writer->writeStringValue('connectedAt', $this->getConnectedAt());
         $writer->writeStringValue('gamingPlatform', $this->getGamingPlatform());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeBooleanValue('isPrimary', $this->getIsPrimary());
@@ -203,10 +203,10 @@ class ApiOwnConnection implements Parsable
     }
 
     /**
-     * Sets the connectedAt property value. The connectedAt property
-     * @param ApiOwnConnection_connectedAt|null $value Value to set for the connectedAt property.
+     * Sets the connectedAt property value. ISO 8601 timestamp.
+     * @param string|null $value Value to set for the connectedAt property.
     */
-    public function setConnectedAt(?ApiOwnConnection_connectedAt $value): void {
+    public function setConnectedAt(?string $value): void {
         $this->connectedAt = $value;
     }
 
@@ -235,7 +235,7 @@ class ApiOwnConnection implements Parsable
     }
 
     /**
-     * Sets the isSelfReported property value. True when the connection was self-reported (ownership unverified).
+     * Sets the isSelfReported property value. True when the connection was typed in by hand. Use isVerified to tell whether the account is proven: an older connection that was typed in first and linked later can have both.
      * @param bool|null $value Value to set for the isSelfReported property.
     */
     public function setIsSelfReported(?bool $value): void {
@@ -243,7 +243,7 @@ class ApiOwnConnection implements Parsable
     }
 
     /**
-     * Sets the isVerified property value. The isVerified property
+     * Sets the isVerified property value. True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
      * @param bool|null $value Value to set for the isVerified property.
     */
     public function setIsVerified(?bool $value): void {

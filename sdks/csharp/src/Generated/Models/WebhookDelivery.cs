@@ -58,13 +58,7 @@ namespace TeamBattles.Sdk.Models
         /// <summary>Lifecycle status of one logical delivery (endpoint x idempotency id).</summary>
         public global::TeamBattles.Sdk.Models.WebhookDelivery_status? Status { get; set; }
         /// <summary>Last HTTP response status, or null.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::TeamBattles.Sdk.Models.WebhookDelivery.WebhookDelivery_statusCode? StatusCode { get; set; }
-#nullable restore
-#else
-        public global::TeamBattles.Sdk.Models.WebhookDelivery.WebhookDelivery_statusCode StatusCode { get; set; }
-#endif
+        public int? StatusCode { get; set; }
         /// <summary>Last update epoch ms.</summary>
         public double? UpdatedAt { get; set; }
         /// <summary>
@@ -95,7 +89,7 @@ namespace TeamBattles.Sdk.Models
                 { "isTest", n => { IsTest = n.GetBoolValue(); } },
                 { "nextAttemptAt", n => { NextAttemptAt = n.GetDoubleValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::TeamBattles.Sdk.Models.WebhookDelivery_status>(); } },
-                { "statusCode", n => { StatusCode = n.GetObjectValue<global::TeamBattles.Sdk.Models.WebhookDelivery.WebhookDelivery_statusCode>(global::TeamBattles.Sdk.Models.WebhookDelivery.WebhookDelivery_statusCode.CreateFromDiscriminatorValue); } },
+                { "statusCode", n => { StatusCode = n.GetIntValue(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDoubleValue(); } },
             };
         }
@@ -116,70 +110,8 @@ namespace TeamBattles.Sdk.Models
             writer.WriteBoolValue("isTest", IsTest);
             writer.WriteDoubleValue("nextAttemptAt", NextAttemptAt);
             writer.WriteEnumValue<global::TeamBattles.Sdk.Models.WebhookDelivery_status>("status", Status);
-            writer.WriteObjectValue<global::TeamBattles.Sdk.Models.WebhookDelivery.WebhookDelivery_statusCode>("statusCode", StatusCode);
+            writer.WriteIntValue("statusCode", StatusCode);
             writer.WriteDoubleValue("updatedAt", UpdatedAt);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::TeamBattles.Sdk.Models.WebhookDelivery_statusCodeMember1"/>, <see cref="int"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class WebhookDelivery_statusCode : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="int"/></summary>
-            public int? Integer { get; set; }
-            /// <summary>Composed type representation for type <see cref="global::TeamBattles.Sdk.Models.WebhookDelivery_statusCodeMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::TeamBattles.Sdk.Models.WebhookDelivery_statusCodeMember1? WebhookDeliveryStatusCodeMember1 { get; set; }
-#nullable restore
-#else
-            public global::TeamBattles.Sdk.Models.WebhookDelivery_statusCodeMember1 WebhookDeliveryStatusCodeMember1 { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::TeamBattles.Sdk.Models.WebhookDelivery.WebhookDelivery_statusCode"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::TeamBattles.Sdk.Models.WebhookDelivery.WebhookDelivery_statusCode CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::TeamBattles.Sdk.Models.WebhookDelivery.WebhookDelivery_statusCode();
-                if(parseNode.GetIntValue() is int integerValue)
-                {
-                    result.Integer = integerValue;
-                }
-                else {
-                    result.WebhookDeliveryStatusCodeMember1 = new global::TeamBattles.Sdk.Models.WebhookDelivery_statusCodeMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(WebhookDeliveryStatusCodeMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(WebhookDeliveryStatusCodeMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Integer != null)
-                {
-                    writer.WriteIntValue(null, Integer);
-                }
-                else {
-                    writer.WriteObjectValue<global::TeamBattles.Sdk.Models.WebhookDelivery_statusCodeMember1>(null, WebhookDeliveryStatusCodeMember1);
-                }
-            }
         }
     }
 }

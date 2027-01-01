@@ -8,9 +8,9 @@ use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
-use TeamBattles\Sdk\Generated\Models\AddOrgMemberBody;
-use TeamBattles\Sdk\Generated\Models\AddOrgMemberResponse;
 use TeamBattles\Sdk\Generated\Models\Error;
+use TeamBattles\Sdk\Generated\Models\InviteOrgMemberBody;
+use TeamBattles\Sdk\Generated\Models\InviteOrgMemberResponse;
 use TeamBattles\Sdk\Generated\Orgs\Item\Members\Item\WithUserItemRequestBuilder;
 
 /**
@@ -62,13 +62,13 @@ class MembersRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Adds a user to the organization with the ADMIN or MEMBER role. The caller (key owner) must be an organization admin or owner. Role ceilings and cascades are enforced exactly as in the web app. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
-     * @param AddOrgMemberBody $body Add a member to the organization.
+     * Invites a player to the organization. They get a notification and become a MEMBER only when they accept the invite. To see who has joined, list the members with `GET /orgs/{identifier}/members`. To give them another role afterwards, use `PATCH /orgs/{identifier}/members/{userId}/role`. The caller (key owner) must be the owner, an admin, or a manager of the organization. Answers 409 error_already_org_member for a member, 409 error_user_has_pending_invite for a player who still has an open invite, and 400 error_user_banned_from_org for a banned one. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+     * @param InviteOrgMemberBody $body Invite a player to the organization.
      * @param MembersRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<AddOrgMemberResponse|null>
+     * @return Promise<InviteOrgMemberResponse|null>
      * @throws Exception
     */
-    public function post(AddOrgMemberBody $body, ?MembersRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
+    public function post(InviteOrgMemberBody $body, ?MembersRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
         $errorMappings = [
                 '400' => [Error::class, 'createFromDiscriminatorValue'],
@@ -79,7 +79,7 @@ class MembersRequestBuilder extends BaseRequestBuilder
                 '429' => [Error::class, 'createFromDiscriminatorValue'],
                 '500' => [Error::class, 'createFromDiscriminatorValue'],
         ];
-        return $this->requestAdapter->sendAsync($requestInfo, [AddOrgMemberResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
+        return $this->requestAdapter->sendAsync($requestInfo, [InviteOrgMemberResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**
@@ -101,12 +101,12 @@ class MembersRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Adds a user to the organization with the ADMIN or MEMBER role. The caller (key owner) must be an organization admin or owner. Role ceilings and cascades are enforced exactly as in the web app. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
-     * @param AddOrgMemberBody $body Add a member to the organization.
+     * Invites a player to the organization. They get a notification and become a MEMBER only when they accept the invite. To see who has joined, list the members with `GET /orgs/{identifier}/members`. To give them another role afterwards, use `PATCH /orgs/{identifier}/members/{userId}/role`. The caller (key owner) must be the owner, an admin, or a manager of the organization. Answers 409 error_already_org_member for a member, 409 error_user_has_pending_invite for a player who still has an open invite, and 400 error_user_banned_from_org for a banned one. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+     * @param InviteOrgMemberBody $body Invite a player to the organization.
      * @param MembersRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
-    public function toPostRequestInformation(AddOrgMemberBody $body, ?MembersRequestBuilderPostRequestConfiguration $requestConfiguration = null): RequestInformation {
+    public function toPostRequestInformation(InviteOrgMemberBody $body, ?MembersRequestBuilderPostRequestConfiguration $requestConfiguration = null): RequestInformation {
         $requestInfo = new RequestInformation();
         $requestInfo->urlTemplate = $this->urlTemplate;
         $requestInfo->pathParameters = $this->pathParameters;

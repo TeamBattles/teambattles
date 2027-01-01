@@ -12,7 +12,7 @@ class GameStatusUpdateBody(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Target status. Allowed transitions: READY -> IN_PROGRESS, IN_PROGRESS -> COMPLETED|CANCELLED, ACCEPTED -> CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
+    # Target status. Allowed transitions: ACCEPTED -> CANCELLED, READY -> IN_PROGRESS|CANCELLED, IN_PROGRESS -> COMPLETED|CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
     status: Optional[str] = None
     
     @staticmethod

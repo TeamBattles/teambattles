@@ -24,7 +24,7 @@ import java.util.Objects;
 public class GameRanksRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the gg.teambattles.sdk.generated.user.gameRanks.item collection
-     * @param gameId Game definition ID of the rank to delete.
+     * @param gameId The game of the rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
      * @return a {@link WithGameItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

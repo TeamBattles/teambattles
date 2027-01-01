@@ -9,8 +9,8 @@ import (
 
 // ApiStrategy aPI-safe shareable strategy.
 type ApiStrategy struct {
-    // The createdAt property
-    createdAt ApiStrategy_ApiStrategy_createdAtable
+    // ISO 8601 timestamp.
+    createdAt *string
     // Author description, when set.
     description *string
     // Game slug the strategy targets.
@@ -35,178 +35,10 @@ type ApiStrategy struct {
     stageCount *int32
     // The stages property
     stages []ApiStrategyStageable
-    // The updatedAt property
-    updatedAt ApiStrategy_ApiStrategy_updatedAtable
+    // ISO 8601 timestamp.
+    updatedAt *string
     // Strategy share visibility setting.
     visibility *StrategyVisibility
-}
-// ApiStrategy_ApiStrategy_createdAt composed type wrapper for classes ApiStrategy_createdAtMember1able, string
-type ApiStrategy_ApiStrategy_createdAt struct {
-    // Composed type representation for type ApiStrategy_createdAtMember1able
-    apiStrategy_createdAtMember1 ApiStrategy_createdAtMember1able
-    // Composed type representation for type string
-    string *string
-}
-// NewApiStrategy_ApiStrategy_createdAt instantiates a new ApiStrategy_ApiStrategy_createdAt and sets the default values.
-func NewApiStrategy_ApiStrategy_createdAt()(*ApiStrategy_ApiStrategy_createdAt) {
-    m := &ApiStrategy_ApiStrategy_createdAt{
-    }
-    return m
-}
-// CreateApiStrategy_ApiStrategy_createdAtFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateApiStrategy_ApiStrategy_createdAtFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewApiStrategy_ApiStrategy_createdAt()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateApiStrategy_createdAtMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ApiStrategy_createdAtMember1able); ok {
-                result.SetApiStrategyCreatedAtMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetApiStrategyCreatedAtMember1 gets the ApiStrategy_createdAtMember1 property value. Composed type representation for type ApiStrategy_createdAtMember1able
-// returns a ApiStrategy_createdAtMember1able when successful
-func (m *ApiStrategy_ApiStrategy_createdAt) GetApiStrategyCreatedAtMember1()(ApiStrategy_createdAtMember1able) {
-    return m.apiStrategy_createdAtMember1
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ApiStrategy_ApiStrategy_createdAt) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *ApiStrategy_ApiStrategy_createdAt) GetIsComposedType()(bool) {
-    return true
-}
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *ApiStrategy_ApiStrategy_createdAt) GetString()(*string) {
-    return m.string
-}
-// Serialize serializes information the current object
-func (m *ApiStrategy_ApiStrategy_createdAt) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetApiStrategyCreatedAtMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetApiStrategyCreatedAtMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetApiStrategyCreatedAtMember1 sets the ApiStrategy_createdAtMember1 property value. Composed type representation for type ApiStrategy_createdAtMember1able
-func (m *ApiStrategy_ApiStrategy_createdAt) SetApiStrategyCreatedAtMember1(value ApiStrategy_createdAtMember1able)() {
-    m.apiStrategy_createdAtMember1 = value
-}
-// SetString sets the string property value. Composed type representation for type string
-func (m *ApiStrategy_ApiStrategy_createdAt) SetString(value *string)() {
-    m.string = value
-}
-// ApiStrategy_ApiStrategy_updatedAt composed type wrapper for classes ApiStrategy_updatedAtMember1able, string
-type ApiStrategy_ApiStrategy_updatedAt struct {
-    // Composed type representation for type ApiStrategy_updatedAtMember1able
-    apiStrategy_updatedAtMember1 ApiStrategy_updatedAtMember1able
-    // Composed type representation for type string
-    string *string
-}
-// NewApiStrategy_ApiStrategy_updatedAt instantiates a new ApiStrategy_ApiStrategy_updatedAt and sets the default values.
-func NewApiStrategy_ApiStrategy_updatedAt()(*ApiStrategy_ApiStrategy_updatedAt) {
-    m := &ApiStrategy_ApiStrategy_updatedAt{
-    }
-    return m
-}
-// CreateApiStrategy_ApiStrategy_updatedAtFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateApiStrategy_ApiStrategy_updatedAtFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewApiStrategy_ApiStrategy_updatedAt()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateApiStrategy_updatedAtMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ApiStrategy_updatedAtMember1able); ok {
-                result.SetApiStrategyUpdatedAtMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetApiStrategyUpdatedAtMember1 gets the ApiStrategy_updatedAtMember1 property value. Composed type representation for type ApiStrategy_updatedAtMember1able
-// returns a ApiStrategy_updatedAtMember1able when successful
-func (m *ApiStrategy_ApiStrategy_updatedAt) GetApiStrategyUpdatedAtMember1()(ApiStrategy_updatedAtMember1able) {
-    return m.apiStrategy_updatedAtMember1
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ApiStrategy_ApiStrategy_updatedAt) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *ApiStrategy_ApiStrategy_updatedAt) GetIsComposedType()(bool) {
-    return true
-}
-// GetString gets the string property value. Composed type representation for type string
-// returns a *string when successful
-func (m *ApiStrategy_ApiStrategy_updatedAt) GetString()(*string) {
-    return m.string
-}
-// Serialize serializes information the current object
-func (m *ApiStrategy_ApiStrategy_updatedAt) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetApiStrategyUpdatedAtMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetApiStrategyUpdatedAtMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetApiStrategyUpdatedAtMember1 sets the ApiStrategy_updatedAtMember1 property value. Composed type representation for type ApiStrategy_updatedAtMember1able
-func (m *ApiStrategy_ApiStrategy_updatedAt) SetApiStrategyUpdatedAtMember1(value ApiStrategy_updatedAtMember1able)() {
-    m.apiStrategy_updatedAtMember1 = value
-}
-// SetString sets the string property value. Composed type representation for type string
-func (m *ApiStrategy_ApiStrategy_updatedAt) SetString(value *string)() {
-    m.string = value
-}
-type ApiStrategy_ApiStrategy_createdAtable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetApiStrategyCreatedAtMember1()(ApiStrategy_createdAtMember1able)
-    GetString()(*string)
-    SetApiStrategyCreatedAtMember1(value ApiStrategy_createdAtMember1able)()
-    SetString(value *string)()
-}
-type ApiStrategy_ApiStrategy_updatedAtable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetApiStrategyUpdatedAtMember1()(ApiStrategy_updatedAtMember1able)
-    GetString()(*string)
-    SetApiStrategyUpdatedAtMember1(value ApiStrategy_updatedAtMember1able)()
-    SetString(value *string)()
 }
 // NewApiStrategy instantiates a new ApiStrategy and sets the default values.
 func NewApiStrategy()(*ApiStrategy) {
@@ -219,9 +51,9 @@ func NewApiStrategy()(*ApiStrategy) {
 func CreateApiStrategyFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
     return NewApiStrategy(), nil
 }
-// GetCreatedAt gets the createdAt property value. The createdAt property
-// returns a ApiStrategy_ApiStrategy_createdAtable when successful
-func (m *ApiStrategy) GetCreatedAt()(ApiStrategy_ApiStrategy_createdAtable) {
+// GetCreatedAt gets the createdAt property value. ISO 8601 timestamp.
+// returns a *string when successful
+func (m *ApiStrategy) GetCreatedAt()(*string) {
     return m.createdAt
 }
 // GetDescription gets the description property value. Author description, when set.
@@ -234,12 +66,12 @@ func (m *ApiStrategy) GetDescription()(*string) {
 func (m *ApiStrategy) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
     res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
     res["createdAt"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateApiStrategy_ApiStrategy_createdAtFromDiscriminatorValue)
+        val, err := n.GetStringValue()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetCreatedAt(val.(ApiStrategy_ApiStrategy_createdAtable))
+            m.SetCreatedAt(val)
         }
         return nil
     }
@@ -370,12 +202,12 @@ func (m *ApiStrategy) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26
         return nil
     }
     res["updatedAt"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateApiStrategy_ApiStrategy_updatedAtFromDiscriminatorValue)
+        val, err := n.GetStringValue()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetUpdatedAt(val.(ApiStrategy_ApiStrategy_updatedAtable))
+            m.SetUpdatedAt(val)
         }
         return nil
     }
@@ -446,9 +278,9 @@ func (m *ApiStrategy) GetStageCount()(*int32) {
 func (m *ApiStrategy) GetStages()([]ApiStrategyStageable) {
     return m.stages
 }
-// GetUpdatedAt gets the updatedAt property value. The updatedAt property
-// returns a ApiStrategy_ApiStrategy_updatedAtable when successful
-func (m *ApiStrategy) GetUpdatedAt()(ApiStrategy_ApiStrategy_updatedAtable) {
+// GetUpdatedAt gets the updatedAt property value. ISO 8601 timestamp.
+// returns a *string when successful
+func (m *ApiStrategy) GetUpdatedAt()(*string) {
     return m.updatedAt
 }
 // GetVisibility gets the visibility property value. Strategy share visibility setting.
@@ -459,7 +291,7 @@ func (m *ApiStrategy) GetVisibility()(*StrategyVisibility) {
 // Serialize serializes information the current object
 func (m *ApiStrategy) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
     {
-        err := writer.WriteObjectValue("createdAt", m.GetCreatedAt())
+        err := writer.WriteStringValue("createdAt", m.GetCreatedAt())
         if err != nil {
             return err
         }
@@ -543,7 +375,7 @@ func (m *ApiStrategy) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6
         }
     }
     {
-        err := writer.WriteObjectValue("updatedAt", m.GetUpdatedAt())
+        err := writer.WriteStringValue("updatedAt", m.GetUpdatedAt())
         if err != nil {
             return err
         }
@@ -557,8 +389,8 @@ func (m *ApiStrategy) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6
     }
     return nil
 }
-// SetCreatedAt sets the createdAt property value. The createdAt property
-func (m *ApiStrategy) SetCreatedAt(value ApiStrategy_ApiStrategy_createdAtable)() {
+// SetCreatedAt sets the createdAt property value. ISO 8601 timestamp.
+func (m *ApiStrategy) SetCreatedAt(value *string)() {
     m.createdAt = value
 }
 // SetDescription sets the description property value. Author description, when set.
@@ -609,8 +441,8 @@ func (m *ApiStrategy) SetStageCount(value *int32)() {
 func (m *ApiStrategy) SetStages(value []ApiStrategyStageable)() {
     m.stages = value
 }
-// SetUpdatedAt sets the updatedAt property value. The updatedAt property
-func (m *ApiStrategy) SetUpdatedAt(value ApiStrategy_ApiStrategy_updatedAtable)() {
+// SetUpdatedAt sets the updatedAt property value. ISO 8601 timestamp.
+func (m *ApiStrategy) SetUpdatedAt(value *string)() {
     m.updatedAt = value
 }
 // SetVisibility sets the visibility property value. Strategy share visibility setting.
@@ -619,7 +451,7 @@ func (m *ApiStrategy) SetVisibility(value *StrategyVisibility)() {
 }
 type ApiStrategyable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetCreatedAt()(ApiStrategy_ApiStrategy_createdAtable)
+    GetCreatedAt()(*string)
     GetDescription()(*string)
     GetGame()(*string)
     GetId()(*string)
@@ -632,9 +464,9 @@ type ApiStrategyable interface {
     GetShareSlug()(*string)
     GetStageCount()(*int32)
     GetStages()([]ApiStrategyStageable)
-    GetUpdatedAt()(ApiStrategy_ApiStrategy_updatedAtable)
+    GetUpdatedAt()(*string)
     GetVisibility()(*StrategyVisibility)
-    SetCreatedAt(value ApiStrategy_ApiStrategy_createdAtable)()
+    SetCreatedAt(value *string)()
     SetDescription(value *string)()
     SetGame(value *string)()
     SetId(value *string)()
@@ -647,6 +479,6 @@ type ApiStrategyable interface {
     SetShareSlug(value *string)()
     SetStageCount(value *int32)()
     SetStages(value []ApiStrategyStageable)()
-    SetUpdatedAt(value ApiStrategy_ApiStrategy_updatedAtable)()
+    SetUpdatedAt(value *string)()
     SetVisibility(value *StrategyVisibility)()
 }

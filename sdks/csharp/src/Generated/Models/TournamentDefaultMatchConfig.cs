@@ -15,7 +15,7 @@ namespace TeamBattles.Sdk.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Game mode every generated match is played in. Validated against the game&apos;s allowed modes when a match is generated, NOT here - a mode id that does not belong to `gameId` is accepted at create time and surfaces at start time as a match_generation_failed activity entry.</summary>
+        /// <summary>Game mode every generated match is played in. A mode that the game does not have answers 400 error_invalid_game_mode.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? GameModeId { get; set; }
@@ -23,7 +23,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public string GameModeId { get; set; }
 #endif
-        /// <summary>The gameSpecificOptions property</summary>
+        /// <summary>Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::TeamBattles.Sdk.Models.TournamentDefaultMatchConfig_gameSpecificOptions? GameSpecificOptions { get; set; }
@@ -43,13 +43,13 @@ namespace TeamBattles.Sdk.Models
 #endif
         /// <summary>Overridden to MANUAL for the grand final when formatConfig.grandFinalAdvantage.type is MAP_SELECTION.</summary>
         public global::TeamBattles.Sdk.Models.TournamentDefaultMatchConfig_mapPreferenceMode? MapPreferenceMode { get; set; }
-        /// <summary>The mapSelectionType property</summary>
+        /// <summary>The maps to play: COMPETITIVE for those of the game mode, FLEX for all released ones. A game without map selection takes only FLEX. A type that the game does not have answers 400 error_invalid_map_selection_type.</summary>
         public global::TeamBattles.Sdk.Models.TournamentDefaultMatchConfig_mapSelectionType? MapSelectionType { get; set; }
         /// <summary>The platform property</summary>
         public global::TeamBattles.Sdk.Models.TournamentDefaultMatchConfig_platform? Platform { get; set; }
         /// <summary>The region property</summary>
         public global::TeamBattles.Sdk.Models.TournamentDefaultMatchConfig_region? Region { get; set; }
-        /// <summary>Map pool for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it.</summary>
+        /// <summary>The maps that `mapPreferenceMode` is about, for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it. Every map must be one that can be played with this game, mode and map selection type, or the request answers 400 error_map_not_released or error_invalid_map_selection. Leave it empty for a game without map selection (400 error_map_selection_not_supported otherwise).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? SelectedMaps { get; set; }

@@ -11,6 +11,8 @@ class TournamentTeamEntryResponse(Parsable):
     """
     # The team's participant ID. This is the handle the check-in and withdraw endpoints are keyed by, so store it - it is otherwise only rediscoverable through GET /tournaments/{identifier}/me.
     participant_id: Optional[str] = None
+    # Users of the roster who were left out because they are already on another roster in this tournament. Empty when everybody was entered.
+    skipped_user_ids: Optional[list[str]] = None
     # Response generation time (ISO 8601).
     timestamp: Optional[str] = None
     
@@ -32,6 +34,7 @@ class TournamentTeamEntryResponse(Parsable):
         """
         fields: dict[str, Callable[[Any], None]] = {
             "participantId": lambda n : setattr(self, 'participant_id', n.get_str_value()),
+            "skippedUserIds": lambda n : setattr(self, 'skipped_user_ids', n.get_collection_of_primitive_values(str)),
             "timestamp": lambda n : setattr(self, 'timestamp', n.get_str_value()),
         }
         return fields
@@ -45,6 +48,7 @@ class TournamentTeamEntryResponse(Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_str_value("participantId", self.participant_id)
+        writer.write_collection_of_primitive_values("skippedUserIds", self.skipped_user_ids)
         writer.write_str_value("timestamp", self.timestamp)
     
 

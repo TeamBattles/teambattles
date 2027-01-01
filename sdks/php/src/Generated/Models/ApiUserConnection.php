@@ -12,9 +12,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class ApiUserConnection implements Parsable 
 {
     /**
-     * @var ApiUserConnection_connectedAt|null $connectedAt The connectedAt property
+     * @var string|null $connectedAt ISO 8601 timestamp.
     */
-    private ?ApiUserConnection_connectedAt $connectedAt = null;
+    private ?string $connectedAt = null;
     
     /**
      * @var string|null $id Connection ID.
@@ -27,7 +27,7 @@ class ApiUserConnection implements Parsable
     private ?bool $isPrimary = null;
     
     /**
-     * @var bool|null $isVerified The isVerified property
+     * @var bool|null $isVerified True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
     */
     private ?bool $isVerified = null;
     
@@ -56,10 +56,10 @@ class ApiUserConnection implements Parsable
     }
 
     /**
-     * Gets the connectedAt property value. The connectedAt property
-     * @return ApiUserConnection_connectedAt|null
+     * Gets the connectedAt property value. ISO 8601 timestamp.
+     * @return string|null
     */
-    public function getConnectedAt(): ?ApiUserConnection_connectedAt {
+    public function getConnectedAt(): ?string {
         return $this->connectedAt;
     }
 
@@ -70,7 +70,7 @@ class ApiUserConnection implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'connectedAt' => fn(ParseNode $n) => $o->setConnectedAt($n->getObjectValue([ApiUserConnection_connectedAt::class, 'createFromDiscriminatorValue'])),
+            'connectedAt' => fn(ParseNode $n) => $o->setConnectedAt($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'isPrimary' => fn(ParseNode $n) => $o->setIsPrimary($n->getBooleanValue()),
             'isVerified' => fn(ParseNode $n) => $o->setIsVerified($n->getBooleanValue()),
@@ -97,7 +97,7 @@ class ApiUserConnection implements Parsable
     }
 
     /**
-     * Gets the isVerified property value. The isVerified property
+     * Gets the isVerified property value. True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
      * @return bool|null
     */
     public function getIsVerified(): ?bool {
@@ -133,7 +133,7 @@ class ApiUserConnection implements Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('connectedAt', $this->getConnectedAt());
+        $writer->writeStringValue('connectedAt', $this->getConnectedAt());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeBooleanValue('isPrimary', $this->getIsPrimary());
         $writer->writeBooleanValue('isVerified', $this->getIsVerified());
@@ -143,10 +143,10 @@ class ApiUserConnection implements Parsable
     }
 
     /**
-     * Sets the connectedAt property value. The connectedAt property
-     * @param ApiUserConnection_connectedAt|null $value Value to set for the connectedAt property.
+     * Sets the connectedAt property value. ISO 8601 timestamp.
+     * @param string|null $value Value to set for the connectedAt property.
     */
-    public function setConnectedAt(?ApiUserConnection_connectedAt $value): void {
+    public function setConnectedAt(?string $value): void {
         $this->connectedAt = $value;
     }
 
@@ -167,7 +167,7 @@ class ApiUserConnection implements Parsable
     }
 
     /**
-     * Sets the isVerified property value. The isVerified property
+     * Sets the isVerified property value. True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
      * @param bool|null $value Value to set for the isVerified property.
     */
     public function setIsVerified(?bool $value): void {

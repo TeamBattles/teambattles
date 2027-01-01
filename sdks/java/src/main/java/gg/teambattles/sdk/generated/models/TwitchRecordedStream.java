@@ -1,9 +1,7 @@
 package gg.teambattles.sdk.generated.models;
 
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -36,7 +34,7 @@ public class TwitchRecordedStream implements Parsable {
     /**
      * Unix second used in the recording path; null unless recording is available.
      */
-    private TwitchRecordedStreamPathTimestamp pathTimestamp;
+    private Integer pathTimestamp;
     /**
      * available: found on Twitch&apos;s video CDN. unverified: not checked yet, or not found. removed: Twitch deleted it (only sent when the index keeps removed recordings).
      */
@@ -95,7 +93,7 @@ public class TwitchRecordedStream implements Parsable {
         deserializerMap.put("game", (n) -> { this.setGame(n.getStringValue()); });
         deserializerMap.put("host", (n) -> { this.setHost(n.getStringValue()); });
         deserializerMap.put("login", (n) -> { this.setLogin(n.getStringValue()); });
-        deserializerMap.put("path_timestamp", (n) -> { this.setPathTimestamp(n.getObjectValue(TwitchRecordedStreamPathTimestamp::createFromDiscriminatorValue)); });
+        deserializerMap.put("path_timestamp", (n) -> { this.setPathTimestamp(n.getIntegerValue()); });
         deserializerMap.put("recording", (n) -> { this.setRecording(n.getEnumValue(TwitchRecordedStreamRecording::forValue)); });
         deserializerMap.put("removed_at", (n) -> { this.setRemovedAt(n.getStringValue()); });
         deserializerMap.put("started_at", (n) -> { this.setStartedAt(n.getStringValue()); });
@@ -129,10 +127,10 @@ public class TwitchRecordedStream implements Parsable {
     }
     /**
      * Gets the path_timestamp property value. Unix second used in the recording path; null unless recording is available.
-     * @return a {@link TwitchRecordedStreamPathTimestamp}
+     * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
-    public TwitchRecordedStreamPathTimestamp getPathTimestamp() {
+    public Integer getPathTimestamp() {
         return this.pathTimestamp;
     }
     /**
@@ -186,7 +184,7 @@ public class TwitchRecordedStream implements Parsable {
         writer.writeStringValue("game", this.getGame());
         writer.writeStringValue("host", this.getHost());
         writer.writeStringValue("login", this.getLogin());
-        writer.writeObjectValue("path_timestamp", this.getPathTimestamp());
+        writer.writeIntegerValue("path_timestamp", this.getPathTimestamp());
         writer.writeEnumValue("recording", this.getRecording());
         writer.writeStringValue("removed_at", this.getRemovedAt());
         writer.writeStringValue("started_at", this.getStartedAt());
@@ -232,7 +230,7 @@ public class TwitchRecordedStream implements Parsable {
      * Sets the path_timestamp property value. Unix second used in the recording path; null unless recording is available.
      * @param value Value to set for the path_timestamp property.
      */
-    public void setPathTimestamp(@jakarta.annotation.Nullable final TwitchRecordedStreamPathTimestamp value) {
+    public void setPathTimestamp(@jakarta.annotation.Nullable final Integer value) {
         this.pathTimestamp = value;
     }
     /**
@@ -269,88 +267,5 @@ public class TwitchRecordedStream implements Parsable {
      */
     public void setTitle(@jakarta.annotation.Nullable final String value) {
         this.title = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link Integer}, {@link TwitchRecordedStreamPathTimestampMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TwitchRecordedStreamPathTimestamp implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link Integer}
-         */
-        private Integer integer;
-        /**
-         * Composed type representation for type {@link TwitchRecordedStreamPathTimestampMember1}
-         */
-        private TwitchRecordedStreamPathTimestampMember1 twitchRecordedStreamPathTimestampMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TwitchRecordedStreamPathTimestamp}
-         */
-        @jakarta.annotation.Nonnull
-        public static TwitchRecordedStreamPathTimestamp createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TwitchRecordedStreamPathTimestamp result = new TwitchRecordedStreamPathTimestamp();
-            if (parseNode.getIntegerValue() != null) {
-                result.setInteger(parseNode.getIntegerValue());
-            } else {
-                result.setTwitchRecordedStreamPathTimestampMember1(new TwitchRecordedStreamPathTimestampMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTwitchRecordedStreamPathTimestampMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTwitchRecordedStreamPathTimestampMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the integer property value. Composed type representation for type {@link Integer}
-         * @return a {@link Integer}
-         */
-        @jakarta.annotation.Nullable
-        public Integer getInteger() {
-            return this.integer;
-        }
-        /**
-         * Gets the TwitchRecordedStream_path_timestampMember1 property value. Composed type representation for type {@link TwitchRecordedStreamPathTimestampMember1}
-         * @return a {@link TwitchRecordedStreamPathTimestampMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TwitchRecordedStreamPathTimestampMember1 getTwitchRecordedStreamPathTimestampMember1() {
-            return this.twitchRecordedStreamPathTimestampMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getInteger() != null) {
-                writer.writeIntegerValue(null, this.getInteger());
-            } else {
-                writer.writeObjectValue(null, this.getTwitchRecordedStreamPathTimestampMember1());
-            }
-        }
-        /**
-         * Sets the integer property value. Composed type representation for type {@link Integer}
-         * @param value Value to set for the integer property.
-         */
-        public void setInteger(@jakarta.annotation.Nullable final Integer value) {
-            this.integer = value;
-        }
-        /**
-         * Sets the TwitchRecordedStream_path_timestampMember1 property value. Composed type representation for type {@link TwitchRecordedStreamPathTimestampMember1}
-         * @param value Value to set for the TwitchRecordedStream_path_timestampMember1 property.
-         */
-        public void setTwitchRecordedStreamPathTimestampMember1(@jakarta.annotation.Nullable final TwitchRecordedStreamPathTimestampMember1 value) {
-            this.twitchRecordedStreamPathTimestampMember1 = value;
-        }
     }
 }

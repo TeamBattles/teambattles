@@ -15,6 +15,8 @@ class TournamentRosterMember(Parsable):
     id: Optional[str] = None
     # Display name.
     name: Optional[str] = None
+    # Roster entry ID. The endpoints that take a player off a roster ask for it.
+    roster_entry_id: Optional[str] = None
     # How the member joined the tournament roster.
     source: Optional[str] = None
     # Username.
@@ -40,6 +42,7 @@ class TournamentRosterMember(Parsable):
             "avatarUrl": lambda n : setattr(self, 'avatar_url', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
+            "rosterEntryId": lambda n : setattr(self, 'roster_entry_id', n.get_str_value()),
             "source": lambda n : setattr(self, 'source', n.get_str_value()),
             "username": lambda n : setattr(self, 'username', n.get_str_value()),
         }
@@ -56,6 +59,7 @@ class TournamentRosterMember(Parsable):
         writer.write_str_value("avatarUrl", self.avatar_url)
         writer.write_str_value("id", self.id)
         writer.write_str_value("name", self.name)
+        writer.write_str_value("rosterEntryId", self.roster_entry_id)
         writer.write_str_value("source", self.source)
         writer.write_str_value("username", self.username)
     

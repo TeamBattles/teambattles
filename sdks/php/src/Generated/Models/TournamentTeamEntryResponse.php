@@ -5,6 +5,7 @@ namespace TeamBattles\Sdk\Generated\Models;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
  * The participant row created (or reused) by an entry or application.
@@ -15,6 +16,11 @@ class TournamentTeamEntryResponse implements Parsable
      * @var string|null $participantId The team's participant ID. This is the handle the check-in and withdraw endpoints are keyed by, so store it - it is otherwise only rediscoverable through GET /tournaments/{identifier}/me.
     */
     private ?string $participantId = null;
+    
+    /**
+     * @var array<string>|null $skippedUserIds Users of the roster who were left out because they are already on another roster in this tournament. Empty when everybody was entered.
+    */
+    private ?array $skippedUserIds = null;
     
     /**
      * @var string|null $timestamp Response generation time (ISO 8601).
@@ -38,6 +44,14 @@ class TournamentTeamEntryResponse implements Parsable
         $o = $this;
         return  [
             'participantId' => fn(ParseNode $n) => $o->setParticipantId($n->getStringValue()),
+            'skippedUserIds' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setSkippedUserIds($val);
+            },
             'timestamp' => fn(ParseNode $n) => $o->setTimestamp($n->getStringValue()),
         ];
     }
@@ -48,6 +62,14 @@ class TournamentTeamEntryResponse implements Parsable
     */
     public function getParticipantId(): ?string {
         return $this->participantId;
+    }
+
+    /**
+     * Gets the skippedUserIds property value. Users of the roster who were left out because they are already on another roster in this tournament. Empty when everybody was entered.
+     * @return array<string>|null
+    */
+    public function getSkippedUserIds(): ?array {
+        return $this->skippedUserIds;
     }
 
     /**
@@ -64,6 +86,7 @@ class TournamentTeamEntryResponse implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('participantId', $this->getParticipantId());
+        $writer->writeCollectionOfPrimitiveValues('skippedUserIds', $this->getSkippedUserIds());
         $writer->writeStringValue('timestamp', $this->getTimestamp());
     }
 
@@ -73,6 +96,14 @@ class TournamentTeamEntryResponse implements Parsable
     */
     public function setParticipantId(?string $value): void {
         $this->participantId = $value;
+    }
+
+    /**
+     * Sets the skippedUserIds property value. Users of the roster who were left out because they are already on another roster in this tournament. Empty when everybody was entered.
+     * @param array<string>|null $value Value to set for the skippedUserIds property.
+    */
+    public function setSkippedUserIds(?array $value): void {
+        $this->skippedUserIds = $value;
     }
 
     /**

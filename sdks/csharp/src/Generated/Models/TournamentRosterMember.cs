@@ -37,6 +37,14 @@ namespace TeamBattles.Sdk.Models
 #else
         public string Name { get; set; }
 #endif
+        /// <summary>Roster entry ID. The endpoints that take a player off a roster ask for it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RosterEntryId { get; set; }
+#nullable restore
+#else
+        public string RosterEntryId { get; set; }
+#endif
         /// <summary>How the member joined the tournament roster.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -74,6 +82,7 @@ namespace TeamBattles.Sdk.Models
                 { "avatarUrl", n => { AvatarUrl = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "rosterEntryId", n => { RosterEntryId = n.GetStringValue(); } },
                 { "source", n => { Source = n.GetStringValue(); } },
                 { "username", n => { Username = n.GetStringValue(); } },
             };
@@ -88,6 +97,7 @@ namespace TeamBattles.Sdk.Models
             writer.WriteStringValue("avatarUrl", AvatarUrl);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
+            writer.WriteStringValue("rosterEntryId", RosterEntryId);
             writer.WriteStringValue("source", Source);
             writer.WriteStringValue("username", Username);
         }

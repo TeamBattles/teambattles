@@ -6,7 +6,7 @@ module TeamBattlesSdk
     module Generated
         module Models
             ## 
-            # A new tournament. Fields this schema does not list are IGNORED rather than rejected, so a misspelled key silently does nothing - this matters most inside `defaultMatchConfig`, where a dropped key would produce a tournament whose matches cannot be generated.
+            # A new tournament. Fields this schema does not list are IGNORED rather than rejected, so a misspelled optional key silently does nothing.
             class TournamentCreateRequestBody
                 include MicrosoftKiotaAbstractions::AdditionalDataHolder, MicrosoftKiotaAbstractions::Parsable
                 ## 
@@ -40,7 +40,7 @@ module TeamBattlesSdk
                 # Whether unaffiliated players may join a free-agent pool. NOT editable afterwards through the update endpoint.
                 @free_agents_enabled
                 ## 
-                # Game ID.
+                # Game ID. A game that does not exist or is not active answers 404 error_game_not_found.
                 @game_id
                 ## 
                 # Your own user id when hostType is `user`; the organization id when `org`; the league id when `league`. You must genuinely hold that authority - see the endpoint description.
@@ -61,13 +61,13 @@ module TeamBattlesSdk
                 # Entrant cap. Also bounded by the format ceiling (SINGLE_ELIMINATION and DOUBLE_ELIMINATION 128, SWISS 64, ROUND_ROBIN 32) and by the host plan's participant limit, both checked server-side.
                 @max_participants
                 ## 
-                # The minParticipants property
+                # The tournament cannot start with fewer teams. Not above `maxParticipants`, or the request answers 400 error_invalid_input.
                 @min_participants
                 ## 
                 # Tournament name, 3-80 characters after trimming.
                 @name
                 ## 
-                # Game playlist ID.
+                # The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
                 @playlist_id
                 ## 
                 # The prizeBreakdown property
@@ -106,7 +106,7 @@ module TeamBattlesSdk
                 # Unix ms.
                 @starts_at
                 ## 
-                # Players per side.
+                # Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
                 @team_size
                 ## 
                 # The visibility property
@@ -278,14 +278,14 @@ module TeamBattlesSdk
                     @free_agents_enabled = value
                 end
                 ## 
-                ## Gets the gameId property value. Game ID.
+                ## Gets the gameId property value. Game ID. A game that does not exist or is not active answers 404 error_game_not_found.
                 ## @return a string
                 ## 
                 def game_id
                     return @game_id
                 end
                 ## 
-                ## Sets the gameId property value. Game ID.
+                ## Sets the gameId property value. Game ID. A game that does not exist or is not active answers 404 error_game_not_found.
                 ## @param value Value to set for the gameId property.
                 ## @return a void
                 ## 
@@ -424,14 +424,14 @@ module TeamBattlesSdk
                     @max_participants = value
                 end
                 ## 
-                ## Gets the minParticipants property value. The minParticipants property
+                ## Gets the minParticipants property value. The tournament cannot start with fewer teams. Not above `maxParticipants`, or the request answers 400 error_invalid_input.
                 ## @return a integer
                 ## 
                 def min_participants
                     return @min_participants
                 end
                 ## 
-                ## Sets the minParticipants property value. The minParticipants property
+                ## Sets the minParticipants property value. The tournament cannot start with fewer teams. Not above `maxParticipants`, or the request answers 400 error_invalid_input.
                 ## @param value Value to set for the minParticipants property.
                 ## @return a void
                 ## 
@@ -454,14 +454,14 @@ module TeamBattlesSdk
                     @name = value
                 end
                 ## 
-                ## Gets the playlistId property value. Game playlist ID.
+                ## Gets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
                 ## @return a string
                 ## 
                 def playlist_id
                     return @playlist_id
                 end
                 ## 
-                ## Sets the playlistId property value. Game playlist ID.
+                ## Sets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
                 ## @param value Value to set for the playlistId property.
                 ## @return a void
                 ## 
@@ -691,14 +691,14 @@ module TeamBattlesSdk
                     @starts_at = value
                 end
                 ## 
-                ## Gets the teamSize property value. Players per side.
+                ## Gets the teamSize property value. Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
                 ## @return a integer
                 ## 
                 def team_size
                     return @team_size
                 end
                 ## 
-                ## Sets the teamSize property value. Players per side.
+                ## Sets the teamSize property value. Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
                 ## @param value Value to set for the teamSize property.
                 ## @return a void
                 ## 

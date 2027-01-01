@@ -12,14 +12,24 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class TournamentActivityFeedResponse implements Parsable 
 {
     /**
-     * @var array<TournamentActivityEntry>|null $activities Activity entries newest first. Not cursor-paginated: this is a single `limit`-capped window over the most recent rows, so there is no way to page past the newest 100.
+     * @var array<TournamentActivityEntry>|null $activities Activity entries of this page, newest first.
     */
     private ?array $activities = null;
     
     /**
-     * @var int|null $count Number of entries returned.
+     * @var int|null $count Number of entries on this page.
     */
     private ?int $count = null;
+    
+    /**
+     * @var bool|null $hasMore Whether there are older entries.
+    */
+    private ?bool $hasMore = null;
+    
+    /**
+     * @var string|null $nextCursor Send it back as `cursor` for the next page. Null on the last one.
+    */
+    private ?string $nextCursor = null;
     
     /**
      * @var string|null $timestamp Response generation time (ISO 8601).
@@ -36,7 +46,7 @@ class TournamentActivityFeedResponse implements Parsable
     }
 
     /**
-     * Gets the activities property value. Activity entries newest first. Not cursor-paginated: this is a single `limit`-capped window over the most recent rows, so there is no way to page past the newest 100.
+     * Gets the activities property value. Activity entries of this page, newest first.
      * @return array<TournamentActivityEntry>|null
     */
     public function getActivities(): ?array {
@@ -44,7 +54,7 @@ class TournamentActivityFeedResponse implements Parsable
     }
 
     /**
-     * Gets the count property value. Number of entries returned.
+     * Gets the count property value. Number of entries on this page.
      * @return int|null
     */
     public function getCount(): ?int {
@@ -60,8 +70,26 @@ class TournamentActivityFeedResponse implements Parsable
         return  [
             'activities' => fn(ParseNode $n) => $o->setActivities($n->getCollectionOfObjectValues([TournamentActivityEntry::class, 'createFromDiscriminatorValue'])),
             'count' => fn(ParseNode $n) => $o->setCount($n->getIntegerValue()),
+            'hasMore' => fn(ParseNode $n) => $o->setHasMore($n->getBooleanValue()),
+            'nextCursor' => fn(ParseNode $n) => $o->setNextCursor($n->getStringValue()),
             'timestamp' => fn(ParseNode $n) => $o->setTimestamp($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the hasMore property value. Whether there are older entries.
+     * @return bool|null
+    */
+    public function getHasMore(): ?bool {
+        return $this->hasMore;
+    }
+
+    /**
+     * Gets the nextCursor property value. Send it back as `cursor` for the next page. Null on the last one.
+     * @return string|null
+    */
+    public function getNextCursor(): ?string {
+        return $this->nextCursor;
     }
 
     /**
@@ -79,11 +107,13 @@ class TournamentActivityFeedResponse implements Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeCollectionOfObjectValues('activities', $this->getActivities());
         $writer->writeIntegerValue('count', $this->getCount());
+        $writer->writeBooleanValue('hasMore', $this->getHasMore());
+        $writer->writeStringValue('nextCursor', $this->getNextCursor());
         $writer->writeStringValue('timestamp', $this->getTimestamp());
     }
 
     /**
-     * Sets the activities property value. Activity entries newest first. Not cursor-paginated: this is a single `limit`-capped window over the most recent rows, so there is no way to page past the newest 100.
+     * Sets the activities property value. Activity entries of this page, newest first.
      * @param array<TournamentActivityEntry>|null $value Value to set for the activities property.
     */
     public function setActivities(?array $value): void {
@@ -91,11 +121,27 @@ class TournamentActivityFeedResponse implements Parsable
     }
 
     /**
-     * Sets the count property value. Number of entries returned.
+     * Sets the count property value. Number of entries on this page.
      * @param int|null $value Value to set for the count property.
     */
     public function setCount(?int $value): void {
         $this->count = $value;
+    }
+
+    /**
+     * Sets the hasMore property value. Whether there are older entries.
+     * @param bool|null $value Value to set for the hasMore property.
+    */
+    public function setHasMore(?bool $value): void {
+        $this->hasMore = $value;
+    }
+
+    /**
+     * Sets the nextCursor property value. Send it back as `cursor` for the next page. Null on the last one.
+     * @param string|null $value Value to set for the nextCursor property.
+    */
+    public function setNextCursor(?string $value): void {
+        $this->nextCursor = $value;
     }
 
     /**

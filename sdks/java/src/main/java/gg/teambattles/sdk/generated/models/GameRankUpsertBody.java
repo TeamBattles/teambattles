@@ -17,7 +17,7 @@ public class GameRankUpsertBody implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * Game definition ID to set the rank for (a playable game).
+     * The game to set the rank for: the `id` of a playable game from GET /games.
      */
     private GameRankUpsertBodyGameId gameId;
     /**
@@ -25,7 +25,7 @@ public class GameRankUpsertBody implements AdditionalDataHolder, Parsable {
      */
     private Boolean isTop250;
     /**
-     * Game mode / playlist the rank applies to (a valid playlist ID).
+     * The `id` of the playlist the rank is for, from GET /games/{id}/playlists.
      */
     private String mode;
     /**
@@ -80,7 +80,7 @@ public class GameRankUpsertBody implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the gameId property value. Game definition ID to set the rank for (a playable game).
+     * Gets the gameId property value. The game to set the rank for: the `id` of a playable game from GET /games.
      * @return a {@link GameRankUpsertBodyGameId}
      */
     @jakarta.annotation.Nullable
@@ -96,7 +96,7 @@ public class GameRankUpsertBody implements AdditionalDataHolder, Parsable {
         return this.isTop250;
     }
     /**
-     * Gets the mode property value. Game mode / playlist the rank applies to (a valid playlist ID).
+     * Gets the mode property value. The `id` of the playlist the rank is for, from GET /games/{id}/playlists.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -149,7 +149,7 @@ public class GameRankUpsertBody implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the gameId property value. Game definition ID to set the rank for (a playable game).
+     * Sets the gameId property value. The game to set the rank for: the `id` of a playable game from GET /games.
      * @param value Value to set for the gameId property.
      */
     public void setGameId(@jakarta.annotation.Nullable final GameRankUpsertBodyGameId value) {
@@ -163,7 +163,7 @@ public class GameRankUpsertBody implements AdditionalDataHolder, Parsable {
         this.isTop250 = value;
     }
     /**
-     * Sets the mode property value. Game mode / playlist the rank applies to (a valid playlist ID).
+     * Sets the mode property value. The `id` of the playlist the rank is for, from GET /games/{id}/playlists.
      * @param value Value to set for the mode property.
      */
     public void setMode(@jakarta.annotation.Nullable final String value) {

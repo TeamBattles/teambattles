@@ -10,7 +10,7 @@ module TeamBattlesSdk
             class ApiMatchDetailResponse
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+                # One match, without its lobby code.
                 @match
                 ## 
                 # The timestamp property
@@ -35,14 +35,14 @@ module TeamBattlesSdk
                     }
                 end
                 ## 
-                ## Gets the match property value. Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+                ## Gets the match property value. One match, without its lobby code.
                 ## @return a api_match_detail
                 ## 
                 def match
                     return @match
                 end
                 ## 
-                ## Sets the match property value. Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+                ## Sets the match property value. One match, without its lobby code.
                 ## @param value Value to set for the match property.
                 ## @return a void
                 ## 

@@ -21,7 +21,7 @@ class GameRanksRequestBuilder extends BaseRequestBuilder
 {
     /**
      * Gets an item from the TeamBattles/Sdk/Generated.user.gameRanks.item collection
-     * @param string $gameId Game definition ID of the rank to delete.
+     * @param string $gameId The game of the rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
      * @return WithGameItemRequestBuilder
     */
     public function byGameId(string $gameId): WithGameItemRequestBuilder {

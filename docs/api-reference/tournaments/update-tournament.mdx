@@ -17,15 +17,19 @@ A `200` does not always mean that the change is live. Check `applied`:
 
 | `applied` | Meaning |
 | --- | --- |
-| `direct` | The change is live. You get this until the tournament is first approved |
+| `direct` | What you sent is live. You get this until the tournament is first approved, and when you take back the last change that waited for review |
 | `pending` | The tournament was approved before, so staff must review the change. Until then the old settings stay, and the tournament cannot be started |
 | `noop` | Everything you sent was already set. Nothing changed |
 
-With `pending`, `changedFields` lists everything that is waiting for review, including changes from earlier calls.
+With `pending`, `changedFields` lists everything that is waiting for review, including changes from earlier calls. To take one of them back, send the approved value of that field again. If the field was empty before, name it in `clear`.
 
 ## Good to know
 
 - Unknown fields are ignored without an error. A body with no known field answers `400 error_invalid_input`.
+- A field that you leave out keeps its value. To remove a description, a date, a prize, or a picture, name the field in `clear`, for example `"clear": ["description", "endsAt"]`.
+- `startsAt` can't be removed while `checkInRequired` is on, or once the tournament has started.
 - `formatConfig` replaces the whole object, so send all of it.
-- You cannot change `freeAgentsEnabled` or `seedingMethod` after creation. League points have their own endpoint, `POST /tournaments/{identifier}/league-points`.
+- `minParticipants` can't be above `maxParticipants`. Changes that still wait for review count too.
+- You cannot change `defaultMatchConfig` after creation. A new `gameId` is only accepted if that game has the mode, maps, and team size of the tournament. The tournament then loses its playlist, unless you send a `playlistId` of the new game too. Take it from [Get Game Playlists](/api-reference/games/playlists).
+- You cannot change `freeAgentsEnabled` or `seedingMethod` either. League points have their own endpoint, `POST /tournaments/{identifier}/league-points`.
 - A completed or cancelled tournament cannot be changed.

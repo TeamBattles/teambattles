@@ -37,13 +37,13 @@ namespace TeamBattles.Sdk.Models
 #else
         public string Bio { get; set; }
 #endif
-        /// <summary>The createdAt property</summary>
+        /// <summary>ISO 8601 timestamp.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::TeamBattles.Sdk.Models.ApiUserProfile.ApiUserProfile_createdAt? CreatedAt { get; set; }
+        public string? CreatedAt { get; set; }
 #nullable restore
 #else
-        public global::TeamBattles.Sdk.Models.ApiUserProfile.ApiUserProfile_createdAt CreatedAt { get; set; }
+        public string CreatedAt { get; set; }
 #endif
         /// <summary>User ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -94,7 +94,7 @@ namespace TeamBattles.Sdk.Models
                 { "avatarUrl", n => { AvatarUrl = n.GetStringValue(); } },
                 { "bannerUrl", n => { BannerUrl = n.GetStringValue(); } },
                 { "bio", n => { Bio = n.GetStringValue(); } },
-                { "createdAt", n => { CreatedAt = n.GetObjectValue<global::TeamBattles.Sdk.Models.ApiUserProfile.ApiUserProfile_createdAt>(global::TeamBattles.Sdk.Models.ApiUserProfile.ApiUserProfile_createdAt.CreateFromDiscriminatorValue); } },
+                { "createdAt", n => { CreatedAt = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "isVerified", n => { IsVerified = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -112,80 +112,12 @@ namespace TeamBattles.Sdk.Models
             writer.WriteStringValue("avatarUrl", AvatarUrl);
             writer.WriteStringValue("bannerUrl", BannerUrl);
             writer.WriteStringValue("bio", Bio);
-            writer.WriteObjectValue<global::TeamBattles.Sdk.Models.ApiUserProfile.ApiUserProfile_createdAt>("createdAt", CreatedAt);
+            writer.WriteStringValue("createdAt", CreatedAt);
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("isVerified", IsVerified);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("username", Username);
             writer.WriteEnumValue<global::TeamBattles.Sdk.Models.ProfileVisibility>("visibility", Visibility);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="global::TeamBattles.Sdk.Models.ApiUserProfile_createdAtMember1"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ApiUserProfile_createdAt : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="global::TeamBattles.Sdk.Models.ApiUserProfile_createdAtMember1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public global::TeamBattles.Sdk.Models.ApiUserProfile_createdAtMember1? ApiUserProfileCreatedAtMember1 { get; set; }
-#nullable restore
-#else
-            public global::TeamBattles.Sdk.Models.ApiUserProfile_createdAtMember1 ApiUserProfileCreatedAtMember1 { get; set; }
-#endif
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::TeamBattles.Sdk.Models.ApiUserProfile.ApiUserProfile_createdAt"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::TeamBattles.Sdk.Models.ApiUserProfile.ApiUserProfile_createdAt CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var result = new global::TeamBattles.Sdk.Models.ApiUserProfile.ApiUserProfile_createdAt();
-                if(parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                else {
-                    result.ApiUserProfileCreatedAtMember1 = new global::TeamBattles.Sdk.Models.ApiUserProfile_createdAtMember1();
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                if(ApiUserProfileCreatedAtMember1 != null)
-                {
-                    return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(ApiUserProfileCreatedAtMember1);
-                }
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-                else {
-                    writer.WriteObjectValue<global::TeamBattles.Sdk.Models.ApiUserProfile_createdAtMember1>(null, ApiUserProfileCreatedAtMember1);
-                }
-            }
         }
     }
 }

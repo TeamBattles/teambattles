@@ -10,7 +10,7 @@ module TeamBattlesSdk
             class ApiOwnConnection
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # The connectedAt property
+                # ISO 8601 timestamp.
                 @connected_at
                 ## 
                 # Gaming platform (e.g. pc / console), when set.
@@ -22,10 +22,10 @@ module TeamBattlesSdk
                 # The isPrimary property
                 @is_primary
                 ## 
-                # True when the connection was self-reported (ownership unverified).
+                # True when the connection was typed in by hand. Use isVerified to tell whether the account is proven: an older connection that was typed in first and linked later can have both.
                 @is_self_reported
                 ## 
-                # The isVerified property
+                # True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
                 @is_verified
                 ## 
                 # Connected platform.
@@ -43,14 +43,14 @@ module TeamBattlesSdk
                 # The username property
                 @username
                 ## 
-                ## Gets the connectedAt property value. The connectedAt property
-                ## @return a api_own_connection_connected_at
+                ## Gets the connectedAt property value. ISO 8601 timestamp.
+                ## @return a string
                 ## 
                 def connected_at
                     return @connected_at
                 end
                 ## 
-                ## Sets the connectedAt property value. The connectedAt property
+                ## Sets the connectedAt property value. ISO 8601 timestamp.
                 ## @param value Value to set for the connectedAt property.
                 ## @return a void
                 ## 
@@ -87,7 +87,7 @@ module TeamBattlesSdk
                 ## 
                 def get_field_deserializers()
                     return {
-                        "connectedAt" => lambda {|n| @connected_at = n.get_object_value(lambda {|pn| ApiOwnConnection::ApiOwnConnectionConnectedAt.create_from_discriminator_value(pn) }) },
+                        "connectedAt" => lambda {|n| @connected_at = n.get_string_value() },
                         "gamingPlatform" => lambda {|n| @gaming_platform = n.get_string_value() },
                         "id" => lambda {|n| @id = n.get_string_value() },
                         "isPrimary" => lambda {|n| @is_primary = n.get_boolean_value() },
@@ -131,14 +131,14 @@ module TeamBattlesSdk
                     @is_primary = value
                 end
                 ## 
-                ## Gets the isSelfReported property value. True when the connection was self-reported (ownership unverified).
+                ## Gets the isSelfReported property value. True when the connection was typed in by hand. Use isVerified to tell whether the account is proven: an older connection that was typed in first and linked later can have both.
                 ## @return a boolean
                 ## 
                 def is_self_reported
                     return @is_self_reported
                 end
                 ## 
-                ## Sets the isSelfReported property value. True when the connection was self-reported (ownership unverified).
+                ## Sets the isSelfReported property value. True when the connection was typed in by hand. Use isVerified to tell whether the account is proven: an older connection that was typed in first and linked later can have both.
                 ## @param value Value to set for the isSelfReported property.
                 ## @return a void
                 ## 
@@ -146,14 +146,14 @@ module TeamBattlesSdk
                     @is_self_reported = value
                 end
                 ## 
-                ## Gets the isVerified property value. The isVerified property
+                ## Gets the isVerified property value. True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
                 ## @return a boolean
                 ## 
                 def is_verified
                     return @is_verified
                 end
                 ## 
-                ## Sets the isVerified property value. The isVerified property
+                ## Sets the isVerified property value. True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
                 ## @param value Value to set for the isVerified property.
                 ## @return a void
                 ## 
@@ -197,7 +197,7 @@ module TeamBattlesSdk
                 ## 
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
-                    writer.write_object_value("connectedAt", @connected_at)
+                    writer.write_string_value("connectedAt", @connected_at)
                     writer.write_string_value("gamingPlatform", @gaming_platform)
                     writer.write_string_value("id", @id)
                     writer.write_boolean_value("isPrimary", @is_primary)
@@ -253,77 +253,6 @@ module TeamBattlesSdk
                 ## 
                 def username=(value)
                     @username = value
-                end
-
-                ## 
-                # Composed type wrapper for classes ApiOwnConnectionConnectedAtMember1, string
-                class ApiOwnConnectionConnectedAt
-                    include MicrosoftKiotaAbstractions::Parsable
-                    ## 
-                    # Composed type representation for type ApiOwnConnectionConnectedAtMember1
-                    @api_own_connection_connected_at_member1
-                    ## 
-                    # Composed type representation for type string
-                    @string
-                    ## 
-                    ## Gets the ApiOwnConnection_connectedAtMember1 property value. Composed type representation for type ApiOwnConnectionConnectedAtMember1
-                    ## @return a api_own_connection_connected_at_member1
-                    ## 
-                    def api_own_connection_connected_at_member1
-                        return @api_own_connection_connected_at_member1
-                    end
-                    ## 
-                    ## Sets the ApiOwnConnection_connectedAtMember1 property value. Composed type representation for type ApiOwnConnectionConnectedAtMember1
-                    ## @param value Value to set for the ApiOwnConnection_connectedAtMember1 property.
-                    ## @return a void
-                    ## 
-                    def api_own_connection_connected_at_member1=(value)
-                        @api_own_connection_connected_at_member1 = value
-                    end
-                    ## 
-                    ## Creates a new instance of the appropriate class based on discriminator value
-                    ## @param parse_node The parse node to use to read the discriminator value and create the object
-                    ## @return a api_own_connection_connected_at
-                    ## 
-                    def self.create_from_discriminator_value(parse_node)
-                        raise StandardError, 'parse_node cannot be null' if parse_node.nil?
-                        return ApiOwnConnectionConnectedAt.new
-                    end
-                    ## 
-                    ## The deserialization information for the current model
-                    ## @return a i_dictionary
-                    ## 
-                    def get_field_deserializers()
-                        return {
-                            "ApiOwnConnection_connectedAtMember1" => lambda {|n| @api_own_connection_connected_at_member1 = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::ApiOwnConnectionConnectedAtMember1.create_from_discriminator_value(pn) }) },
-                            "string" => lambda {|n| @string = n.get_string_value() },
-                        }
-                    end
-                    ## 
-                    ## Serializes information the current object
-                    ## @param writer Serialization writer to use to serialize this model
-                    ## @return a void
-                    ## 
-                    def serialize(writer)
-                        raise StandardError, 'writer cannot be null' if writer.nil?
-                        writer.write_object_value("ApiOwnConnection_connectedAtMember1", @api_own_connection_connected_at_member1)
-                        writer.write_string_value("string", @string)
-                    end
-                    ## 
-                    ## Gets the string property value. Composed type representation for type string
-                    ## @return a string
-                    ## 
-                    def string
-                        return @string
-                    end
-                    ## 
-                    ## Sets the string property value. Composed type representation for type string
-                    ## @param value Value to set for the string property.
-                    ## @return a void
-                    ## 
-                    def string=(value)
-                        @string = value
-                    end
                 end
             end
         end

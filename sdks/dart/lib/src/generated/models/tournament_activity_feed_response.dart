@@ -5,10 +5,14 @@ import './tournament_activity_entry.dart';
 /// auto generated
 /// The tournament organizer activity feed.
 class TournamentActivityFeedResponse implements Parsable {
-    ///  Activity entries newest first. Not cursor-paginated: this is a single `limit`-capped window over the most recent rows, so there is no way to page past the newest 100.
+    ///  Activity entries of this page, newest first.
     Iterable<TournamentActivityEntry>? activities;
-    ///  Number of entries returned.
+    ///  Number of entries on this page.
     int? count;
+    ///  Whether there are older entries.
+    bool? hasMore;
+    ///  Send it back as `cursor` for the next page. Null on the last one.
+    String? nextCursor;
     ///  Response generation time (ISO 8601).
     String? timestamp;
     /// Creates a new instance of the appropriate class based on discriminator value
@@ -22,6 +26,8 @@ class TournamentActivityFeedResponse implements Parsable {
         var deserializerMap = <String, void Function(ParseNode)>{};
         deserializerMap['activities'] = (node) => activities = node.getCollectionOfObjectValues<TournamentActivityEntry>(TournamentActivityEntry.createFromDiscriminatorValue);
         deserializerMap['count'] = (node) => count = node.getIntValue();
+        deserializerMap['hasMore'] = (node) => hasMore = node.getBoolValue();
+        deserializerMap['nextCursor'] = (node) => nextCursor = node.getStringValue();
         deserializerMap['timestamp'] = (node) => timestamp = node.getStringValue();
         return deserializerMap;
     }
@@ -31,6 +37,8 @@ class TournamentActivityFeedResponse implements Parsable {
     void serialize(SerializationWriter writer) {
         writer.writeCollectionOfObjectValues<TournamentActivityEntry>('activities', activities);
         writer.writeIntValue('count', count);
+        writer.writeBoolValue('hasMore', value:hasMore);
+        writer.writeStringValue('nextCursor', nextCursor);
         writer.writeStringValue('timestamp', timestamp);
     }
 }

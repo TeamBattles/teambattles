@@ -4,9 +4,6 @@ from dataclasses import dataclass, field
 from kiota_abstractions.serialization import Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
 
-if TYPE_CHECKING:
-    from .tournament_free_agent_viewer_offer_status import TournamentFreeAgent_viewerOfferStatus
-
 @dataclass
 class TournamentFreeAgent(Parsable):
     """
@@ -27,7 +24,7 @@ class TournamentFreeAgent(Parsable):
     # Username.
     username: Optional[str] = None
     # PENDING when `viewerParticipantId` was supplied AND authorized AND that participant has an open offer to this agent; null otherwise. An unauthorized or stale `viewerParticipantId` fails soft to null rather than erroring.
-    viewer_offer_status: Optional[TournamentFreeAgent_viewerOfferStatus] = None
+    viewer_offer_status: Optional[str] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> TournamentFreeAgent:
@@ -45,10 +42,6 @@ class TournamentFreeAgent(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .tournament_free_agent_viewer_offer_status import TournamentFreeAgent_viewerOfferStatus
-
-        from .tournament_free_agent_viewer_offer_status import TournamentFreeAgent_viewerOfferStatus
-
         fields: dict[str, Callable[[Any], None]] = {
             "avatarUrl": lambda n : setattr(self, 'avatar_url', n.get_str_value()),
             "createdAt": lambda n : setattr(self, 'created_at', n.get_float_value()),
@@ -57,7 +50,7 @@ class TournamentFreeAgent(Parsable):
             "note": lambda n : setattr(self, 'note', n.get_str_value()),
             "userId": lambda n : setattr(self, 'user_id', n.get_str_value()),
             "username": lambda n : setattr(self, 'username', n.get_str_value()),
-            "viewerOfferStatus": lambda n : setattr(self, 'viewer_offer_status', n.get_object_value(TournamentFreeAgent_viewerOfferStatus)),
+            "viewerOfferStatus": lambda n : setattr(self, 'viewer_offer_status', n.get_str_value()),
         }
         return fields
     
@@ -76,6 +69,6 @@ class TournamentFreeAgent(Parsable):
         writer.write_str_value("note", self.note)
         writer.write_str_value("userId", self.user_id)
         writer.write_str_value("username", self.username)
-        writer.write_object_value("viewerOfferStatus", self.viewer_offer_status)
+        writer.write_str_value("viewerOfferStatus", self.viewer_offer_status)
     
 

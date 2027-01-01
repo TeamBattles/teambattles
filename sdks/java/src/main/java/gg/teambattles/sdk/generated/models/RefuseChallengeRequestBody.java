@@ -17,7 +17,7 @@ public class RefuseChallengeRequestBody implements AdditionalDataHolder, Parsabl
      */
     private Map<String, Object> additionalData;
     /**
-     * Optional reason shown to the challenging team.
+     * Optional reason shown to the challenging team (up to 500 characters).
      */
     private String reason;
     /**
@@ -55,7 +55,7 @@ public class RefuseChallengeRequestBody implements AdditionalDataHolder, Parsabl
         return deserializerMap;
     }
     /**
-     * Gets the reason property value. Optional reason shown to the challenging team.
+     * Gets the reason property value. Optional reason shown to the challenging team (up to 500 characters).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -79,7 +79,7 @@ public class RefuseChallengeRequestBody implements AdditionalDataHolder, Parsabl
         this.additionalData = value;
     }
     /**
-     * Sets the reason property value. Optional reason shown to the challenging team.
+     * Sets the reason property value. Optional reason shown to the challenging team (up to 500 characters).
      * @param value Value to set for the reason property.
      */
     public void setReason(@jakarta.annotation.Nullable final String value) {

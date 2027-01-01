@@ -20,7 +20,7 @@ class WithMapIndexItemRequestBuilder extends BaseRequestBuilder<WithMapIndexItem
     ///  [rawUrl] The raw URL to use for the request builder.
     ///  [requestAdapter] The request adapter to use to execute the requests.
     WithMapIndexItemRequestBuilder.withUrl(String rawUrl, RequestAdapter requestAdapter) : super(requestAdapter, "{+baseurl}/game/matches/{matchId}/scores/{mapIndex}", {RequestInformation.rawUrlKey : rawUrl}) ;
-    /// Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+    /// Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. A map needs a winner: equal scores are refused with error_score_is_level. Requires the game.scores:write permission.
     ///  [body] Request body for submitting a single map's score (mapIndex comes from the path).
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     Future<GameSingleMapScoreResponse?> postAsync(GameSingleMapScoreBody body, [void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) async {
@@ -33,7 +33,7 @@ class WithMapIndexItemRequestBuilder extends BaseRequestBuilder<WithMapIndexItem
         };
         return await requestAdapter.send<GameSingleMapScoreResponse>(requestInfo, GameSingleMapScoreResponse.createFromDiscriminatorValue, errorMapping);
     }
-    /// Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+    /// Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. A map needs a winner: equal scores are refused with error_score_is_level. Requires the game.scores:write permission.
     ///  [body] Request body for submitting a single map's score (mapIndex comes from the path).
     ///  [requestConfiguration] Configuration for the request such as headers, query parameters, and middleware options.
     RequestInformation toPostRequestInformation(GameSingleMapScoreBody body, [void Function(RequestConfiguration<DefaultQueryParameters>)? requestConfiguration]) {

@@ -11,6 +11,8 @@ import (
 type TournamentTeamEntryResponse struct {
     // The team's participant ID. This is the handle the check-in and withdraw endpoints are keyed by, so store it - it is otherwise only rediscoverable through GET /tournaments/{identifier}/me.
     participantId *string
+    // Users of the roster who were left out because they are already on another roster in this tournament. Empty when everybody was entered.
+    skippedUserIds []string
     // Response generation time (ISO 8601).
     timestamp *string
 }
@@ -39,6 +41,22 @@ func (m *TournamentTeamEntryResponse) GetFieldDeserializers()(map[string]func(i8
         }
         return nil
     }
+    res["skippedUserIds"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetCollectionOfPrimitiveValues("string")
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            res := make([]string, len(val))
+            for i, v := range val {
+                if v != nil {
+                    res[i] = *(v.(*string))
+                }
+            }
+            m.SetSkippedUserIds(res)
+        }
+        return nil
+    }
     res["timestamp"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetStringValue()
         if err != nil {
@@ -56,6 +74,11 @@ func (m *TournamentTeamEntryResponse) GetFieldDeserializers()(map[string]func(i8
 func (m *TournamentTeamEntryResponse) GetParticipantId()(*string) {
     return m.participantId
 }
+// GetSkippedUserIds gets the skippedUserIds property value. Users of the roster who were left out because they are already on another roster in this tournament. Empty when everybody was entered.
+// returns a []string when successful
+func (m *TournamentTeamEntryResponse) GetSkippedUserIds()([]string) {
+    return m.skippedUserIds
+}
 // GetTimestamp gets the timestamp property value. Response generation time (ISO 8601).
 // returns a *string when successful
 func (m *TournamentTeamEntryResponse) GetTimestamp()(*string) {
@@ -65,6 +88,12 @@ func (m *TournamentTeamEntryResponse) GetTimestamp()(*string) {
 func (m *TournamentTeamEntryResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
     {
         err := writer.WriteStringValue("participantId", m.GetParticipantId())
+        if err != nil {
+            return err
+        }
+    }
+    if m.GetSkippedUserIds() != nil {
+        err := writer.WriteCollectionOfStringValues("skippedUserIds", m.GetSkippedUserIds())
         if err != nil {
             return err
         }
@@ -81,6 +110,10 @@ func (m *TournamentTeamEntryResponse) Serialize(writer i878a80d2330e89d26896388a
 func (m *TournamentTeamEntryResponse) SetParticipantId(value *string)() {
     m.participantId = value
 }
+// SetSkippedUserIds sets the skippedUserIds property value. Users of the roster who were left out because they are already on another roster in this tournament. Empty when everybody was entered.
+func (m *TournamentTeamEntryResponse) SetSkippedUserIds(value []string)() {
+    m.skippedUserIds = value
+}
 // SetTimestamp sets the timestamp property value. Response generation time (ISO 8601).
 func (m *TournamentTeamEntryResponse) SetTimestamp(value *string)() {
     m.timestamp = value
@@ -88,7 +121,9 @@ func (m *TournamentTeamEntryResponse) SetTimestamp(value *string)() {
 type TournamentTeamEntryResponseable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetParticipantId()(*string)
+    GetSkippedUserIds()([]string)
     GetTimestamp()(*string)
     SetParticipantId(value *string)()
+    SetSkippedUserIds(value []string)()
     SetTimestamp(value *string)()
 }

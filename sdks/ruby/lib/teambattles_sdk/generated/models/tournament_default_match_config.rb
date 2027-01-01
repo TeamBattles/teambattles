@@ -13,10 +13,10 @@ module TeamBattlesSdk
                 # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
                 @additional_data
                 ## 
-                # Game mode every generated match is played in. Validated against the game's allowed modes when a match is generated, NOT here - a mode id that does not belong to `gameId` is accepted at create time and surfaces at start time as a match_generation_failed activity entry.
+                # Game mode every generated match is played in. A mode that the game does not have answers 400 error_invalid_game_mode.
                 @game_mode_id
                 ## 
-                # The gameSpecificOptions property
+                # Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
                 @game_specific_options
                 ## 
                 # The inputDevice property
@@ -28,7 +28,7 @@ module TeamBattlesSdk
                 # Overridden to MANUAL for the grand final when formatConfig.grandFinalAdvantage.type is MAP_SELECTION.
                 @map_preference_mode
                 ## 
-                # The mapSelectionType property
+                # The maps to play: COMPETITIVE for those of the game mode, FLEX for all released ones. A game without map selection takes only FLEX. A type that the game does not have answers 400 error_invalid_map_selection_type.
                 @map_selection_type
                 ## 
                 # The platform property
@@ -37,7 +37,7 @@ module TeamBattlesSdk
                 # The region property
                 @region
                 ## 
-                # Map pool for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it.
+                # The maps that `mapPreferenceMode` is about, for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it. Every map must be one that can be played with this game, mode and map selection type, or the request answers 400 error_map_not_released or error_invalid_map_selection. Leave it empty for a game without map selection (400 error_map_selection_not_supported otherwise).
                 @selected_maps
                 ## 
                 # The selectedObjectives property
@@ -74,14 +74,14 @@ module TeamBattlesSdk
                     return TournamentDefaultMatchConfig.new
                 end
                 ## 
-                ## Gets the gameModeId property value. Game mode every generated match is played in. Validated against the game's allowed modes when a match is generated, NOT here - a mode id that does not belong to `gameId` is accepted at create time and surfaces at start time as a match_generation_failed activity entry.
+                ## Gets the gameModeId property value. Game mode every generated match is played in. A mode that the game does not have answers 400 error_invalid_game_mode.
                 ## @return a string
                 ## 
                 def game_mode_id
                     return @game_mode_id
                 end
                 ## 
-                ## Sets the gameModeId property value. Game mode every generated match is played in. Validated against the game's allowed modes when a match is generated, NOT here - a mode id that does not belong to `gameId` is accepted at create time and surfaces at start time as a match_generation_failed activity entry.
+                ## Sets the gameModeId property value. Game mode every generated match is played in. A mode that the game does not have answers 400 error_invalid_game_mode.
                 ## @param value Value to set for the gameModeId property.
                 ## @return a void
                 ## 
@@ -89,14 +89,14 @@ module TeamBattlesSdk
                     @game_mode_id = value
                 end
                 ## 
-                ## Gets the gameSpecificOptions property value. The gameSpecificOptions property
+                ## Gets the gameSpecificOptions property value. Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
                 ## @return a tournament_default_match_config_game_specific_options
                 ## 
                 def game_specific_options
                     return @game_specific_options
                 end
                 ## 
-                ## Sets the gameSpecificOptions property value. The gameSpecificOptions property
+                ## Sets the gameSpecificOptions property value. Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
                 ## @param value Value to set for the gameSpecificOptions property.
                 ## @return a void
                 ## 
@@ -167,14 +167,14 @@ module TeamBattlesSdk
                     @map_preference_mode = value
                 end
                 ## 
-                ## Gets the mapSelectionType property value. The mapSelectionType property
+                ## Gets the mapSelectionType property value. The maps to play: COMPETITIVE for those of the game mode, FLEX for all released ones. A game without map selection takes only FLEX. A type that the game does not have answers 400 error_invalid_map_selection_type.
                 ## @return a tournament_default_match_config_map_selection_type
                 ## 
                 def map_selection_type
                     return @map_selection_type
                 end
                 ## 
-                ## Sets the mapSelectionType property value. The mapSelectionType property
+                ## Sets the mapSelectionType property value. The maps to play: COMPETITIVE for those of the game mode, FLEX for all released ones. A game without map selection takes only FLEX. A type that the game does not have answers 400 error_invalid_map_selection_type.
                 ## @param value Value to set for the mapSelectionType property.
                 ## @return a void
                 ## 
@@ -212,14 +212,14 @@ module TeamBattlesSdk
                     @region = value
                 end
                 ## 
-                ## Gets the selectedMaps property value. Map pool for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it.
+                ## Gets the selectedMaps property value. The maps that `mapPreferenceMode` is about, for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it. Every map must be one that can be played with this game, mode and map selection type, or the request answers 400 error_map_not_released or error_invalid_map_selection. Leave it empty for a game without map selection (400 error_map_selection_not_supported otherwise).
                 ## @return a string
                 ## 
                 def selected_maps
                     return @selected_maps
                 end
                 ## 
-                ## Sets the selectedMaps property value. Map pool for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it.
+                ## Sets the selectedMaps property value. The maps that `mapPreferenceMode` is about, for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it. Every map must be one that can be played with this game, mode and map selection type, or the request answers 400 error_map_not_released or error_invalid_map_selection. Leave it empty for a game without map selection (400 error_map_selection_not_supported otherwise).
                 ## @param value Value to set for the selectedMaps property.
                 ## @return a void
                 ## 

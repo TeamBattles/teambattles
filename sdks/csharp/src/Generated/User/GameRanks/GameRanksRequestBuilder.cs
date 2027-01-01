@@ -19,7 +19,7 @@ namespace TeamBattles.Sdk.User.GameRanks
     public partial class GameRanksRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the TeamBattles.Sdk.user.gameRanks.item collection</summary>
-        /// <param name="position">Game definition ID of the rank to delete.</param>
+        /// <param name="position">The game of the rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.</param>
         /// <returns>A <see cref="global::TeamBattles.Sdk.User.GameRanks.Item.WithGameItemRequestBuilder"/></returns>
         public global::TeamBattles.Sdk.User.GameRanks.Item.WithGameItemRequestBuilder this[string position]
         {

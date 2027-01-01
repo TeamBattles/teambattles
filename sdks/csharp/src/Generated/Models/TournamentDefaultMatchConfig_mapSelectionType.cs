@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace TeamBattles.Sdk.Models
 {
+    /// <summary>The maps to play: COMPETITIVE for those of the game mode, FLEX for all released ones. A game without map selection takes only FLEX. A type that the game does not have answers 400 error_invalid_map_selection_type.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum TournamentDefaultMatchConfig_mapSelectionType
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "COMPETITIVE")]
         #pragma warning disable CS1591

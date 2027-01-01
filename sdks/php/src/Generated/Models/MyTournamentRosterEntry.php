@@ -22,7 +22,7 @@ class MyTournamentRosterEntry implements Parsable
     private ?string $participantId = null;
     
     /**
-     * @var string|null $rosterEntryId Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from the participants endpoint instead.
+     * @var string|null $rosterEntryId Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from GET /tournaments/{identifier}/participants instead, once the team is approved.
     */
     private ?string $rosterEntryId = null;
     
@@ -71,7 +71,7 @@ class MyTournamentRosterEntry implements Parsable
     }
 
     /**
-     * Gets the rosterEntryId property value. Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from the participants endpoint instead.
+     * Gets the rosterEntryId property value. Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from GET /tournaments/{identifier}/participants instead, once the team is approved.
      * @return string|null
     */
     public function getRosterEntryId(): ?string {
@@ -114,7 +114,7 @@ class MyTournamentRosterEntry implements Parsable
     }
 
     /**
-     * Sets the rosterEntryId property value. Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from the participants endpoint instead.
+     * Sets the rosterEntryId property value. Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from GET /tournaments/{identifier}/participants instead, once the team is approved.
      * @param string|null $value Value to set for the rosterEntryId property.
     */
     public function setRosterEntryId(?string $value): void {

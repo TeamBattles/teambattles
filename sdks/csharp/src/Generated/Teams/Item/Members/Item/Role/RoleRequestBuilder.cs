@@ -34,7 +34,7 @@ namespace TeamBattles.Sdk.Teams.Item.Members.Item.Role
         {
         }
         /// <summary>
-        /// Sets a team member&apos;s role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain or co-captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
+        /// Sets a team member&apos;s role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
         /// </summary>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Models.SetTeamMemberRoleResponse"/></returns>
         /// <param name="body">Set a team member&apos;s role.</param>
@@ -69,7 +69,7 @@ namespace TeamBattles.Sdk.Teams.Item.Members.Item.Role
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.SetTeamMemberRoleResponse>(requestInfo, global::TeamBattles.Sdk.Models.SetTeamMemberRoleResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sets a team member&apos;s role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain or co-captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
+        /// Sets a team member&apos;s role to CO_CAPTAIN or MEMBER. The caller (key owner) must be the team captain. The captain role cannot be assigned or removed this way - use captaincy transfer instead. Requires teams.roster:read-write.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Set a team member&apos;s role.</param>

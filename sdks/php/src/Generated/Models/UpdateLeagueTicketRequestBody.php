@@ -18,9 +18,9 @@ class UpdateLeagueTicketRequestBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var UpdateLeagueTicketRequestBody_assignedTo|null $assignedTo User ID to assign, or null to clear assignment.
+     * @var string|null $assignedTo User ID to assign, or null to clear assignment.
     */
-    private ?UpdateLeagueTicketRequestBody_assignedTo $assignedTo = null;
+    private ?string $assignedTo = null;
     
     /**
      * @var UpdateLeagueTicketRequestBody_priority|null $priority The priority property
@@ -58,9 +58,9 @@ class UpdateLeagueTicketRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the assignedTo property value. User ID to assign, or null to clear assignment.
-     * @return UpdateLeagueTicketRequestBody_assignedTo|null
+     * @return string|null
     */
-    public function getAssignedTo(): ?UpdateLeagueTicketRequestBody_assignedTo {
+    public function getAssignedTo(): ?string {
         return $this->assignedTo;
     }
 
@@ -71,7 +71,7 @@ class UpdateLeagueTicketRequestBody implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'assignedTo' => fn(ParseNode $n) => $o->setAssignedTo($n->getObjectValue([UpdateLeagueTicketRequestBody_assignedTo::class, 'createFromDiscriminatorValue'])),
+            'assignedTo' => fn(ParseNode $n) => $o->setAssignedTo($n->getStringValue()),
             'priority' => fn(ParseNode $n) => $o->setPriority($n->getEnumValue(UpdateLeagueTicketRequestBody_priority::class)),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(UpdateLeagueTicketRequestBody_status::class)),
         ];
@@ -98,7 +98,7 @@ class UpdateLeagueTicketRequestBody implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('assignedTo', $this->getAssignedTo());
+        $writer->writeStringValue('assignedTo', $this->getAssignedTo());
         $writer->writeEnumValue('priority', $this->getPriority());
         $writer->writeEnumValue('status', $this->getStatus());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -114,9 +114,9 @@ class UpdateLeagueTicketRequestBody implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the assignedTo property value. User ID to assign, or null to clear assignment.
-     * @param UpdateLeagueTicketRequestBody_assignedTo|null $value Value to set for the assignedTo property.
+     * @param string|null $value Value to set for the assignedTo property.
     */
-    public function setAssignedTo(?UpdateLeagueTicketRequestBody_assignedTo $value): void {
+    public function setAssignedTo(?string $value): void {
         $this->assignedTo = $value;
     }
 

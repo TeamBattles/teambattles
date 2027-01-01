@@ -39,7 +39,12 @@ class SubmitScoreBody implements AdditionalDataHolder, Parsable
     private ?int $opponentTeamScore = null;
     
     /**
-     * @var array<string>|null $screenshotStorageIds Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+     * @var ReachedObjectivesInput|null $reachedObjectives Optional. The match objectives each team reached. Counts only with the score that can decide the match, and replaces an earlier report. The other team has to confirm it with the score. What both teams have already agreed on stays confirmed, whether you send it again or not, and objectives of the other team's report that you send back count as agreed. Without this field an earlier report stays. But if this score replaces the last one of the other team that still waited for you, an unconfirmed report of that team is dropped, except for what both teams have already agreed on.
+    */
+    private ?ReachedObjectivesInput $reachedObjectives = null;
+    
+    /**
+     * @var array<string>|null $screenshotStorageIds Optional storage IDs from POST /api/v1/uploads/image-url (validated for size, content-type and ownership, max 10; preferred over screenshotUrls). Send an ID within an hour after the upload.
     */
     private ?array $screenshotStorageIds = null;
     
@@ -91,6 +96,7 @@ class SubmitScoreBody implements AdditionalDataHolder, Parsable
             'mapId' => fn(ParseNode $n) => $o->setMapId($n->getStringValue()),
             'mapIndex' => fn(ParseNode $n) => $o->setMapIndex($n->getIntegerValue()),
             'opponentTeamScore' => fn(ParseNode $n) => $o->setOpponentTeamScore($n->getIntegerValue()),
+            'reachedObjectives' => fn(ParseNode $n) => $o->setReachedObjectives($n->getObjectValue([ReachedObjectivesInput::class, 'createFromDiscriminatorValue'])),
             'screenshotStorageIds' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
                 if (is_array($val)) {
@@ -135,7 +141,15 @@ class SubmitScoreBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+     * Gets the reachedObjectives property value. Optional. The match objectives each team reached. Counts only with the score that can decide the match, and replaces an earlier report. The other team has to confirm it with the score. What both teams have already agreed on stays confirmed, whether you send it again or not, and objectives of the other team's report that you send back count as agreed. Without this field an earlier report stays. But if this score replaces the last one of the other team that still waited for you, an unconfirmed report of that team is dropped, except for what both teams have already agreed on.
+     * @return ReachedObjectivesInput|null
+    */
+    public function getReachedObjectives(): ?ReachedObjectivesInput {
+        return $this->reachedObjectives;
+    }
+
+    /**
+     * Gets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size, content-type and ownership, max 10; preferred over screenshotUrls). Send an ID within an hour after the upload.
      * @return array<string>|null
     */
     public function getScreenshotStorageIds(): ?array {
@@ -159,6 +173,7 @@ class SubmitScoreBody implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('mapId', $this->getMapId());
         $writer->writeIntegerValue('mapIndex', $this->getMapIndex());
         $writer->writeIntegerValue('opponentTeamScore', $this->getOpponentTeamScore());
+        $writer->writeObjectValue('reachedObjectives', $this->getReachedObjectives());
         $writer->writeCollectionOfPrimitiveValues('screenshotStorageIds', $this->getScreenshotStorageIds());
         $writer->writeCollectionOfPrimitiveValues('screenshotUrls', $this->getScreenshotUrls());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -205,7 +220,15 @@ class SubmitScoreBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+     * Sets the reachedObjectives property value. Optional. The match objectives each team reached. Counts only with the score that can decide the match, and replaces an earlier report. The other team has to confirm it with the score. What both teams have already agreed on stays confirmed, whether you send it again or not, and objectives of the other team's report that you send back count as agreed. Without this field an earlier report stays. But if this score replaces the last one of the other team that still waited for you, an unconfirmed report of that team is dropped, except for what both teams have already agreed on.
+     * @param ReachedObjectivesInput|null $value Value to set for the reachedObjectives property.
+    */
+    public function setReachedObjectives(?ReachedObjectivesInput $value): void {
+        $this->reachedObjectives = $value;
+    }
+
+    /**
+     * Sets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size, content-type and ownership, max 10; preferred over screenshotUrls). Send an ID within an hour after the upload.
      * @param array<string>|null $value Value to set for the screenshotStorageIds property.
     */
     public function setScreenshotStorageIds(?array $value): void {

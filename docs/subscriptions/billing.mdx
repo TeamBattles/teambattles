@@ -7,18 +7,55 @@ Go to **Settings > Billing** to see your plan, the next payment date, and your p
 
 ## Change your plan
 
-1. Click **Change Plan**, or click any feature that needs a paid plan
-2. Pick a plan
-3. Pay on the secure checkout page
+1. Click **Change Plan**, or click any feature that needs a paid plan. For a developer plan, go to **Settings > Developer** instead
+2. Choose **Monthly** or **Yearly**, and pick a plan
+3. For your first plan, pay on the secure checkout page. If you already have one, you see what the change costs before you confirm it, and your saved payment method is used
 
-Your new limits apply right away. During the free trial you pay nothing, and Billing shows the day the trial ends.
+Your new limits apply right away. What you pay depends on the change:
+
+- **To a higher plan** - you pay the price difference for the rest of the billing period now
+- **To a lower plan** - you pay nothing now. The price difference becomes credit for your next payments
+- **Between monthly and yearly** - the unused part of your current plan is taken off the new price, and you pay the rest now. If the unused part is worth more, what is left over becomes credit
+- **During your free trial** - you pay nothing until the trial ends. Only the **Studio** developer plan has no trial, so changing to it ends yours and you pay right away
+
+If a payment for a change doesn't go through, your plan stays as it is. Billing shows the day your free trial ends.
 
 ## Cancel or update your card
 
 Click **Manage Subscription**. A page of our payment partner, Polar, opens in a new tab. You can cancel, change your payment method, and get invoices there.
 
-If you cancel, you keep your plan until the end of the time you paid for.
+If you cancel, you keep your plan until the end of the time you paid for. Billing then shows **Cancelled** and the day your plan ends. Nothing more is charged.
+
+If you have webhooks, they [keep working for 7 days](/developers/webhooks#when-your-developer-plan-ends) after your developer plan ends.
+
+## Take a cancellation back
+
+While your plan still runs, click **Re-Subscribe** and confirm. You won't be charged before the next payment date, or before your free trial ends. The next payment can differ from the price in the dialog if you have credit from a downgrade, or if a plan change is already scheduled. After you confirm, you can change your plan again.
+
+## If a payment fails
+
+Your plan then shows **Payment failed** and gives you no paid features. Click **Manage Subscription** to change your payment method or cancel the plan. Your features come back once the payment goes through.
+
+## If your plan is paused or your trial ended
+
+Billing then shows **Paused** or **Trial ended**, and the plan gives you no paid features. Click **Manage Subscription** to resume a paused plan, or to add a payment method after a trial. When your plan goes on, you are charged right away.
+
+To cancel a paused plan, write to support@teambattles.gg. After a trial, the plan ends by itself if you add no payment method.
+
+## If you have two plans
+
+If you buy a second personal plan or a second developer plan, for example after a failed payment, the one you bought last goes on. We cancel the older one for you, even if it is the higher plan. It isn't renewed, and you can use it until the end of the time you paid for. While both plans run, the higher one counts. Billing shows that one and names the other.
+
+To go back to a lower plan, or to a higher one whose payment failed, click **Change Plan** and pick it. To keep an older plan that is the higher one and still works, click **Manage Subscription** and cancel the newer one first. Then click **Re-Subscribe** while the older one still runs.
+
+If a failed payment for the older plan still goes through, that plan works again until the end of the time it paid for. An older plan that is paused costs nothing, so it stays paused. If you resume it, you pay for one more period, and then it ends.
+
+## If your account is banned
+
+A ban doesn't end your plan or its payments. To cancel, go to **Settings > Standing** and click **Manage Subscription**. You can't buy a new plan while you are banned.
 
 ## Hide your plan badge
 
-Your plan shows as a badge on your profile. Turn off **Show subscription badge** to hide it. You keep all your benefits.
+Your plan shows as a badge on your profile. To hide it, turn off **Show Subscription Badge** in **Settings > General**. On a **Private** profile, only you see it.
+
+You keep all your benefits, with one exception: without the badge, or with a **Private** profile, the [Simple Overlay](/tools/battles-overlay/simple) shows the teambattles.gg mark again. Overlays you saved in the editor don't change.

@@ -9,7 +9,7 @@ import './team.dart';
 class UserMatch implements Parsable {
     ///  The acceptedTeam property
     Team? acceptedTeam;
-    ///  Number of maps in the series (1, 3, 5, or 7).
+    ///  Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
     int? bestOf;
     ///  Completion time (ISO 8601).
     String? completedAt;

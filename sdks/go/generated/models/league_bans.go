@@ -9,7 +9,7 @@ import (
 
 // LeagueBans team bans for a league.
 type LeagueBans struct {
-    // Enriched team ban records with computed status.
+    // Enriched team ban records with computed status. When TeamBattles staff banned the team or lifted the ban as Platform Staff, bannedBy or revokedBy is null and bannedAsStaff or revokedAsStaff is true.
     bans []LeagueBans_bansable
     // Number of bans returned.
     count *int32
@@ -27,7 +27,7 @@ func NewLeagueBans()(*LeagueBans) {
 func CreateLeagueBansFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
     return NewLeagueBans(), nil
 }
-// GetBans gets the bans property value. Enriched team ban records with computed status.
+// GetBans gets the bans property value. Enriched team ban records with computed status. When TeamBattles staff banned the team or lifted the ban as Platform Staff, bannedBy or revokedBy is null and bannedAsStaff or revokedAsStaff is true.
 // returns a []LeagueBans_bansable when successful
 func (m *LeagueBans) GetBans()([]LeagueBans_bansable) {
     return m.bans
@@ -112,7 +112,7 @@ func (m *LeagueBans) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c
     }
     return nil
 }
-// SetBans sets the bans property value. Enriched team ban records with computed status.
+// SetBans sets the bans property value. Enriched team ban records with computed status. When TeamBattles staff banned the team or lifted the ban as Platform Staff, bannedBy or revokedBy is null and bannedAsStaff or revokedAsStaff is true.
 func (m *LeagueBans) SetBans(value []LeagueBans_bansable)() {
     m.bans = value
 }

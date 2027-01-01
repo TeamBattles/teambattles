@@ -14,9 +14,9 @@ class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsable {
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
     Map<String, Object?> additionalData;
-    ///  Game mode every generated match is played in. Validated against the game's allowed modes when a match is generated, NOT here - a mode id that does not belong to `gameId` is accepted at create time and surfaces at start time as a match_generation_failed activity entry.
+    ///  Game mode every generated match is played in. A mode that the game does not have answers 400 error_invalid_game_mode.
     String? gameModeId;
-    ///  The gameSpecificOptions property
+    ///  Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
     TournamentDefaultMatchConfigGameSpecificOptions? gameSpecificOptions;
     ///  The inputDevice property
     TournamentDefaultMatchConfigInputDevice? inputDevice;
@@ -24,13 +24,13 @@ class TournamentDefaultMatchConfig implements AdditionalDataHolder, Parsable {
     TournamentDefaultMatchConfigLockedRules? lockedRules;
     ///  Overridden to MANUAL for the grand final when formatConfig.grandFinalAdvantage.type is MAP_SELECTION.
     TournamentDefaultMatchConfigMapPreferenceMode? mapPreferenceMode;
-    ///  The mapSelectionType property
+    ///  The maps to play: COMPETITIVE for those of the game mode, FLEX for all released ones. A game without map selection takes only FLEX. A type that the game does not have answers 400 error_invalid_map_selection_type.
     TournamentDefaultMatchConfigMapSelectionType? mapSelectionType;
     ///  The platform property
     TournamentDefaultMatchConfigPlatform? platform;
     ///  The region property
     TournamentDefaultMatchConfigRegion? region;
-    ///  Map pool for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it.
+    ///  The maps that `mapPreferenceMode` is about, for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it. Every map must be one that can be played with this game, mode and map selection type, or the request answers 400 error_map_not_released or error_invalid_map_selection. Leave it empty for a game without map selection (400 error_map_selection_not_supported otherwise).
     Iterable<String>? selectedMaps;
     ///  The selectedObjectives property
     Iterable<String>? selectedObjectives;

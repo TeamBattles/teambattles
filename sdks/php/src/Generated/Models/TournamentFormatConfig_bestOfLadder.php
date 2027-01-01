@@ -18,12 +18,12 @@ class TournamentFormatConfig_bestOfLadder implements AdditionalDataHolder, Parsa
     private ?array $additionalData = null;
     
     /**
-     * @var int|null $escapedDefault Default best-of for every round.
+     * @var int|null $escapedDefault Default best-of for every round. This and every override must be 1, 3, 5 or 7, or the request answers 400 error_invalid_best_of.
     */
     private ?int $escapedDefault = null;
     
     /**
-     * @var TournamentFormatConfig_bestOfLadder_overrides|null $overrides Per-round best-of overrides, keyed by round key (e.g. `GF`, `R1`).
+     * @var TournamentFormatConfig_bestOfLadder_overrides|null $overrides Per-round best-of overrides, keyed by round key: `R1`, `R2` and so on, or `W1` and `L1` and so on in a double elimination. `GF` is the final of both elimination formats, however many entrants come. In a single elimination it wins over the number of that round, which depends on the entrant count. `GF2` is the second final of a BRACKET_RESET. A key of a round that the bracket does not get is ignored.
     */
     private ?TournamentFormatConfig_bestOfLadder_overrides $overrides = null;
     
@@ -52,7 +52,7 @@ class TournamentFormatConfig_bestOfLadder implements AdditionalDataHolder, Parsa
     }
 
     /**
-     * Gets the default property value. Default best-of for every round.
+     * Gets the default property value. Default best-of for every round. This and every override must be 1, 3, 5 or 7, or the request answers 400 error_invalid_best_of.
      * @return int|null
     */
     public function getEscapedDefault(): ?int {
@@ -72,7 +72,7 @@ class TournamentFormatConfig_bestOfLadder implements AdditionalDataHolder, Parsa
     }
 
     /**
-     * Gets the overrides property value. Per-round best-of overrides, keyed by round key (e.g. `GF`, `R1`).
+     * Gets the overrides property value. Per-round best-of overrides, keyed by round key: `R1`, `R2` and so on, or `W1` and `L1` and so on in a double elimination. `GF` is the final of both elimination formats, however many entrants come. In a single elimination it wins over the number of that round, which depends on the entrant count. `GF2` is the second final of a BRACKET_RESET. A key of a round that the bracket does not get is ignored.
      * @return TournamentFormatConfig_bestOfLadder_overrides|null
     */
     public function getOverrides(): ?TournamentFormatConfig_bestOfLadder_overrides {
@@ -98,7 +98,7 @@ class TournamentFormatConfig_bestOfLadder implements AdditionalDataHolder, Parsa
     }
 
     /**
-     * Sets the default property value. Default best-of for every round.
+     * Sets the default property value. Default best-of for every round. This and every override must be 1, 3, 5 or 7, or the request answers 400 error_invalid_best_of.
      * @param int|null $value Value to set for the default property.
     */
     public function setEscapedDefault(?int $value): void {
@@ -106,7 +106,7 @@ class TournamentFormatConfig_bestOfLadder implements AdditionalDataHolder, Parsa
     }
 
     /**
-     * Sets the overrides property value. Per-round best-of overrides, keyed by round key (e.g. `GF`, `R1`).
+     * Sets the overrides property value. Per-round best-of overrides, keyed by round key: `R1`, `R2` and so on, or `W1` and `L1` and so on in a double elimination. `GF` is the final of both elimination formats, however many entrants come. In a single elimination it wins over the number of that round, which depends on the entrant count. `GF2` is the second final of a BRACKET_RESET. A key of a round that the bracket does not get is ignored.
      * @param TournamentFormatConfig_bestOfLadder_overrides|null $value Value to set for the overrides property.
     */
     public function setOverrides(?TournamentFormatConfig_bestOfLadder_overrides $value): void {

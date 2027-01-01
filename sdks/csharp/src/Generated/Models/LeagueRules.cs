@@ -24,10 +24,10 @@ namespace TeamBattles.Sdk.Models
         /// <summary>Game rules document for the league + game, or null if unset.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Rules { get; set; }
+        public global::TeamBattles.Sdk.Models.LeagueGameRules? Rules { get; set; }
 #nullable restore
 #else
-        public UntypedNode Rules { get; set; }
+        public global::TeamBattles.Sdk.Models.LeagueGameRules Rules { get; set; }
 #endif
         /// <summary>Response generation time (ISO 8601).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -56,7 +56,7 @@ namespace TeamBattles.Sdk.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "pointsConfig", n => { PointsConfig = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
-                { "rules", n => { Rules = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "rules", n => { Rules = n.GetObjectValue<global::TeamBattles.Sdk.Models.LeagueGameRules>(global::TeamBattles.Sdk.Models.LeagueGameRules.CreateFromDiscriminatorValue); } },
                 { "timestamp", n => { Timestamp = n.GetStringValue(); } },
             };
         }
@@ -68,7 +68,7 @@ namespace TeamBattles.Sdk.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<UntypedNode>("pointsConfig", PointsConfig);
-            writer.WriteObjectValue<UntypedNode>("rules", Rules);
+            writer.WriteObjectValue<global::TeamBattles.Sdk.Models.LeagueGameRules>("rules", Rules);
             writer.WriteStringValue("timestamp", Timestamp);
         }
     }

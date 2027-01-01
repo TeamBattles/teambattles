@@ -18,7 +18,7 @@ module TeamBattlesSdk
                     
                     ## 
                     ## Gets an item from the TeamBattlesSdk::Generated.user.gameRanks.item collection
-                    ## @param game_id Game definition ID of the rank to delete.
+                    ## @param game_id The game of the rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
                     ## @return a with_game_item_request_builder
                     ## 
                     def by_game_id(game_id)

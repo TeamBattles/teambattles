@@ -17,12 +17,12 @@ class GameMatchDetail implements Parsable
     private ?GameDetailTeam $acceptedTeam = null;
     
     /**
-     * @var GameMatchDetail_acceptedTeamScore|null $acceptedTeamScore The acceptedTeamScore property
+     * @var int|null $acceptedTeamScore The acceptedTeamScore property
     */
-    private ?GameMatchDetail_acceptedTeamScore $acceptedTeamScore = null;
+    private ?int $acceptedTeamScore = null;
     
     /**
-     * @var int|null $bestOf Number of maps in the series (1, 3, 5, or 7).
+     * @var int|null $bestOf Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
     */
     private ?int $bestOf = null;
     
@@ -42,9 +42,9 @@ class GameMatchDetail implements Parsable
     private ?GameDetailTeam $creatorTeam = null;
     
     /**
-     * @var GameMatchDetail_creatorTeamScore|null $creatorTeamScore The creatorTeamScore property
+     * @var int|null $creatorTeamScore The creatorTeamScore property
     */
-    private ?GameMatchDetail_creatorTeamScore $creatorTeamScore = null;
+    private ?int $creatorTeamScore = null;
     
     /**
      * @var string|null $gameId Game ID the match belongs to.
@@ -75,6 +75,11 @@ class GameMatchDetail implements Parsable
      * @var string|null $loserTeamId Losing team ID once the match completes.
     */
     private ?string $loserTeamId = null;
+    
+    /**
+     * @var ReachedObjectivesOutput|null $reachedObjectives The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+    */
+    private ?ReachedObjectivesOutput $reachedObjectives = null;
     
     /**
      * @var string|null $scheduledAt Scheduled start time (ISO 8601).
@@ -115,14 +120,14 @@ class GameMatchDetail implements Parsable
 
     /**
      * Gets the acceptedTeamScore property value. The acceptedTeamScore property
-     * @return GameMatchDetail_acceptedTeamScore|null
+     * @return int|null
     */
-    public function getAcceptedTeamScore(): ?GameMatchDetail_acceptedTeamScore {
+    public function getAcceptedTeamScore(): ?int {
         return $this->acceptedTeamScore;
     }
 
     /**
-     * Gets the bestOf property value. Number of maps in the series (1, 3, 5, or 7).
+     * Gets the bestOf property value. Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
      * @return int|null
     */
     public function getBestOf(): ?int {
@@ -155,9 +160,9 @@ class GameMatchDetail implements Parsable
 
     /**
      * Gets the creatorTeamScore property value. The creatorTeamScore property
-     * @return GameMatchDetail_creatorTeamScore|null
+     * @return int|null
     */
-    public function getCreatorTeamScore(): ?GameMatchDetail_creatorTeamScore {
+    public function getCreatorTeamScore(): ?int {
         return $this->creatorTeamScore;
     }
 
@@ -169,18 +174,19 @@ class GameMatchDetail implements Parsable
         $o = $this;
         return  [
             'acceptedTeam' => fn(ParseNode $n) => $o->setAcceptedTeam($n->getObjectValue([GameDetailTeam::class, 'createFromDiscriminatorValue'])),
-            'acceptedTeamScore' => fn(ParseNode $n) => $o->setAcceptedTeamScore($n->getObjectValue([GameMatchDetail_acceptedTeamScore::class, 'createFromDiscriminatorValue'])),
+            'acceptedTeamScore' => fn(ParseNode $n) => $o->setAcceptedTeamScore($n->getIntegerValue()),
             'bestOf' => fn(ParseNode $n) => $o->setBestOf($n->getIntegerValue()),
             'completedAt' => fn(ParseNode $n) => $o->setCompletedAt($n->getStringValue()),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getStringValue()),
             'creatorTeam' => fn(ParseNode $n) => $o->setCreatorTeam($n->getObjectValue([GameDetailTeam::class, 'createFromDiscriminatorValue'])),
-            'creatorTeamScore' => fn(ParseNode $n) => $o->setCreatorTeamScore($n->getObjectValue([GameMatchDetail_creatorTeamScore::class, 'createFromDiscriminatorValue'])),
+            'creatorTeamScore' => fn(ParseNode $n) => $o->setCreatorTeamScore($n->getIntegerValue()),
             'gameId' => fn(ParseNode $n) => $o->setGameId($n->getStringValue()),
             'gameMode' => fn(ParseNode $n) => $o->setGameMode($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'leagueId' => fn(ParseNode $n) => $o->setLeagueId($n->getStringValue()),
             'leagueSeasonId' => fn(ParseNode $n) => $o->setLeagueSeasonId($n->getStringValue()),
             'loserTeamId' => fn(ParseNode $n) => $o->setLoserTeamId($n->getStringValue()),
+            'reachedObjectives' => fn(ParseNode $n) => $o->setReachedObjectives($n->getObjectValue([ReachedObjectivesOutput::class, 'createFromDiscriminatorValue'])),
             'scheduledAt' => fn(ParseNode $n) => $o->setScheduledAt($n->getStringValue()),
             'startedAt' => fn(ParseNode $n) => $o->setStartedAt($n->getStringValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(MatchStatus::class)),
@@ -237,6 +243,14 @@ class GameMatchDetail implements Parsable
     }
 
     /**
+     * Gets the reachedObjectives property value. The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+     * @return ReachedObjectivesOutput|null
+    */
+    public function getReachedObjectives(): ?ReachedObjectivesOutput {
+        return $this->reachedObjectives;
+    }
+
+    /**
      * Gets the scheduledAt property value. Scheduled start time (ISO 8601).
      * @return string|null
     */
@@ -274,18 +288,19 @@ class GameMatchDetail implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeObjectValue('acceptedTeam', $this->getAcceptedTeam());
-        $writer->writeObjectValue('acceptedTeamScore', $this->getAcceptedTeamScore());
+        $writer->writeIntegerValue('acceptedTeamScore', $this->getAcceptedTeamScore());
         $writer->writeIntegerValue('bestOf', $this->getBestOf());
         $writer->writeStringValue('completedAt', $this->getCompletedAt());
         $writer->writeStringValue('createdAt', $this->getCreatedAt());
         $writer->writeObjectValue('creatorTeam', $this->getCreatorTeam());
-        $writer->writeObjectValue('creatorTeamScore', $this->getCreatorTeamScore());
+        $writer->writeIntegerValue('creatorTeamScore', $this->getCreatorTeamScore());
         $writer->writeStringValue('gameId', $this->getGameId());
         $writer->writeStringValue('gameMode', $this->getGameMode());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('leagueId', $this->getLeagueId());
         $writer->writeStringValue('leagueSeasonId', $this->getLeagueSeasonId());
         $writer->writeStringValue('loserTeamId', $this->getLoserTeamId());
+        $writer->writeObjectValue('reachedObjectives', $this->getReachedObjectives());
         $writer->writeStringValue('scheduledAt', $this->getScheduledAt());
         $writer->writeStringValue('startedAt', $this->getStartedAt());
         $writer->writeEnumValue('status', $this->getStatus());
@@ -302,14 +317,14 @@ class GameMatchDetail implements Parsable
 
     /**
      * Sets the acceptedTeamScore property value. The acceptedTeamScore property
-     * @param GameMatchDetail_acceptedTeamScore|null $value Value to set for the acceptedTeamScore property.
+     * @param int|null $value Value to set for the acceptedTeamScore property.
     */
-    public function setAcceptedTeamScore(?GameMatchDetail_acceptedTeamScore $value): void {
+    public function setAcceptedTeamScore(?int $value): void {
         $this->acceptedTeamScore = $value;
     }
 
     /**
-     * Sets the bestOf property value. Number of maps in the series (1, 3, 5, or 7).
+     * Sets the bestOf property value. Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
      * @param int|null $value Value to set for the bestOf property.
     */
     public function setBestOf(?int $value): void {
@@ -342,9 +357,9 @@ class GameMatchDetail implements Parsable
 
     /**
      * Sets the creatorTeamScore property value. The creatorTeamScore property
-     * @param GameMatchDetail_creatorTeamScore|null $value Value to set for the creatorTeamScore property.
+     * @param int|null $value Value to set for the creatorTeamScore property.
     */
-    public function setCreatorTeamScore(?GameMatchDetail_creatorTeamScore $value): void {
+    public function setCreatorTeamScore(?int $value): void {
         $this->creatorTeamScore = $value;
     }
 
@@ -394,6 +409,14 @@ class GameMatchDetail implements Parsable
     */
     public function setLoserTeamId(?string $value): void {
         $this->loserTeamId = $value;
+    }
+
+    /**
+     * Sets the reachedObjectives property value. The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+     * @param ReachedObjectivesOutput|null $value Value to set for the reachedObjectives property.
+    */
+    public function setReachedObjectives(?ReachedObjectivesOutput $value): void {
+        $this->reachedObjectives = $value;
     }
 
     /**

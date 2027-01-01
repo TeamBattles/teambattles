@@ -11,7 +11,7 @@ import (
 type TournamentParticipantsResponse struct {
     // Number of participants returned.
     count *int32
-    // Every participant row for the tournament, in creation order.
+    // The entries you may see, in the order they were created.
     participants []TournamentParticipantable
     // Response generation time (ISO 8601).
     timestamp *string
@@ -74,7 +74,7 @@ func (m *TournamentParticipantsResponse) GetFieldDeserializers()(map[string]func
     }
     return res
 }
-// GetParticipants gets the participants property value. Every participant row for the tournament, in creation order.
+// GetParticipants gets the participants property value. The entries you may see, in the order they were created.
 // returns a []TournamentParticipantable when successful
 func (m *TournamentParticipantsResponse) GetParticipants()([]TournamentParticipantable) {
     return m.participants
@@ -116,7 +116,7 @@ func (m *TournamentParticipantsResponse) Serialize(writer i878a80d2330e89d268963
 func (m *TournamentParticipantsResponse) SetCount(value *int32)() {
     m.count = value
 }
-// SetParticipants sets the participants property value. Every participant row for the tournament, in creation order.
+// SetParticipants sets the participants property value. The entries you may see, in the order they were created.
 func (m *TournamentParticipantsResponse) SetParticipants(value []TournamentParticipantable)() {
     m.participants = value
 }

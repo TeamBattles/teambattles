@@ -1,6 +1,5 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
-import './leaderboard_rank_response_rank.dart';
 import './leaderboard_sort_by.dart';
 
 /// auto generated
@@ -11,7 +10,7 @@ class LeaderboardRankResponse implements Parsable {
     ///  Resolved entity ID.
     String? id;
     ///  The rank property
-    LeaderboardRankResponseRank? rank;
+    int? rank;
     ///  Supported leaderboard sort field.
     LeaderboardSortBy? sortBy;
     ///  The timestamp property
@@ -27,7 +26,7 @@ class LeaderboardRankResponse implements Parsable {
         var deserializerMap = <String, void Function(ParseNode)>{};
         deserializerMap['gameSlug'] = (node) => gameSlug = node.getStringValue();
         deserializerMap['id'] = (node) => id = node.getStringValue();
-        deserializerMap['rank'] = (node) => rank = node.getObjectValue<LeaderboardRankResponseRank>(LeaderboardRankResponseRank.createFromDiscriminatorValue);
+        deserializerMap['rank'] = (node) => rank = node.getIntValue();
         deserializerMap['sortBy'] = (node) => sortBy = node.getEnumValue<LeaderboardSortBy>((stringValue) => LeaderboardSortBy.values.where((enumVal) => enumVal.value == stringValue).firstOrNull);
         deserializerMap['timestamp'] = (node) => timestamp = node.getStringValue();
         return deserializerMap;
@@ -38,7 +37,7 @@ class LeaderboardRankResponse implements Parsable {
     void serialize(SerializationWriter writer) {
         writer.writeStringValue('gameSlug', gameSlug);
         writer.writeStringValue('id', id);
-        writer.writeObjectValue<LeaderboardRankResponseRank>('rank', rank);
+        writer.writeIntValue('rank', rank);
         writer.writeEnumValue<LeaderboardSortBy>('sortBy', sortBy, (e) => e?.value);
         writer.writeStringValue('timestamp', timestamp);
     }

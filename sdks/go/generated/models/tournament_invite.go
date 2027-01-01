@@ -15,6 +15,8 @@ type TournamentInvite struct {
     id *string
     // Organizer who sent the invite.
     invitedByUserId *string
+    // True while the team's captains have not been told of a PENDING invite, because only the hosts can open the tournament's page yet. They are told when registration opens.
+    isWaiting *bool
     // Response time (epoch milliseconds). Absent while PENDING.
     respondedAt *float64
     // State of a tournament team invite.
@@ -73,6 +75,16 @@ func (m *TournamentInvite) GetFieldDeserializers()(map[string]func(i878a80d2330e
         }
         if val != nil {
             m.SetInvitedByUserId(val)
+        }
+        return nil
+    }
+    res["isWaiting"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetBoolValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetIsWaiting(val)
         }
         return nil
     }
@@ -138,6 +150,11 @@ func (m *TournamentInvite) GetId()(*string) {
 func (m *TournamentInvite) GetInvitedByUserId()(*string) {
     return m.invitedByUserId
 }
+// GetIsWaiting gets the isWaiting property value. True while the team's captains have not been told of a PENDING invite, because only the hosts can open the tournament's page yet. They are told when registration opens.
+// returns a *bool when successful
+func (m *TournamentInvite) GetIsWaiting()(*bool) {
+    return m.isWaiting
+}
 // GetRespondedAt gets the respondedAt property value. Response time (epoch milliseconds). Absent while PENDING.
 // returns a *float64 when successful
 func (m *TournamentInvite) GetRespondedAt()(*float64) {
@@ -179,6 +196,12 @@ func (m *TournamentInvite) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
     }
     {
         err := writer.WriteStringValue("invitedByUserId", m.GetInvitedByUserId())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteBoolValue("isWaiting", m.GetIsWaiting())
         if err != nil {
             return err
         }
@@ -228,6 +251,10 @@ func (m *TournamentInvite) SetId(value *string)() {
 func (m *TournamentInvite) SetInvitedByUserId(value *string)() {
     m.invitedByUserId = value
 }
+// SetIsWaiting sets the isWaiting property value. True while the team's captains have not been told of a PENDING invite, because only the hosts can open the tournament's page yet. They are told when registration opens.
+func (m *TournamentInvite) SetIsWaiting(value *bool)() {
+    m.isWaiting = value
+}
 // SetRespondedAt sets the respondedAt property value. Response time (epoch milliseconds). Absent while PENDING.
 func (m *TournamentInvite) SetRespondedAt(value *float64)() {
     m.respondedAt = value
@@ -253,6 +280,7 @@ type TournamentInviteable interface {
     GetCreatedAt()(*float64)
     GetId()(*string)
     GetInvitedByUserId()(*string)
+    GetIsWaiting()(*bool)
     GetRespondedAt()(*float64)
     GetStatus()(*TournamentInviteStatus)
     GetTeamAvatarUrl()(*string)
@@ -261,6 +289,7 @@ type TournamentInviteable interface {
     SetCreatedAt(value *float64)()
     SetId(value *string)()
     SetInvitedByUserId(value *string)()
+    SetIsWaiting(value *bool)()
     SetRespondedAt(value *float64)()
     SetStatus(value *TournamentInviteStatus)()
     SetTeamAvatarUrl(value *string)()

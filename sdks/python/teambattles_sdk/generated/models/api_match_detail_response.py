@@ -12,7 +12,7 @@ class ApiMatchDetailResponse(Parsable):
     """
     SP-2 match detail response.
     """
-    # Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+    # One match, without its lobby code.
     match: Optional[ApiMatchDetail] = None
     # The timestamp property
     timestamp: Optional[str] = None

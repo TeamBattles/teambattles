@@ -25,7 +25,7 @@ class UpdateGameRulesRequestBody implements AdditionalDataHolder, Parsable {
     double? challengeCooldownMinutes;
     ///  The challengesEnabled property
     bool? challengesEnabled;
-    ///  The forceCompetitive property
+    ///  Allow only the COMPETITIVE map selection. Has no effect in a game that does not have it, such as League of Legends, and is then left out of the rules you read.
     bool? forceCompetitive;
     ///  Game ID whose league rules should change.
     String? gameId;

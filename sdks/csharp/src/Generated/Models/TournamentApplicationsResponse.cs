@@ -13,7 +13,7 @@ namespace TeamBattles.Sdk.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TournamentApplicationsResponse : IParsable
     {
-        /// <summary>Participant rows in PENDING status only. Approved, denied, withdrawn, and disqualified entries are not applications and appear on the participants endpoint instead.</summary>
+        /// <summary>Participant rows in PENDING status only. All other entries are not open applications and appear on the participants endpoint instead.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::TeamBattles.Sdk.Models.TournamentApplication>? Applications { get; set; }

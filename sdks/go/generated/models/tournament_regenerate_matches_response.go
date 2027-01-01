@@ -9,7 +9,7 @@ import (
 
 // TournamentRegenerateMatchesResponse acknowledgement that match regeneration was scheduled.
 type TournamentRegenerateMatchesResponse struct {
-    // An UPPER BOUND on the nodes this call will re-attempt, NOT a live count of outstanding work. It counts every node that is currently eligible for initial generation at the moment of the call, including nodes a previous sweep already gave up on. Actual generation happens asynchronously afterwards and some of those attempts may fail again, so do not treat `queued` as a number of matches that will exist. `0` means there was nothing eligible to re-attempt and nothing was scheduled.
+    // An UPPER BOUND on the nodes this call will re-attempt, NOT a live count of outstanding work. It counts every node that is currently eligible for initial generation at the moment of the call, including nodes a previous sweep already gave up on, plus every finished match whose result never reached the bracket and every node that waits for an opponent that cannot come. Actual generation happens asynchronously afterwards and some of those attempts may fail again, so do not treat `queued` as a number of matches that will exist. `0` means there was nothing eligible to re-attempt and nothing was scheduled.
     queued *int32
     // The timestamp property
     timestamp *string
@@ -51,7 +51,7 @@ func (m *TournamentRegenerateMatchesResponse) GetFieldDeserializers()(map[string
     }
     return res
 }
-// GetQueued gets the queued property value. An UPPER BOUND on the nodes this call will re-attempt, NOT a live count of outstanding work. It counts every node that is currently eligible for initial generation at the moment of the call, including nodes a previous sweep already gave up on. Actual generation happens asynchronously afterwards and some of those attempts may fail again, so do not treat `queued` as a number of matches that will exist. `0` means there was nothing eligible to re-attempt and nothing was scheduled.
+// GetQueued gets the queued property value. An UPPER BOUND on the nodes this call will re-attempt, NOT a live count of outstanding work. It counts every node that is currently eligible for initial generation at the moment of the call, including nodes a previous sweep already gave up on, plus every finished match whose result never reached the bracket and every node that waits for an opponent that cannot come. Actual generation happens asynchronously afterwards and some of those attempts may fail again, so do not treat `queued` as a number of matches that will exist. `0` means there was nothing eligible to re-attempt and nothing was scheduled.
 // returns a *int32 when successful
 func (m *TournamentRegenerateMatchesResponse) GetQueued()(*int32) {
     return m.queued
@@ -77,7 +77,7 @@ func (m *TournamentRegenerateMatchesResponse) Serialize(writer i878a80d2330e89d2
     }
     return nil
 }
-// SetQueued sets the queued property value. An UPPER BOUND on the nodes this call will re-attempt, NOT a live count of outstanding work. It counts every node that is currently eligible for initial generation at the moment of the call, including nodes a previous sweep already gave up on. Actual generation happens asynchronously afterwards and some of those attempts may fail again, so do not treat `queued` as a number of matches that will exist. `0` means there was nothing eligible to re-attempt and nothing was scheduled.
+// SetQueued sets the queued property value. An UPPER BOUND on the nodes this call will re-attempt, NOT a live count of outstanding work. It counts every node that is currently eligible for initial generation at the moment of the call, including nodes a previous sweep already gave up on, plus every finished match whose result never reached the bracket and every node that waits for an opponent that cannot come. Actual generation happens asynchronously afterwards and some of those attempts may fail again, so do not treat `queued` as a number of matches that will exist. `0` means there was nothing eligible to re-attempt and nothing was scheduled.
 func (m *TournamentRegenerateMatchesResponse) SetQueued(value *int32)() {
     m.queued = value
 }

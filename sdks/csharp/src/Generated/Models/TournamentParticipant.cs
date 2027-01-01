@@ -35,7 +35,7 @@ namespace TeamBattles.Sdk.Models
 #endif
         /// <summary>Assigned seed, if seeding has run.</summary>
         public int? Seed { get; set; }
-        /// <summary>PENDING, APPROVED, DENIED, WITHDRAWN, or DISQUALIFIED.</summary>
+        /// <summary>APPROVED or DISQUALIFIED. The hosts and the staff of the tournament also get PENDING, DENIED, WITHDRAWN and REMOVED entries.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Status { get; set; }

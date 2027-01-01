@@ -3,6 +3,8 @@ import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
 
 /// auto generated
 class UpdateAttendanceResponse implements Parsable {
+    ///  True when the answer was saved and the captain told, but nobody was swapped because the match may have begun.
+    bool? lineUpStays;
     ///  The message property
     String? message;
     ///  The reclaimedSpot property
@@ -22,6 +24,7 @@ class UpdateAttendanceResponse implements Parsable {
     @override
     Map<String, void Function(ParseNode)> getFieldDeserializers() {
         var deserializerMap = <String, void Function(ParseNode)>{};
+        deserializerMap['lineUpStays'] = (node) => lineUpStays = node.getBoolValue();
         deserializerMap['message'] = (node) => message = node.getStringValue();
         deserializerMap['reclaimedSpot'] = (node) => reclaimedSpot = node.getBoolValue();
         deserializerMap['replacedBy'] = (node) => replacedBy = node.getStringValue();
@@ -33,6 +36,7 @@ class UpdateAttendanceResponse implements Parsable {
     ///  [writer] Serialization writer to use to serialize this model
     @override
     void serialize(SerializationWriter writer) {
+        writer.writeBoolValue('lineUpStays', value:lineUpStays);
         writer.writeStringValue('message', message);
         writer.writeBoolValue('reclaimedSpot', value:reclaimedSpot);
         writer.writeStringValue('replacedBy', replacedBy);

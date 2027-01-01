@@ -24,6 +24,10 @@ public class TournamentRosterMember implements Parsable {
      */
     private String name;
     /**
+     * Roster entry ID. The endpoints that take a player off a roster ask for it.
+     */
+    private String rosterEntryId;
+    /**
      * How the member joined the tournament roster.
      */
     private String source;
@@ -55,10 +59,11 @@ public class TournamentRosterMember implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
         deserializerMap.put("avatarUrl", (n) -> { this.setAvatarUrl(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
+        deserializerMap.put("rosterEntryId", (n) -> { this.setRosterEntryId(n.getStringValue()); });
         deserializerMap.put("source", (n) -> { this.setSource(n.getStringValue()); });
         deserializerMap.put("username", (n) -> { this.setUsername(n.getStringValue()); });
         return deserializerMap;
@@ -78,6 +83,14 @@ public class TournamentRosterMember implements Parsable {
     @jakarta.annotation.Nullable
     public String getName() {
         return this.name;
+    }
+    /**
+     * Gets the rosterEntryId property value. Roster entry ID. The endpoints that take a player off a roster ask for it.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getRosterEntryId() {
+        return this.rosterEntryId;
     }
     /**
      * Gets the source property value. How the member joined the tournament roster.
@@ -104,6 +117,7 @@ public class TournamentRosterMember implements Parsable {
         writer.writeStringValue("avatarUrl", this.getAvatarUrl());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("name", this.getName());
+        writer.writeStringValue("rosterEntryId", this.getRosterEntryId());
         writer.writeStringValue("source", this.getSource());
         writer.writeStringValue("username", this.getUsername());
     }
@@ -127,6 +141,13 @@ public class TournamentRosterMember implements Parsable {
      */
     public void setName(@jakarta.annotation.Nullable final String value) {
         this.name = value;
+    }
+    /**
+     * Sets the rosterEntryId property value. Roster entry ID. The endpoints that take a player off a roster ask for it.
+     * @param value Value to set for the rosterEntryId property.
+     */
+    public void setRosterEntryId(@jakarta.annotation.Nullable final String value) {
+        this.rosterEntryId = value;
     }
     /**
      * Sets the source property value. How the member joined the tournament roster.

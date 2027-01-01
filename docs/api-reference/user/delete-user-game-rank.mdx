@@ -4,7 +4,7 @@ description: "Remove your rank for one game and mode."
 openapi: "DELETE /user/game-ranks/{gameId}/{mode}"
 ---
 
-`gameId` is the `id` of the game in [List Games](/api-reference/games/list), such as `valorant`. `mode` is a playlist ID from [Get Game Playlists](/api-reference/games/playlists). If you have no rank there, the response is `deleted: false`.
+`gameId` is the readable `id` of the game in [List Games](/api-reference/games/list), such as `valorant`, and not the `gameId` there. `mode` is the `id` of a playlist in [Get Game Playlists](/api-reference/games/playlists). If you have no rank there, the response is `deleted: false`.
 
 ## Access
 

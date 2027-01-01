@@ -15,7 +15,9 @@ Each API key has an allowance. Every request uses 1 from it, and it refills ever
 
 This is your [developer plan](/developers/authentication#plans-and-feature-gates), not your account subscription. League Admin API requests use the league owner's plan, and tournament organizer requests use the plan of the tournament's host.
 
-There is also a limit for each IP address, whatever key you use: 300 requests at once, refilling at 50 per second. Going over it returns `429 error_ip_rate_limited`.
+A key still has only one allowance for all its requests, so what you send to someone else's league or tournament leaves less for your own. If you need both, create a separate key for each.
+
+There is also a limit for each IP address, whatever key you use: 800 requests in 10 seconds. Going over it returns `429 error_ip_rate_limited`.
 
 ## Batch endpoints
 
@@ -44,6 +46,7 @@ This allowance is the same on every plan, so upgrading doesn't raise it. If you 
 | ------------------------ | ------------------------------------------------------------------------ |
 | `error_api_rate_limited` | Your key's allowance or batch allowance ran out, or too many requests arrived at the same moment |
 | `error_ip_rate_limited`  | Your IP address sent too many requests                                   |
+| `error_too_many_requests` | Your account did the same thing too often. In 24 hours you can invite about 200 people to organizations, add about 200 to the staff of leagues, and send about 200 ticket replies. This answer has no `Retry-After`: try again a few hours later |
 
 1. Wait for the number of seconds in `Retry-After`, then try again.
 2. Add a small random delay, so your retries don't all arrive together.

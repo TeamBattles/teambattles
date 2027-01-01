@@ -4,7 +4,7 @@ description: "Pass a league ticket on to TeamBattles staff."
 openapi: "POST /leagues/{identifier}/tickets/{ticketId}/escalate"
 ---
 
-The league staff and the person who opened the ticket are notified. A ticket can be escalated once; after that you get `400 error_invalid_input`.
+The league staff and the person who opened the ticket are notified. A ticket can be escalated once; after that you get `400 error_invalid_input`. A closed ticket answers `400 error_cannot_update_closed_ticket`.
 
 ## Access
 

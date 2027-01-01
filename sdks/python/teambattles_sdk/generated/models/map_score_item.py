@@ -31,6 +31,8 @@ class MapScoreItem(Parsable):
     screenshot_urls: Optional[list[str]] = None
     # The submittedBy property
     submitted_by: Optional[ScoreSubmitter] = None
+    # Names this submission of the score. It changes each time a team sends the score again. Send it along when you confirm the score, so that you confirm no other one.
+    version: Optional[str] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> MapScoreItem:
@@ -64,6 +66,7 @@ class MapScoreItem(Parsable):
             "scoreStatus": lambda n : setattr(self, 'score_status', n.get_str_value()),
             "screenshotUrls": lambda n : setattr(self, 'screenshot_urls', n.get_collection_of_primitive_values(str)),
             "submittedBy": lambda n : setattr(self, 'submitted_by', n.get_object_value(ScoreSubmitter)),
+            "version": lambda n : setattr(self, 'version', n.get_str_value()),
         }
         return fields
     
@@ -84,5 +87,6 @@ class MapScoreItem(Parsable):
         writer.write_str_value("scoreStatus", self.score_status)
         writer.write_collection_of_primitive_values("screenshotUrls", self.screenshot_urls)
         writer.write_object_value("submittedBy", self.submitted_by)
+        writer.write_str_value("version", self.version)
     
 

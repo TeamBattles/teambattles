@@ -10,7 +10,7 @@ module TeamBattlesSdk
             class TournamentApplicationsResponse
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # Participant rows in PENDING status only. Approved, denied, withdrawn, and disqualified entries are not applications and appear on the participants endpoint instead.
+                # Participant rows in PENDING status only. All other entries are not open applications and appear on the participants endpoint instead.
                 @applications
                 ## 
                 # Number of applications returned.
@@ -19,14 +19,14 @@ module TeamBattlesSdk
                 # Response generation time (ISO 8601).
                 @timestamp
                 ## 
-                ## Gets the applications property value. Participant rows in PENDING status only. Approved, denied, withdrawn, and disqualified entries are not applications and appear on the participants endpoint instead.
+                ## Gets the applications property value. Participant rows in PENDING status only. All other entries are not open applications and appear on the participants endpoint instead.
                 ## @return a tournament_application
                 ## 
                 def applications
                     return @applications
                 end
                 ## 
-                ## Sets the applications property value. Participant rows in PENDING status only. Approved, denied, withdrawn, and disqualified entries are not applications and appear on the participants endpoint instead.
+                ## Sets the applications property value. Participant rows in PENDING status only. All other entries are not open applications and appear on the participants endpoint instead.
                 ## @param value Value to set for the applications property.
                 ## @return a void
                 ## 

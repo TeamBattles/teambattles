@@ -33,7 +33,7 @@ class WebhookEndpoint implements Parsable
     private ?string $id = null;
     
     /**
-     * @var bool|null $isActive Whether the endpoint receives deliveries.
+     * @var bool|null $isActive Whether the endpoint is turned on. All endpoints but those for a league also read false while they can't get events: from a week after your developer plan ended, after you lost the role in the team or organization, or after that was deleted. An endpoint for a league reads false once the league is shut down.
     */
     private ?bool $isActive = null;
     
@@ -53,7 +53,7 @@ class WebhookEndpoint implements Parsable
     private ?float $lastFailedAt = null;
     
     /**
-     * @var string|null $scopeId Stringified bound scope id.
+     * @var string|null $scopeId What it is for: the id of the user, league, team or organization, or the slug of the game.
     */
     private ?string $scopeId = null;
     
@@ -149,7 +149,7 @@ class WebhookEndpoint implements Parsable
     }
 
     /**
-     * Gets the isActive property value. Whether the endpoint receives deliveries.
+     * Gets the isActive property value. Whether the endpoint is turned on. All endpoints but those for a league also read false while they can't get events: from a week after your developer plan ended, after you lost the role in the team or organization, or after that was deleted. An endpoint for a league reads false once the league is shut down.
      * @return bool|null
     */
     public function getIsActive(): ?bool {
@@ -181,7 +181,7 @@ class WebhookEndpoint implements Parsable
     }
 
     /**
-     * Gets the scopeId property value. Stringified bound scope id.
+     * Gets the scopeId property value. What it is for: the id of the user, league, team or organization, or the slug of the game.
      * @return string|null
     */
     public function getScopeId(): ?string {
@@ -273,7 +273,7 @@ class WebhookEndpoint implements Parsable
     }
 
     /**
-     * Sets the isActive property value. Whether the endpoint receives deliveries.
+     * Sets the isActive property value. Whether the endpoint is turned on. All endpoints but those for a league also read false while they can't get events: from a week after your developer plan ended, after you lost the role in the team or organization, or after that was deleted. An endpoint for a league reads false once the league is shut down.
      * @param bool|null $value Value to set for the isActive property.
     */
     public function setIsActive(?bool $value): void {
@@ -305,7 +305,7 @@ class WebhookEndpoint implements Parsable
     }
 
     /**
-     * Sets the scopeId property value. Stringified bound scope id.
+     * Sets the scopeId property value. What it is for: the id of the user, league, team or organization, or the slug of the game.
      * @param string|null $value Value to set for the scopeId property.
     */
     public function setScopeId(?string $value): void {

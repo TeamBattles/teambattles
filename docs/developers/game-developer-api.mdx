@@ -7,7 +7,7 @@ Use this API to connect your game to TeamBattles. You need:
 
 - Approval for your game. [Apply in Settings > Developer](/developers#get-started).
 - A **game developer key** for that game with the `game.lifecycle` and `game.scores` scopes. It only works for matches in that game.
-- A Pro or Studio [developer plan](/developers/authentication#plans-and-feature-gates) to create matches or submit scores.
+- A Pro or Studio [developer plan](/developers/authentication#plans-and-feature-gates) to create or change matches and to submit scores. On the free plan, your key can only read.
 
 ## Match lifecycle
 
@@ -28,5 +28,5 @@ Use this API to connect your game to TeamBattles. You need:
 
 To end a match early:
 
-- **Cancel** - change the status to `CANCELLED` while the match is `ACCEPTED` or `IN_PROGRESS`.
+- **Cancel** - change the status to `CANCELLED` while the match is `ACCEPTED`, `READY`, or `IN_PROGRESS`.
 - **Forfeit** - [forfeit the match](/api-reference/game/forfeit-game-match) for one team. The other team wins.

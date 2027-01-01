@@ -36,6 +36,10 @@ public class ApiUserStats implements Parsable {
      */
     private Integer matchesPlayed;
     /**
+     * How often each match objective has earned this player XP, keyed by objective ID. Empty if none has.
+     */
+    private ApiUserStatsObjectiveCounts objectiveCounts;
+    /**
      * User ID these stats belong to.
      */
     private String userId;
@@ -95,13 +99,14 @@ public class ApiUserStats implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(10);
         deserializerMap.put("bestStreak", (n) -> { this.setBestStreak(n.getIntegerValue()); });
         deserializerMap.put("currentStreak", (n) -> { this.setCurrentStreak(n.getIntegerValue()); });
         deserializerMap.put("draws", (n) -> { this.setDraws(n.getIntegerValue()); });
         deserializerMap.put("experience", (n) -> { this.setExperience(n.getDoubleValue()); });
         deserializerMap.put("losses", (n) -> { this.setLosses(n.getIntegerValue()); });
         deserializerMap.put("matchesPlayed", (n) -> { this.setMatchesPlayed(n.getIntegerValue()); });
+        deserializerMap.put("objectiveCounts", (n) -> { this.setObjectiveCounts(n.getObjectValue(ApiUserStatsObjectiveCounts::createFromDiscriminatorValue)); });
         deserializerMap.put("userId", (n) -> { this.setUserId(n.getStringValue()); });
         deserializerMap.put("winRate", (n) -> { this.setWinRate(n.getDoubleValue()); });
         deserializerMap.put("wins", (n) -> { this.setWins(n.getIntegerValue()); });
@@ -122,6 +127,14 @@ public class ApiUserStats implements Parsable {
     @jakarta.annotation.Nullable
     public Integer getMatchesPlayed() {
         return this.matchesPlayed;
+    }
+    /**
+     * Gets the objectiveCounts property value. How often each match objective has earned this player XP, keyed by objective ID. Empty if none has.
+     * @return a {@link ApiUserStatsObjectiveCounts}
+     */
+    @jakarta.annotation.Nullable
+    public ApiUserStatsObjectiveCounts getObjectiveCounts() {
+        return this.objectiveCounts;
     }
     /**
      * Gets the userId property value. User ID these stats belong to.
@@ -159,6 +172,7 @@ public class ApiUserStats implements Parsable {
         writer.writeDoubleValue("experience", this.getExperience());
         writer.writeIntegerValue("losses", this.getLosses());
         writer.writeIntegerValue("matchesPlayed", this.getMatchesPlayed());
+        writer.writeObjectValue("objectiveCounts", this.getObjectiveCounts());
         writer.writeStringValue("userId", this.getUserId());
         writer.writeDoubleValue("winRate", this.getWinRate());
         writer.writeIntegerValue("wins", this.getWins());
@@ -204,6 +218,13 @@ public class ApiUserStats implements Parsable {
      */
     public void setMatchesPlayed(@jakarta.annotation.Nullable final Integer value) {
         this.matchesPlayed = value;
+    }
+    /**
+     * Sets the objectiveCounts property value. How often each match objective has earned this player XP, keyed by objective ID. Empty if none has.
+     * @param value Value to set for the objectiveCounts property.
+     */
+    public void setObjectiveCounts(@jakarta.annotation.Nullable final ApiUserStatsObjectiveCounts value) {
+        this.objectiveCounts = value;
     }
     /**
      * Sets the userId property value. User ID these stats belong to.

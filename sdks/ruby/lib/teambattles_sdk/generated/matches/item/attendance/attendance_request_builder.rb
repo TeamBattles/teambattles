@@ -26,7 +26,7 @@ module TeamBattlesSdk
                             super(path_parameters, request_adapter, "{+baseurl}/matches/{matchId}/attendance")
                         end
                         ## 
-                        ## Updates the personal API key owner's own attendance status for a match. The owner must already be rostered in the match; the platform may swap active and bench players automatically. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+                        ## Updates the personal API key owner's own attendance status for a match. The owner must already be rostered in the match; until the match's start time the platform may swap active and bench players automatically. From then on (without a start time, from when the lobby code is set or both teams are marked ready) the answer only tells the team's captain and the line-up stays as it is. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
                         ## @param body Updates the API key owner's own attendance status for a match.
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                         ## @return a Fiber of update_attendance_response
@@ -47,7 +47,7 @@ module TeamBattlesSdk
                             return @request_adapter.send_async(request_info, lambda {|pn| TeamBattlesSdk::Generated::Models::UpdateAttendanceResponse.create_from_discriminator_value(pn) }, error_mapping)
                         end
                         ## 
-                        ## Updates the personal API key owner's own attendance status for a match. The owner must already be rostered in the match; the platform may swap active and bench players automatically. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+                        ## Updates the personal API key owner's own attendance status for a match. The owner must already be rostered in the match; until the match's start time the platform may swap active and bench players automatically. From then on (without a start time, from when the lobby code is set or both teams are marked ready) the answer only tells the team's captain and the line-up stays as it is. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
                         ## @param body Updates the API key owner's own attendance status for a match.
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                         ## @return a request_information

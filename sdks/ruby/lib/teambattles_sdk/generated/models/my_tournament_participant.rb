@@ -28,7 +28,7 @@ module TeamBattlesSdk
                 # Assigned seed, once seeding has run.
                 @seed
                 ## 
-                # State of a team's entry. PENDING is an unreviewed application; REMOVED and DISQUALIFIED are organizer actions, WITHDRAWN is the team's own.
+                # State of a team's entry. PENDING is an unreviewed application. REMOVED is an organizer's action and WITHDRAWN the team's own. DISQUALIFIED is a team that an organizer disqualified. It is also what becomes of a team in the bracket that is removed, withdraws or is closed. Older tournaments can have REMOVED and WITHDRAWN teams in the bracket.
                 @status
                 ## 
                 # Team avatar URL.
@@ -175,14 +175,14 @@ module TeamBattlesSdk
                     writer.write_string_value("teamName", @team_name)
                 end
                 ## 
-                ## Gets the status property value. State of a team's entry. PENDING is an unreviewed application; REMOVED and DISQUALIFIED are organizer actions, WITHDRAWN is the team's own.
+                ## Gets the status property value. State of a team's entry. PENDING is an unreviewed application. REMOVED is an organizer's action and WITHDRAWN the team's own. DISQUALIFIED is a team that an organizer disqualified. It is also what becomes of a team in the bracket that is removed, withdraws or is closed. Older tournaments can have REMOVED and WITHDRAWN teams in the bracket.
                 ## @return a tournament_participant_status
                 ## 
                 def status
                     return @status
                 end
                 ## 
-                ## Sets the status property value. State of a team's entry. PENDING is an unreviewed application; REMOVED and DISQUALIFIED are organizer actions, WITHDRAWN is the team's own.
+                ## Sets the status property value. State of a team's entry. PENDING is an unreviewed application. REMOVED is an organizer's action and WITHDRAWN the team's own. DISQUALIFIED is a team that an organizer disqualified. It is also what becomes of a team in the bracket that is removed, withdraws or is closed. Older tournaments can have REMOVED and WITHDRAWN teams in the bracket.
                 ## @param value Value to set for the status property.
                 ## @return a void
                 ## 

@@ -12,7 +12,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class MyTournamentEntry implements Parsable 
 {
     /**
-     * @var array<MyTournamentActableTeam>|null $actableTeams Every team of the tournament's game that the caller may act for - captain, co-captain, or owner of the team's organization. Includes teams NOT yet entered, which is what makes it the enter/apply candidate list.
+     * @var array<MyTournamentActableTeam>|null $actableTeams Every team of the tournament's game that the caller may act for - captain, co-captain, or owner of the team's organization. Includes teams NOT yet entered, which is what makes it the enter/apply candidate list. Leaves out disabled and disbanded teams, which cannot enter.
     */
     private ?array $actableTeams = null;
     
@@ -22,7 +22,7 @@ class MyTournamentEntry implements Parsable
     private ?MyTournamentFreeAgent $freeAgent = null;
     
     /**
-     * @var array<MyTournamentInvite>|null $invites Every invite addressed to an actable team, in all four states.
+     * @var array<MyTournamentInvite>|null $invites Every invite addressed to a team the caller may act for, in all four states. Includes the invites of a team that was disabled or disbanded since.
     */
     private ?array $invites = null;
     
@@ -32,17 +32,17 @@ class MyTournamentEntry implements Parsable
     private ?array $offers = null;
     
     /**
-     * @var array<MyTournamentParticipant>|null $participants Every entry belonging to one of the caller's teams, in ALL states including terminal ones. An array, never collapsed to a single row: a caller running several teams in one tournament has several entries and needs every participantId.
+     * @var array<MyTournamentParticipant>|null $participants Every entry belonging to one of the caller's teams, in ALL states including terminal ones. A team that was disabled since stays entered. An array, never collapsed to a single row: a caller running several teams in one tournament has several entries and needs every participantId.
     */
     private ?array $participants = null;
     
     /**
-     * @var bool|null $requiredConnectionMissing True when the game requires a linked external account the caller has not connected. Surfaced so a client can explain a pre-emptive failure instead of discovering it when the free-agency join is rejected.
+     * @var bool|null $requiredConnectionMissing True when the game requires a linked external account the caller has not connected. Without it they can neither join the free-agent pool nor be on the roster of a team that enters. Surfaced so a client can say so before a request is refused.
     */
     private ?bool $requiredConnectionMissing = null;
     
     /**
-     * @var array<MyTournamentRosterEntry>|null $rosterEntries Every tournament roster the caller is personally on. More than one is normal - a player can be rostered for several of their own teams.
+     * @var array<MyTournamentRosterEntry>|null $rosterEntries The roster of this tournament that the caller is personally on, or an empty list. A player is on one roster at most. It can still be that of a team that was denied, was removed or has withdrawn.
     */
     private ?array $rosterEntries = null;
     
@@ -66,7 +66,7 @@ class MyTournamentEntry implements Parsable
     }
 
     /**
-     * Gets the actableTeams property value. Every team of the tournament's game that the caller may act for - captain, co-captain, or owner of the team's organization. Includes teams NOT yet entered, which is what makes it the enter/apply candidate list.
+     * Gets the actableTeams property value. Every team of the tournament's game that the caller may act for - captain, co-captain, or owner of the team's organization. Includes teams NOT yet entered, which is what makes it the enter/apply candidate list. Leaves out disabled and disbanded teams, which cannot enter.
      * @return array<MyTournamentActableTeam>|null
     */
     public function getActableTeams(): ?array {
@@ -101,7 +101,7 @@ class MyTournamentEntry implements Parsable
     }
 
     /**
-     * Gets the invites property value. Every invite addressed to an actable team, in all four states.
+     * Gets the invites property value. Every invite addressed to a team the caller may act for, in all four states. Includes the invites of a team that was disabled or disbanded since.
      * @return array<MyTournamentInvite>|null
     */
     public function getInvites(): ?array {
@@ -117,7 +117,7 @@ class MyTournamentEntry implements Parsable
     }
 
     /**
-     * Gets the participants property value. Every entry belonging to one of the caller's teams, in ALL states including terminal ones. An array, never collapsed to a single row: a caller running several teams in one tournament has several entries and needs every participantId.
+     * Gets the participants property value. Every entry belonging to one of the caller's teams, in ALL states including terminal ones. A team that was disabled since stays entered. An array, never collapsed to a single row: a caller running several teams in one tournament has several entries and needs every participantId.
      * @return array<MyTournamentParticipant>|null
     */
     public function getParticipants(): ?array {
@@ -125,7 +125,7 @@ class MyTournamentEntry implements Parsable
     }
 
     /**
-     * Gets the requiredConnectionMissing property value. True when the game requires a linked external account the caller has not connected. Surfaced so a client can explain a pre-emptive failure instead of discovering it when the free-agency join is rejected.
+     * Gets the requiredConnectionMissing property value. True when the game requires a linked external account the caller has not connected. Without it they can neither join the free-agent pool nor be on the roster of a team that enters. Surfaced so a client can say so before a request is refused.
      * @return bool|null
     */
     public function getRequiredConnectionMissing(): ?bool {
@@ -133,7 +133,7 @@ class MyTournamentEntry implements Parsable
     }
 
     /**
-     * Gets the rosterEntries property value. Every tournament roster the caller is personally on. More than one is normal - a player can be rostered for several of their own teams.
+     * Gets the rosterEntries property value. The roster of this tournament that the caller is personally on, or an empty list. A player is on one roster at most. It can still be that of a team that was denied, was removed or has withdrawn.
      * @return array<MyTournamentRosterEntry>|null
     */
     public function getRosterEntries(): ?array {
@@ -173,7 +173,7 @@ class MyTournamentEntry implements Parsable
     }
 
     /**
-     * Sets the actableTeams property value. Every team of the tournament's game that the caller may act for - captain, co-captain, or owner of the team's organization. Includes teams NOT yet entered, which is what makes it the enter/apply candidate list.
+     * Sets the actableTeams property value. Every team of the tournament's game that the caller may act for - captain, co-captain, or owner of the team's organization. Includes teams NOT yet entered, which is what makes it the enter/apply candidate list. Leaves out disabled and disbanded teams, which cannot enter.
      * @param array<MyTournamentActableTeam>|null $value Value to set for the actableTeams property.
     */
     public function setActableTeams(?array $value): void {
@@ -189,7 +189,7 @@ class MyTournamentEntry implements Parsable
     }
 
     /**
-     * Sets the invites property value. Every invite addressed to an actable team, in all four states.
+     * Sets the invites property value. Every invite addressed to a team the caller may act for, in all four states. Includes the invites of a team that was disabled or disbanded since.
      * @param array<MyTournamentInvite>|null $value Value to set for the invites property.
     */
     public function setInvites(?array $value): void {
@@ -205,7 +205,7 @@ class MyTournamentEntry implements Parsable
     }
 
     /**
-     * Sets the participants property value. Every entry belonging to one of the caller's teams, in ALL states including terminal ones. An array, never collapsed to a single row: a caller running several teams in one tournament has several entries and needs every participantId.
+     * Sets the participants property value. Every entry belonging to one of the caller's teams, in ALL states including terminal ones. A team that was disabled since stays entered. An array, never collapsed to a single row: a caller running several teams in one tournament has several entries and needs every participantId.
      * @param array<MyTournamentParticipant>|null $value Value to set for the participants property.
     */
     public function setParticipants(?array $value): void {
@@ -213,7 +213,7 @@ class MyTournamentEntry implements Parsable
     }
 
     /**
-     * Sets the requiredConnectionMissing property value. True when the game requires a linked external account the caller has not connected. Surfaced so a client can explain a pre-emptive failure instead of discovering it when the free-agency join is rejected.
+     * Sets the requiredConnectionMissing property value. True when the game requires a linked external account the caller has not connected. Without it they can neither join the free-agent pool nor be on the roster of a team that enters. Surfaced so a client can say so before a request is refused.
      * @param bool|null $value Value to set for the requiredConnectionMissing property.
     */
     public function setRequiredConnectionMissing(?bool $value): void {
@@ -221,7 +221,7 @@ class MyTournamentEntry implements Parsable
     }
 
     /**
-     * Sets the rosterEntries property value. Every tournament roster the caller is personally on. More than one is normal - a player can be rostered for several of their own teams.
+     * Sets the rosterEntries property value. The roster of this tournament that the caller is personally on, or an empty list. A player is on one roster at most. It can still be that of a team that was denied, was removed or has withdrawn.
      * @param array<MyTournamentRosterEntry>|null $value Value to set for the rosterEntries property.
     */
     public function setRosterEntries(?array $value): void {

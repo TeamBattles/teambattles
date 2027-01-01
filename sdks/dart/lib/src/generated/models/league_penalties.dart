@@ -6,11 +6,11 @@ import './league_penalties_penalties.dart';
 /// auto generated
 /// Penalties and cooldowns for a league.
 class LeaguePenalties implements Parsable {
-    ///  Enriched member cooldown records (empty when type is penalties).
+    ///  Enriched member cooldown records (empty when type is penalties). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the cooldown as Platform Staff.
     Iterable<LeaguePenaltiesCooldowns>? cooldowns;
     ///  Combined number of penalties and cooldowns returned.
     int? count;
-    ///  Enriched penalty records (empty when type is cooldowns).
+    ///  Enriched penalty records (empty when type is cooldowns). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the penalty as Platform Staff.
     Iterable<LeaguePenaltiesPenalties>? penalties;
     ///  Response generation time (ISO 8601).
     String? timestamp;

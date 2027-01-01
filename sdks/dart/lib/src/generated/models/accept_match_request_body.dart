@@ -7,12 +7,12 @@ import './accept_match_request_body_map_preference_mode.dart';
 /// auto generated
 /// Creates a match acceptance request as the API key owner.
 class AcceptMatchRequestBody implements AdditionalDataHolder, Parsable {
-    ///  Active roster user IDs for the acceptance request.
+    ///  Active roster user IDs for the acceptance request. Nobody from the other team's line-up. Players beyond the match's `teamSize` are put at the end of the bench, and somebody listed twice counts once.
     Iterable<String>? activeRoster;
     ///  Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     @override
     Map<String, Object?> additionalData;
-    ///  Optional bench roster users.
+    ///  Optional bench roster users. Nobody from the other team's line-up.
     Iterable<AcceptMatchRequestBodyBenchRoster>? benchRoster;
     ///  Optional proposed rule changes, keyed by rule: series (1, 3, 5 or 7), platform, input (ALL, CONTROLLER or KB_M), scheduledAt (ISO 8601), objectives (objective IDs) and mapSelectionType (COMPETITIVE or FLEX). A value equal to the match's own is ignored. Changing a rule the match creator locked, or sending a value that cannot apply, is rejected with error_invalid_input.
     AcceptMatchRequestBodyDisputedRules? disputedRules;

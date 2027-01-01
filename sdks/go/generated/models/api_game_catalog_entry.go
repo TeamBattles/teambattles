@@ -13,14 +13,14 @@ type ApiGameCatalogEntry struct {
     bannerImage *string
     // The category property
     category *string
-    // ID of the game to use with the match, league, and tournament endpoints, when available.
-    convexId *string
     // The coverImage property
     coverImage *string
     // The defaultTeamSize property
     defaultTeamSize *int32
     // The descriptionKey property
     descriptionKey *string
+    // ID of the game to use with the match, league, and tournament endpoints, when available.
+    gameId *string
     // The hasCompetitiveMode property
     hasCompetitiveMode *bool
     // Static public game ID/slug.
@@ -65,11 +65,6 @@ func (m *ApiGameCatalogEntry) GetBannerImage()(*string) {
 func (m *ApiGameCatalogEntry) GetCategory()(*string) {
     return m.category
 }
-// GetConvexId gets the convexId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
-// returns a *string when successful
-func (m *ApiGameCatalogEntry) GetConvexId()(*string) {
-    return m.convexId
-}
 // GetCoverImage gets the coverImage property value. The coverImage property
 // returns a *string when successful
 func (m *ApiGameCatalogEntry) GetCoverImage()(*string) {
@@ -109,16 +104,6 @@ func (m *ApiGameCatalogEntry) GetFieldDeserializers()(map[string]func(i878a80d23
         }
         return nil
     }
-    res["convexId"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetConvexId(val)
-        }
-        return nil
-    }
     res["coverImage"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetStringValue()
         if err != nil {
@@ -146,6 +131,16 @@ func (m *ApiGameCatalogEntry) GetFieldDeserializers()(map[string]func(i878a80d23
         }
         if val != nil {
             m.SetDescriptionKey(val)
+        }
+        return nil
+    }
+    res["gameId"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetGameId(val)
         }
         return nil
     }
@@ -285,6 +280,11 @@ func (m *ApiGameCatalogEntry) GetFieldDeserializers()(map[string]func(i878a80d23
     }
     return res
 }
+// GetGameId gets the gameId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
+// returns a *string when successful
+func (m *ApiGameCatalogEntry) GetGameId()(*string) {
+    return m.gameId
+}
 // GetHasCompetitiveMode gets the hasCompetitiveMode property value. The hasCompetitiveMode property
 // returns a *bool when successful
 func (m *ApiGameCatalogEntry) GetHasCompetitiveMode()(*bool) {
@@ -355,12 +355,6 @@ func (m *ApiGameCatalogEntry) Serialize(writer i878a80d2330e89d26896388a3f487eef
         }
     }
     {
-        err := writer.WriteStringValue("convexId", m.GetConvexId())
-        if err != nil {
-            return err
-        }
-    }
-    {
         err := writer.WriteStringValue("coverImage", m.GetCoverImage())
         if err != nil {
             return err
@@ -374,6 +368,12 @@ func (m *ApiGameCatalogEntry) Serialize(writer i878a80d2330e89d26896388a3f487eef
     }
     {
         err := writer.WriteStringValue("descriptionKey", m.GetDescriptionKey())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("gameId", m.GetGameId())
         if err != nil {
             return err
         }
@@ -478,10 +478,6 @@ func (m *ApiGameCatalogEntry) SetBannerImage(value *string)() {
 func (m *ApiGameCatalogEntry) SetCategory(value *string)() {
     m.category = value
 }
-// SetConvexId sets the convexId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
-func (m *ApiGameCatalogEntry) SetConvexId(value *string)() {
-    m.convexId = value
-}
 // SetCoverImage sets the coverImage property value. The coverImage property
 func (m *ApiGameCatalogEntry) SetCoverImage(value *string)() {
     m.coverImage = value
@@ -493,6 +489,10 @@ func (m *ApiGameCatalogEntry) SetDefaultTeamSize(value *int32)() {
 // SetDescriptionKey sets the descriptionKey property value. The descriptionKey property
 func (m *ApiGameCatalogEntry) SetDescriptionKey(value *string)() {
     m.descriptionKey = value
+}
+// SetGameId sets the gameId property value. ID of the game to use with the match, league, and tournament endpoints, when available.
+func (m *ApiGameCatalogEntry) SetGameId(value *string)() {
+    m.gameId = value
 }
 // SetHasCompetitiveMode sets the hasCompetitiveMode property value. The hasCompetitiveMode property
 func (m *ApiGameCatalogEntry) SetHasCompetitiveMode(value *bool)() {
@@ -542,10 +542,10 @@ type ApiGameCatalogEntryable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetBannerImage()(*string)
     GetCategory()(*string)
-    GetConvexId()(*string)
     GetCoverImage()(*string)
     GetDefaultTeamSize()(*int32)
     GetDescriptionKey()(*string)
+    GetGameId()(*string)
     GetHasCompetitiveMode()(*bool)
     GetId()(*string)
     GetIsAvailableForMatchApi()(*bool)
@@ -559,10 +559,10 @@ type ApiGameCatalogEntryable interface {
     GetShortNameKey()(*string)
     SetBannerImage(value *string)()
     SetCategory(value *string)()
-    SetConvexId(value *string)()
     SetCoverImage(value *string)()
     SetDefaultTeamSize(value *int32)()
     SetDescriptionKey(value *string)()
+    SetGameId(value *string)()
     SetHasCompetitiveMode(value *bool)()
     SetId(value *string)()
     SetIsAvailableForMatchApi(value *bool)()

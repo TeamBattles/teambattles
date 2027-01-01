@@ -26,22 +26,31 @@ add them to your scene without opening a browser. You need OBS Studio 28 or newe
 		code and select **Connect Dock**.
 	</Step>
 	<Step title="Pick an overlay">
-		Choose one of your saved overlays under **Configuration**. If the list is empty, create one in the
+		Choose one of your saved overlays under **Configuration**. If you have none yet, create one in the
 		[overlay editor](/tools/battles-overlay/editor) first.
 	</Step>
 </Steps>
 
 A code works for 10 minutes. If it runs out, select **Generate Code** again.
 
+The dock is in the language TeamBattles had when you entered the code. Before that, it is in the language
+of OBS. To change it, pick your language in [Settings > Appearance](https://teambattles.gg/settings/appearance),
+even if it is already selected there. Then restart OBS.
+
 ## What you can change
 
 In the **Advanced** tab:
 
 - **Widgets** - turn each widget on or off.
-- **Style** - change the theme, layout, colors, and size.
+- **Style** - change the theme, layout, colors, opacity, and size. You can also give a widget its own
+  layout, or set colors back to the default.
 - **Context** - choose which team and organization to show.
 
-Your changes appear on stream as you make them.
+Your changes appear on stream as you make them. If one can't be saved, the dock tells you and shows the
+saved setting again.
+
+You can change the same overlay in the [overlay editor](/tools/battles-overlay/editor) too. Each keeps
+what you changed in the other.
 
 The **Simple** tab makes a [Simple Overlay](/tools/battles-overlay/simple) and works without an account.
 
@@ -62,10 +71,16 @@ The dock can add widgets to OBS for you.
 	</Step>
 </Steps>
 
-Select **Sync to OBS** again after you turn on more widgets. You can also remove widgets from your scene
-in the dock.
+Select **Sync to OBS** again after you turn on more widgets, or when the dock names widgets that couldn't
+be synced. You can also remove widgets from your scene in the dock.
+
+If the connection to OBS breaks, the dock tries three times to connect again, for about 15 seconds in
+total. After that, select **Retry**.
 
 ## Disconnect the dock
 
-Select **Logout** in the dock. If you can't open OBS, delete the entry named **OBS Dock** in
+Select **Log out** in the dock. If you can't open OBS, delete the entry named **OBS Dock** in
 [Settings > Developer](https://teambattles.gg/settings/developer) instead.
+
+To use the dock again, connect it with a new code. This also turns the **OBS Dock** entry back on if you
+paused it or it expired.

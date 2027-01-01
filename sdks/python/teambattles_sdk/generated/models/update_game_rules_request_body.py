@@ -32,7 +32,7 @@ class UpdateGameRulesRequestBody(AdditionalDataHolder, Parsable):
     challenge_cooldown_minutes: Optional[float] = None
     # The challengesEnabled property
     challenges_enabled: Optional[bool] = None
-    # The forceCompetitive property
+    # Allow only the COMPETITIVE map selection. Has no effect in a game that does not have it, such as League of Legends, and is then left out of the rules you read.
     force_competitive: Optional[bool] = None
     # Game ID whose league rules should change.
     game_id: Optional[str] = None

@@ -10,6 +10,9 @@ module TeamBattlesSdk
             class MapScores
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
+                # What was reported about the match objectives with the last score. Null without a report and once the match is over: the match itself then has the confirmed ones in reachedObjectives.
+                @reported_objectives
+                ## 
                 # The scores property
                 @scores
                 ## 
@@ -33,10 +36,26 @@ module TeamBattlesSdk
                 ## 
                 def get_field_deserializers()
                     return {
+                        "reportedObjectives" => lambda {|n| @reported_objectives = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::ReportedObjectives.create_from_discriminator_value(pn) }) },
                         "scores" => lambda {|n| @scores = n.get_collection_of_object_values(lambda {|pn| TeamBattlesSdk::Generated::Models::MapScoreItem.create_from_discriminator_value(pn) }) },
                         "seriesScore" => lambda {|n| @series_score = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::MapScoresSeriesScore.create_from_discriminator_value(pn) }) },
                         "timestamp" => lambda {|n| @timestamp = n.get_string_value() },
                     }
+                end
+                ## 
+                ## Gets the reportedObjectives property value. What was reported about the match objectives with the last score. Null without a report and once the match is over: the match itself then has the confirmed ones in reachedObjectives.
+                ## @return a reported_objectives
+                ## 
+                def reported_objectives
+                    return @reported_objectives
+                end
+                ## 
+                ## Sets the reportedObjectives property value. What was reported about the match objectives with the last score. Null without a report and once the match is over: the match itself then has the confirmed ones in reachedObjectives.
+                ## @param value Value to set for the reportedObjectives property.
+                ## @return a void
+                ## 
+                def reported_objectives=(value)
+                    @reported_objectives = value
                 end
                 ## 
                 ## Gets the scores property value. The scores property
@@ -60,6 +79,7 @@ module TeamBattlesSdk
                 ## 
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
+                    writer.write_object_value("reportedObjectives", @reported_objectives)
                     writer.write_collection_of_object_values("scores", @scores)
                     writer.write_object_value("seriesScore", @series_score)
                     writer.write_string_value("timestamp", @timestamp)

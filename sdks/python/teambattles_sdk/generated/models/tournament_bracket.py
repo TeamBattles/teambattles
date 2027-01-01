@@ -17,7 +17,7 @@ class TournamentBracket(Parsable):
     """
     # Participant ID -> { name, avatarUrl, seed } display map.
     display: Optional[TournamentBracket_display] = None
-    # Participant IDs currently disqualified.
+    # Participant IDs of the disqualified teams in the bracket. Each is in `display`.
     disqualified: Optional[list[str]] = None
     # Grand-final advantage rule, copied verbatim from the tournament's `formatConfig`. Absent only when the tournament carries no `formatConfig` at all. NOT display data: WIN_HEADSTART pre-credits grand-final slot 1 at generation time, so any client re-deriving a walkover score pair must apply this rule or it zeroes the credit out.
     grand_final_advantage: Optional[TournamentGrandFinalAdvantage] = None

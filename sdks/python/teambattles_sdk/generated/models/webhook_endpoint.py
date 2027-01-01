@@ -20,7 +20,7 @@ class WebhookEndpoint(Parsable):
     failure_count: Optional[int] = None
     # Webhook endpoint id.
     id: Optional[str] = None
-    # Whether the endpoint receives deliveries.
+    # Whether the endpoint is turned on. All endpoints but those for a league also read false while they can't get events: from a week after your developer plan ended, after you lost the role in the team or organization, or after that was deleted. An endpoint for a league reads false once the league is shut down.
     is_active: Optional[bool] = None
     # Human label, or null.
     label: Optional[str] = None
@@ -28,7 +28,7 @@ class WebhookEndpoint(Parsable):
     last_delivered_at: Optional[float] = None
     # Epoch ms of the last failed delivery, or null.
     last_failed_at: Optional[float] = None
-    # Stringified bound scope id.
+    # What it is for: the id of the user, league, team or organization, or the slug of the game.
     scope_id: Optional[str] = None
     # The single scope dimension an endpoint is bound to.
     scope_type: Optional[WebhookEndpoint_scopeType] = None

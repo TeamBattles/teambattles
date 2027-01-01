@@ -13,13 +13,13 @@ module TeamBattlesSdk
                 # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
                 @additional_data
                 ## 
-                # Game definition ID to set the rank for (a playable game).
+                # The game to set the rank for: the `id` of a playable game from GET /games.
                 @game_id
                 ## 
                 # Whether the player is in the Top 250 ladder.
                 @is_top250
                 ## 
-                # Game mode / playlist the rank applies to (a valid playlist ID).
+                # The `id` of the playlist the rank is for, from GET /games/{id}/playlists.
                 @mode
                 ## 
                 # Skill rating (integer, 0-100000).
@@ -62,14 +62,14 @@ module TeamBattlesSdk
                     return GameRankUpsertBody.new
                 end
                 ## 
-                ## Gets the gameId property value. Game definition ID to set the rank for (a playable game).
+                ## Gets the gameId property value. The game to set the rank for: the `id` of a playable game from GET /games.
                 ## @return a game_rank_upsert_body_game_id
                 ## 
                 def game_id
                     return @game_id
                 end
                 ## 
-                ## Sets the gameId property value. Game definition ID to set the rank for (a playable game).
+                ## Sets the gameId property value. The game to set the rank for: the `id` of a playable game from GET /games.
                 ## @param value Value to set for the gameId property.
                 ## @return a void
                 ## 
@@ -106,14 +106,14 @@ module TeamBattlesSdk
                     @is_top250 = value
                 end
                 ## 
-                ## Gets the mode property value. Game mode / playlist the rank applies to (a valid playlist ID).
+                ## Gets the mode property value. The `id` of the playlist the rank is for, from GET /games/{id}/playlists.
                 ## @return a string
                 ## 
                 def mode
                     return @mode
                 end
                 ## 
-                ## Sets the mode property value. Game mode / playlist the rank applies to (a valid playlist ID).
+                ## Sets the mode property value. The `id` of the playlist the rank is for, from GET /games/{id}/playlists.
                 ## @param value Value to set for the mode property.
                 ## @return a void
                 ## 

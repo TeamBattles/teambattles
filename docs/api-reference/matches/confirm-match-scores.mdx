@@ -12,11 +12,17 @@ The match completes by itself once a team has enough confirmed map wins.
 - **Plan:** Pro or higher
 - **Who:** the key's owner must be a captain or co-captain of the team that did not submit the score, or the owner of that team's organization
 
+## Objectives
+
+If the other team reported [objectives](/developers/score-submission#objectives) with the score, send the ones you agree to as `reachedObjectives`. The score counts either way, and objectives you leave out earn no XP. Those that both teams have already agreed on stay confirmed, whether you send them again or not.
+
 ## Errors
 
 | Response | When |
 | --- | --- |
 | `400 error_cannot_confirm_own_score` | Your own team submitted this score |
 | `400 error_score_already_confirmed` | The score is already confirmed |
+| `409 error_score_changed` | The other team has sent another score since the `version` you sent. Read the scores again and check the new one |
 | `404 error_score_not_found` | No score has been submitted for this map |
+| `400 error_score_is_level` | Both scores are equal. Either team can submit the result of the replay instead |
 | `409 error_match_not_in_valid_state` | The match is not ready or in progress |

@@ -45,7 +45,7 @@ public class UpdateGameRulesRequestBody implements AdditionalDataHolder, Parsabl
      */
     private Boolean challengesEnabled;
     /**
-     * The forceCompetitive property
+     * Allow only the COMPETITIVE map selection. Has no effect in a game that does not have it, such as League of Legends, and is then left out of the rules you read.
      */
     private Boolean forceCompetitive;
     /**
@@ -231,7 +231,7 @@ public class UpdateGameRulesRequestBody implements AdditionalDataHolder, Parsabl
         return deserializerMap;
     }
     /**
-     * Gets the forceCompetitive property value. The forceCompetitive property
+     * Gets the forceCompetitive property value. Allow only the COMPETITIVE map selection. Has no effect in a game that does not have it, such as League of Legends, and is then left out of the rules you read.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -464,7 +464,7 @@ public class UpdateGameRulesRequestBody implements AdditionalDataHolder, Parsabl
         this.challengesEnabled = value;
     }
     /**
-     * Sets the forceCompetitive property value. The forceCompetitive property
+     * Sets the forceCompetitive property value. Allow only the COMPETITIVE map selection. Has no effect in a game that does not have it, such as League of Legends, and is then left out of the rules you read.
      * @param value Value to set for the forceCompetitive property.
      */
     public void setForceCompetitive(@jakarta.annotation.Nullable final Boolean value) {

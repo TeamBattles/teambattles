@@ -13,7 +13,7 @@ type MyTournamentRosterEntry struct {
     addedAt *float64
     // Participant whose roster the caller is on.
     participantId *string
-    // Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from the participants endpoint instead.
+    // Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from GET /tournaments/{identifier}/participants instead, once the team is approved.
     rosterEntryId *string
     // How a player reached a participant's tournament roster.
     source *TournamentRosterSource
@@ -85,7 +85,7 @@ func (m *MyTournamentRosterEntry) GetFieldDeserializers()(map[string]func(i878a8
 func (m *MyTournamentRosterEntry) GetParticipantId()(*string) {
     return m.participantId
 }
-// GetRosterEntryId gets the rosterEntryId property value. Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from the participants endpoint instead.
+// GetRosterEntryId gets the rosterEntryId property value. Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from GET /tournaments/{identifier}/participants instead, once the team is approved.
 // returns a *string when successful
 func (m *MyTournamentRosterEntry) GetRosterEntryId()(*string) {
     return m.rosterEntryId
@@ -132,7 +132,7 @@ func (m *MyTournamentRosterEntry) SetAddedAt(value *float64)() {
 func (m *MyTournamentRosterEntry) SetParticipantId(value *string)() {
     m.participantId = value
 }
-// SetRosterEntryId sets the rosterEntryId property value. Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from the participants endpoint instead.
+// SetRosterEntryId sets the rosterEntryId property value. Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from GET /tournaments/{identifier}/participants instead, once the team is approved.
 func (m *MyTournamentRosterEntry) SetRosterEntryId(value *string)() {
     m.rosterEntryId = value
 }

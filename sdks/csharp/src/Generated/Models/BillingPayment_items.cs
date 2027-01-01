@@ -12,7 +12,7 @@ namespace TeamBattles.Sdk.Models
     public partial class BillingPayment_items : IParsable
     #pragma warning restore CS1591
     {
-        /// <summary>Line amount as a decimal string.</summary>
+        /// <summary>Line amount in the smallest unit of the currency, as a string.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Amount { get; set; }
@@ -20,9 +20,17 @@ namespace TeamBattles.Sdk.Models
 #else
         public string Amount { get; set; }
 #endif
+        /// <summary>What was bought, for example &quot;Premium&quot; or &quot;Premium (Annual)&quot;. Left out when the product is not in the catalog.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Name { get; set; }
+#nullable restore
+#else
+        public string Name { get; set; }
+#endif
         /// <summary>The quantity property</summary>
         public int? Quantity { get; set; }
-        /// <summary>Purchased item key.</summary>
+        /// <summary>Key of a one-time item, or the payment provider&apos;s product id for a plan. Use name to tell plans apart.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Sku { get; set; }
@@ -49,6 +57,7 @@ namespace TeamBattles.Sdk.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "amount", n => { Amount = n.GetStringValue(); } },
+                { "name", n => { Name = n.GetStringValue(); } },
                 { "quantity", n => { Quantity = n.GetIntValue(); } },
                 { "sku", n => { Sku = n.GetStringValue(); } },
             };
@@ -61,6 +70,7 @@ namespace TeamBattles.Sdk.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("amount", Amount);
+            writer.WriteStringValue("name", Name);
             writer.WriteIntValue("quantity", Quantity);
             writer.WriteStringValue("sku", Sku);
         }

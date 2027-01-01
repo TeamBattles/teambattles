@@ -4,8 +4,9 @@ description: "List everyone in a match's line-up, with their attendance and chec
 openapi: "GET /matches/{matchId}/players"
 ---
 
-You can read the players of every match you can read with [Get Match Detail](/api-reference/matches/detail).
-
 ## Access
 
 - **Permission:** any one of `matches.user_matches:read`, `matches.team_matches:read`, or `matches.org_matches:read`
+- **Who:** everyone who can read the match with [Get Match Detail](/api-reference/matches/detail)
+
+Until the match has an opponent, only the active members of the team that created it, and the owner of that team's organization, can read its players. A team that was challenged gets `403 error_not_match_participant` until it accepts.

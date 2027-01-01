@@ -58,6 +58,11 @@ class MapScoreItem implements Parsable
     private ?ScoreSubmitter $submittedBy = null;
     
     /**
+     * @var string|null $version Names this submission of the score. It changes each time a team sends the score again. Send it along when you confirm the score, so that you confirm no other one.
+    */
+    private ?string $version = null;
+    
+    /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return MapScoreItem
@@ -113,6 +118,7 @@ class MapScoreItem implements Parsable
                 $this->setScreenshotUrls($val);
             },
             'submittedBy' => fn(ParseNode $n) => $o->setSubmittedBy($n->getObjectValue([ScoreSubmitter::class, 'createFromDiscriminatorValue'])),
+            'version' => fn(ParseNode $n) => $o->setVersion($n->getStringValue()),
         ];
     }
 
@@ -165,6 +171,14 @@ class MapScoreItem implements Parsable
     }
 
     /**
+     * Gets the version property value. Names this submission of the score. It changes each time a team sends the score again. Send it along when you confirm the score, so that you confirm no other one.
+     * @return string|null
+    */
+    public function getVersion(): ?string {
+        return $this->version;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -178,6 +192,7 @@ class MapScoreItem implements Parsable
         $writer->writeStringValue('scoreStatus', $this->getScoreStatus());
         $writer->writeCollectionOfPrimitiveValues('screenshotUrls', $this->getScreenshotUrls());
         $writer->writeObjectValue('submittedBy', $this->getSubmittedBy());
+        $writer->writeStringValue('version', $this->getVersion());
     }
 
     /**
@@ -250,6 +265,14 @@ class MapScoreItem implements Parsable
     */
     public function setSubmittedBy(?ScoreSubmitter $value): void {
         $this->submittedBy = $value;
+    }
+
+    /**
+     * Sets the version property value. Names this submission of the score. It changes each time a team sends the score again. Send it along when you confirm the score, so that you confirm no other one.
+     * @param string|null $value Value to set for the version property.
+    */
+    public function setVersion(?string $value): void {
+        $this->version = $value;
     }
 
 }

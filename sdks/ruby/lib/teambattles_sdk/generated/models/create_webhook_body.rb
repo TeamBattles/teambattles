@@ -6,7 +6,7 @@ module TeamBattlesSdk
     module Generated
         module Models
             ## 
-            # Create a webhook endpoint in the caller's scope.
+            # Create a webhook endpoint in the caller's scope, or for one league, team or organization. Send at most one of leagueId, teamId and organizationId.
             class CreateWebhookBody
                 include MicrosoftKiotaAbstractions::AdditionalDataHolder, MicrosoftKiotaAbstractions::Parsable
                 ## 
@@ -21,6 +21,12 @@ module TeamBattlesSdk
                 ## 
                 # League id - creates a league-scoped endpoint; requires current league ADMIN membership; gated on the league owner's plan.
                 @league_id
+                ## 
+                # Organization id - creates an endpoint for the events of that organization, its teams and the tournaments it hosts; requires that you are its OWNER or an ADMIN.
+                @organization_id
+                ## 
+                # Team id - creates an endpoint for the events of that team and its matches; requires that you are its captain or a co-captain.
+                @team_id
                 ## 
                 # HTTPS endpoint URL. Private/loopback/metadata hosts are rejected.
                 @url
@@ -79,6 +85,8 @@ module TeamBattlesSdk
                         "events" => lambda {|n| @events = n.get_collection_of_primitive_values(String) },
                         "label" => lambda {|n| @label = n.get_string_value() },
                         "leagueId" => lambda {|n| @league_id = n.get_string_value() },
+                        "organizationId" => lambda {|n| @organization_id = n.get_string_value() },
+                        "teamId" => lambda {|n| @team_id = n.get_string_value() },
                         "url" => lambda {|n| @url = n.get_string_value() },
                     }
                 end
@@ -113,6 +121,21 @@ module TeamBattlesSdk
                     @league_id = value
                 end
                 ## 
+                ## Gets the organizationId property value. Organization id - creates an endpoint for the events of that organization, its teams and the tournaments it hosts; requires that you are its OWNER or an ADMIN.
+                ## @return a string
+                ## 
+                def organization_id
+                    return @organization_id
+                end
+                ## 
+                ## Sets the organizationId property value. Organization id - creates an endpoint for the events of that organization, its teams and the tournaments it hosts; requires that you are its OWNER or an ADMIN.
+                ## @param value Value to set for the organizationId property.
+                ## @return a void
+                ## 
+                def organization_id=(value)
+                    @organization_id = value
+                end
+                ## 
                 ## Serializes information the current object
                 ## @param writer Serialization writer to use to serialize this model
                 ## @return a void
@@ -122,8 +145,25 @@ module TeamBattlesSdk
                     writer.write_collection_of_primitive_values("events", @events)
                     writer.write_string_value("label", @label)
                     writer.write_string_value("leagueId", @league_id)
+                    writer.write_string_value("organizationId", @organization_id)
+                    writer.write_string_value("teamId", @team_id)
                     writer.write_string_value("url", @url)
                     writer.write_additional_data(@additional_data)
+                end
+                ## 
+                ## Gets the teamId property value. Team id - creates an endpoint for the events of that team and its matches; requires that you are its captain or a co-captain.
+                ## @return a string
+                ## 
+                def team_id
+                    return @team_id
+                end
+                ## 
+                ## Sets the teamId property value. Team id - creates an endpoint for the events of that team and its matches; requires that you are its captain or a co-captain.
+                ## @param value Value to set for the teamId property.
+                ## @return a void
+                ## 
+                def team_id=(value)
+                    @team_id = value
                 end
                 ## 
                 ## Gets the url property value. HTTPS endpoint URL. Private/loopback/metadata hosts are rejected.

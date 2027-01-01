@@ -8,7 +8,7 @@ using System;
 namespace TeamBattles.Sdk.Models
 {
     /// <summary>
-    /// Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+    /// One match, without its lobby code.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ApiMatchDetail : IParsable
@@ -119,6 +119,14 @@ namespace TeamBattles.Sdk.Models
 #else
         public string PublishStatus { get; set; }
 #endif
+        /// <summary>The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::TeamBattles.Sdk.Models.ReachedObjectivesOutput? ReachedObjectives { get; set; }
+#nullable restore
+#else
+        public global::TeamBattles.Sdk.Models.ReachedObjectivesOutput ReachedObjectives { get; set; }
+#endif
         /// <summary>The region property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -203,6 +211,7 @@ namespace TeamBattles.Sdk.Models
                 { "matchType", n => { MatchType = n.GetStringValue(); } },
                 { "platform", n => { Platform = n.GetStringValue(); } },
                 { "publishStatus", n => { PublishStatus = n.GetStringValue(); } },
+                { "reachedObjectives", n => { ReachedObjectives = n.GetObjectValue<global::TeamBattles.Sdk.Models.ReachedObjectivesOutput>(global::TeamBattles.Sdk.Models.ReachedObjectivesOutput.CreateFromDiscriminatorValue); } },
                 { "region", n => { Region = n.GetStringValue(); } },
                 { "scheduledAt", n => { ScheduledAt = n.GetStringValue(); } },
                 { "selectedMaps", n => { SelectedMaps = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -234,6 +243,7 @@ namespace TeamBattles.Sdk.Models
             writer.WriteStringValue("matchType", MatchType);
             writer.WriteStringValue("platform", Platform);
             writer.WriteStringValue("publishStatus", PublishStatus);
+            writer.WriteObjectValue<global::TeamBattles.Sdk.Models.ReachedObjectivesOutput>("reachedObjectives", ReachedObjectives);
             writer.WriteStringValue("region", Region);
             writer.WriteStringValue("scheduledAt", ScheduledAt);
             writer.WriteCollectionOfPrimitiveValues<string>("selectedMaps", SelectedMaps);

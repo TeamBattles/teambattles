@@ -4,7 +4,7 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * Game definition ID to set the rank for (a playable game).
+ * The game to set the rank for: the `id` of a playable game from GET /games.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum GameRankUpsertBodyGameId implements ValuedEnum {

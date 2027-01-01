@@ -16,7 +16,7 @@ class UserMatch(Parsable):
     """
     # The acceptedTeam property
     accepted_team: Optional[Team] = None
-    # Number of maps in the series (1, 3, 5, or 7).
+    # Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
     best_of: Optional[int] = None
     # Completion time (ISO 8601).
     completed_at: Optional[str] = None

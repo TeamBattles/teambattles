@@ -5,9 +5,11 @@ description: See how many requests your API keys make, what fails, and how close
 
 Go to [Settings > Developer > API metrics](https://teambattles.gg/settings/developer/metrics) to see how your API keys and webhooks are doing. Until you send your first request, the page shows an example you can copy.
 
-At the top, choose a time range and key type. Select a key's card to see only that key.
+At the top, choose a time range and key type. Select a key's card to see only that key. To see it next to a second one, [compare them](#compare-two-keys).
 
 New requests appear in **Recent requests** within seconds. The charts can take about 15 minutes.
+
+With **30d** or **90d**, the charts count by day, and each day starts at midnight UTC. A request you send in the evening in America can count for the next day.
 
 <Note>
 	Requests with a missing or wrong key don't appear here, because we can't tell whose they are.
@@ -24,8 +26,15 @@ New requests appear in **Recent requests** within seconds. The charts can take a
 | **Errors**             | See which errors you get and look at single requests                                           |
 | **Webhook health**     | Check that your server is receiving events                                                     |
 | **Plan capacity**      | See how many keys and webhook endpoints you have left                                          |
+| **Records**            | See your busiest day and other [records](#records)                                             |
 
 If you're a league owner or admin, you can also see your league's API traffic in the **API** tab of the [league admin panel](/leagues/admin).
+
+### Compare two keys
+
+Select a key's card, then **Compare** under another key. You see the totals of both keys, their requests over time, and how much of their traffic goes to each route. **Difference** is the second key minus the first. The rest of the page still shows only the key you selected.
+
+The address of the page remembers the comparison, so you can bookmark it. Select **Compare** again to close it.
 
 ### Rate pressure
 
@@ -34,7 +43,9 @@ The label tells you what to do about your `429`s:
 - **Bursty** - you send too many requests at the same moment. Spread them out, or add a random delay to your retries.
 - **Saturated** - you're near your limit for hours at a time. Send fewer requests or upgrade your plan.
 
-`429`s from batch endpoints are listed separately, because upgrading doesn't raise that limit.
+The label and the busiest hour in the totals only count requests that use your own plan. Requests for a league or tournament on someone else's plan [use their limit](/developers/rate-limits#limits-by-plan).
+
+`429`s from batch endpoints and from someone else's plan are listed separately, because upgrading your plan doesn't raise those limits.
 
 ### Client timeout
 
@@ -44,13 +55,17 @@ In **Attribution**, set **Client timeout** to the timeout your app uses. Routes 
 
 A retry storm is the same request failing at least 3 times in a row, seconds apart. It usually means your app keeps retrying something that can't work. Select **Inspect** to see the requests.
 
+### Requests of one hour
+
+Under **Recent requests**, drag along the bars or use the arrow keys to pick any hour of the last 7 days. The list and the export then only have the requests of that hour. Select **Clear** to see the newest requests again.
+
 ### Export
 
 In **Recent requests**, select **Export** to download up to 10,000 requests as CSV or NDJSON. Single requests are kept for 7 days. Hourly totals are kept for 90 days, and daily totals for good.
 
 ## Webhook health
 
-Each endpoint has a card with its recent deliveries, its last response, and how many more failures in a row will turn it off. See [how delivery and retries work](/developers/webhooks#delivery).
+Each endpoint has a card that says what it is for and shows its recent deliveries, its last response, and how many more failures in a row will turn it off. One marked **no events** can't get any right now, and the card [says why](/developers/webhooks#manage-an-endpoint). See [how delivery and retries work](/developers/webhooks#delivery).
 
 **Webhook deliveries over time** counts each delivery once, 2 to 3 hours after it was sent, so retries have time to finish:
 
@@ -63,18 +78,29 @@ Each endpoint has a card with its recent deliveries, its last response, and how 
 
 If you send a delivery again later, this chart doesn't change. The card does.
 
+## Records
+
+At the bottom of the page, once you have 7 days with requests:
+
+- **Most requests in a day**
+- **Days in a row without a 5xx** - days without any requests don't count, and don't end the row. Today counts once it's over.
+- **Days since your first request**
+- **Latest million reached** - every full million requests, and the day you passed it. It appears with the first million.
+
+Records cover all time and all the keys you have now, whatever you choose at the top. If you delete a key, its requests are gone from your records too. Days start at midnight UTC.
+
 ## Alerts
 
 You get a notification when:
 
 | Alert                             | When it's sent                                                                                            |
 | --------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| **API Key Near Rate Ceiling**     | A key used 80% or more of its limit for at least 3 of the last 48 hours                                    |
+| **API Key Near Rate Ceiling**     | A key used 80% or more of your plan's limit for at least 3 of the last 48 hours. Requests on someone else's plan don't count |
 | **Unusual API Traffic**           | A key gets at least 10 times its usual requests for that hour (and at least 50), or starts again after 7 quiet days |
 | **Webhook Close to Disabled**     | An endpoint has 40 failed deliveries in a row. At 50 it turns off                                          |
 
 You get each alert at most once every 24 hours for the same key or endpoint. Key alerts can arrive up to 2 hours after the traffic. New keys aren't checked for unusual traffic in their first 7 days.
 
-If your key works on someone else's league, its alert compares your traffic with your own plan, not the league owner's.
-
 To turn alerts off, go to [Settings > Notifications](https://teambattles.gg/settings/notifications) and open **Developer Notifications**.
+
+Your own server can get them too. [Create a webhook](/developers/webhooks#set-up-an-endpoint) with a personal key and pick `apikey.*` and `webhook.*`.

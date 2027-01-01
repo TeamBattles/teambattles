@@ -56,6 +56,20 @@ Create and manage keys at [Settings > Developer](https://teambattles.gg/settings
 
 Errors return a JSON body of the form `{ "error": "machine_code", "details": "optional message" }`. Treat the `error` machine code - not the `details` message - as the stable programmatic contract: branch on `error`, and use `details` only for human-readable context (it may be absent on auth and permission errors).
 
+## Upgrading from 0.2 to 0.3.0
+
+In 0.2, most fields that can be `null` came inside a wrapper class. In 0.3.0 they are plain fields, and the wrapper classes are gone, including every class with a name that ends in `Member1`. Code that uses a wrapper stops working until you read or set the field directly:
+
+```ruby
+# 0.2
+image = game.banner_image.string
+
+# 0.3.0
+image = game.banner_image
+```
+
+Only the libraries changed. The JSON of these fields is the same as before.
+
 ## Documentation
 
 - API reference and guides: https://teambattles.gg/docs/developers

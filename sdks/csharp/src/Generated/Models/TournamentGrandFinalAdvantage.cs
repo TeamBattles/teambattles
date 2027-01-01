@@ -15,7 +15,7 @@ namespace TeamBattles.Sdk.Models
     {
         /// <summary>Which advantage the winners-bracket champion carries into the grand final.</summary>
         public global::TeamBattles.Sdk.Models.TournamentGrandFinalAdvantage_type? Type { get; set; }
-        /// <summary>Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing.</summary>
+        /// <summary>Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing. A tournament from before there was a limit can carry as many wins as the grand final needs, or more. One fewer than it needs is credited then.</summary>
         public double? WinHeadstart { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

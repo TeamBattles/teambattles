@@ -16,4 +16,4 @@ openapi: "POST /leagues/{identifier}/penalties/create"
 - `POINT_DEDUCTION` needs a `value`. The points come off the season in `seasonId`, or else the active season or pre-season.
 - `MATCH_FORFEIT` is only recorded. No match changes.
 - The team's captain is notified.
-- `gameId` is the `convexId` of the game in [List Games](/api-reference/games/list).
+- Take the `gameId` from [List Games](/api-reference/games/list).

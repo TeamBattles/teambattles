@@ -18,7 +18,7 @@ class TournamentRemoveParticipantBody implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $reason Optional reason recorded on the activity log entry.
+     * @var string|null $reason Optional reason recorded on the activity log entry. If the tournament has started, it is also quoted to the team's captain.
     */
     private ?string $reason = null;
     
@@ -58,7 +58,7 @@ class TournamentRemoveParticipantBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the reason property value. Optional reason recorded on the activity log entry.
+     * Gets the reason property value. Optional reason recorded on the activity log entry. If the tournament has started, it is also quoted to the team's captain.
      * @return string|null
     */
     public function getReason(): ?string {
@@ -83,7 +83,7 @@ class TournamentRemoveParticipantBody implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the reason property value. Optional reason recorded on the activity log entry.
+     * Sets the reason property value. Optional reason recorded on the activity log entry. If the tournament has started, it is also quoted to the team's captain.
      * @param string|null $value Value to set for the reason property.
     */
     public function setReason(?string $value): void {

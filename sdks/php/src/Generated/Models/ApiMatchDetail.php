@@ -8,7 +8,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
- * Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+ * One match, without its lobby code.
 */
 class ApiMatchDetail implements Parsable 
 {
@@ -81,6 +81,11 @@ class ApiMatchDetail implements Parsable
      * @var string|null $publishStatus The publishStatus property
     */
     private ?string $publishStatus = null;
+    
+    /**
+     * @var ReachedObjectivesOutput|null $reachedObjectives The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+    */
+    private ?ReachedObjectivesOutput $reachedObjectives = null;
     
     /**
      * @var string|null $region The region property
@@ -200,6 +205,7 @@ class ApiMatchDetail implements Parsable
             'matchType' => fn(ParseNode $n) => $o->setMatchType($n->getStringValue()),
             'platform' => fn(ParseNode $n) => $o->setPlatform($n->getStringValue()),
             'publishStatus' => fn(ParseNode $n) => $o->setPublishStatus($n->getStringValue()),
+            'reachedObjectives' => fn(ParseNode $n) => $o->setReachedObjectives($n->getObjectValue([ReachedObjectivesOutput::class, 'createFromDiscriminatorValue'])),
             'region' => fn(ParseNode $n) => $o->setRegion($n->getStringValue()),
             'scheduledAt' => fn(ParseNode $n) => $o->setScheduledAt($n->getStringValue()),
             'selectedMaps' => function (ParseNode $n) {
@@ -290,6 +296,14 @@ class ApiMatchDetail implements Parsable
     }
 
     /**
+     * Gets the reachedObjectives property value. The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+     * @return ReachedObjectivesOutput|null
+    */
+    public function getReachedObjectives(): ?ReachedObjectivesOutput {
+        return $this->reachedObjectives;
+    }
+
+    /**
      * Gets the region property value. The region property
      * @return string|null
     */
@@ -372,6 +386,7 @@ class ApiMatchDetail implements Parsable
         $writer->writeStringValue('matchType', $this->getMatchType());
         $writer->writeStringValue('platform', $this->getPlatform());
         $writer->writeStringValue('publishStatus', $this->getPublishStatus());
+        $writer->writeObjectValue('reachedObjectives', $this->getReachedObjectives());
         $writer->writeStringValue('region', $this->getRegion());
         $writer->writeStringValue('scheduledAt', $this->getScheduledAt());
         $writer->writeCollectionOfPrimitiveValues('selectedMaps', $this->getSelectedMaps());
@@ -492,6 +507,14 @@ class ApiMatchDetail implements Parsable
     */
     public function setPublishStatus(?string $value): void {
         $this->publishStatus = $value;
+    }
+
+    /**
+     * Sets the reachedObjectives property value. The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+     * @param ReachedObjectivesOutput|null $value Value to set for the reachedObjectives property.
+    */
+    public function setReachedObjectives(?ReachedObjectivesOutput $value): void {
+        $this->reachedObjectives = $value;
     }
 
     /**

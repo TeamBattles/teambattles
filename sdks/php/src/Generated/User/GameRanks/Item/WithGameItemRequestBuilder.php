@@ -13,7 +13,7 @@ class WithGameItemRequestBuilder extends BaseRequestBuilder
 {
     /**
      * Gets an item from the TeamBattles/Sdk/Generated.user.gameRanks.item.item collection
-     * @param string $mode Game mode / playlist of the rank to delete.
+     * @param string $mode The `id` of the playlist the rank is for.
      * @return WithModeItemRequestBuilder
     */
     public function byMode(string $mode): WithModeItemRequestBuilder {

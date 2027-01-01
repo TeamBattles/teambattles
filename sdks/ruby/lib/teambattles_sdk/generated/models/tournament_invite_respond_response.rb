@@ -16,6 +16,9 @@ module TeamBattlesSdk
                 # The participant row the acceptance created or reused. Present only when accepted is true; store it, because check-in and withdraw are keyed by it.
                 @participant_id
                 ## 
+                # Users of the roster who were left out because they are already on another roster in this tournament. Empty when everybody was entered.
+                @skipped_user_ids
+                ## 
                 # Response generation time (ISO 8601).
                 @timestamp
                 ## 
@@ -50,6 +53,7 @@ module TeamBattlesSdk
                     return {
                         "accepted" => lambda {|n| @accepted = n.get_boolean_value() },
                         "participantId" => lambda {|n| @participant_id = n.get_string_value() },
+                        "skippedUserIds" => lambda {|n| @skipped_user_ids = n.get_collection_of_primitive_values(String) },
                         "timestamp" => lambda {|n| @timestamp = n.get_string_value() },
                     }
                 end
@@ -77,7 +81,23 @@ module TeamBattlesSdk
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_boolean_value("accepted", @accepted)
                     writer.write_string_value("participantId", @participant_id)
+                    writer.write_collection_of_primitive_values("skippedUserIds", @skipped_user_ids)
                     writer.write_string_value("timestamp", @timestamp)
+                end
+                ## 
+                ## Gets the skippedUserIds property value. Users of the roster who were left out because they are already on another roster in this tournament. Empty when everybody was entered.
+                ## @return a string
+                ## 
+                def skipped_user_ids
+                    return @skipped_user_ids
+                end
+                ## 
+                ## Sets the skippedUserIds property value. Users of the roster who were left out because they are already on another roster in this tournament. Empty when everybody was entered.
+                ## @param value Value to set for the skippedUserIds property.
+                ## @return a void
+                ## 
+                def skipped_user_ids=(value)
+                    @skipped_user_ids = value
                 end
                 ## 
                 ## Gets the timestamp property value. Response generation time (ISO 8601).

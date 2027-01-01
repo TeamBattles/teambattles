@@ -14,9 +14,9 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
-    from ....models.add_org_member_body import AddOrgMemberBody
-    from ....models.add_org_member_response import AddOrgMemberResponse
     from ....models.error import Error
+    from ....models.invite_org_member_body import InviteOrgMemberBody
+    from ....models.invite_org_member_response import InviteOrgMemberResponse
     from .item.with_user_item_request_builder import WithUserItemRequestBuilder
     from .members_get_response import MembersGetResponse
 
@@ -71,12 +71,12 @@ class MembersRequestBuilder(BaseRequestBuilder):
 
         return await self.request_adapter.send_async(request_info, MembersGetResponse, error_mapping)
     
-    async def post(self,body: AddOrgMemberBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[AddOrgMemberResponse]:
+    async def post(self,body: InviteOrgMemberBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[InviteOrgMemberResponse]:
         """
-        Adds a user to the organization with the ADMIN or MEMBER role. The caller (key owner) must be an organization admin or owner. Role ceilings and cascades are enforced exactly as in the web app. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
-        param body: Add a member to the organization.
+        Invites a player to the organization. They get a notification and become a MEMBER only when they accept the invite. To see who has joined, list the members with `GET /orgs/{identifier}/members`. To give them another role afterwards, use `PATCH /orgs/{identifier}/members/{userId}/role`. The caller (key owner) must be the owner, an admin, or a manager of the organization. Answers 409 error_already_org_member for a member, 409 error_user_has_pending_invite for a player who still has an open invite, and 400 error_user_banned_from_org for a banned one. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+        param body: Invite a player to the organization.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
-        Returns: Optional[AddOrgMemberResponse]
+        Returns: Optional[InviteOrgMemberResponse]
         """
         if body is None:
             raise TypeError("body cannot be null.")
@@ -96,9 +96,9 @@ class MembersRequestBuilder(BaseRequestBuilder):
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
-        from ....models.add_org_member_response import AddOrgMemberResponse
+        from ....models.invite_org_member_response import InviteOrgMemberResponse
 
-        return await self.request_adapter.send_async(request_info, AddOrgMemberResponse, error_mapping)
+        return await self.request_adapter.send_async(request_info, InviteOrgMemberResponse, error_mapping)
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
@@ -111,10 +111,10 @@ class MembersRequestBuilder(BaseRequestBuilder):
         request_info.headers.try_add("Accept", "application/json")
         return request_info
     
-    def to_post_request_information(self,body: AddOrgMemberBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
+    def to_post_request_information(self,body: InviteOrgMemberBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Adds a user to the organization with the ADMIN or MEMBER role. The caller (key owner) must be an organization admin or owner. Role ceilings and cascades are enforced exactly as in the web app. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
-        param body: Add a member to the organization.
+        Invites a player to the organization. They get a notification and become a MEMBER only when they accept the invite. To see who has joined, list the members with `GET /orgs/{identifier}/members`. To give them another role afterwards, use `PATCH /orgs/{identifier}/members/{userId}/role`. The caller (key owner) must be the owner, an admin, or a manager of the organization. Answers 409 error_already_org_member for a member, 409 error_user_has_pending_invite for a player who still has an open invite, and 400 error_user_banned_from_org for a banned one. Requires orgs.roster:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+        param body: Invite a player to the organization.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

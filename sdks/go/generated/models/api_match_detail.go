@@ -7,7 +7,7 @@ import (
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-// ApiMatchDetail participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+// ApiMatchDetail one match, without its lobby code.
 type ApiMatchDetail struct {
     // The acceptedTeam property
     acceptedTeam ApiMatchTeamable
@@ -37,6 +37,8 @@ type ApiMatchDetail struct {
     platform *string
     // The publishStatus property
     publishStatus *string
+    // The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+    reachedObjectives ReachedObjectivesOutputable
     // The region property
     region *string
     // The scheduledAt property
@@ -239,6 +241,16 @@ func (m *ApiMatchDetail) GetFieldDeserializers()(map[string]func(i878a80d2330e89
         }
         return nil
     }
+    res["reachedObjectives"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetObjectValue(CreateReachedObjectivesOutputFromDiscriminatorValue)
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetReachedObjectives(val.(ReachedObjectivesOutputable))
+        }
+        return nil
+    }
     res["region"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetStringValue()
         if err != nil {
@@ -373,6 +385,11 @@ func (m *ApiMatchDetail) GetPlatform()(*string) {
 func (m *ApiMatchDetail) GetPublishStatus()(*string) {
     return m.publishStatus
 }
+// GetReachedObjectives gets the reachedObjectives property value. The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+// returns a ReachedObjectivesOutputable when successful
+func (m *ApiMatchDetail) GetReachedObjectives()(ReachedObjectivesOutputable) {
+    return m.reachedObjectives
+}
 // GetRegion gets the region property value. The region property
 // returns a *string when successful
 func (m *ApiMatchDetail) GetRegion()(*string) {
@@ -500,6 +517,12 @@ func (m *ApiMatchDetail) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
         }
     }
     {
+        err := writer.WriteObjectValue("reachedObjectives", m.GetReachedObjectives())
+        if err != nil {
+            return err
+        }
+    }
+    {
         err := writer.WriteStringValue("region", m.GetRegion())
         if err != nil {
             return err
@@ -606,6 +629,10 @@ func (m *ApiMatchDetail) SetPlatform(value *string)() {
 func (m *ApiMatchDetail) SetPublishStatus(value *string)() {
     m.publishStatus = value
 }
+// SetReachedObjectives sets the reachedObjectives property value. The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+func (m *ApiMatchDetail) SetReachedObjectives(value ReachedObjectivesOutputable)() {
+    m.reachedObjectives = value
+}
 // SetRegion sets the region property value. The region property
 func (m *ApiMatchDetail) SetRegion(value *string)() {
     m.region = value
@@ -654,6 +681,7 @@ type ApiMatchDetailable interface {
     GetMatchType()(*string)
     GetPlatform()(*string)
     GetPublishStatus()(*string)
+    GetReachedObjectives()(ReachedObjectivesOutputable)
     GetRegion()(*string)
     GetScheduledAt()(*string)
     GetSelectedMaps()([]string)
@@ -676,6 +704,7 @@ type ApiMatchDetailable interface {
     SetMatchType(value *string)()
     SetPlatform(value *string)()
     SetPublishStatus(value *string)()
+    SetReachedObjectives(value ReachedObjectivesOutputable)()
     SetRegion(value *string)()
     SetScheduledAt(value *string)()
     SetSelectedMaps(value []string)()

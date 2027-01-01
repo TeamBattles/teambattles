@@ -1,5 +1,6 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
+import './api_user_stats_objective_counts.dart';
 
 /// auto generated
 /// API-safe aggregate user stats.
@@ -16,6 +17,8 @@ class ApiUserStats implements Parsable {
     int? losses;
     ///  The matchesPlayed property
     int? matchesPlayed;
+    ///  How often each match objective has earned this player XP, keyed by objective ID. Empty if none has.
+    ApiUserStatsObjectiveCounts? objectiveCounts;
     ///  User ID these stats belong to.
     String? userId;
     ///  The winRate property
@@ -37,6 +40,7 @@ class ApiUserStats implements Parsable {
         deserializerMap['experience'] = (node) => experience = node.getDoubleValue();
         deserializerMap['losses'] = (node) => losses = node.getIntValue();
         deserializerMap['matchesPlayed'] = (node) => matchesPlayed = node.getIntValue();
+        deserializerMap['objectiveCounts'] = (node) => objectiveCounts = node.getObjectValue<ApiUserStatsObjectiveCounts>(ApiUserStatsObjectiveCounts.createFromDiscriminatorValue);
         deserializerMap['userId'] = (node) => userId = node.getStringValue();
         deserializerMap['winRate'] = (node) => winRate = node.getDoubleValue();
         deserializerMap['wins'] = (node) => wins = node.getIntValue();
@@ -52,6 +56,7 @@ class ApiUserStats implements Parsable {
         writer.writeDoubleValue('experience', experience);
         writer.writeIntValue('losses', losses);
         writer.writeIntValue('matchesPlayed', matchesPlayed);
+        writer.writeObjectValue<ApiUserStatsObjectiveCounts>('objectiveCounts', objectiveCounts);
         writer.writeStringValue('userId', userId);
         writer.writeDoubleValue('winRate', winRate);
         writer.writeIntValue('wins', wins);

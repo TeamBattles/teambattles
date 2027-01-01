@@ -10,6 +10,9 @@ module TeamBattlesSdk
             class LeagueRules
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
+                # Game rules document for the league + game, or null if unset.
+                @rules
+                ## 
                 # Response generation time (ISO 8601).
                 @timestamp
                 ## 
@@ -27,8 +30,24 @@ module TeamBattlesSdk
                 ## 
                 def get_field_deserializers()
                     return {
+                        "rules" => lambda {|n| @rules = n.get_object_value(lambda {|pn| TeamBattlesSdk::Generated::Models::LeagueGameRules.create_from_discriminator_value(pn) }) },
                         "timestamp" => lambda {|n| @timestamp = n.get_string_value() },
                     }
+                end
+                ## 
+                ## Gets the rules property value. Game rules document for the league + game, or null if unset.
+                ## @return a league_game_rules
+                ## 
+                def rules
+                    return @rules
+                end
+                ## 
+                ## Sets the rules property value. Game rules document for the league + game, or null if unset.
+                ## @param value Value to set for the rules property.
+                ## @return a void
+                ## 
+                def rules=(value)
+                    @rules = value
                 end
                 ## 
                 ## Serializes information the current object
@@ -37,6 +56,7 @@ module TeamBattlesSdk
                 ## 
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
+                    writer.write_object_value("rules", @rules)
                     writer.write_string_value("timestamp", @timestamp)
                 end
                 ## 

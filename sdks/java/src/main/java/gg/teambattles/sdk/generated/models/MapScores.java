@@ -12,6 +12,10 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class MapScores implements Parsable {
     /**
+     * What was reported about the match objectives with the last score. Null without a report and once the match is over: the match itself then has the confirmed ones in reachedObjectives.
+     */
+    private ReportedObjectives reportedObjectives;
+    /**
      * The scores property
      */
     private java.util.List<MapScoreItem> scores;
@@ -39,11 +43,20 @@ public class MapScores implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
+        deserializerMap.put("reportedObjectives", (n) -> { this.setReportedObjectives(n.getObjectValue(ReportedObjectives::createFromDiscriminatorValue)); });
         deserializerMap.put("scores", (n) -> { this.setScores(n.getCollectionOfObjectValues(MapScoreItem::createFromDiscriminatorValue)); });
         deserializerMap.put("seriesScore", (n) -> { this.setSeriesScore(n.getObjectValue(MapScoresSeriesScore::createFromDiscriminatorValue)); });
         deserializerMap.put("timestamp", (n) -> { this.setTimestamp(n.getStringValue()); });
         return deserializerMap;
+    }
+    /**
+     * Gets the reportedObjectives property value. What was reported about the match objectives with the last score. Null without a report and once the match is over: the match itself then has the confirmed ones in reachedObjectives.
+     * @return a {@link ReportedObjectives}
+     */
+    @jakarta.annotation.Nullable
+    public ReportedObjectives getReportedObjectives() {
+        return this.reportedObjectives;
     }
     /**
      * Gets the scores property value. The scores property
@@ -75,9 +88,17 @@ public class MapScores implements Parsable {
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
+        writer.writeObjectValue("reportedObjectives", this.getReportedObjectives());
         writer.writeCollectionOfObjectValues("scores", this.getScores());
         writer.writeObjectValue("seriesScore", this.getSeriesScore());
         writer.writeStringValue("timestamp", this.getTimestamp());
+    }
+    /**
+     * Sets the reportedObjectives property value. What was reported about the match objectives with the last score. Null without a report and once the match is over: the match itself then has the confirmed ones in reachedObjectives.
+     * @param value Value to set for the reportedObjectives property.
+     */
+    public void setReportedObjectives(@jakarta.annotation.Nullable final ReportedObjectives value) {
+        this.reportedObjectives = value;
     }
     /**
      * Sets the scores property value. The scores property

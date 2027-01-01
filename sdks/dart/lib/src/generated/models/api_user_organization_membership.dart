@@ -1,6 +1,5 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
-import './api_user_organization_membership_joined_at.dart';
 import './profile_visibility.dart';
 
 /// auto generated
@@ -10,8 +9,8 @@ class ApiUserOrganizationMembership implements Parsable {
     String? avatarUrl;
     ///  Organization ID.
     String? id;
-    ///  The joinedAt property
-    ApiUserOrganizationMembershipJoinedAt? joinedAt;
+    ///  ISO 8601 timestamp.
+    String? joinedAt;
     ///  Organization name.
     String? name;
     ///  The role property
@@ -33,7 +32,7 @@ class ApiUserOrganizationMembership implements Parsable {
         var deserializerMap = <String, void Function(ParseNode)>{};
         deserializerMap['avatarUrl'] = (node) => avatarUrl = node.getStringValue();
         deserializerMap['id'] = (node) => id = node.getStringValue();
-        deserializerMap['joinedAt'] = (node) => joinedAt = node.getObjectValue<ApiUserOrganizationMembershipJoinedAt>(ApiUserOrganizationMembershipJoinedAt.createFromDiscriminatorValue);
+        deserializerMap['joinedAt'] = (node) => joinedAt = node.getStringValue();
         deserializerMap['name'] = (node) => name = node.getStringValue();
         deserializerMap['role'] = (node) => role = node.getStringValue();
         deserializerMap['slug'] = (node) => slug = node.getStringValue();
@@ -47,7 +46,7 @@ class ApiUserOrganizationMembership implements Parsable {
     void serialize(SerializationWriter writer) {
         writer.writeStringValue('avatarUrl', avatarUrl);
         writer.writeStringValue('id', id);
-        writer.writeObjectValue<ApiUserOrganizationMembershipJoinedAt>('joinedAt', joinedAt);
+        writer.writeStringValue('joinedAt', joinedAt);
         writer.writeStringValue('name', name);
         writer.writeStringValue('role', role);
         writer.writeStringValue('slug', slug);

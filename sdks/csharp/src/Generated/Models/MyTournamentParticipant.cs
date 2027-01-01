@@ -31,7 +31,7 @@ namespace TeamBattles.Sdk.Models
         public double? RegisteredAt { get; set; }
         /// <summary>Assigned seed, once seeding has run.</summary>
         public int? Seed { get; set; }
-        /// <summary>State of a team&apos;s entry. PENDING is an unreviewed application; REMOVED and DISQUALIFIED are organizer actions, WITHDRAWN is the team&apos;s own.</summary>
+        /// <summary>State of a team&apos;s entry. PENDING is an unreviewed application. REMOVED is an organizer&apos;s action and WITHDRAWN the team&apos;s own. DISQUALIFIED is a team that an organizer disqualified. It is also what becomes of a team in the bracket that is removed, withdraws or is closed. Older tournaments can have REMOVED and WITHDRAWN teams in the bracket.</summary>
         public global::TeamBattles.Sdk.Models.TournamentParticipantStatus? Status { get; set; }
         /// <summary>Team avatar URL.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

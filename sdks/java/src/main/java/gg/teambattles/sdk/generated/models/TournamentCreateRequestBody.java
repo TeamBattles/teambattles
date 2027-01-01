@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * A new tournament. Fields this schema does not list are IGNORED rather than rejected, so a misspelled key silently does nothing - this matters most inside `defaultMatchConfig`, where a dropped key would produce a tournament whose matches cannot be generated.
+ * A new tournament. Fields this schema does not list are IGNORED rather than rejected, so a misspelled optional key silently does nothing.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsable {
@@ -53,7 +53,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
      */
     private Boolean freeAgentsEnabled;
     /**
-     * Game ID.
+     * Game ID. A game that does not exist or is not active answers 404 error_game_not_found.
      */
     private String gameId;
     /**
@@ -81,7 +81,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
      */
     private Integer maxParticipants;
     /**
-     * The minParticipants property
+     * The tournament cannot start with fewer teams. Not above `maxParticipants`, or the request answers 400 error_invalid_input.
      */
     private Integer minParticipants;
     /**
@@ -89,7 +89,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
      */
     private String name;
     /**
-     * Game playlist ID.
+     * The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
      */
     private String playlistId;
     /**
@@ -141,7 +141,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
      */
     private Integer startsAt;
     /**
-     * Players per side.
+     * Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
      */
     private Integer teamSize;
     /**
@@ -287,7 +287,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
         return this.freeAgentsEnabled;
     }
     /**
-     * Gets the gameId property value. Game ID.
+     * Gets the gameId property value. Game ID. A game that does not exist or is not active answers 404 error_game_not_found.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -343,7 +343,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
         return this.maxParticipants;
     }
     /**
-     * Gets the minParticipants property value. The minParticipants property
+     * Gets the minParticipants property value. The tournament cannot start with fewer teams. Not above `maxParticipants`, or the request answers 400 error_invalid_input.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -359,7 +359,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
         return this.name;
     }
     /**
-     * Gets the playlistId property value. Game playlist ID.
+     * Gets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -463,7 +463,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
         return this.startsAt;
     }
     /**
-     * Gets the teamSize property value. Players per side.
+     * Gets the teamSize property value. Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -590,7 +590,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
         this.freeAgentsEnabled = value;
     }
     /**
-     * Sets the gameId property value. Game ID.
+     * Sets the gameId property value. Game ID. A game that does not exist or is not active answers 404 error_game_not_found.
      * @param value Value to set for the gameId property.
      */
     public void setGameId(@jakarta.annotation.Nullable final String value) {
@@ -639,7 +639,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
         this.maxParticipants = value;
     }
     /**
-     * Sets the minParticipants property value. The minParticipants property
+     * Sets the minParticipants property value. The tournament cannot start with fewer teams. Not above `maxParticipants`, or the request answers 400 error_invalid_input.
      * @param value Value to set for the minParticipants property.
      */
     public void setMinParticipants(@jakarta.annotation.Nullable final Integer value) {
@@ -653,7 +653,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
         this.name = value;
     }
     /**
-     * Sets the playlistId property value. Game playlist ID.
+     * Sets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
      * @param value Value to set for the playlistId property.
      */
     public void setPlaylistId(@jakarta.annotation.Nullable final String value) {
@@ -744,7 +744,7 @@ public class TournamentCreateRequestBody implements AdditionalDataHolder, Parsab
         this.startsAt = value;
     }
     /**
-     * Sets the teamSize property value. Players per side.
+     * Sets the teamSize property value. Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
      * @param value Value to set for the teamSize property.
      */
     public void setTeamSize(@jakarta.annotation.Nullable final Integer value) {

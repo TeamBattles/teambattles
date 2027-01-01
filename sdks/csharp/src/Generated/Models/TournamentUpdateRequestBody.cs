@@ -27,6 +27,14 @@ namespace TeamBattles.Sdk.Models
         public int? CheckInOpensMinutesBefore { get; set; }
         /// <summary>The checkInRequired property</summary>
         public bool? CheckInRequired { get; set; }
+        /// <summary>Fields to empty. A field that you leave out keeps its value, so name it here to remove it. Do not send a value for the same field, or the request answers 400 error_invalid_input. `startsAt` cannot be emptied while `checkInRequired` is true or once the tournament has started. To empty `prizeBreakdown`, `sponsorTags` or `socialLinks`, send an empty array or object instead.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::TeamBattles.Sdk.Models.TournamentClearableField?>? Clear { get; set; }
+#nullable restore
+#else
+        public List<global::TeamBattles.Sdk.Models.TournamentClearableField?> Clear { get; set; }
+#endif
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -47,7 +55,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public global::TeamBattles.Sdk.Models.TournamentFormatConfig FormatConfig { get; set; }
 #endif
-        /// <summary>Game ID.</summary>
+        /// <summary>Game ID. The match settings of the tournament cannot be changed, so another game must have its team size, game mode, map selection type, maps and options. If not, the request answers 400 with the same codes as creating a tournament, or 404 error_game_not_found if that game does not exist or is not active. A playlist belongs to one game, so the tournament loses the one it has, unless you send `playlistId` with one of the new game.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? GameId { get; set; }
@@ -65,7 +73,7 @@ namespace TeamBattles.Sdk.Models
 #endif
         /// <summary>Re-checked against the format entrant ceiling AND the host plan&apos;s participant limit whenever it or `format` changes.</summary>
         public int? MaxParticipants { get; set; }
-        /// <summary>The minParticipants property</summary>
+        /// <summary>Not above `maxParticipants`. Checked when either of the two changes, together with changes that still wait for review. Otherwise the request answers 400 error_invalid_input.</summary>
         public int? MinParticipants { get; set; }
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -75,7 +83,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Game playlist ID.</summary>
+        /// <summary>The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PlaylistId { get; set; }
@@ -141,7 +149,7 @@ namespace TeamBattles.Sdk.Models
 #endif
         /// <summary>Unix ms.</summary>
         public int? StartsAt { get; set; }
-        /// <summary>The teamSize property</summary>
+        /// <summary>Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.</summary>
         public int? TeamSize { get; set; }
         /// <summary>The visibility property</summary>
         public global::TeamBattles.Sdk.Models.TournamentUpdateRequestBody_visibility? Visibility { get; set; }
@@ -173,6 +181,7 @@ namespace TeamBattles.Sdk.Models
                 { "bannerStorageId", n => { BannerStorageId = n.GetStringValue(); } },
                 { "checkInOpensMinutesBefore", n => { CheckInOpensMinutesBefore = n.GetIntValue(); } },
                 { "checkInRequired", n => { CheckInRequired = n.GetBoolValue(); } },
+                { "clear", n => { Clear = n.GetCollectionOfEnumValues<global::TeamBattles.Sdk.Models.TournamentClearableField>()?.AsList(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "endsAt", n => { EndsAt = n.GetIntValue(); } },
                 { "format", n => { Format = n.GetEnumValue<global::TeamBattles.Sdk.Models.TournamentUpdateRequestBody_format>(); } },
@@ -208,6 +217,7 @@ namespace TeamBattles.Sdk.Models
             writer.WriteStringValue("bannerStorageId", BannerStorageId);
             writer.WriteIntValue("checkInOpensMinutesBefore", CheckInOpensMinutesBefore);
             writer.WriteBoolValue("checkInRequired", CheckInRequired);
+            writer.WriteCollectionOfEnumValues<global::TeamBattles.Sdk.Models.TournamentClearableField>("clear", Clear);
             writer.WriteStringValue("description", Description);
             writer.WriteIntValue("endsAt", EndsAt);
             writer.WriteEnumValue<global::TeamBattles.Sdk.Models.TournamentUpdateRequestBody_format>("format", Format);

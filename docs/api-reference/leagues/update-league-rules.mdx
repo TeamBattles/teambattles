@@ -13,7 +13,7 @@ openapi: "POST /leagues/{identifier}/rules/update"
 
 ## Fields
 
-Only `gameId` is required. Fields you leave out keep their value. The game must be turned on in the league. `gameId` is the `convexId` of the game in [List Games](/api-reference/games/list).
+Only `gameId` is required. Fields you leave out keep their value. Send `null` to remove `maxChallengesPerTeamPerSeason`, `maxPendingChallengesTotal`, `challengeCooldownMinutes`, or `rosterChangeWindowTime`, and an empty list to remove `rosterChangeWindowDays`. The game must be turned on in the league. Take the `gameId` from [List Games](/api-reference/games/list).
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -21,24 +21,28 @@ Only `gameId` is required. Fields you leave out keep their value. The game must 
 | `allowedMapIds` | string[] | Maps that can be played |
 | `matchFormat` | string | Series length, `BEST_OF_1` to `BEST_OF_9` |
 | `teamSize` | object | Players per team, as `{ min, max }` |
-| `forceCompetitive` | boolean | Allow only the `COMPETITIVE` map selection |
-| `allowedDays` | string[] | Days matches can be played on, `MON` to `SUN` |
-| `blockedDays` | string[] | Dates without matches, as `YYYY-MM-DD` |
-| `allowedTimeRange` | object | Time of day for matches, as `{ start, end }` in 24-hour `HH:MM` |
+| `forceCompetitive` | boolean | Allow only the `COMPETITIVE` map selection. Has no effect in a game that doesn't have it, such as League of Legends |
+| `allowedDays` | string[] | Days matches can be planned for, `MON` to `SUN` |
+| `blockedDays` | string[] | Dates no match can be planned for, as `YYYY-MM-DD` |
+| `allowedTimeRange` | object | Time of day matches can be planned for, as `{ start, end }` in 24-hour `HH:MM`. Hours over midnight belong to the day they start on in `allowedDays` |
 | `timezone` | string | Time zone for days and times, such as `America/New_York`. Without one, UTC is used |
 | `challengesEnabled` | boolean | Teams can challenge each other |
 | `maxChallengesPerTeamPerSeason` | number | Challenges a team can send in a season |
 | `maxPendingChallengesPerOpponent` | number | Open challenges a team can have against one opponent |
 | `maxPendingChallengesTotal` | number | Open challenges a team can have in total |
-| `challengeCooldownMinutes` | number | Wait between two challenges of a team |
-| `maxPointsMatchesPerPairPer24h` | number | Matches for points between the same two teams in 24 hours |
+| `challengeCooldownMinutes` | number | Wait between two challenges that a team sends. A draft counts from when it is published |
+| `maxPointsMatchesPerPairPer24h` | number | Matches for points between the same two teams in 24 hours. Further ones earn no points. The `matchupCooldownHours` of the [points config](/api-reference/leagues/update-league-points-config) applies as well |
 | `wagersAllowed` | boolean | Matches can have a wager |
 | `minWagerAmount`, `maxWagerAmount` | number | Smallest and largest wager |
 | `minRosterSize`, `maxRosterSize` | number | Smallest and largest team roster |
-| `rosterLockEnabled` | boolean | Rosters can only change inside the change window |
+| `rosterLockEnabled` | boolean | Rosters can only change inside the change window. Without days and hours, the lock has no effect |
 | `rosterChangeWindowDays` | string[] | Days rosters can change, `MON` to `SUN` |
-| `rosterChangeWindowTime` | object | Time of day rosters can change, as `{ start, end }` |
+| `rosterChangeWindowTime` | object | Time of day rosters can change, as `{ start, end }` in 24-hour `HH:MM`. Hours over midnight belong to the day they start on |
 | `maxRosterChangesPerWeek` | number | Roster changes a team can make in a week |
+
+Turning a roster lock off needs the Premium plan. So does changing its days or hours so that rosters can change for longer than before. Without the plan you get `403 error_feature_locked`.
+
+Without the plan, other days, hours, or another `timezone` for a saved roster lock don't count right away. The ones before still hold until they have come around once more. `rosterChangeWindowFrom` in the response says when the new ones start to count, and is `null` if they count already.
 
 ## Example body
 

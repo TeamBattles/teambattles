@@ -37,7 +37,7 @@ public class WithMapIndexItemRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/game/matches/{matchId}/scores/{mapIndex}", rawUrl);
     }
     /**
-     * Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+     * Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. A map needs a winner: equal scores are refused with error_score_is_level. Requires the game.scores:write permission.
      * @param body Request body for submitting a single map&apos;s score (mapIndex comes from the path).
      * @return a {@link GameSingleMapScoreResponse}
      * @throws Error When receiving a 400 status code
@@ -50,7 +50,7 @@ public class WithMapIndexItemRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+     * Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. A map needs a winner: equal scores are refused with error_score_is_level. Requires the game.scores:write permission.
      * @param body Request body for submitting a single map&apos;s score (mapIndex comes from the path).
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link GameSingleMapScoreResponse}
@@ -71,7 +71,7 @@ public class WithMapIndexItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, GameSingleMapScoreResponse::createFromDiscriminatorValue);
     }
     /**
-     * Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+     * Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. A map needs a winner: equal scores are refused with error_score_is_level. Requires the game.scores:write permission.
      * @param body Request body for submitting a single map&apos;s score (mapIndex comes from the path).
      * @return a {@link RequestInformation}
      */
@@ -80,7 +80,7 @@ public class WithMapIndexItemRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+     * Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. A map needs a winner: equal scores are refused with error_score_is_level. Requires the game.scores:write permission.
      * @param body Request body for submitting a single map&apos;s score (mapIndex comes from the path).
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

@@ -22,13 +22,13 @@ module TeamBattlesSdk
                 # Team name (1-50 characters).
                 @name
                 ## 
-                # Owning organization ID. The owner must manage it.
+                # Owning organization ID. The owner must manage it, and it must not be disabled.
                 @organization_id
                 ## 
                 # Optional platform.
                 @platform
                 ## 
-                # Game playlist ID.
+                # The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. It must be a playlist of the team's game.
                 @playlist_id
                 ## 
                 # Optional region.
@@ -129,14 +129,14 @@ module TeamBattlesSdk
                     @name = value
                 end
                 ## 
-                ## Gets the organizationId property value. Owning organization ID. The owner must manage it.
+                ## Gets the organizationId property value. Owning organization ID. The owner must manage it, and it must not be disabled.
                 ## @return a string
                 ## 
                 def organization_id
                     return @organization_id
                 end
                 ## 
-                ## Sets the organizationId property value. Owning organization ID. The owner must manage it.
+                ## Sets the organizationId property value. Owning organization ID. The owner must manage it, and it must not be disabled.
                 ## @param value Value to set for the organizationId property.
                 ## @return a void
                 ## 
@@ -159,14 +159,14 @@ module TeamBattlesSdk
                     @platform = value
                 end
                 ## 
-                ## Gets the playlistId property value. Game playlist ID.
+                ## Gets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. It must be a playlist of the team's game.
                 ## @return a string
                 ## 
                 def playlist_id
                     return @playlist_id
                 end
                 ## 
-                ## Sets the playlistId property value. Game playlist ID.
+                ## Sets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. It must be a playlist of the team's game.
                 ## @param value Value to set for the playlistId property.
                 ## @return a void
                 ## 

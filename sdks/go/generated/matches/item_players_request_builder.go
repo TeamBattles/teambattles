@@ -33,7 +33,7 @@ func NewItemPlayersRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee26
     urlParams["request-raw-url"] = rawUrl
     return NewItemPlayersRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Get returns participant-gated player rows for a match, including roster type and attendance state. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
+// Get returns the line-ups of a match with roster type and attendance. Open to everybody who can read the match itself with GET /matches/{matchId}. Until the match has an opponent, only the side that made it reads them: the active members of its team and the owner of its organization, and not a team that was challenged. Everybody else receives 403 error_not_match_participant. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
 // returns a ApiMatchPlayersResponseable when successful
 // returns a ErrorEscaped error when the service returns a 401 status code
 // returns a ErrorEscaped error when the service returns a 403 status code
@@ -61,7 +61,7 @@ func (m *ItemPlayersRequestBuilder) Get(ctx context.Context, requestConfiguratio
     }
     return res.(i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.ApiMatchPlayersResponseable), nil
 }
-// ToGetRequestInformation returns participant-gated player rows for a match, including roster type and attendance state. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
+// ToGetRequestInformation returns the line-ups of a match with roster type and attendance. Open to everybody who can read the match itself with GET /matches/{matchId}. Until the match has an opponent, only the side that made it reads them: the active members of its team and the owner of its organization, and not a team that was challenged. Everybody else receives 403 error_not_match_participant. Requires one of matches.user_matches:read, matches.team_matches:read, or matches.org_matches:read.
 // returns a *RequestInformation when successful
 func (m *ItemPlayersRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ItemPlayersRequestBuilderGetRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

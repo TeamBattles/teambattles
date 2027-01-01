@@ -6,6 +6,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
     from .game_single_map_score_body_player_stats import GameSingleMapScoreBody_playerStats
+    from .reached_objectives_input import ReachedObjectivesInput
 
 @dataclass
 class GameSingleMapScoreBody(AdditionalDataHolder, Parsable):
@@ -23,7 +24,9 @@ class GameSingleMapScoreBody(AdditionalDataHolder, Parsable):
     opponent_team_score: Optional[int] = None
     # Optional per-player stats keyed by user ID.
     player_stats: Optional[GameSingleMapScoreBody_playerStats] = None
-    # Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side.
+    # Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+    reached_objectives: Optional[ReachedObjectivesInput] = None
+    # Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side. Send an ID within an hour after the upload.
     screenshot_storage_ids: Optional[list[str]] = None
     # Optional external screenshot URLs supporting the reported score. Each must be a public https URL. Prefer screenshotStorageIds (validated blobs) where possible.
     screenshot_urls: Optional[list[str]] = None
@@ -45,14 +48,17 @@ class GameSingleMapScoreBody(AdditionalDataHolder, Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         from .game_single_map_score_body_player_stats import GameSingleMapScoreBody_playerStats
+        from .reached_objectives_input import ReachedObjectivesInput
 
         from .game_single_map_score_body_player_stats import GameSingleMapScoreBody_playerStats
+        from .reached_objectives_input import ReachedObjectivesInput
 
         fields: dict[str, Callable[[Any], None]] = {
             "creatorTeamScore": lambda n : setattr(self, 'creator_team_score', n.get_int_value()),
             "mapId": lambda n : setattr(self, 'map_id', n.get_str_value()),
             "opponentTeamScore": lambda n : setattr(self, 'opponent_team_score', n.get_int_value()),
             "playerStats": lambda n : setattr(self, 'player_stats', n.get_object_value(GameSingleMapScoreBody_playerStats)),
+            "reachedObjectives": lambda n : setattr(self, 'reached_objectives', n.get_object_value(ReachedObjectivesInput)),
             "screenshotStorageIds": lambda n : setattr(self, 'screenshot_storage_ids', n.get_collection_of_primitive_values(str)),
             "screenshotUrls": lambda n : setattr(self, 'screenshot_urls', n.get_collection_of_primitive_values(str)),
         }
@@ -70,6 +76,7 @@ class GameSingleMapScoreBody(AdditionalDataHolder, Parsable):
         writer.write_str_value("mapId", self.map_id)
         writer.write_int_value("opponentTeamScore", self.opponent_team_score)
         writer.write_object_value("playerStats", self.player_stats)
+        writer.write_object_value("reachedObjectives", self.reached_objectives)
         writer.write_collection_of_primitive_values("screenshotStorageIds", self.screenshot_storage_ids)
         writer.write_collection_of_primitive_values("screenshotUrls", self.screenshot_urls)
         writer.write_additional_data_value(self.additional_data)

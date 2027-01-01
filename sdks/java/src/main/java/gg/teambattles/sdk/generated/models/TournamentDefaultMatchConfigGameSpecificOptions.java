@@ -7,6 +7,9 @@ import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+/**
+ * Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
+ */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class TournamentDefaultMatchConfigGameSpecificOptions implements AdditionalDataHolder, Parsable {
     /**

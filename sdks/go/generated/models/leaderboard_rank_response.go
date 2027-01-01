@@ -14,95 +14,11 @@ type LeaderboardRankResponse struct {
     // Resolved entity ID.
     id *string
     // The rank property
-    rank LeaderboardRankResponse_LeaderboardRankResponse_rankable
+    rank *int32
     // Supported leaderboard sort field.
     sortBy *LeaderboardSortBy
     // The timestamp property
     timestamp *string
-}
-// LeaderboardRankResponse_LeaderboardRankResponse_rank composed type wrapper for classes int32, LeaderboardRankResponse_rankMember1able
-type LeaderboardRankResponse_LeaderboardRankResponse_rank struct {
-    // Composed type representation for type int32
-    integer *int32
-    // Composed type representation for type LeaderboardRankResponse_rankMember1able
-    leaderboardRankResponse_rankMember1 LeaderboardRankResponse_rankMember1able
-}
-// NewLeaderboardRankResponse_LeaderboardRankResponse_rank instantiates a new LeaderboardRankResponse_LeaderboardRankResponse_rank and sets the default values.
-func NewLeaderboardRankResponse_LeaderboardRankResponse_rank()(*LeaderboardRankResponse_LeaderboardRankResponse_rank) {
-    m := &LeaderboardRankResponse_LeaderboardRankResponse_rank{
-    }
-    return m
-}
-// CreateLeaderboardRankResponse_LeaderboardRankResponse_rankFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateLeaderboardRankResponse_LeaderboardRankResponse_rankFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewLeaderboardRankResponse_LeaderboardRankResponse_rank()
-    if parseNode != nil {
-        if val, err := parseNode.GetInt32Value(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetInteger(val)
-        } else if val, err := parseNode.GetObjectValue(CreateLeaderboardRankResponse_rankMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(LeaderboardRankResponse_rankMember1able); ok {
-                result.SetLeaderboardRankResponseRankMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *LeaderboardRankResponse_LeaderboardRankResponse_rank) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetInteger gets the integer property value. Composed type representation for type int32
-// returns a *int32 when successful
-func (m *LeaderboardRankResponse_LeaderboardRankResponse_rank) GetInteger()(*int32) {
-    return m.integer
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *LeaderboardRankResponse_LeaderboardRankResponse_rank) GetIsComposedType()(bool) {
-    return true
-}
-// GetLeaderboardRankResponseRankMember1 gets the LeaderboardRankResponse_rankMember1 property value. Composed type representation for type LeaderboardRankResponse_rankMember1able
-// returns a LeaderboardRankResponse_rankMember1able when successful
-func (m *LeaderboardRankResponse_LeaderboardRankResponse_rank) GetLeaderboardRankResponseRankMember1()(LeaderboardRankResponse_rankMember1able) {
-    return m.leaderboardRankResponse_rankMember1
-}
-// Serialize serializes information the current object
-func (m *LeaderboardRankResponse_LeaderboardRankResponse_rank) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetInteger() != nil {
-        err := writer.WriteInt32Value("", m.GetInteger())
-        if err != nil {
-            return err
-        }
-    } else if m.GetLeaderboardRankResponseRankMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetLeaderboardRankResponseRankMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetInteger sets the integer property value. Composed type representation for type int32
-func (m *LeaderboardRankResponse_LeaderboardRankResponse_rank) SetInteger(value *int32)() {
-    m.integer = value
-}
-// SetLeaderboardRankResponseRankMember1 sets the LeaderboardRankResponse_rankMember1 property value. Composed type representation for type LeaderboardRankResponse_rankMember1able
-func (m *LeaderboardRankResponse_LeaderboardRankResponse_rank) SetLeaderboardRankResponseRankMember1(value LeaderboardRankResponse_rankMember1able)() {
-    m.leaderboardRankResponse_rankMember1 = value
-}
-type LeaderboardRankResponse_LeaderboardRankResponse_rankable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetInteger()(*int32)
-    GetLeaderboardRankResponseRankMember1()(LeaderboardRankResponse_rankMember1able)
-    SetInteger(value *int32)()
-    SetLeaderboardRankResponseRankMember1(value LeaderboardRankResponse_rankMember1able)()
 }
 // NewLeaderboardRankResponse instantiates a new LeaderboardRankResponse and sets the default values.
 func NewLeaderboardRankResponse()(*LeaderboardRankResponse) {
@@ -140,12 +56,12 @@ func (m *LeaderboardRankResponse) GetFieldDeserializers()(map[string]func(i878a8
         return nil
     }
     res["rank"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateLeaderboardRankResponse_LeaderboardRankResponse_rankFromDiscriminatorValue)
+        val, err := n.GetInt32Value()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetRank(val.(LeaderboardRankResponse_LeaderboardRankResponse_rankable))
+            m.SetRank(val)
         }
         return nil
     }
@@ -182,8 +98,8 @@ func (m *LeaderboardRankResponse) GetId()(*string) {
     return m.id
 }
 // GetRank gets the rank property value. The rank property
-// returns a LeaderboardRankResponse_LeaderboardRankResponse_rankable when successful
-func (m *LeaderboardRankResponse) GetRank()(LeaderboardRankResponse_LeaderboardRankResponse_rankable) {
+// returns a *int32 when successful
+func (m *LeaderboardRankResponse) GetRank()(*int32) {
     return m.rank
 }
 // GetSortBy gets the sortBy property value. Supported leaderboard sort field.
@@ -211,7 +127,7 @@ func (m *LeaderboardRankResponse) Serialize(writer i878a80d2330e89d26896388a3f48
         }
     }
     {
-        err := writer.WriteObjectValue("rank", m.GetRank())
+        err := writer.WriteInt32Value("rank", m.GetRank())
         if err != nil {
             return err
         }
@@ -240,7 +156,7 @@ func (m *LeaderboardRankResponse) SetId(value *string)() {
     m.id = value
 }
 // SetRank sets the rank property value. The rank property
-func (m *LeaderboardRankResponse) SetRank(value LeaderboardRankResponse_LeaderboardRankResponse_rankable)() {
+func (m *LeaderboardRankResponse) SetRank(value *int32)() {
     m.rank = value
 }
 // SetSortBy sets the sortBy property value. Supported leaderboard sort field.
@@ -255,12 +171,12 @@ type LeaderboardRankResponseable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetGameSlug()(*string)
     GetId()(*string)
-    GetRank()(LeaderboardRankResponse_LeaderboardRankResponse_rankable)
+    GetRank()(*int32)
     GetSortBy()(*LeaderboardSortBy)
     GetTimestamp()(*string)
     SetGameSlug(value *string)()
     SetId(value *string)()
-    SetRank(value LeaderboardRankResponse_LeaderboardRankResponse_rankable)()
+    SetRank(value *int32)()
     SetSortBy(value *LeaderboardSortBy)()
     SetTimestamp(value *string)()
 }

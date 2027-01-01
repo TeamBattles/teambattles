@@ -8,6 +8,9 @@ module TeamBattlesSdk
             class RuleWriteResponse
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
+                # When the saved roster change window starts to count (ISO 8601). Null if it counts already. Without the Premium plan of the league's owner, other days or hours count only after the ones before have come around once more.
+                @roster_change_window_from
+                ## 
                 # The rulesId property
                 @rules_id
                 ## 
@@ -31,10 +34,26 @@ module TeamBattlesSdk
                 ## 
                 def get_field_deserializers()
                     return {
+                        "rosterChangeWindowFrom" => lambda {|n| @roster_change_window_from = n.get_string_value() },
                         "rulesId" => lambda {|n| @rules_id = n.get_string_value() },
                         "success" => lambda {|n| @success = n.get_boolean_value() },
                         "timestamp" => lambda {|n| @timestamp = n.get_string_value() },
                     }
+                end
+                ## 
+                ## Gets the rosterChangeWindowFrom property value. When the saved roster change window starts to count (ISO 8601). Null if it counts already. Without the Premium plan of the league's owner, other days or hours count only after the ones before have come around once more.
+                ## @return a string
+                ## 
+                def roster_change_window_from
+                    return @roster_change_window_from
+                end
+                ## 
+                ## Sets the rosterChangeWindowFrom property value. When the saved roster change window starts to count (ISO 8601). Null if it counts already. Without the Premium plan of the league's owner, other days or hours count only after the ones before have come around once more.
+                ## @param value Value to set for the rosterChangeWindowFrom property.
+                ## @return a void
+                ## 
+                def roster_change_window_from=(value)
+                    @roster_change_window_from = value
                 end
                 ## 
                 ## Gets the rulesId property value. The rulesId property
@@ -58,6 +77,7 @@ module TeamBattlesSdk
                 ## 
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
+                    writer.write_string_value("rosterChangeWindowFrom", @roster_change_window_from)
                     writer.write_string_value("rulesId", @rules_id)
                     writer.write_boolean_value("success", @success)
                     writer.write_string_value("timestamp", @timestamp)

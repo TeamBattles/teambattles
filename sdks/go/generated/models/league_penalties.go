@@ -9,11 +9,11 @@ import (
 
 // LeaguePenalties penalties and cooldowns for a league.
 type LeaguePenalties struct {
-    // Enriched member cooldown records (empty when type is penalties).
+    // Enriched member cooldown records (empty when type is penalties). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the cooldown as Platform Staff.
     cooldowns []LeaguePenalties_cooldownsable
     // Combined number of penalties and cooldowns returned.
     count *int32
-    // Enriched penalty records (empty when type is cooldowns).
+    // Enriched penalty records (empty when type is cooldowns). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the penalty as Platform Staff.
     penalties []LeaguePenalties_penaltiesable
     // Response generation time (ISO 8601).
     timestamp *string
@@ -29,7 +29,7 @@ func NewLeaguePenalties()(*LeaguePenalties) {
 func CreateLeaguePenaltiesFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
     return NewLeaguePenalties(), nil
 }
-// GetCooldowns gets the cooldowns property value. Enriched member cooldown records (empty when type is penalties).
+// GetCooldowns gets the cooldowns property value. Enriched member cooldown records (empty when type is penalties). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the cooldown as Platform Staff.
 // returns a []LeaguePenalties_cooldownsable when successful
 func (m *LeaguePenalties) GetCooldowns()([]LeaguePenalties_cooldownsable) {
     return m.cooldowns
@@ -97,7 +97,7 @@ func (m *LeaguePenalties) GetFieldDeserializers()(map[string]func(i878a80d2330e8
     }
     return res
 }
-// GetPenalties gets the penalties property value. Enriched penalty records (empty when type is cooldowns).
+// GetPenalties gets the penalties property value. Enriched penalty records (empty when type is cooldowns). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the penalty as Platform Staff.
 // returns a []LeaguePenalties_penaltiesable when successful
 func (m *LeaguePenalties) GetPenalties()([]LeaguePenalties_penaltiesable) {
     return m.penalties
@@ -147,7 +147,7 @@ func (m *LeaguePenalties) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0
     }
     return nil
 }
-// SetCooldowns sets the cooldowns property value. Enriched member cooldown records (empty when type is penalties).
+// SetCooldowns sets the cooldowns property value. Enriched member cooldown records (empty when type is penalties). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the cooldown as Platform Staff.
 func (m *LeaguePenalties) SetCooldowns(value []LeaguePenalties_cooldownsable)() {
     m.cooldowns = value
 }
@@ -155,7 +155,7 @@ func (m *LeaguePenalties) SetCooldowns(value []LeaguePenalties_cooldownsable)() 
 func (m *LeaguePenalties) SetCount(value *int32)() {
     m.count = value
 }
-// SetPenalties sets the penalties property value. Enriched penalty records (empty when type is cooldowns).
+// SetPenalties sets the penalties property value. Enriched penalty records (empty when type is cooldowns). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the penalty as Platform Staff.
 func (m *LeaguePenalties) SetPenalties(value []LeaguePenalties_penaltiesable)() {
     m.penalties = value
 }

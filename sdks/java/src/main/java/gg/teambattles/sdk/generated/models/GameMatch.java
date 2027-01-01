@@ -1,9 +1,7 @@
 package gg.teambattles.sdk.generated.models;
 
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -20,9 +18,9 @@ public class GameMatch implements Parsable {
     /**
      * The acceptedTeamScore property
      */
-    private GameMatchAcceptedTeamScore acceptedTeamScore;
+    private Integer acceptedTeamScore;
     /**
-     * Number of maps in the series (1, 3, 5, or 7).
+     * Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
      */
     private Integer bestOf;
     /**
@@ -40,7 +38,7 @@ public class GameMatch implements Parsable {
     /**
      * The creatorTeamScore property
      */
-    private GameMatchCreatorTeamScore creatorTeamScore;
+    private Integer creatorTeamScore;
     /**
      * Game mode identifier (from the match&apos;s gameModeId).
      */
@@ -81,14 +79,14 @@ public class GameMatch implements Parsable {
     }
     /**
      * Gets the acceptedTeamScore property value. The acceptedTeamScore property
-     * @return a {@link GameMatchAcceptedTeamScore}
+     * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
-    public GameMatchAcceptedTeamScore getAcceptedTeamScore() {
+    public Integer getAcceptedTeamScore() {
         return this.acceptedTeamScore;
     }
     /**
-     * Gets the bestOf property value. Number of maps in the series (1, 3, 5, or 7).
+     * Gets the bestOf property value. Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -121,10 +119,10 @@ public class GameMatch implements Parsable {
     }
     /**
      * Gets the creatorTeamScore property value. The creatorTeamScore property
-     * @return a {@link GameMatchCreatorTeamScore}
+     * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
-    public GameMatchCreatorTeamScore getCreatorTeamScore() {
+    public Integer getCreatorTeamScore() {
         return this.creatorTeamScore;
     }
     /**
@@ -135,12 +133,12 @@ public class GameMatch implements Parsable {
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(12);
         deserializerMap.put("acceptedTeam", (n) -> { this.setAcceptedTeam(n.getObjectValue(Team::createFromDiscriminatorValue)); });
-        deserializerMap.put("acceptedTeamScore", (n) -> { this.setAcceptedTeamScore(n.getObjectValue(GameMatchAcceptedTeamScore::createFromDiscriminatorValue)); });
+        deserializerMap.put("acceptedTeamScore", (n) -> { this.setAcceptedTeamScore(n.getIntegerValue()); });
         deserializerMap.put("bestOf", (n) -> { this.setBestOf(n.getIntegerValue()); });
         deserializerMap.put("completedAt", (n) -> { this.setCompletedAt(n.getStringValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getStringValue()); });
         deserializerMap.put("creatorTeam", (n) -> { this.setCreatorTeam(n.getObjectValue(Team::createFromDiscriminatorValue)); });
-        deserializerMap.put("creatorTeamScore", (n) -> { this.setCreatorTeamScore(n.getObjectValue(GameMatchCreatorTeamScore::createFromDiscriminatorValue)); });
+        deserializerMap.put("creatorTeamScore", (n) -> { this.setCreatorTeamScore(n.getIntegerValue()); });
         deserializerMap.put("gameMode", (n) -> { this.setGameMode(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("scheduledAt", (n) -> { this.setScheduledAt(n.getStringValue()); });
@@ -195,12 +193,12 @@ public class GameMatch implements Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeObjectValue("acceptedTeam", this.getAcceptedTeam());
-        writer.writeObjectValue("acceptedTeamScore", this.getAcceptedTeamScore());
+        writer.writeIntegerValue("acceptedTeamScore", this.getAcceptedTeamScore());
         writer.writeIntegerValue("bestOf", this.getBestOf());
         writer.writeStringValue("completedAt", this.getCompletedAt());
         writer.writeStringValue("createdAt", this.getCreatedAt());
         writer.writeObjectValue("creatorTeam", this.getCreatorTeam());
-        writer.writeObjectValue("creatorTeamScore", this.getCreatorTeamScore());
+        writer.writeIntegerValue("creatorTeamScore", this.getCreatorTeamScore());
         writer.writeStringValue("gameMode", this.getGameMode());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("scheduledAt", this.getScheduledAt());
@@ -218,11 +216,11 @@ public class GameMatch implements Parsable {
      * Sets the acceptedTeamScore property value. The acceptedTeamScore property
      * @param value Value to set for the acceptedTeamScore property.
      */
-    public void setAcceptedTeamScore(@jakarta.annotation.Nullable final GameMatchAcceptedTeamScore value) {
+    public void setAcceptedTeamScore(@jakarta.annotation.Nullable final Integer value) {
         this.acceptedTeamScore = value;
     }
     /**
-     * Sets the bestOf property value. Number of maps in the series (1, 3, 5, or 7).
+     * Sets the bestOf property value. Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
      * @param value Value to set for the bestOf property.
      */
     public void setBestOf(@jakarta.annotation.Nullable final Integer value) {
@@ -253,7 +251,7 @@ public class GameMatch implements Parsable {
      * Sets the creatorTeamScore property value. The creatorTeamScore property
      * @param value Value to set for the creatorTeamScore property.
      */
-    public void setCreatorTeamScore(@jakarta.annotation.Nullable final GameMatchCreatorTeamScore value) {
+    public void setCreatorTeamScore(@jakarta.annotation.Nullable final Integer value) {
         this.creatorTeamScore = value;
     }
     /**
@@ -290,171 +288,5 @@ public class GameMatch implements Parsable {
      */
     public void setStatus(@jakarta.annotation.Nullable final MatchStatus value) {
         this.status = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link GameMatchAcceptedTeamScoreMember1}, {@link Integer}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class GameMatchAcceptedTeamScore implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link GameMatchAcceptedTeamScoreMember1}
-         */
-        private GameMatchAcceptedTeamScoreMember1 gameMatchAcceptedTeamScoreMember1;
-        /**
-         * Composed type representation for type {@link Integer}
-         */
-        private Integer integer;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link GameMatchAcceptedTeamScore}
-         */
-        @jakarta.annotation.Nonnull
-        public static GameMatchAcceptedTeamScore createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final GameMatchAcceptedTeamScore result = new GameMatchAcceptedTeamScore();
-            if (parseNode.getIntegerValue() != null) {
-                result.setInteger(parseNode.getIntegerValue());
-            } else {
-                result.setGameMatchAcceptedTeamScoreMember1(new GameMatchAcceptedTeamScoreMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getGameMatchAcceptedTeamScoreMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getGameMatchAcceptedTeamScoreMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the GameMatch_acceptedTeamScoreMember1 property value. Composed type representation for type {@link GameMatchAcceptedTeamScoreMember1}
-         * @return a {@link GameMatchAcceptedTeamScoreMember1}
-         */
-        @jakarta.annotation.Nullable
-        public GameMatchAcceptedTeamScoreMember1 getGameMatchAcceptedTeamScoreMember1() {
-            return this.gameMatchAcceptedTeamScoreMember1;
-        }
-        /**
-         * Gets the integer property value. Composed type representation for type {@link Integer}
-         * @return a {@link Integer}
-         */
-        @jakarta.annotation.Nullable
-        public Integer getInteger() {
-            return this.integer;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getInteger() != null) {
-                writer.writeIntegerValue(null, this.getInteger());
-            } else {
-                writer.writeObjectValue(null, this.getGameMatchAcceptedTeamScoreMember1());
-            }
-        }
-        /**
-         * Sets the GameMatch_acceptedTeamScoreMember1 property value. Composed type representation for type {@link GameMatchAcceptedTeamScoreMember1}
-         * @param value Value to set for the GameMatch_acceptedTeamScoreMember1 property.
-         */
-        public void setGameMatchAcceptedTeamScoreMember1(@jakarta.annotation.Nullable final GameMatchAcceptedTeamScoreMember1 value) {
-            this.gameMatchAcceptedTeamScoreMember1 = value;
-        }
-        /**
-         * Sets the integer property value. Composed type representation for type {@link Integer}
-         * @param value Value to set for the integer property.
-         */
-        public void setInteger(@jakarta.annotation.Nullable final Integer value) {
-            this.integer = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link GameMatchCreatorTeamScoreMember1}, {@link Integer}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class GameMatchCreatorTeamScore implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link GameMatchCreatorTeamScoreMember1}
-         */
-        private GameMatchCreatorTeamScoreMember1 gameMatchCreatorTeamScoreMember1;
-        /**
-         * Composed type representation for type {@link Integer}
-         */
-        private Integer integer;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link GameMatchCreatorTeamScore}
-         */
-        @jakarta.annotation.Nonnull
-        public static GameMatchCreatorTeamScore createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final GameMatchCreatorTeamScore result = new GameMatchCreatorTeamScore();
-            if (parseNode.getIntegerValue() != null) {
-                result.setInteger(parseNode.getIntegerValue());
-            } else {
-                result.setGameMatchCreatorTeamScoreMember1(new GameMatchCreatorTeamScoreMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getGameMatchCreatorTeamScoreMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getGameMatchCreatorTeamScoreMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the GameMatch_creatorTeamScoreMember1 property value. Composed type representation for type {@link GameMatchCreatorTeamScoreMember1}
-         * @return a {@link GameMatchCreatorTeamScoreMember1}
-         */
-        @jakarta.annotation.Nullable
-        public GameMatchCreatorTeamScoreMember1 getGameMatchCreatorTeamScoreMember1() {
-            return this.gameMatchCreatorTeamScoreMember1;
-        }
-        /**
-         * Gets the integer property value. Composed type representation for type {@link Integer}
-         * @return a {@link Integer}
-         */
-        @jakarta.annotation.Nullable
-        public Integer getInteger() {
-            return this.integer;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getInteger() != null) {
-                writer.writeIntegerValue(null, this.getInteger());
-            } else {
-                writer.writeObjectValue(null, this.getGameMatchCreatorTeamScoreMember1());
-            }
-        }
-        /**
-         * Sets the GameMatch_creatorTeamScoreMember1 property value. Composed type representation for type {@link GameMatchCreatorTeamScoreMember1}
-         * @param value Value to set for the GameMatch_creatorTeamScoreMember1 property.
-         */
-        public void setGameMatchCreatorTeamScoreMember1(@jakarta.annotation.Nullable final GameMatchCreatorTeamScoreMember1 value) {
-            this.gameMatchCreatorTeamScoreMember1 = value;
-        }
-        /**
-         * Sets the integer property value. Composed type representation for type {@link Integer}
-         * @param value Value to set for the integer property.
-         */
-        public void setInteger(@jakarta.annotation.Nullable final Integer value) {
-            this.integer = value;
-        }
     }
 }

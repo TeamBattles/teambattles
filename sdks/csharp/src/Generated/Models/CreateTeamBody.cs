@@ -39,7 +39,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Owning organization ID. The owner must manage it.</summary>
+        /// <summary>Owning organization ID. The owner must manage it, and it must not be disabled.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? OrganizationId { get; set; }
@@ -55,7 +55,7 @@ namespace TeamBattles.Sdk.Models
 #else
         public string Platform { get; set; }
 #endif
-        /// <summary>Game playlist ID.</summary>
+        /// <summary>The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. It must be a playlist of the team&apos;s game.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PlaylistId { get; set; }

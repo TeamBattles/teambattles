@@ -15,7 +15,7 @@ namespace TeamBattles.Sdk.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Target status. Allowed transitions: READY -&gt; IN_PROGRESS, IN_PROGRESS -&gt; COMPLETED|CANCELLED, ACCEPTED -&gt; CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).</summary>
+        /// <summary>Target status. Allowed transitions: ACCEPTED -&gt; CANCELLED, READY -&gt; IN_PROGRESS|CANCELLED, IN_PROGRESS -&gt; COMPLETED|CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Status { get; set; }

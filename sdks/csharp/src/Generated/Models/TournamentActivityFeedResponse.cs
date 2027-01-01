@@ -13,7 +13,7 @@ namespace TeamBattles.Sdk.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TournamentActivityFeedResponse : IParsable
     {
-        /// <summary>Activity entries newest first. Not cursor-paginated: this is a single `limit`-capped window over the most recent rows, so there is no way to page past the newest 100.</summary>
+        /// <summary>Activity entries of this page, newest first.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::TeamBattles.Sdk.Models.TournamentActivityEntry>? Activities { get; set; }
@@ -21,8 +21,18 @@ namespace TeamBattles.Sdk.Models
 #else
         public List<global::TeamBattles.Sdk.Models.TournamentActivityEntry> Activities { get; set; }
 #endif
-        /// <summary>Number of entries returned.</summary>
+        /// <summary>Number of entries on this page.</summary>
         public int? Count { get; set; }
+        /// <summary>Whether there are older entries.</summary>
+        public bool? HasMore { get; set; }
+        /// <summary>Send it back as `cursor` for the next page. Null on the last one.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NextCursor { get; set; }
+#nullable restore
+#else
+        public string NextCursor { get; set; }
+#endif
         /// <summary>Response generation time (ISO 8601).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -51,6 +61,8 @@ namespace TeamBattles.Sdk.Models
             {
                 { "activities", n => { Activities = n.GetCollectionOfObjectValues<global::TeamBattles.Sdk.Models.TournamentActivityEntry>(global::TeamBattles.Sdk.Models.TournamentActivityEntry.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "count", n => { Count = n.GetIntValue(); } },
+                { "hasMore", n => { HasMore = n.GetBoolValue(); } },
+                { "nextCursor", n => { NextCursor = n.GetStringValue(); } },
                 { "timestamp", n => { Timestamp = n.GetStringValue(); } },
             };
         }
@@ -63,6 +75,8 @@ namespace TeamBattles.Sdk.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::TeamBattles.Sdk.Models.TournamentActivityEntry>("activities", Activities);
             writer.WriteIntValue("count", Count);
+            writer.WriteBoolValue("hasMore", HasMore);
+            writer.WriteStringValue("nextCursor", NextCursor);
             writer.WriteStringValue("timestamp", Timestamp);
         }
     }

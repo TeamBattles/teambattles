@@ -13,7 +13,7 @@ namespace TeamBattles.Sdk.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class LeaguePenalties : IParsable
     {
-        /// <summary>Enriched member cooldown records (empty when type is penalties).</summary>
+        /// <summary>Enriched member cooldown records (empty when type is penalties). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the cooldown as Platform Staff.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::TeamBattles.Sdk.Models.LeaguePenalties_cooldowns>? Cooldowns { get; set; }
@@ -23,7 +23,7 @@ namespace TeamBattles.Sdk.Models
 #endif
         /// <summary>Combined number of penalties and cooldowns returned.</summary>
         public int? Count { get; set; }
-        /// <summary>Enriched penalty records (empty when type is cooldowns).</summary>
+        /// <summary>Enriched penalty records (empty when type is cooldowns). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the penalty as Platform Staff.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::TeamBattles.Sdk.Models.LeaguePenalties_penalties>? Penalties { get; set; }

@@ -67,6 +67,14 @@ namespace TeamBattles.Sdk.Models
 #else
         public global::TeamBattles.Sdk.Models.ScoreSubmitter SubmittedBy { get; set; }
 #endif
+        /// <summary>Names this submission of the score. It changes each time a team sends the score again. Send it along when you confirm the score, so that you confirm no other one.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Version { get; set; }
+#nullable restore
+#else
+        public string Version { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -94,6 +102,7 @@ namespace TeamBattles.Sdk.Models
                 { "scoreStatus", n => { ScoreStatus = n.GetStringValue(); } },
                 { "screenshotUrls", n => { ScreenshotUrls = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "submittedBy", n => { SubmittedBy = n.GetObjectValue<global::TeamBattles.Sdk.Models.ScoreSubmitter>(global::TeamBattles.Sdk.Models.ScoreSubmitter.CreateFromDiscriminatorValue); } },
+                { "version", n => { Version = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -112,6 +121,7 @@ namespace TeamBattles.Sdk.Models
             writer.WriteStringValue("scoreStatus", ScoreStatus);
             writer.WriteCollectionOfPrimitiveValues<string>("screenshotUrls", ScreenshotUrls);
             writer.WriteObjectValue<global::TeamBattles.Sdk.Models.ScoreSubmitter>("submittedBy", SubmittedBy);
+            writer.WriteStringValue("version", Version);
         }
     }
 }

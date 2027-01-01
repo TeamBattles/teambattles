@@ -12,7 +12,7 @@ import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type 
 export interface WithGameItemRequestBuilder extends BaseRequestBuilder<WithGameItemRequestBuilder> {
     /**
      * Gets an item from the teambattles.user.gameRanks.item.item collection
-     * @param mode Game mode / playlist of the rank to delete.
+     * @param mode The `id` of the playlist the rank is for.
      * @returns {WithModeItemRequestBuilder}
      */
      byMode(mode: string) : WithModeItemRequestBuilder;

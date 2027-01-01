@@ -15,5 +15,5 @@ openapi: "POST /leagues/{identifier}/seasons/create"
 
 - The season does not start by itself. Start it with [Activate A League Season](/api-reference/leagues/activate-league-season).
 - Its dates must not overlap another active or upcoming season of the same game. Otherwise you get `400 error_invalid_input`.
-- The game must be turned on in the league. `gameId` is the `convexId` of the game in [List Games](/api-reference/games/list).
+- The game must be turned on in the league. Take the `gameId` from [List Games](/api-reference/games/list).
 - Send an [`Idempotency-Key`](/developers/idempotency) header to retry safely.

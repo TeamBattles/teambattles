@@ -37,7 +37,7 @@ class TournamentParticipant implements Parsable
     private ?int $seed = null;
     
     /**
-     * @var string|null $status PENDING, APPROVED, DENIED, WITHDRAWN, or DISQUALIFIED.
+     * @var string|null $status APPROVED or DISQUALIFIED. The hosts and the staff of the tournament also get PENDING, DENIED, WITHDRAWN and REMOVED entries.
     */
     private ?string $status = null;
     
@@ -125,7 +125,7 @@ class TournamentParticipant implements Parsable
     }
 
     /**
-     * Gets the status property value. PENDING, APPROVED, DENIED, WITHDRAWN, or DISQUALIFIED.
+     * Gets the status property value. APPROVED or DISQUALIFIED. The hosts and the staff of the tournament also get PENDING, DENIED, WITHDRAWN and REMOVED entries.
      * @return string|null
     */
     public function getStatus(): ?string {
@@ -213,7 +213,7 @@ class TournamentParticipant implements Parsable
     }
 
     /**
-     * Sets the status property value. PENDING, APPROVED, DENIED, WITHDRAWN, or DISQUALIFIED.
+     * Sets the status property value. APPROVED or DISQUALIFIED. The hosts and the staff of the tournament also get PENDING, DENIED, WITHDRAWN and REMOVED entries.
      * @param string|null $value Value to set for the status property.
     */
     public function setStatus(?string $value): void {

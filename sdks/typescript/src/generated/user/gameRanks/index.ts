@@ -14,7 +14,7 @@ import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type 
 export interface GameRanksRequestBuilder extends BaseRequestBuilder<GameRanksRequestBuilder> {
     /**
      * Gets an item from the teambattles.user.gameRanks.item collection
-     * @param gameId Game definition ID of the rank to delete.
+     * @param gameId The game of the rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
      * @returns {WithGameItemRequestBuilder}
      */
      byGameId(gameId: string) : WithGameItemRequestBuilder;

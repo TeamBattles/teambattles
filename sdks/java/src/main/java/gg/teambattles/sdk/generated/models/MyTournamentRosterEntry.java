@@ -20,7 +20,7 @@ public class MyTournamentRosterEntry implements Parsable {
      */
     private String participantId;
     /**
-     * Roster entry ID. Required by the roster-removal endpoints. This is the caller&apos;s OWN roster row - a captain removing a different player reads that id from the participants endpoint instead.
+     * Roster entry ID. Required by the roster-removal endpoints. This is the caller&apos;s OWN roster row - a captain removing a different player reads that id from GET /tournaments/{identifier}/participants instead, once the team is approved.
      */
     private String rosterEntryId;
     /**
@@ -67,7 +67,7 @@ public class MyTournamentRosterEntry implements Parsable {
         return this.participantId;
     }
     /**
-     * Gets the rosterEntryId property value. Roster entry ID. Required by the roster-removal endpoints. This is the caller&apos;s OWN roster row - a captain removing a different player reads that id from the participants endpoint instead.
+     * Gets the rosterEntryId property value. Roster entry ID. Required by the roster-removal endpoints. This is the caller&apos;s OWN roster row - a captain removing a different player reads that id from GET /tournaments/{identifier}/participants instead, once the team is approved.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -108,7 +108,7 @@ public class MyTournamentRosterEntry implements Parsable {
         this.participantId = value;
     }
     /**
-     * Sets the rosterEntryId property value. Roster entry ID. Required by the roster-removal endpoints. This is the caller&apos;s OWN roster row - a captain removing a different player reads that id from the participants endpoint instead.
+     * Sets the rosterEntryId property value. Roster entry ID. Required by the roster-removal endpoints. This is the caller&apos;s OWN roster row - a captain removing a different player reads that id from GET /tournaments/{identifier}/participants instead, once the team is approved.
      * @param value Value to set for the rosterEntryId property.
      */
     public void setRosterEntryId(@jakarta.annotation.Nullable final String value) {

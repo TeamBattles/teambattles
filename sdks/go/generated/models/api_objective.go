@@ -13,7 +13,7 @@ type ApiObjective struct {
     completionRule *string
     // i18n key for the objective description.
     descriptionKey *string
-    // Experience awarded by this objective.
+    // XP for each player in the line-up of a team that reached the objective, once the other team has confirmed it. A match that gives no XP gives none for its objectives either.
     exp *float64
     // Objective definition ID.
     id *string
@@ -43,7 +43,7 @@ func (m *ApiObjective) GetCompletionRule()(*string) {
 func (m *ApiObjective) GetDescriptionKey()(*string) {
     return m.descriptionKey
 }
-// GetExp gets the exp property value. Experience awarded by this objective.
+// GetExp gets the exp property value. XP for each player in the line-up of a team that reached the objective, once the other team has confirmed it. A match that gives no XP gives none for its objectives either.
 // returns a *float64 when successful
 func (m *ApiObjective) GetExp()(*float64) {
     return m.exp
@@ -177,7 +177,7 @@ func (m *ApiObjective) SetCompletionRule(value *string)() {
 func (m *ApiObjective) SetDescriptionKey(value *string)() {
     m.descriptionKey = value
 }
-// SetExp sets the exp property value. Experience awarded by this objective.
+// SetExp sets the exp property value. XP for each player in the line-up of a team that reached the objective, once the other team has confirmed it. A match that gives no XP gives none for its objectives either.
 func (m *ApiObjective) SetExp(value *float64)() {
     m.exp = value
 }

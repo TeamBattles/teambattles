@@ -8,7 +8,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * The requested league season.
+ * The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
 */
 class LeagueSeason_season implements AdditionalDataHolder, Parsable 
 {

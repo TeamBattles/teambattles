@@ -34,7 +34,7 @@ namespace TeamBattles.Sdk.Matches.Item.Attendance
         {
         }
         /// <summary>
-        /// Updates the personal API key owner&apos;s own attendance status for a match. The owner must already be rostered in the match; the platform may swap active and bench players automatically. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+        /// Updates the personal API key owner&apos;s own attendance status for a match. The owner must already be rostered in the match; until the match&apos;s start time the platform may swap active and bench players automatically. From then on (without a start time, from when the lobby code is set or both teams are marked ready) the answer only tells the team&apos;s captain and the line-up stays as it is. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
         /// </summary>
         /// <returns>A <see cref="global::TeamBattles.Sdk.Models.UpdateAttendanceResponse"/></returns>
         /// <param name="body">Updates the API key owner&apos;s own attendance status for a match.</param>
@@ -71,7 +71,7 @@ namespace TeamBattles.Sdk.Matches.Item.Attendance
             return await RequestAdapter.SendAsync<global::TeamBattles.Sdk.Models.UpdateAttendanceResponse>(requestInfo, global::TeamBattles.Sdk.Models.UpdateAttendanceResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the personal API key owner&apos;s own attendance status for a match. The owner must already be rostered in the match; the platform may swap active and bench players automatically. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
+        /// Updates the personal API key owner&apos;s own attendance status for a match. The owner must already be rostered in the match; until the match&apos;s start time the platform may swap active and bench players automatically. From then on (without a start time, from when the lobby code is set or both teams are marked ready) the answer only tells the team&apos;s captain and the line-up stays as it is. Requires matches.user_matches:read-write and API writes access. Supports an optional `Idempotency-Key` header for safe retries.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Updates the API key owner&apos;s own attendance status for a match.</param>

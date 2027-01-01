@@ -15,7 +15,7 @@ class TournamentParticipant implements Parsable {
     Iterable<TournamentRosterMember>? roster;
     ///  Assigned seed, if seeding has run.
     int? seed;
-    ///  PENDING, APPROVED, DENIED, WITHDRAWN, or DISQUALIFIED.
+    ///  APPROVED or DISQUALIFIED. The hosts and the staff of the tournament also get PENDING, DENIED, WITHDRAWN and REMOVED entries.
     String? status;
     ///  Team avatar URL.
     String? teamAvatarUrl;

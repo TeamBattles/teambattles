@@ -8,6 +8,8 @@ import (
 )
 
 type UpdateAttendanceResponse struct {
+    // True when the answer was saved and the captain told, but nobody was swapped because the match may have begun.
+    lineUpStays *bool
     // The message property
     message *string
     // The reclaimedSpot property
@@ -34,6 +36,16 @@ func CreateUpdateAttendanceResponseFromDiscriminatorValue(parseNode i878a80d2330
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
 func (m *UpdateAttendanceResponse) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
     res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+    res["lineUpStays"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetBoolValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetLineUpStays(val)
+        }
+        return nil
+    }
     res["message"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetStringValue()
         if err != nil {
@@ -86,6 +98,11 @@ func (m *UpdateAttendanceResponse) GetFieldDeserializers()(map[string]func(i878a
     }
     return res
 }
+// GetLineUpStays gets the lineUpStays property value. True when the answer was saved and the captain told, but nobody was swapped because the match may have begun.
+// returns a *bool when successful
+func (m *UpdateAttendanceResponse) GetLineUpStays()(*bool) {
+    return m.lineUpStays
+}
 // GetMessage gets the message property value. The message property
 // returns a *string when successful
 func (m *UpdateAttendanceResponse) GetMessage()(*string) {
@@ -113,6 +130,12 @@ func (m *UpdateAttendanceResponse) GetTimestamp()(*string) {
 }
 // Serialize serializes information the current object
 func (m *UpdateAttendanceResponse) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
+    {
+        err := writer.WriteBoolValue("lineUpStays", m.GetLineUpStays())
+        if err != nil {
+            return err
+        }
+    }
     {
         err := writer.WriteStringValue("message", m.GetMessage())
         if err != nil {
@@ -145,6 +168,10 @@ func (m *UpdateAttendanceResponse) Serialize(writer i878a80d2330e89d26896388a3f4
     }
     return nil
 }
+// SetLineUpStays sets the lineUpStays property value. True when the answer was saved and the captain told, but nobody was swapped because the match may have begun.
+func (m *UpdateAttendanceResponse) SetLineUpStays(value *bool)() {
+    m.lineUpStays = value
+}
 // SetMessage sets the message property value. The message property
 func (m *UpdateAttendanceResponse) SetMessage(value *string)() {
     m.message = value
@@ -167,11 +194,13 @@ func (m *UpdateAttendanceResponse) SetTimestamp(value *string)() {
 }
 type UpdateAttendanceResponseable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+    GetLineUpStays()(*bool)
     GetMessage()(*string)
     GetReclaimedSpot()(*bool)
     GetReplacedBy()(*string)
     GetSuccess()(*bool)
     GetTimestamp()(*string)
+    SetLineUpStays(value *bool)()
     SetMessage(value *string)()
     SetReclaimedSpot(value *bool)()
     SetReplacedBy(value *string)()

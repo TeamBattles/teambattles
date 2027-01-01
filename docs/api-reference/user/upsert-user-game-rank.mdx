@@ -4,7 +4,7 @@ description: "Save your rank for one game and mode. It replaces the one you had.
 openapi: "POST /user/game-ranks"
 ---
 
-`gameId` is the `id` of the game in [List Games](/api-reference/games/list), such as `valorant`. `mode` is a playlist ID from [Get Game Playlists](/api-reference/games/playlists). A game without ranks or a wrong mode answers `400`.
+`gameId` is the readable `id` of the game in [List Games](/api-reference/games/list), such as `valorant`, and not the `gameId` there. `mode` is the `id` of a playlist in [Get Game Playlists](/api-reference/games/playlists). A game without ranks or a wrong mode answers `400`.
 
 ## Access
 

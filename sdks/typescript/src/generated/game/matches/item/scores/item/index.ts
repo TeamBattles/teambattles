@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface WithMapIndexItemRequestBuilder extends BaseRequestBuilder<WithMapIndexItemRequestBuilder> {
     /**
-     * Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+     * Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. A map needs a winner: equal scores are refused with error_score_is_level. Requires the game.scores:write permission.
      * @param body Request body for submitting a single map's score (mapIndex comes from the path).
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<GameSingleMapScoreResponse>}
@@ -22,7 +22,7 @@ export interface WithMapIndexItemRequestBuilder extends BaseRequestBuilder<WithM
      */
      post(body: GameSingleMapScoreBody, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<GameSingleMapScoreResponse | undefined>;
     /**
-     * Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+     * Submits the score for one map (mapIndex from the path); game-developer scores are auto-confirmed. A map needs a winner: equal scores are refused with error_score_is_level. Requires the game.scores:write permission.
      * @param body Request body for submitting a single map's score (mapIndex comes from the path).
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}

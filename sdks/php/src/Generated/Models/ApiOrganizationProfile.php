@@ -22,9 +22,9 @@ class ApiOrganizationProfile implements Parsable
     private ?string $bannerUrl = null;
     
     /**
-     * @var ApiOrganizationProfile_createdAt|null $createdAt The createdAt property
+     * @var string|null $createdAt ISO 8601 timestamp.
     */
-    private ?ApiOrganizationProfile_createdAt $createdAt = null;
+    private ?string $createdAt = null;
     
     /**
      * @var string|null $description The description property
@@ -122,10 +122,10 @@ class ApiOrganizationProfile implements Parsable
     }
 
     /**
-     * Gets the createdAt property value. The createdAt property
-     * @return ApiOrganizationProfile_createdAt|null
+     * Gets the createdAt property value. ISO 8601 timestamp.
+     * @return string|null
     */
-    public function getCreatedAt(): ?ApiOrganizationProfile_createdAt {
+    public function getCreatedAt(): ?string {
         return $this->createdAt;
     }
 
@@ -154,7 +154,7 @@ class ApiOrganizationProfile implements Parsable
         return  [
             'avatarUrl' => fn(ParseNode $n) => $o->setAvatarUrl($n->getStringValue()),
             'bannerUrl' => fn(ParseNode $n) => $o->setBannerUrl($n->getStringValue()),
-            'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getObjectValue([ApiOrganizationProfile_createdAt::class, 'createFromDiscriminatorValue'])),
+            'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getStringValue()),
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'draws' => fn(ParseNode $n) => $o->setDraws($n->getIntegerValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
@@ -275,7 +275,7 @@ class ApiOrganizationProfile implements Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('avatarUrl', $this->getAvatarUrl());
         $writer->writeStringValue('bannerUrl', $this->getBannerUrl());
-        $writer->writeObjectValue('createdAt', $this->getCreatedAt());
+        $writer->writeStringValue('createdAt', $this->getCreatedAt());
         $writer->writeStringValue('description', $this->getDescription());
         $writer->writeIntegerValue('draws', $this->getDraws());
         $writer->writeStringValue('id', $this->getId());
@@ -309,10 +309,10 @@ class ApiOrganizationProfile implements Parsable
     }
 
     /**
-     * Sets the createdAt property value. The createdAt property
-     * @param ApiOrganizationProfile_createdAt|null $value Value to set for the createdAt property.
+     * Sets the createdAt property value. ISO 8601 timestamp.
+     * @param string|null $value Value to set for the createdAt property.
     */
-    public function setCreatedAt(?ApiOrganizationProfile_createdAt $value): void {
+    public function setCreatedAt(?string $value): void {
         $this->createdAt = $value;
     }
 

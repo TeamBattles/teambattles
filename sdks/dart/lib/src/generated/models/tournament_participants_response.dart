@@ -7,7 +7,7 @@ import './tournament_participant.dart';
 class TournamentParticipantsResponse implements Parsable {
     ///  Number of participants returned.
     int? count;
-    ///  Every participant row for the tournament, in creation order.
+    ///  The entries you may see, in the order they were created.
     Iterable<TournamentParticipant>? participants;
     ///  Response generation time (ISO 8601).
     String? timestamp;

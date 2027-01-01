@@ -18,7 +18,7 @@ public class TournamentFormatConfigGrandFinalAdvantage implements AdditionalData
      */
     private TournamentFormatConfigGrandFinalAdvantageType type;
     /**
-     * Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only.
+     * Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only. At least one win has to be played for, so a double elimination takes at most 1 for a best of 3 grand final, 2 for a best of 5, 3 for a best of 7, and 0 for a best of 1. More answers 400 error_invalid_input, except on an update that leaves the stored head start and the length of the final as they are.
      */
     private Integer winHeadstart;
     /**
@@ -65,7 +65,7 @@ public class TournamentFormatConfigGrandFinalAdvantage implements AdditionalData
         return this.type;
     }
     /**
-     * Gets the winHeadstart property value. Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only.
+     * Gets the winHeadstart property value. Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only. At least one win has to be played for, so a double elimination takes at most 1 for a best of 3 grand final, 2 for a best of 5, 3 for a best of 7, and 0 for a best of 1. More answers 400 error_invalid_input, except on an update that leaves the stored head start and the length of the final as they are.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -97,7 +97,7 @@ public class TournamentFormatConfigGrandFinalAdvantage implements AdditionalData
         this.type = value;
     }
     /**
-     * Sets the winHeadstart property value. Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only.
+     * Sets the winHeadstart property value. Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only. At least one win has to be played for, so a double elimination takes at most 1 for a best of 3 grand final, 2 for a best of 5, 3 for a best of 7, and 0 for a best of 1. More answers 400 error_invalid_input, except on an update that leaves the stored head start and the length of the final as they are.
      * @param value Value to set for the winHeadstart property.
      */
     public void setWinHeadstart(@jakarta.annotation.Nullable final Integer value) {

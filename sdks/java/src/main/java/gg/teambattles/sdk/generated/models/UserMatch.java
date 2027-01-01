@@ -16,7 +16,7 @@ public class UserMatch implements Parsable {
      */
     private Team acceptedTeam;
     /**
-     * Number of maps in the series (1, 3, 5, or 7).
+     * Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
      */
     private Integer bestOf;
     /**
@@ -70,7 +70,7 @@ public class UserMatch implements Parsable {
         return this.acceptedTeam;
     }
     /**
-     * Gets the bestOf property value. Number of maps in the series (1, 3, 5, or 7).
+     * Gets the bestOf property value. Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -185,7 +185,7 @@ public class UserMatch implements Parsable {
         this.acceptedTeam = value;
     }
     /**
-     * Sets the bestOf property value. Number of maps in the series (1, 3, 5, or 7).
+     * Sets the bestOf property value. Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
      * @param value Value to set for the bestOf property.
      */
     public void setBestOf(@jakarta.annotation.Nullable final Integer value) {

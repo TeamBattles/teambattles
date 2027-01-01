@@ -12,10 +12,14 @@ class TournamentActivityFeedResponse(Parsable):
     """
     The tournament organizer activity feed.
     """
-    # Activity entries newest first. Not cursor-paginated: this is a single `limit`-capped window over the most recent rows, so there is no way to page past the newest 100.
+    # Activity entries of this page, newest first.
     activities: Optional[list[TournamentActivityEntry]] = None
-    # Number of entries returned.
+    # Number of entries on this page.
     count: Optional[int] = None
+    # Whether there are older entries.
+    has_more: Optional[bool] = None
+    # Send it back as `cursor` for the next page. Null on the last one.
+    next_cursor: Optional[str] = None
     # Response generation time (ISO 8601).
     timestamp: Optional[str] = None
     
@@ -42,6 +46,8 @@ class TournamentActivityFeedResponse(Parsable):
         fields: dict[str, Callable[[Any], None]] = {
             "activities": lambda n : setattr(self, 'activities', n.get_collection_of_object_values(TournamentActivityEntry)),
             "count": lambda n : setattr(self, 'count', n.get_int_value()),
+            "hasMore": lambda n : setattr(self, 'has_more', n.get_bool_value()),
+            "nextCursor": lambda n : setattr(self, 'next_cursor', n.get_str_value()),
             "timestamp": lambda n : setattr(self, 'timestamp', n.get_str_value()),
         }
         return fields
@@ -56,6 +62,8 @@ class TournamentActivityFeedResponse(Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_collection_of_object_values("activities", self.activities)
         writer.write_int_value("count", self.count)
+        writer.write_bool_value("hasMore", self.has_more)
+        writer.write_str_value("nextCursor", self.next_cursor)
         writer.write_str_value("timestamp", self.timestamp)
     
 

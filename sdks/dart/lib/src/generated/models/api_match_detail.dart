@@ -3,9 +3,10 @@ import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
 import './api_match_team.dart';
 import './game.dart';
 import './match_status.dart';
+import './reached_objectives_output.dart';
 
 /// auto generated
-/// Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+/// One match, without its lobby code.
 class ApiMatchDetail implements Parsable {
     ///  The acceptedTeam property
     ApiMatchTeam? acceptedTeam;
@@ -35,6 +36,8 @@ class ApiMatchDetail implements Parsable {
     String? platform;
     ///  The publishStatus property
     String? publishStatus;
+    ///  The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+    ReachedObjectivesOutput? reachedObjectives;
     ///  The region property
     String? region;
     ///  The scheduledAt property
@@ -74,6 +77,7 @@ class ApiMatchDetail implements Parsable {
         deserializerMap['matchType'] = (node) => matchType = node.getStringValue();
         deserializerMap['platform'] = (node) => platform = node.getStringValue();
         deserializerMap['publishStatus'] = (node) => publishStatus = node.getStringValue();
+        deserializerMap['reachedObjectives'] = (node) => reachedObjectives = node.getObjectValue<ReachedObjectivesOutput>(ReachedObjectivesOutput.createFromDiscriminatorValue);
         deserializerMap['region'] = (node) => region = node.getStringValue();
         deserializerMap['scheduledAt'] = (node) => scheduledAt = node.getStringValue();
         deserializerMap['selectedMaps'] = (node) => selectedMaps = node.getCollectionOfPrimitiveValues<String>();
@@ -102,6 +106,7 @@ class ApiMatchDetail implements Parsable {
         writer.writeStringValue('matchType', matchType);
         writer.writeStringValue('platform', platform);
         writer.writeStringValue('publishStatus', publishStatus);
+        writer.writeObjectValue<ReachedObjectivesOutput>('reachedObjectives', reachedObjectives);
         writer.writeStringValue('region', region);
         writer.writeStringValue('scheduledAt', scheduledAt);
         writer.writeCollectionOfPrimitiveValues<String?>('selectedMaps', selectedMaps);

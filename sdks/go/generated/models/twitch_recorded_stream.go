@@ -20,7 +20,7 @@ type TwitchRecordedStream struct {
     // Channel login when the stream ran; part of the recording path.
     login *string
     // Unix second used in the recording path; null unless recording is available.
-    path_timestamp TwitchRecordedStream_TwitchRecordedStream_path_timestampable
+    path_timestamp *int32
     // available: found on Twitch's video CDN. unverified: not checked yet, or not found. removed: Twitch deleted it (only sent when the index keeps removed recordings).
     recording *TwitchRecordedStream_recording
     // When the recording was found removed (ISO 8601), else null.
@@ -31,90 +31,6 @@ type TwitchRecordedStream struct {
     stream_id *string
     // Stream title, when Twitch reported one.
     title *string
-}
-// TwitchRecordedStream_TwitchRecordedStream_path_timestamp composed type wrapper for classes int32, TwitchRecordedStream_path_timestampMember1able
-type TwitchRecordedStream_TwitchRecordedStream_path_timestamp struct {
-    // Composed type representation for type int32
-    integer *int32
-    // Composed type representation for type TwitchRecordedStream_path_timestampMember1able
-    twitchRecordedStream_path_timestampMember1 TwitchRecordedStream_path_timestampMember1able
-}
-// NewTwitchRecordedStream_TwitchRecordedStream_path_timestamp instantiates a new TwitchRecordedStream_TwitchRecordedStream_path_timestamp and sets the default values.
-func NewTwitchRecordedStream_TwitchRecordedStream_path_timestamp()(*TwitchRecordedStream_TwitchRecordedStream_path_timestamp) {
-    m := &TwitchRecordedStream_TwitchRecordedStream_path_timestamp{
-    }
-    return m
-}
-// CreateTwitchRecordedStream_TwitchRecordedStream_path_timestampFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
-// returns a Parsable when successful
-func CreateTwitchRecordedStream_TwitchRecordedStream_path_timestampFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewTwitchRecordedStream_TwitchRecordedStream_path_timestamp()
-    if parseNode != nil {
-        if val, err := parseNode.GetInt32Value(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetInteger(val)
-        } else if val, err := parseNode.GetObjectValue(CreateTwitchRecordedStream_path_timestampMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(TwitchRecordedStream_path_timestampMember1able); ok {
-                result.SetTwitchRecordedStreamPathTimestampMember1(cast)
-            }
-        }
-    }
-    return result, nil
-}
-// GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *TwitchRecordedStream_TwitchRecordedStream_path_timestamp) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-}
-// GetInteger gets the integer property value. Composed type representation for type int32
-// returns a *int32 when successful
-func (m *TwitchRecordedStream_TwitchRecordedStream_path_timestamp) GetInteger()(*int32) {
-    return m.integer
-}
-// GetIsComposedType determines if the current object is a wrapper around a composed type
-// returns a bool when successful
-func (m *TwitchRecordedStream_TwitchRecordedStream_path_timestamp) GetIsComposedType()(bool) {
-    return true
-}
-// GetTwitchRecordedStreamPathTimestampMember1 gets the TwitchRecordedStream_path_timestampMember1 property value. Composed type representation for type TwitchRecordedStream_path_timestampMember1able
-// returns a TwitchRecordedStream_path_timestampMember1able when successful
-func (m *TwitchRecordedStream_TwitchRecordedStream_path_timestamp) GetTwitchRecordedStreamPathTimestampMember1()(TwitchRecordedStream_path_timestampMember1able) {
-    return m.twitchRecordedStream_path_timestampMember1
-}
-// Serialize serializes information the current object
-func (m *TwitchRecordedStream_TwitchRecordedStream_path_timestamp) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetInteger() != nil {
-        err := writer.WriteInt32Value("", m.GetInteger())
-        if err != nil {
-            return err
-        }
-    } else if m.GetTwitchRecordedStreamPathTimestampMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetTwitchRecordedStreamPathTimestampMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
-}
-// SetInteger sets the integer property value. Composed type representation for type int32
-func (m *TwitchRecordedStream_TwitchRecordedStream_path_timestamp) SetInteger(value *int32)() {
-    m.integer = value
-}
-// SetTwitchRecordedStreamPathTimestampMember1 sets the TwitchRecordedStream_path_timestampMember1 property value. Composed type representation for type TwitchRecordedStream_path_timestampMember1able
-func (m *TwitchRecordedStream_TwitchRecordedStream_path_timestamp) SetTwitchRecordedStreamPathTimestampMember1(value TwitchRecordedStream_path_timestampMember1able)() {
-    m.twitchRecordedStream_path_timestampMember1 = value
-}
-type TwitchRecordedStream_TwitchRecordedStream_path_timestampable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetInteger()(*int32)
-    GetTwitchRecordedStreamPathTimestampMember1()(TwitchRecordedStream_path_timestampMember1able)
-    SetInteger(value *int32)()
-    SetTwitchRecordedStreamPathTimestampMember1(value TwitchRecordedStream_path_timestampMember1able)()
 }
 // NewTwitchRecordedStream instantiates a new TwitchRecordedStream and sets the default values.
 func NewTwitchRecordedStream()(*TwitchRecordedStream) {
@@ -192,12 +108,12 @@ func (m *TwitchRecordedStream) GetFieldDeserializers()(map[string]func(i878a80d2
         return nil
     }
     res["path_timestamp"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateTwitchRecordedStream_TwitchRecordedStream_path_timestampFromDiscriminatorValue)
+        val, err := n.GetInt32Value()
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetPathTimestamp(val.(TwitchRecordedStream_TwitchRecordedStream_path_timestampable))
+            m.SetPathTimestamp(val)
         }
         return nil
     }
@@ -269,8 +185,8 @@ func (m *TwitchRecordedStream) GetLogin()(*string) {
     return m.login
 }
 // GetPathTimestamp gets the path_timestamp property value. Unix second used in the recording path; null unless recording is available.
-// returns a TwitchRecordedStream_TwitchRecordedStream_path_timestampable when successful
-func (m *TwitchRecordedStream) GetPathTimestamp()(TwitchRecordedStream_TwitchRecordedStream_path_timestampable) {
+// returns a *int32 when successful
+func (m *TwitchRecordedStream) GetPathTimestamp()(*int32) {
     return m.path_timestamp
 }
 // GetRecording gets the recording property value. available: found on Twitch's video CDN. unverified: not checked yet, or not found. removed: Twitch deleted it (only sent when the index keeps removed recordings).
@@ -331,7 +247,7 @@ func (m *TwitchRecordedStream) Serialize(writer i878a80d2330e89d26896388a3f487ee
         }
     }
     {
-        err := writer.WriteObjectValue("path_timestamp", m.GetPathTimestamp())
+        err := writer.WriteInt32Value("path_timestamp", m.GetPathTimestamp())
         if err != nil {
             return err
         }
@@ -390,7 +306,7 @@ func (m *TwitchRecordedStream) SetLogin(value *string)() {
     m.login = value
 }
 // SetPathTimestamp sets the path_timestamp property value. Unix second used in the recording path; null unless recording is available.
-func (m *TwitchRecordedStream) SetPathTimestamp(value TwitchRecordedStream_TwitchRecordedStream_path_timestampable)() {
+func (m *TwitchRecordedStream) SetPathTimestamp(value *int32)() {
     m.path_timestamp = value
 }
 // SetRecording sets the recording property value. available: found on Twitch's video CDN. unverified: not checked yet, or not found. removed: Twitch deleted it (only sent when the index keeps removed recordings).
@@ -420,7 +336,7 @@ type TwitchRecordedStreamable interface {
     GetGame()(*string)
     GetHost()(*string)
     GetLogin()(*string)
-    GetPathTimestamp()(TwitchRecordedStream_TwitchRecordedStream_path_timestampable)
+    GetPathTimestamp()(*int32)
     GetRecording()(*TwitchRecordedStream_recording)
     GetRemovedAt()(*string)
     GetStartedAt()(*string)
@@ -431,7 +347,7 @@ type TwitchRecordedStreamable interface {
     SetGame(value *string)()
     SetHost(value *string)()
     SetLogin(value *string)()
-    SetPathTimestamp(value TwitchRecordedStream_TwitchRecordedStream_path_timestampable)()
+    SetPathTimestamp(value *int32)()
     SetRecording(value *TwitchRecordedStream_recording)()
     SetRemovedAt(value *string)()
     SetStartedAt(value *string)()

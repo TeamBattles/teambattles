@@ -24,7 +24,7 @@ class WithGameItemRequestBuilder(BaseRequestBuilder):
     def by_mode(self,mode: str) -> WithModeItemRequestBuilder:
         """
         Gets an item from the teambattles_sdk.generated.user.gameRanks.item.item collection
-        param mode: Game mode / playlist of the rank to delete.
+        param mode: The `id` of the playlist the rank is for.
         Returns: WithModeItemRequestBuilder
         """
         if mode is None:

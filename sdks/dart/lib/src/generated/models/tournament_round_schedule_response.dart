@@ -1,6 +1,5 @@
 // ignore_for_file: type=lint
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
-import './tournament_round_schedule_response_starts_at.dart';
 
 /// auto generated
 /// Result of scheduling a tournament round.
@@ -8,7 +7,7 @@ class TournamentRoundScheduleResponse implements Parsable {
     ///  The roundId property
     String? roundId;
     ///  The value now stored on the round.
-    TournamentRoundScheduleResponseStartsAt? startsAt;
+    int? startsAt;
     ///  The success property
     bool? success;
     ///  The timestamp property
@@ -23,7 +22,7 @@ class TournamentRoundScheduleResponse implements Parsable {
     Map<String, void Function(ParseNode)> getFieldDeserializers() {
         var deserializerMap = <String, void Function(ParseNode)>{};
         deserializerMap['roundId'] = (node) => roundId = node.getStringValue();
-        deserializerMap['startsAt'] = (node) => startsAt = node.getObjectValue<TournamentRoundScheduleResponseStartsAt>(TournamentRoundScheduleResponseStartsAt.createFromDiscriminatorValue);
+        deserializerMap['startsAt'] = (node) => startsAt = node.getIntValue();
         deserializerMap['success'] = (node) => success = node.getBoolValue();
         deserializerMap['timestamp'] = (node) => timestamp = node.getStringValue();
         return deserializerMap;
@@ -33,7 +32,7 @@ class TournamentRoundScheduleResponse implements Parsable {
     @override
     void serialize(SerializationWriter writer) {
         writer.writeStringValue('roundId', roundId);
-        writer.writeObjectValue<TournamentRoundScheduleResponseStartsAt>('startsAt', startsAt);
+        writer.writeIntValue('startsAt', startsAt);
         writer.writeBoolValue('success', value:success);
         writer.writeStringValue('timestamp', timestamp);
     }

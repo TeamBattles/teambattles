@@ -29,7 +29,7 @@ public class CreateTeamBody implements AdditionalDataHolder, Parsable {
      */
     private String name;
     /**
-     * Owning organization ID. The owner must manage it.
+     * Owning organization ID. The owner must manage it, and it must not be disabled.
      */
     private String organizationId;
     /**
@@ -37,7 +37,7 @@ public class CreateTeamBody implements AdditionalDataHolder, Parsable {
      */
     private String platform;
     /**
-     * Game playlist ID.
+     * The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. It must be a playlist of the team&apos;s game.
      */
     private String playlistId;
     /**
@@ -114,7 +114,7 @@ public class CreateTeamBody implements AdditionalDataHolder, Parsable {
         return this.name;
     }
     /**
-     * Gets the organizationId property value. Owning organization ID. The owner must manage it.
+     * Gets the organizationId property value. Owning organization ID. The owner must manage it, and it must not be disabled.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -130,7 +130,7 @@ public class CreateTeamBody implements AdditionalDataHolder, Parsable {
         return this.platform;
     }
     /**
-     * Gets the playlistId property value. Game playlist ID.
+     * Gets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. It must be a playlist of the team&apos;s game.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -198,7 +198,7 @@ public class CreateTeamBody implements AdditionalDataHolder, Parsable {
         this.name = value;
     }
     /**
-     * Sets the organizationId property value. Owning organization ID. The owner must manage it.
+     * Sets the organizationId property value. Owning organization ID. The owner must manage it, and it must not be disabled.
      * @param value Value to set for the organizationId property.
      */
     public void setOrganizationId(@jakarta.annotation.Nullable final String value) {
@@ -212,7 +212,7 @@ public class CreateTeamBody implements AdditionalDataHolder, Parsable {
         this.platform = value;
     }
     /**
-     * Sets the playlistId property value. Game playlist ID.
+     * Sets the playlistId property value. The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. It must be a playlist of the team&apos;s game.
      * @param value Value to set for the playlistId property.
      */
     public void setPlaylistId(@jakarta.annotation.Nullable final String value) {

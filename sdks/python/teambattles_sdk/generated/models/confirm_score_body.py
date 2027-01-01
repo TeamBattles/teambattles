@@ -4,6 +4,9 @@ from dataclasses import dataclass, field
 from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
 
+if TYPE_CHECKING:
+    from .reached_objectives_input import ReachedObjectivesInput
+
 @dataclass
 class ConfirmScoreBody(AdditionalDataHolder, Parsable):
     """
@@ -14,6 +17,10 @@ class ConfirmScoreBody(AdditionalDataHolder, Parsable):
 
     # Zero-based map index to confirm. Must be a non-negative integer.
     map_index: Optional[int] = None
+    # Optional. The reported objectives your team agrees to, see reportedObjectives in GET /matches/{matchId}/scores. What you leave out is refused, and what was not reported is ignored. What both teams have already agreed on stays confirmed, whether you send it again or not. Without this field nothing new is confirmed.
+    reached_objectives: Optional[ReachedObjectivesInput] = None
+    # Optional. The version of the score you have seen, from GET /matches/{matchId}/scores. If the other team has sent another one since, nothing is confirmed and you get 409 error_score_changed. Without this field the current score is confirmed, whatever it is.
+    version: Optional[str] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> ConfirmScoreBody:
@@ -31,8 +38,14 @@ class ConfirmScoreBody(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
+        from .reached_objectives_input import ReachedObjectivesInput
+
+        from .reached_objectives_input import ReachedObjectivesInput
+
         fields: dict[str, Callable[[Any], None]] = {
             "mapIndex": lambda n : setattr(self, 'map_index', n.get_int_value()),
+            "reachedObjectives": lambda n : setattr(self, 'reached_objectives', n.get_object_value(ReachedObjectivesInput)),
+            "version": lambda n : setattr(self, 'version', n.get_str_value()),
         }
         return fields
     
@@ -45,6 +58,8 @@ class ConfirmScoreBody(AdditionalDataHolder, Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_int_value("mapIndex", self.map_index)
+        writer.write_object_value("reachedObjectives", self.reached_objectives)
+        writer.write_str_value("version", self.version)
         writer.write_additional_data_value(self.additional_data)
     
 

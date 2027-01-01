@@ -6,7 +6,6 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
     from .api_organization_summary import ApiOrganizationSummary
-    from .api_user_team_membership_joined_at import ApiUserTeamMembership_joinedAt
     from .profile_visibility import ProfileVisibility
 
 @dataclass
@@ -18,8 +17,8 @@ class ApiUserTeamMembership(Parsable):
     avatar_url: Optional[str] = None
     # Team ID.
     id: Optional[str] = None
-    # The joinedAt property
-    joined_at: Optional[ApiUserTeamMembership_joinedAt] = None
+    # ISO 8601 timestamp.
+    joined_at: Optional[str] = None
     # Team name.
     name: Optional[str] = None
     # The organization property
@@ -50,17 +49,15 @@ class ApiUserTeamMembership(Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         from .api_organization_summary import ApiOrganizationSummary
-        from .api_user_team_membership_joined_at import ApiUserTeamMembership_joinedAt
         from .profile_visibility import ProfileVisibility
 
         from .api_organization_summary import ApiOrganizationSummary
-        from .api_user_team_membership_joined_at import ApiUserTeamMembership_joinedAt
         from .profile_visibility import ProfileVisibility
 
         fields: dict[str, Callable[[Any], None]] = {
             "avatarUrl": lambda n : setattr(self, 'avatar_url', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
-            "joinedAt": lambda n : setattr(self, 'joined_at', n.get_object_value(ApiUserTeamMembership_joinedAt)),
+            "joinedAt": lambda n : setattr(self, 'joined_at', n.get_str_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "organization": lambda n : setattr(self, 'organization', n.get_object_value(ApiOrganizationSummary)),
             "role": lambda n : setattr(self, 'role', n.get_str_value()),
@@ -80,7 +77,7 @@ class ApiUserTeamMembership(Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_str_value("avatarUrl", self.avatar_url)
         writer.write_str_value("id", self.id)
-        writer.write_object_value("joinedAt", self.joined_at)
+        writer.write_str_value("joinedAt", self.joined_at)
         writer.write_str_value("name", self.name)
         writer.write_object_value("organization", self.organization)
         writer.write_str_value("role", self.role)

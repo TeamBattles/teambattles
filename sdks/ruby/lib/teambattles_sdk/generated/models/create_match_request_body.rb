@@ -10,7 +10,7 @@ module TeamBattlesSdk
             class CreateMatchRequestBody
                 include MicrosoftKiotaAbstractions::AdditionalDataHolder, MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # Active roster user IDs (must be creator-team members).
+                # Active roster user IDs (must be creator-team members). Players beyond `teamSize` are put at the end of the bench, and somebody listed twice counts once.
                 @active_roster
                 ## 
                 # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -19,13 +19,13 @@ module TeamBattlesSdk
                 # Optional bench roster.
                 @bench_roster
                 ## 
-                # Series length (best of N).
+                # Series length: 1, 3, 5, or 7, or 9 in a league that requires it.
                 @best_of
                 ## 
                 # Challenged team ID (required when isChallenge is true).
                 @challenged_team_id
                 ## 
-                # Game ID for the match.
+                # Game ID for the match. It must be the game of the creator team.
                 @game_id
                 ## 
                 # Game mode ID (client-side definition).
@@ -85,14 +85,14 @@ module TeamBattlesSdk
                 # Wager amount (WAGER matches only).
                 @wager_amount
                 ## 
-                ## Gets the activeRoster property value. Active roster user IDs (must be creator-team members).
+                ## Gets the activeRoster property value. Active roster user IDs (must be creator-team members). Players beyond `teamSize` are put at the end of the bench, and somebody listed twice counts once.
                 ## @return a string
                 ## 
                 def active_roster
                     return @active_roster
                 end
                 ## 
-                ## Sets the activeRoster property value. Active roster user IDs (must be creator-team members).
+                ## Sets the activeRoster property value. Active roster user IDs (must be creator-team members). Players beyond `teamSize` are put at the end of the bench, and somebody listed twice counts once.
                 ## @param value Value to set for the activeRoster property.
                 ## @return a void
                 ## 
@@ -130,14 +130,14 @@ module TeamBattlesSdk
                     @bench_roster = value
                 end
                 ## 
-                ## Gets the bestOf property value. Series length (best of N).
+                ## Gets the bestOf property value. Series length: 1, 3, 5, or 7, or 9 in a league that requires it.
                 ## @return a integer
                 ## 
                 def best_of
                     return @best_of
                 end
                 ## 
-                ## Sets the bestOf property value. Series length (best of N).
+                ## Sets the bestOf property value. Series length: 1, 3, 5, or 7, or 9 in a league that requires it.
                 ## @param value Value to set for the bestOf property.
                 ## @return a void
                 ## 
@@ -176,14 +176,14 @@ module TeamBattlesSdk
                     return CreateMatchRequestBody.new
                 end
                 ## 
-                ## Gets the gameId property value. Game ID for the match.
+                ## Gets the gameId property value. Game ID for the match. It must be the game of the creator team.
                 ## @return a string
                 ## 
                 def game_id
                     return @game_id
                 end
                 ## 
-                ## Sets the gameId property value. Game ID for the match.
+                ## Sets the gameId property value. Game ID for the match. It must be the game of the creator team.
                 ## @param value Value to set for the gameId property.
                 ## @return a void
                 ## 

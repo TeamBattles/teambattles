@@ -21,7 +21,9 @@ type GameMapScoreInput struct {
     opponentTeamScore *int32
     // Optional per-player stats keyed by user ID.
     playerStats GameMapScoreInput_playerStatsable
-    // Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side.
+    // Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+    reachedObjectives ReachedObjectivesInputable
+    // Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side. Send an ID within an hour after the upload.
     screenshotStorageIds []string
     // Optional external screenshot URLs supporting the reported score. Each must be a public https URL. Prefer screenshotStorageIds (validated blobs) where possible.
     screenshotUrls []string
@@ -102,6 +104,16 @@ func (m *GameMapScoreInput) GetFieldDeserializers()(map[string]func(i878a80d2330
         }
         return nil
     }
+    res["reachedObjectives"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetObjectValue(CreateReachedObjectivesInputFromDiscriminatorValue)
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetReachedObjectives(val.(ReachedObjectivesInputable))
+        }
+        return nil
+    }
     res["screenshotStorageIds"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetCollectionOfPrimitiveValues("string")
         if err != nil {
@@ -156,7 +168,12 @@ func (m *GameMapScoreInput) GetOpponentTeamScore()(*int32) {
 func (m *GameMapScoreInput) GetPlayerStats()(GameMapScoreInput_playerStatsable) {
     return m.playerStats
 }
-// GetScreenshotStorageIds gets the screenshotStorageIds property value. Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side.
+// GetReachedObjectives gets the reachedObjectives property value. Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+// returns a ReachedObjectivesInputable when successful
+func (m *GameMapScoreInput) GetReachedObjectives()(ReachedObjectivesInputable) {
+    return m.reachedObjectives
+}
+// GetScreenshotStorageIds gets the screenshotStorageIds property value. Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side. Send an ID within an hour after the upload.
 // returns a []string when successful
 func (m *GameMapScoreInput) GetScreenshotStorageIds()([]string) {
     return m.screenshotStorageIds
@@ -194,6 +211,12 @@ func (m *GameMapScoreInput) Serialize(writer i878a80d2330e89d26896388a3f487eef27
     }
     {
         err := writer.WriteObjectValue("playerStats", m.GetPlayerStats())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteObjectValue("reachedObjectives", m.GetReachedObjectives())
         if err != nil {
             return err
         }
@@ -242,7 +265,11 @@ func (m *GameMapScoreInput) SetOpponentTeamScore(value *int32)() {
 func (m *GameMapScoreInput) SetPlayerStats(value GameMapScoreInput_playerStatsable)() {
     m.playerStats = value
 }
-// SetScreenshotStorageIds sets the screenshotStorageIds property value. Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side.
+// SetReachedObjectives sets the reachedObjectives property value. Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+func (m *GameMapScoreInput) SetReachedObjectives(value ReachedObjectivesInputable)() {
+    m.reachedObjectives = value
+}
+// SetScreenshotStorageIds sets the screenshotStorageIds property value. Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side. Send an ID within an hour after the upload.
 func (m *GameMapScoreInput) SetScreenshotStorageIds(value []string)() {
     m.screenshotStorageIds = value
 }
@@ -258,6 +285,7 @@ type GameMapScoreInputable interface {
     GetMapIndex()(*int32)
     GetOpponentTeamScore()(*int32)
     GetPlayerStats()(GameMapScoreInput_playerStatsable)
+    GetReachedObjectives()(ReachedObjectivesInputable)
     GetScreenshotStorageIds()([]string)
     GetScreenshotUrls()([]string)
     SetCreatorTeamScore(value *int32)()
@@ -265,6 +293,7 @@ type GameMapScoreInputable interface {
     SetMapIndex(value *int32)()
     SetOpponentTeamScore(value *int32)()
     SetPlayerStats(value GameMapScoreInput_playerStatsable)()
+    SetReachedObjectives(value ReachedObjectivesInputable)()
     SetScreenshotStorageIds(value []string)()
     SetScreenshotUrls(value []string)()
 }

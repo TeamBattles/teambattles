@@ -1,6 +1,6 @@
 ---
 title: "Update Game Match Status"
-description: "Start a match, or cancel one that is accepted or in progress."
+description: "Start a match, or cancel one that is accepted, ready, or in progress."
 openapi: "PATCH /game/matches/{matchId}/status"
 ---
 
@@ -13,9 +13,9 @@ openapi: "PATCH /game/matches/{matchId}/status"
 
 | From | To |
 | --- | --- |
-| `READY` | `IN_PROGRESS` |
-| `IN_PROGRESS` | `CANCELLED` |
 | `ACCEPTED` | `CANCELLED` |
+| `READY` | `IN_PROGRESS` or `CANCELLED` |
+| `IN_PROGRESS` | `CANCELLED` |
 
 Any other change answers `409 error_match_not_in_valid_state`. You also get this if you retry a change that already went through.
 

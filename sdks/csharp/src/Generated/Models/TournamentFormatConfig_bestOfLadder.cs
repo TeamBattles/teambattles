@@ -15,9 +15,9 @@ namespace TeamBattles.Sdk.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Default best-of for every round.</summary>
+        /// <summary>Default best-of for every round. This and every override must be 1, 3, 5 or 7, or the request answers 400 error_invalid_best_of.</summary>
         public int? Default { get; set; }
-        /// <summary>Per-round best-of overrides, keyed by round key (e.g. `GF`, `R1`).</summary>
+        /// <summary>Per-round best-of overrides, keyed by round key: `R1`, `R2` and so on, or `W1` and `L1` and so on in a double elimination. `GF` is the final of both elimination formats, however many entrants come. In a single elimination it wins over the number of that round, which depends on the entrant count. `GF2` is the second final of a BRACKET_RESET. A key of a round that the bracket does not get is ignored.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::TeamBattles.Sdk.Models.TournamentFormatConfig_bestOfLadder_overrides? Overrides { get; set; }

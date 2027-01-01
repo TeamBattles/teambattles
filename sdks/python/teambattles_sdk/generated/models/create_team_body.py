@@ -18,11 +18,11 @@ class CreateTeamBody(AdditionalDataHolder, Parsable):
     game_id: Optional[str] = None
     # Team name (1-50 characters).
     name: Optional[str] = None
-    # Owning organization ID. The owner must manage it.
+    # Owning organization ID. The owner must manage it, and it must not be disabled.
     organization_id: Optional[str] = None
     # Optional platform.
     platform: Optional[str] = None
-    # Game playlist ID.
+    # The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. It must be a playlist of the team's game.
     playlist_id: Optional[str] = None
     # Optional region.
     region: Optional[str] = None

@@ -9,11 +9,11 @@ import { createUntypedNodeFromDiscriminatorValue, type AdditionalDataHolder, typ
  */
 export interface AcceptChallengeRequestBody extends AdditionalDataHolder, Parsable {
     /**
-     * Active roster user IDs for the challenge response.
+     * Active roster user IDs for the challenge response. Nobody from the other team's line-up. Players beyond the match's `teamSize` are put at the end of the bench, and somebody listed twice counts once.
      */
     activeRoster?: string[] | null;
     /**
-     * Optional bench roster users.
+     * Optional bench roster users. Nobody from the other team's line-up.
      */
     benchRoster?: AcceptChallengeRequestBody_benchRoster[] | null;
 }
@@ -42,11 +42,11 @@ export interface AcceptChallengeResponse extends Parsable {
  */
 export interface AcceptMatchRequestBody extends AdditionalDataHolder, Parsable {
     /**
-     * Active roster user IDs for the acceptance request.
+     * Active roster user IDs for the acceptance request. Nobody from the other team's line-up. Players beyond the match's `teamSize` are put at the end of the bench, and somebody listed twice counts once.
      */
     activeRoster?: string[] | null;
     /**
-     * Optional bench roster users.
+     * Optional bench roster users. Nobody from the other team's line-up.
      */
     benchRoster?: AcceptMatchRequestBody_benchRoster[] | null;
     /**
@@ -134,30 +134,6 @@ export interface AddLeagueMemberRequestBody extends AdditionalDataHolder, Parsab
 }
 export type AddLeagueMemberRequestBody_role = (typeof AddLeagueMemberRequestBody_roleObject)[keyof typeof AddLeagueMemberRequestBody_roleObject];
 export interface AddLeagueMemberResponse extends Parsable {
-    /**
-     * The success property
-     */
-    success?: boolean | null;
-    /**
-     * Response generation time (ISO 8601).
-     */
-    timestamp?: string | null;
-}
-/**
- * Add a member to the organization.
- */
-export interface AddOrgMemberBody extends AdditionalDataHolder, Parsable {
-    /**
-     * The role to assign to the new member. Ownership is set on creation.
-     */
-    role?: AddOrgMemberBody_role | null;
-    /**
-     * User ID of the member to add.
-     */
-    targetUserId?: string | null;
-}
-export type AddOrgMemberBody_role = (typeof AddOrgMemberBody_roleObject)[keyof typeof AddOrgMemberBody_roleObject];
-export interface AddOrgMemberResponse extends Parsable {
     /**
      * The success property
      */
@@ -277,10 +253,6 @@ export interface ApiGameCatalogEntry extends Parsable {
      */
     category?: string | null;
     /**
-     * ID of the game to use with the match, league, and tournament endpoints, when available.
-     */
-    convexId?: string | null;
-    /**
      * The coverImage property
      */
     coverImage?: string | null;
@@ -292,6 +264,10 @@ export interface ApiGameCatalogEntry extends Parsable {
      * The descriptionKey property
      */
     descriptionKey?: string | null;
+    /**
+     * ID of the game to use with the match, league, and tournament endpoints, when available.
+     */
+    gameId?: string | null;
     /**
      * The hasCompetitiveMode property
      */
@@ -442,7 +418,7 @@ export interface ApiGamePlaylist extends Parsable {
      */
     descriptionKey?: string | null;
     /**
-     * The id property
+     * Playlist ID/slug, unique within its game.
      */
     id?: string | null;
     /**
@@ -453,6 +429,10 @@ export interface ApiGamePlaylist extends Parsable {
      * The nameKey property
      */
     nameKey?: string | null;
+    /**
+     * ID to send when you create a team or create or update a tournament. Null if the game has no such playlist to send.
+     */
+    playlistId?: string | null;
 }
 /**
  * Game-scoped playlist response.
@@ -480,7 +460,7 @@ export interface ApiGameRank extends Parsable {
      */
     createdAt?: string | null;
     /**
-     * Game definition ID this rank belongs to.
+     * The game of this rank: the `id` from GET /games, such as `valorant`, not the `gameId` there.
      */
     gameId?: string | null;
     /**
@@ -492,7 +472,7 @@ export interface ApiGameRank extends Parsable {
      */
     isTop250?: boolean | null;
     /**
-     * Game mode / playlist the rank is tracked for.
+     * The `id` of the playlist the rank is for.
      */
     mode?: string | null;
     /**
@@ -506,7 +486,7 @@ export interface ApiGameRank extends Parsable {
     /**
      * Top 250 ladder position (1-250), when applicable.
      */
-    top250Rank?: ApiGameRank_top250RankMember1 | number | null;
+    top250Rank?: number | null;
     /**
      * When the rank was last updated.
      */
@@ -517,11 +497,8 @@ export interface ApiGameRank extends Parsable {
     winstreak?: number | null;
 }
 export type ApiGameRank_source = (typeof ApiGameRank_sourceObject)[keyof typeof ApiGameRank_sourceObject];
-export type ApiGameRank_top250Rank = ApiGameRank_top250RankMember1 | number;
-export interface ApiGameRank_top250RankMember1 extends AdditionalDataHolder, Parsable {
-}
 /**
- * Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+ * One match, without its lobby code.
  */
 export interface ApiMatchDetail extends Parsable {
     /**
@@ -581,6 +558,10 @@ export interface ApiMatchDetail extends Parsable {
      */
     publishStatus?: string | null;
     /**
+     * The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+     */
+    reachedObjectives?: ReachedObjectivesOutput | null;
+    /**
      * The region property
      */
     region?: string | null;
@@ -618,7 +599,7 @@ export interface ApiMatchDetail extends Parsable {
  */
 export interface ApiMatchDetailResponse extends Parsable {
     /**
-     * Participant-gated SP-2 match detail. Lobby codes are intentionally omitted.
+     * One match, without its lobby code.
      */
     match?: ApiMatchDetail | null;
     /**
@@ -627,7 +608,7 @@ export interface ApiMatchDetailResponse extends Parsable {
     timestamp?: string | null;
 }
 /**
- * Player row for a participant-gated match.
+ * A player in the line-up of a match.
  */
 export interface ApiMatchPlayer extends Parsable {
     /**
@@ -709,14 +690,11 @@ export interface ApiMatchTeam extends Parsable {
     /**
      * The score property
      */
-    score?: ApiMatchTeam_scoreMember1 | number | null;
+    score?: number | null;
     /**
      * Team tag (short identifier).
      */
     tag?: string | null;
-}
-export type ApiMatchTeam_score = ApiMatchTeam_scoreMember1 | number;
-export interface ApiMatchTeam_scoreMember1 extends AdditionalDataHolder, Parsable {
 }
 /**
  * API-safe team or organization member.
@@ -727,9 +705,9 @@ export interface ApiMember extends Parsable {
      */
     id?: string | null;
     /**
-     * The joinedAt property
+     * ISO 8601 timestamp.
      */
-    joinedAt?: ApiMember_joinedAtMember1 | string | null;
+    joinedAt?: string | null;
     /**
      * Role label within the team or organization.
      */
@@ -738,9 +716,6 @@ export interface ApiMember extends Parsable {
      * API-safe public user profile.
      */
     user?: ApiUserProfile | null;
-}
-export type ApiMember_joinedAt = ApiMember_joinedAtMember1 | string;
-export interface ApiMember_joinedAtMember1 extends AdditionalDataHolder, Parsable {
 }
 /**
  * Server-safe objective DTO. UI icon components are intentionally omitted.
@@ -755,7 +730,7 @@ export interface ApiObjective extends Parsable {
      */
     descriptionKey?: string | null;
     /**
-     * Experience awarded by this objective.
+     * XP for each player in the line-up of a team that reached the objective, once the other team has confirmed it. A match that gives no XP gives none for its objectives either.
      */
     exp?: number | null;
     /**
@@ -784,9 +759,9 @@ export interface ApiOrganizationProfile extends Parsable {
      */
     bannerUrl?: string | null;
     /**
-     * The createdAt property
+     * ISO 8601 timestamp.
      */
-    createdAt?: ApiOrganizationProfile_createdAtMember1 | string | null;
+    createdAt?: string | null;
     /**
      * The description property
      */
@@ -843,9 +818,6 @@ export interface ApiOrganizationProfile extends Parsable {
      * The wins property
      */
     wins?: number | null;
-}
-export type ApiOrganizationProfile_createdAt = ApiOrganizationProfile_createdAtMember1 | string;
-export interface ApiOrganizationProfile_createdAtMember1 extends AdditionalDataHolder, Parsable {
 }
 /**
  * API-safe organization aggregate stats.
@@ -914,9 +886,9 @@ export interface ApiOrganizationSummary extends Parsable {
  */
 export interface ApiOwnConnection extends Parsable {
     /**
-     * The connectedAt property
+     * ISO 8601 timestamp.
      */
-    connectedAt?: ApiOwnConnection_connectedAtMember1 | string | null;
+    connectedAt?: string | null;
     /**
      * Gaming platform (e.g. pc / console), when set.
      */
@@ -930,11 +902,11 @@ export interface ApiOwnConnection extends Parsable {
      */
     isPrimary?: boolean | null;
     /**
-     * True when the connection was self-reported (ownership unverified).
+     * True when the connection was typed in by hand. Use isVerified to tell whether the account is proven: an older connection that was typed in first and linked later can have both.
      */
     isSelfReported?: boolean | null;
     /**
-     * The isVerified property
+     * True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
      */
     isVerified?: boolean | null;
     /**
@@ -957,9 +929,6 @@ export interface ApiOwnConnection extends Parsable {
      * The username property
      */
     username?: string | null;
-}
-export type ApiOwnConnection_connectedAt = ApiOwnConnection_connectedAtMember1 | string;
-export interface ApiOwnConnection_connectedAtMember1 extends AdditionalDataHolder, Parsable {
 }
 /**
  * The user's primary (highest-viewer) live stream.
@@ -996,19 +965,16 @@ export interface ApiPrimaryStream extends Parsable {
     /**
      * Current viewer count, when known.
      */
-    viewerCount?: ApiPrimaryStream_viewerCountMember1 | number | null;
-}
-export type ApiPrimaryStream_viewerCount = ApiPrimaryStream_viewerCountMember1 | number;
-export interface ApiPrimaryStream_viewerCountMember1 extends AdditionalDataHolder, Parsable {
+    viewerCount?: number | null;
 }
 /**
  * API-safe shareable strategy.
  */
 export interface ApiStrategy extends Parsable {
     /**
-     * The createdAt property
+     * ISO 8601 timestamp.
      */
-    createdAt?: ApiStrategy_createdAtMember1 | string | null;
+    createdAt?: string | null;
     /**
      * Author description, when set.
      */
@@ -1058,19 +1024,13 @@ export interface ApiStrategy extends Parsable {
      */
     stages?: ApiStrategyStage[] | null;
     /**
-     * The updatedAt property
+     * ISO 8601 timestamp.
      */
-    updatedAt?: ApiStrategy_updatedAtMember1 | string | null;
+    updatedAt?: string | null;
     /**
      * Strategy share visibility setting.
      */
     visibility?: StrategyVisibility | null;
-}
-export type ApiStrategy_createdAt = ApiStrategy_createdAtMember1 | string;
-export interface ApiStrategy_createdAtMember1 extends AdditionalDataHolder, Parsable {
-}
-export type ApiStrategy_updatedAt = ApiStrategy_updatedAtMember1 | string;
-export interface ApiStrategy_updatedAtMember1 extends AdditionalDataHolder, Parsable {
 }
 /**
  * Strategy plus a response timestamp.
@@ -1114,9 +1074,9 @@ export interface ApiStrategyShape extends Parsable {
      */
     type?: ApiStrategyShape_type | null;
     /**
-     * The updatedAt property
+     * ISO 8601 timestamp.
      */
-    updatedAt?: ApiStrategyShape_updatedAtMember1 | string | null;
+    updatedAt?: string | null;
     /**
      * Stacking order within its layer.
      */
@@ -1124,9 +1084,6 @@ export interface ApiStrategyShape extends Parsable {
 }
 export type ApiStrategyShape_layer = (typeof ApiStrategyShape_layerObject)[keyof typeof ApiStrategyShape_layerObject];
 export type ApiStrategyShape_type = (typeof ApiStrategyShape_typeObject)[keyof typeof ApiStrategyShape_typeObject];
-export type ApiStrategyShape_updatedAt = ApiStrategyShape_updatedAtMember1 | string;
-export interface ApiStrategyShape_updatedAtMember1 extends AdditionalDataHolder, Parsable {
-}
 /**
  * Strategy shapes, count, and a response timestamp.
  */
@@ -1212,9 +1169,9 @@ export interface ApiTeamProfile extends Parsable {
      */
     bannerUrl?: string | null;
     /**
-     * The createdAt property
+     * ISO 8601 timestamp.
      */
-    createdAt?: ApiTeamProfile_createdAtMember1 | string | null;
+    createdAt?: string | null;
     /**
      * The description property
      */
@@ -1276,9 +1233,6 @@ export interface ApiTeamProfile extends Parsable {
      */
     wins?: number | null;
 }
-export type ApiTeamProfile_createdAt = ApiTeamProfile_createdAtMember1 | string;
-export interface ApiTeamProfile_createdAtMember1 extends AdditionalDataHolder, Parsable {
-}
 /**
  * Small API-safe team summary.
  */
@@ -1313,9 +1267,9 @@ export interface ApiTeamSummary extends Parsable {
  */
 export interface ApiUserConnection extends Parsable {
     /**
-     * The connectedAt property
+     * ISO 8601 timestamp.
      */
-    connectedAt?: ApiUserConnection_connectedAtMember1 | string | null;
+    connectedAt?: string | null;
     /**
      * Connection ID.
      */
@@ -1325,7 +1279,7 @@ export interface ApiUserConnection extends Parsable {
      */
     isPrimary?: boolean | null;
     /**
-     * The isVerified property
+     * True when the user proved that this account is theirs: by signing in to it at the platform, or through the bot for Telegram. False for an account that was typed in by hand, even when the user signs in to TeamBattles with that platform, and for a YouTube connection without a channel handle.
      */
     isVerified?: boolean | null;
     /**
@@ -1341,9 +1295,6 @@ export interface ApiUserConnection extends Parsable {
      */
     username?: string | null;
 }
-export type ApiUserConnection_connectedAt = ApiUserConnection_connectedAtMember1 | string;
-export interface ApiUserConnection_connectedAtMember1 extends AdditionalDataHolder, Parsable {
-}
 /**
  * API-safe organization affiliation row on a user profile.
  */
@@ -1357,9 +1308,9 @@ export interface ApiUserOrganizationMembership extends Parsable {
      */
     id?: string | null;
     /**
-     * The joinedAt property
+     * ISO 8601 timestamp.
      */
-    joinedAt?: ApiUserOrganizationMembership_joinedAtMember1 | string | null;
+    joinedAt?: string | null;
     /**
      * Organization name.
      */
@@ -1381,9 +1332,6 @@ export interface ApiUserOrganizationMembership extends Parsable {
      */
     visibility?: ProfileVisibility | null;
 }
-export type ApiUserOrganizationMembership_joinedAt = ApiUserOrganizationMembership_joinedAtMember1 | string;
-export interface ApiUserOrganizationMembership_joinedAtMember1 extends AdditionalDataHolder, Parsable {
-}
 /**
  * API-safe public user profile.
  */
@@ -1401,9 +1349,9 @@ export interface ApiUserProfile extends Parsable {
      */
     bio?: string | null;
     /**
-     * The createdAt property
+     * ISO 8601 timestamp.
      */
-    createdAt?: ApiUserProfile_createdAtMember1 | string | null;
+    createdAt?: string | null;
     /**
      * User ID.
      */
@@ -1424,9 +1372,6 @@ export interface ApiUserProfile extends Parsable {
      * Public profile visibility setting.
      */
     visibility?: ProfileVisibility | null;
-}
-export type ApiUserProfile_createdAt = ApiUserProfile_createdAtMember1 | string;
-export interface ApiUserProfile_createdAtMember1 extends AdditionalDataHolder, Parsable {
 }
 /**
  * API-safe aggregate user stats.
@@ -1457,6 +1402,10 @@ export interface ApiUserStats extends Parsable {
      */
     matchesPlayed?: number | null;
     /**
+     * How often each match objective has earned this player XP, keyed by objective ID. Empty if none has.
+     */
+    objectiveCounts?: ApiUserStats_objectiveCounts | null;
+    /**
      * User ID these stats belong to.
      */
     userId?: string | null;
@@ -1468,6 +1417,11 @@ export interface ApiUserStats extends Parsable {
      * The wins property
      */
     wins?: number | null;
+}
+/**
+ * How often each match objective has earned this player XP, keyed by objective ID. Empty if none has.
+ */
+export interface ApiUserStats_objectiveCounts extends AdditionalDataHolder, Parsable {
 }
 /**
  * API-safe team affiliation row on a user profile.
@@ -1482,9 +1436,9 @@ export interface ApiUserTeamMembership extends Parsable {
      */
     id?: string | null;
     /**
-     * The joinedAt property
+     * ISO 8601 timestamp.
      */
-    joinedAt?: ApiUserTeamMembership_joinedAtMember1 | string | null;
+    joinedAt?: string | null;
     /**
      * Team name.
      */
@@ -1510,17 +1464,14 @@ export interface ApiUserTeamMembership extends Parsable {
      */
     visibility?: ProfileVisibility | null;
 }
-export type ApiUserTeamMembership_joinedAt = ApiUserTeamMembership_joinedAtMember1 | string;
-export interface ApiUserTeamMembership_joinedAtMember1 extends AdditionalDataHolder, Parsable {
-}
 /**
  * API-safe user trophy. Event linkage fields are intentionally omitted.
  */
 export interface ApiUserTrophy extends Parsable {
     /**
-     * The awardedAt property
+     * ISO 8601 timestamp.
      */
-    awardedAt?: ApiUserTrophy_awardedAtMember1 | string | null;
+    awardedAt?: string | null;
     /**
      * The description property
      */
@@ -1546,9 +1497,6 @@ export interface ApiUserTrophy extends Parsable {
      */
     trophyId?: string | null;
 }
-export type ApiUserTrophy_awardedAt = ApiUserTrophy_awardedAtMember1 | string;
-export interface ApiUserTrophy_awardedAtMember1 extends AdditionalDataHolder, Parsable {
-}
 /**
  * Applies a rule template.
  */
@@ -1563,6 +1511,10 @@ export interface ApplyRuleTemplateRequestBody extends AdditionalDataHolder, Pars
     templateId?: string | null;
 }
 export interface ApplyRuleTemplateResponse extends Parsable {
+    /**
+     * When the saved roster change window starts to count (ISO 8601). Null if it counts already. Without the Premium plan of the league's owner, other days or hours count only after the ones before have come around once more.
+     */
+    rosterChangeWindowFrom?: string | null;
     /**
      * The rulesId property
      */
@@ -1655,7 +1607,7 @@ export interface BillingEntitlements extends Parsable {
  */
 export interface BillingPayment extends Parsable {
     /**
-     * Total amount as a decimal string.
+     * Total amount in the smallest unit of the currency, as a string: "1999" is 19.99 USD.
      */
     amount?: string | null;
     /**
@@ -1689,15 +1641,19 @@ export interface BillingPayment extends Parsable {
 }
 export interface BillingPayment_items extends Parsable {
     /**
-     * Line amount as a decimal string.
+     * Line amount in the smallest unit of the currency, as a string.
      */
     amount?: string | null;
+    /**
+     * What was bought, for example "Premium" or "Premium (Annual)". Left out when the product is not in the catalog.
+     */
+    name?: string | null;
     /**
      * The quantity property
      */
     quantity?: number | null;
     /**
-     * Purchased item key.
+     * Key of a one-time item, or the payment provider's product id for a plan. Use name to tell plans apart.
      */
     sku?: string | null;
 }
@@ -1866,6 +1822,14 @@ export interface ConfirmScoreBody extends AdditionalDataHolder, Parsable {
      * Zero-based map index to confirm. Must be a non-negative integer.
      */
     mapIndex?: number | null;
+    /**
+     * Optional. The reported objectives your team agrees to, see reportedObjectives in GET /matches/{matchId}/scores. What you leave out is refused, and what was not reported is ignored. What both teams have already agreed on stays confirmed, whether you send it again or not. Without this field nothing new is confirmed.
+     */
+    reachedObjectives?: ReachedObjectivesInput | null;
+    /**
+     * Optional. The version of the score you have seen, from GET /matches/{matchId}/scores. If the other team has sent another one since, nothing is confirmed and you get 409 error_score_changed. Without this field the current score is confirmed, whatever it is.
+     */
+    version?: string | null;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -1965,24 +1929,6 @@ export function createAddLeagueMemberRequestBodyFromDiscriminatorValue(parseNode
 // @ts-ignore
 export function createAddLeagueMemberResponseFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoAddLeagueMemberResponse;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {AddOrgMemberBody}
- */
-// @ts-ignore
-export function createAddOrgMemberBodyFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoAddOrgMemberBody;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {AddOrgMemberResponse}
- */
-// @ts-ignore
-export function createAddOrgMemberResponseFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoAddOrgMemberResponse;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -2113,24 +2059,6 @@ export function createApiGamePlaylistsResponseFromDiscriminatorValue(parseNode: 
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiGameRank_top250RankMember1 | number}
- */
-// @ts-ignore
-export function createApiGameRank_top250RankFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiGameRank_top250Rank;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiGameRank_top250RankMember1}
- */
-// @ts-ignore
-export function createApiGameRank_top250RankMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiGameRank_top250RankMember1;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {ApiGameRank}
  */
 // @ts-ignore
@@ -2176,47 +2104,11 @@ export function createApiMatchPlayersResponseFromDiscriminatorValue(parseNode: P
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiMatchTeam_scoreMember1 | number}
- */
-// @ts-ignore
-export function createApiMatchTeam_scoreFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiMatchTeam_score;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiMatchTeam_scoreMember1}
- */
-// @ts-ignore
-export function createApiMatchTeam_scoreMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiMatchTeam_scoreMember1;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {ApiMatchTeam}
  */
 // @ts-ignore
 export function createApiMatchTeamFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoApiMatchTeam;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiMember_joinedAtMember1 | string}
- */
-// @ts-ignore
-export function createApiMember_joinedAtFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiMember_joinedAt;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiMember_joinedAtMember1}
- */
-// @ts-ignore
-export function createApiMember_joinedAtMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiMember_joinedAtMember1;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -2235,24 +2127,6 @@ export function createApiMemberFromDiscriminatorValue(parseNode: ParseNode | und
 // @ts-ignore
 export function createApiObjectiveFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoApiObjective;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiOrganizationProfile_createdAtMember1 | string}
- */
-// @ts-ignore
-export function createApiOrganizationProfile_createdAtFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiOrganizationProfile_createdAt;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiOrganizationProfile_createdAtMember1}
- */
-// @ts-ignore
-export function createApiOrganizationProfile_createdAtMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiOrganizationProfile_createdAtMember1;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -2284,24 +2158,6 @@ export function createApiOrganizationSummaryFromDiscriminatorValue(parseNode: Pa
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiOwnConnection_connectedAtMember1 | string}
- */
-// @ts-ignore
-export function createApiOwnConnection_connectedAtFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiOwnConnection_connectedAt;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiOwnConnection_connectedAtMember1}
- */
-// @ts-ignore
-export function createApiOwnConnection_connectedAtMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiOwnConnection_connectedAtMember1;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {ApiOwnConnection}
  */
 // @ts-ignore
@@ -2311,65 +2167,11 @@ export function createApiOwnConnectionFromDiscriminatorValue(parseNode: ParseNod
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiPrimaryStream_viewerCountMember1 | number}
- */
-// @ts-ignore
-export function createApiPrimaryStream_viewerCountFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiPrimaryStream_viewerCount;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiPrimaryStream_viewerCountMember1}
- */
-// @ts-ignore
-export function createApiPrimaryStream_viewerCountMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiPrimaryStream_viewerCountMember1;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {ApiPrimaryStream}
  */
 // @ts-ignore
 export function createApiPrimaryStreamFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoApiPrimaryStream;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiStrategy_createdAtMember1 | string}
- */
-// @ts-ignore
-export function createApiStrategy_createdAtFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiStrategy_createdAt;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiStrategy_createdAtMember1}
- */
-// @ts-ignore
-export function createApiStrategy_createdAtMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiStrategy_createdAtMember1;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiStrategy_updatedAtMember1 | string}
- */
-// @ts-ignore
-export function createApiStrategy_updatedAtFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiStrategy_updatedAt;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiStrategy_updatedAtMember1}
- */
-// @ts-ignore
-export function createApiStrategy_updatedAtMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiStrategy_updatedAtMember1;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -2388,24 +2190,6 @@ export function createApiStrategyEnvelopeFromDiscriminatorValue(parseNode: Parse
 // @ts-ignore
 export function createApiStrategyFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoApiStrategy;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiStrategyShape_updatedAtMember1 | string}
- */
-// @ts-ignore
-export function createApiStrategyShape_updatedAtFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiStrategyShape_updatedAt;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiStrategyShape_updatedAtMember1}
- */
-// @ts-ignore
-export function createApiStrategyShape_updatedAtMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiStrategyShape_updatedAtMember1;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -2455,24 +2239,6 @@ export function createApiStreamStatusFromDiscriminatorValue(parseNode: ParseNode
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiTeamProfile_createdAtMember1 | string}
- */
-// @ts-ignore
-export function createApiTeamProfile_createdAtFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiTeamProfile_createdAt;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiTeamProfile_createdAtMember1}
- */
-// @ts-ignore
-export function createApiTeamProfile_createdAtMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiTeamProfile_createdAtMember1;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {ApiTeamProfile}
  */
 // @ts-ignore
@@ -2491,47 +2257,11 @@ export function createApiTeamSummaryFromDiscriminatorValue(parseNode: ParseNode 
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiUserConnection_connectedAtMember1 | string}
- */
-// @ts-ignore
-export function createApiUserConnection_connectedAtFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiUserConnection_connectedAt;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiUserConnection_connectedAtMember1}
- */
-// @ts-ignore
-export function createApiUserConnection_connectedAtMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiUserConnection_connectedAtMember1;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {ApiUserConnection}
  */
 // @ts-ignore
 export function createApiUserConnectionFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoApiUserConnection;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiUserOrganizationMembership_joinedAtMember1 | string}
- */
-// @ts-ignore
-export function createApiUserOrganizationMembership_joinedAtFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiUserOrganizationMembership_joinedAt;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiUserOrganizationMembership_joinedAtMember1}
- */
-// @ts-ignore
-export function createApiUserOrganizationMembership_joinedAtMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiUserOrganizationMembership_joinedAtMember1;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -2545,29 +2275,20 @@ export function createApiUserOrganizationMembershipFromDiscriminatorValue(parseN
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiUserProfile_createdAtMember1 | string}
- */
-// @ts-ignore
-export function createApiUserProfile_createdAtFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiUserProfile_createdAt;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiUserProfile_createdAtMember1}
- */
-// @ts-ignore
-export function createApiUserProfile_createdAtMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiUserProfile_createdAtMember1;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {ApiUserProfile}
  */
 // @ts-ignore
 export function createApiUserProfileFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoApiUserProfile;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {ApiUserStats_objectiveCounts}
+ */
+// @ts-ignore
+export function createApiUserStats_objectiveCountsFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoApiUserStats_objectiveCounts;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -2581,47 +2302,11 @@ export function createApiUserStatsFromDiscriminatorValue(parseNode: ParseNode | 
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiUserTeamMembership_joinedAtMember1 | string}
- */
-// @ts-ignore
-export function createApiUserTeamMembership_joinedAtFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiUserTeamMembership_joinedAt;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiUserTeamMembership_joinedAtMember1}
- */
-// @ts-ignore
-export function createApiUserTeamMembership_joinedAtMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiUserTeamMembership_joinedAtMember1;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {ApiUserTeamMembership}
  */
 // @ts-ignore
 export function createApiUserTeamMembershipFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoApiUserTeamMembership;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiUserTrophy_awardedAtMember1 | string}
- */
-// @ts-ignore
-export function createApiUserTrophy_awardedAtFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiUserTrophy_awardedAt;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {ApiUserTrophy_awardedAtMember1}
- */
-// @ts-ignore
-export function createApiUserTrophy_awardedAtMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoApiUserTrophy_awardedAtMember1;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -3264,78 +2949,6 @@ export function createGameMapScoreInputFromDiscriminatorValue(parseNode: ParseNo
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {GameMatch_acceptedTeamScoreMember1 | number}
- */
-// @ts-ignore
-export function createGameMatch_acceptedTeamScoreFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoGameMatch_acceptedTeamScore;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {GameMatch_acceptedTeamScoreMember1}
- */
-// @ts-ignore
-export function createGameMatch_acceptedTeamScoreMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoGameMatch_acceptedTeamScoreMember1;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {GameMatch_creatorTeamScoreMember1 | number}
- */
-// @ts-ignore
-export function createGameMatch_creatorTeamScoreFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoGameMatch_creatorTeamScore;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {GameMatch_creatorTeamScoreMember1}
- */
-// @ts-ignore
-export function createGameMatch_creatorTeamScoreMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoGameMatch_creatorTeamScoreMember1;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {GameMatchDetail_acceptedTeamScoreMember1 | number}
- */
-// @ts-ignore
-export function createGameMatchDetail_acceptedTeamScoreFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoGameMatchDetail_acceptedTeamScore;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {GameMatchDetail_acceptedTeamScoreMember1}
- */
-// @ts-ignore
-export function createGameMatchDetail_acceptedTeamScoreMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoGameMatchDetail_acceptedTeamScoreMember1;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {GameMatchDetail_creatorTeamScoreMember1 | number}
- */
-// @ts-ignore
-export function createGameMatchDetail_creatorTeamScoreFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoGameMatchDetail_creatorTeamScore;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {GameMatchDetail_creatorTeamScoreMember1}
- */
-// @ts-ignore
-export function createGameMatchDetail_creatorTeamScoreMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoGameMatchDetail_creatorTeamScoreMember1;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {GameMatchDetail}
  */
 // @ts-ignore
@@ -3543,6 +3156,24 @@ export function createImageUploadUrlResponseFromDiscriminatorValue(parseNode: Pa
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {InviteOrgMemberBody}
+ */
+// @ts-ignore
+export function createInviteOrgMemberBodyFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoInviteOrgMemberBody;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {InviteOrgMemberResponse}
+ */
+// @ts-ignore
+export function createInviteOrgMemberResponseFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoInviteOrgMemberResponse;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {IssueCooldownRequestBody}
  */
 // @ts-ignore
@@ -3611,24 +3242,6 @@ export function createKickStreamSignalsResult_rejectedFromDiscriminatorValue(par
 // @ts-ignore
 export function createKickStreamSignalsResultFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoKickStreamSignalsResult;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {number | LeaderboardRankResponse_rankMember1}
- */
-// @ts-ignore
-export function createLeaderboardRankResponse_rankFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoLeaderboardRankResponse_rank;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {LeaderboardRankResponse_rankMember1}
- */
-// @ts-ignore
-export function createLeaderboardRankResponse_rankMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoLeaderboardRankResponse_rankMember1;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -3782,6 +3395,15 @@ export function createLeagueDisplayRulesFromDiscriminatorValue(parseNode: ParseN
 // @ts-ignore
 export function createLeagueDisplayRulesRequestBodyFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoLeagueDisplayRulesRequestBody;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {LeagueGameRules}
+ */
+// @ts-ignore
+export function createLeagueGameRulesFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoLeagueGameRules;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -4171,7 +3793,7 @@ export function createMatchesRequestBodyFromDiscriminatorValue(parseNode: ParseN
  */
 export interface CreateMatchRequestBody extends AdditionalDataHolder, Parsable {
     /**
-     * Active roster user IDs (must be creator-team members).
+     * Active roster user IDs (must be creator-team members). Players beyond `teamSize` are put at the end of the bench, and somebody listed twice counts once.
      */
     activeRoster?: string[] | null;
     /**
@@ -4179,7 +3801,7 @@ export interface CreateMatchRequestBody extends AdditionalDataHolder, Parsable {
      */
     benchRoster?: CreateMatchRequestBody_benchRoster[] | null;
     /**
-     * Series length (best of N).
+     * Series length: 1, 3, 5, or 7, or 9 in a league that requires it.
      */
     bestOf?: number | null;
     /**
@@ -4187,7 +3809,7 @@ export interface CreateMatchRequestBody extends AdditionalDataHolder, Parsable {
      */
     challengedTeamId?: string | null;
     /**
-     * Game ID for the match.
+     * Game ID for the match. It must be the game of the creator team.
      */
     gameId?: string | null;
     /**
@@ -4451,6 +4073,15 @@ export interface CreateOrgBody extends AdditionalDataHolder, Parsable {
      */
     tag?: string | null;
 }
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {OrgInvite}
+ */
+// @ts-ignore
+export function createOrgInviteFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoOrgInvite;
+}
 export interface CreateOrgResponse extends Parsable {
     /**
      * The created organization ID.
@@ -4548,6 +4179,24 @@ export function createPlayerLeaderboardResponseFromDiscriminatorValue(parseNode:
 // @ts-ignore
 export function createPublishMatchResponseFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoPublishMatchResponse;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {ReachedObjectivesInput}
+ */
+// @ts-ignore
+export function createReachedObjectivesInputFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoReachedObjectivesInput;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {ReachedObjectivesOutput}
+ */
+// @ts-ignore
+export function createReachedObjectivesOutputFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoReachedObjectivesOutput;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -4696,6 +4345,15 @@ export function createReportChatMessageResponseFromDiscriminatorValue(parseNode:
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {ReportedObjectives}
+ */
+// @ts-ignore
+export function createReportedObjectivesFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoReportedObjectives;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {RequestLeagueShutdownResponse}
  */
 // @ts-ignore
@@ -4719,6 +4377,24 @@ export function createRevokeBanRequestBodyFromDiscriminatorValue(parseNode: Pars
 // @ts-ignore
 export function createRevokeBanResponseFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoRevokeBanResponse;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {RosterChangeWindow_time}
+ */
+// @ts-ignore
+export function createRosterChangeWindow_timeFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoRosterChangeWindow_time;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {RosterChangeWindow}
+ */
+// @ts-ignore
+export function createRosterChangeWindowFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoRosterChangeWindow;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -4952,7 +4628,7 @@ export interface CreateTeamBody extends AdditionalDataHolder, Parsable {
      */
     name?: string | null;
     /**
-     * Owning organization ID. The owner must manage it.
+     * Owning organization ID. The owner must manage it, and it must not be disabled.
      */
     organizationId?: string | null;
     /**
@@ -4960,7 +4636,7 @@ export interface CreateTeamBody extends AdditionalDataHolder, Parsable {
      */
     platform?: string | null;
     /**
-     * Game playlist ID.
+     * The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. It must be a playlist of the team's game.
      */
     playlistId?: string | null;
     /**
@@ -5393,24 +5069,6 @@ export function createTournamentFreeAgencyJoinBodyFromDiscriminatorValue(parseNo
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {string | TournamentFreeAgent_viewerOfferStatusMember1}
- */
-// @ts-ignore
-export function createTournamentFreeAgent_viewerOfferStatusFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoTournamentFreeAgent_viewerOfferStatus;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {TournamentFreeAgent_viewerOfferStatusMember1}
- */
-// @ts-ignore
-export function createTournamentFreeAgent_viewerOfferStatusMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoTournamentFreeAgent_viewerOfferStatusMember1;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {TournamentFreeAgent}
  */
 // @ts-ignore
@@ -5497,24 +5155,6 @@ export function createTournamentLeaguePointsRejectedFromDiscriminatorValue(parse
 // @ts-ignore
 export function createTournamentLeaguePointsRequestBodyFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoTournamentLeaguePointsRequestBody;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {number | TournamentLeaguePointsResponse_placementCountMember1}
- */
-// @ts-ignore
-export function createTournamentLeaguePointsResponse_placementCountFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoTournamentLeaguePointsResponse_placementCount;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {TournamentLeaguePointsResponse_placementCountMember1}
- */
-// @ts-ignore
-export function createTournamentLeaguePointsResponse_placementCountMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoTournamentLeaguePointsResponse_placementCountMember1;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -5681,47 +5321,11 @@ export function createTournamentRosterMemberFromDiscriminatorValue(parseNode: Pa
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {number | TournamentRoundScheduleRequestBody_startsAtMember1}
- */
-// @ts-ignore
-export function createTournamentRoundScheduleRequestBody_startsAtFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoTournamentRoundScheduleRequestBody_startsAt;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {TournamentRoundScheduleRequestBody_startsAtMember1}
- */
-// @ts-ignore
-export function createTournamentRoundScheduleRequestBody_startsAtMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoTournamentRoundScheduleRequestBody_startsAtMember1;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {TournamentRoundScheduleRequestBody}
  */
 // @ts-ignore
 export function createTournamentRoundScheduleRequestBodyFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoTournamentRoundScheduleRequestBody;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {number | TournamentRoundScheduleResponse_startsAtMember1}
- */
-// @ts-ignore
-export function createTournamentRoundScheduleResponse_startsAtFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoTournamentRoundScheduleResponse_startsAt;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {TournamentRoundScheduleResponse_startsAtMember1}
- */
-// @ts-ignore
-export function createTournamentRoundScheduleResponse_startsAtMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoTournamentRoundScheduleResponse_startsAtMember1;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -5960,24 +5564,6 @@ export function createTwitchGlobalBadgesFromDiscriminatorValue(parseNode: ParseN
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {number | TwitchRecordedStream_path_timestampMember1}
- */
-// @ts-ignore
-export function createTwitchRecordedStream_path_timestampFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoTwitchRecordedStream_path_timestamp;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {TwitchRecordedStream_path_timestampMember1}
- */
-// @ts-ignore
-export function createTwitchRecordedStream_path_timestampMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoTwitchRecordedStream_path_timestampMember1;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {TwitchRecordedStream}
  */
 // @ts-ignore
@@ -6118,24 +5704,6 @@ export function createUpdateLeagueMemberRoleRequestBodyFromDiscriminatorValue(pa
 // @ts-ignore
 export function createUpdateLeagueMemberRoleResponseFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoUpdateLeagueMemberRoleResponse;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {string | UpdateLeagueTicketRequestBody_assignedToMember1}
- */
-// @ts-ignore
-export function createUpdateLeagueTicketRequestBody_assignedToFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoUpdateLeagueTicketRequestBody_assignedTo;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {UpdateLeagueTicketRequestBody_assignedToMember1}
- */
-// @ts-ignore
-export function createUpdateLeagueTicketRequestBody_assignedToMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoUpdateLeagueTicketRequestBody_assignedToMember1;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -6300,7 +5868,7 @@ export function createUserMatchFromDiscriminatorValue(parseNode: ParseNode | und
     return deserializeIntoUserMatch;
 }
 /**
- * Create a webhook endpoint in the caller's scope.
+ * Create a webhook endpoint in the caller's scope, or for one league, team or organization. Send at most one of leagueId, teamId and organizationId.
  */
 export interface CreateWebhookBody extends AdditionalDataHolder, Parsable {
     /**
@@ -6316,27 +5884,17 @@ export interface CreateWebhookBody extends AdditionalDataHolder, Parsable {
      */
     leagueId?: string | null;
     /**
+     * Organization id - creates an endpoint for the events of that organization, its teams and the tournaments it hosts; requires that you are its OWNER or an ADMIN.
+     */
+    organizationId?: string | null;
+    /**
+     * Team id - creates an endpoint for the events of that team and its matches; requires that you are its captain or a co-captain.
+     */
+    teamId?: string | null;
+    /**
      * HTTPS endpoint URL. Private/loopback/metadata hosts are rejected.
      */
     url?: string | null;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {number | WebhookDelivery_statusCodeMember1}
- */
-// @ts-ignore
-export function createWebhookDelivery_statusCodeFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoWebhookDelivery_statusCode;
-}
-/**
- * Creates a new instance of the appropriate class based on discriminator value
- * @param parseNode The parse node to use to read the discriminator value and create the object
- * @returns {WebhookDelivery_statusCodeMember1}
- */
-// @ts-ignore
-export function createWebhookDelivery_statusCodeMember1FromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
-    return deserializeIntoWebhookDelivery_statusCodeMember1;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -6596,30 +6154,6 @@ export function deserializeIntoAddLeagueMemberResponse(addLeagueMemberResponse: 
 }
 /**
  * The deserialization information for the current model
- * @param AddOrgMemberBody The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoAddOrgMemberBody(addOrgMemberBody: Partial<AddOrgMemberBody> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "role": n => { addOrgMemberBody.role = n.getEnumValue<AddOrgMemberBody_role>(AddOrgMemberBody_roleObject); },
-        "targetUserId": n => { addOrgMemberBody.targetUserId = n.getStringValue(); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param AddOrgMemberResponse The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoAddOrgMemberResponse(addOrgMemberResponse: Partial<AddOrgMemberResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "success": n => { addOrgMemberResponse.success = n.getBooleanValue(); },
-        "timestamp": n => { addOrgMemberResponse.timestamp = n.getStringValue(); },
-    }
-}
-/**
- * The deserialization information for the current model
  * @param AddTicketMessageRequestBody The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
@@ -6715,10 +6249,10 @@ export function deserializeIntoApiGameCatalogEntry(apiGameCatalogEntry: Partial<
     return {
         "bannerImage": n => { apiGameCatalogEntry.bannerImage = n.getStringValue(); },
         "category": n => { apiGameCatalogEntry.category = n.getStringValue(); },
-        "convexId": n => { apiGameCatalogEntry.convexId = n.getStringValue(); },
         "coverImage": n => { apiGameCatalogEntry.coverImage = n.getStringValue(); },
         "defaultTeamSize": n => { apiGameCatalogEntry.defaultTeamSize = n.getNumberValue(); },
         "descriptionKey": n => { apiGameCatalogEntry.descriptionKey = n.getStringValue(); },
+        "gameId": n => { apiGameCatalogEntry.gameId = n.getStringValue(); },
         "hasCompetitiveMode": n => { apiGameCatalogEntry.hasCompetitiveMode = n.getBooleanValue(); },
         "id": n => { apiGameCatalogEntry.id = n.getStringValue(); },
         "isAvailableForMatchApi": n => { apiGameCatalogEntry.isAvailableForMatchApi = n.getBooleanValue(); },
@@ -6803,6 +6337,7 @@ export function deserializeIntoApiGamePlaylist(apiGamePlaylist: Partial<ApiGameP
         "id": n => { apiGamePlaylist.id = n.getStringValue(); },
         "image": n => { apiGamePlaylist.image = n.getStringValue(); },
         "nameKey": n => { apiGamePlaylist.nameKey = n.getStringValue(); },
+        "playlistId": n => { apiGamePlaylist.playlistId = n.getStringValue(); },
     }
 }
 /**
@@ -6833,31 +6368,9 @@ export function deserializeIntoApiGameRank(apiGameRank: Partial<ApiGameRank> | u
         "mode": n => { apiGameRank.mode = n.getStringValue(); },
         "source": n => { apiGameRank.source = n.getEnumValue<ApiGameRank_source>(ApiGameRank_sourceObject); },
         "sr": n => { apiGameRank.sr = n.getNumberValue(); },
-        "top250Rank": n => { apiGameRank.top250Rank = n.getObjectValue<ApiGameRank_top250RankMember1>(createApiGameRank_top250RankMember1FromDiscriminatorValue) ?? n.getNumberValue(); },
+        "top250Rank": n => { apiGameRank.top250Rank = n.getNumberValue(); },
         "updatedAt": n => { apiGameRank.updatedAt = n.getStringValue(); },
         "winstreak": n => { apiGameRank.winstreak = n.getNumberValue(); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiGameRank_top250Rank The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiGameRank_top250Rank(apiGameRank_top250Rank: Partial<Parsable | ApiGameRank_top250RankMember1 | number> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { apiGameRank_top250Rank = n.getNumberValue()},
-        ...deserializeIntoApiGameRank_top250RankMember1(apiGameRank_top250Rank as ApiGameRank_top250RankMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiGameRank_top250RankMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiGameRank_top250RankMember1(apiGameRank_top250RankMember1: Partial<ApiGameRank_top250RankMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -6882,6 +6395,7 @@ export function deserializeIntoApiMatchDetail(apiMatchDetail: Partial<ApiMatchDe
         "matchType": n => { apiMatchDetail.matchType = n.getStringValue(); },
         "platform": n => { apiMatchDetail.platform = n.getStringValue(); },
         "publishStatus": n => { apiMatchDetail.publishStatus = n.getStringValue(); },
+        "reachedObjectives": n => { apiMatchDetail.reachedObjectives = n.getObjectValue<ReachedObjectivesOutput>(createReachedObjectivesOutputFromDiscriminatorValue); },
         "region": n => { apiMatchDetail.region = n.getStringValue(); },
         "scheduledAt": n => { apiMatchDetail.scheduledAt = n.getStringValue(); },
         "selectedMaps": n => { apiMatchDetail.selectedMaps = n.getCollectionOfPrimitiveValues<string>(); },
@@ -6948,30 +6462,8 @@ export function deserializeIntoApiMatchTeam(apiMatchTeam: Partial<ApiMatchTeam> 
         "avatarUrl": n => { apiMatchTeam.avatarUrl = n.getStringValue(); },
         "id": n => { apiMatchTeam.id = n.getStringValue(); },
         "name": n => { apiMatchTeam.name = n.getStringValue(); },
-        "score": n => { apiMatchTeam.score = n.getObjectValue<ApiMatchTeam_scoreMember1>(createApiMatchTeam_scoreMember1FromDiscriminatorValue) ?? n.getNumberValue(); },
+        "score": n => { apiMatchTeam.score = n.getNumberValue(); },
         "tag": n => { apiMatchTeam.tag = n.getStringValue(); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiMatchTeam_score The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiMatchTeam_score(apiMatchTeam_score: Partial<Parsable | ApiMatchTeam_scoreMember1 | number> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { apiMatchTeam_score = n.getNumberValue()},
-        ...deserializeIntoApiMatchTeam_scoreMember1(apiMatchTeam_score as ApiMatchTeam_scoreMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiMatchTeam_scoreMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiMatchTeam_scoreMember1(apiMatchTeam_scoreMember1: Partial<ApiMatchTeam_scoreMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -6983,31 +6475,9 @@ export function deserializeIntoApiMatchTeam_scoreMember1(apiMatchTeam_scoreMembe
 export function deserializeIntoApiMember(apiMember: Partial<ApiMember> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "id": n => { apiMember.id = n.getStringValue(); },
-        "joinedAt": n => { apiMember.joinedAt = n.getObjectValue<ApiMember_joinedAtMember1>(createApiMember_joinedAtMember1FromDiscriminatorValue) ?? n.getStringValue(); },
+        "joinedAt": n => { apiMember.joinedAt = n.getStringValue(); },
         "role": n => { apiMember.role = n.getStringValue(); },
         "user": n => { apiMember.user = n.getObjectValue<ApiUserProfile>(createApiUserProfileFromDiscriminatorValue); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiMember_joinedAt The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiMember_joinedAt(apiMember_joinedAt: Partial<Parsable | ApiMember_joinedAtMember1 | string> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { apiMember_joinedAt = n.getStringValue()},
-        ...deserializeIntoApiMember_joinedAtMember1(apiMember_joinedAt as ApiMember_joinedAtMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiMember_joinedAtMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiMember_joinedAtMember1(apiMember_joinedAtMember1: Partial<ApiMember_joinedAtMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -7036,7 +6506,7 @@ export function deserializeIntoApiOrganizationProfile(apiOrganizationProfile: Pa
     return {
         "avatarUrl": n => { apiOrganizationProfile.avatarUrl = n.getStringValue(); },
         "bannerUrl": n => { apiOrganizationProfile.bannerUrl = n.getStringValue(); },
-        "createdAt": n => { apiOrganizationProfile.createdAt = n.getObjectValue<ApiOrganizationProfile_createdAtMember1>(createApiOrganizationProfile_createdAtMember1FromDiscriminatorValue) ?? n.getStringValue(); },
+        "createdAt": n => { apiOrganizationProfile.createdAt = n.getStringValue(); },
         "description": n => { apiOrganizationProfile.description = n.getStringValue(); },
         "draws": n => { apiOrganizationProfile.draws = n.getNumberValue(); },
         "id": n => { apiOrganizationProfile.id = n.getStringValue(); },
@@ -7051,28 +6521,6 @@ export function deserializeIntoApiOrganizationProfile(apiOrganizationProfile: Pa
         "teamCount": n => { apiOrganizationProfile.teamCount = n.getNumberValue(); },
         "visibility": n => { apiOrganizationProfile.visibility = n.getEnumValue<ProfileVisibility>(ProfileVisibilityObject); },
         "wins": n => { apiOrganizationProfile.wins = n.getNumberValue(); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiOrganizationProfile_createdAt The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiOrganizationProfile_createdAt(apiOrganizationProfile_createdAt: Partial<Parsable | ApiOrganizationProfile_createdAtMember1 | string> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { apiOrganizationProfile_createdAt = n.getStringValue()},
-        ...deserializeIntoApiOrganizationProfile_createdAtMember1(apiOrganizationProfile_createdAt as ApiOrganizationProfile_createdAtMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiOrganizationProfile_createdAtMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiOrganizationProfile_createdAtMember1(apiOrganizationProfile_createdAtMember1: Partial<ApiOrganizationProfile_createdAtMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -7116,7 +6564,7 @@ export function deserializeIntoApiOrganizationSummary(apiOrganizationSummary: Pa
 // @ts-ignore
 export function deserializeIntoApiOwnConnection(apiOwnConnection: Partial<ApiOwnConnection> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "connectedAt": n => { apiOwnConnection.connectedAt = n.getObjectValue<ApiOwnConnection_connectedAtMember1>(createApiOwnConnection_connectedAtMember1FromDiscriminatorValue) ?? n.getStringValue(); },
+        "connectedAt": n => { apiOwnConnection.connectedAt = n.getStringValue(); },
         "gamingPlatform": n => { apiOwnConnection.gamingPlatform = n.getStringValue(); },
         "id": n => { apiOwnConnection.id = n.getStringValue(); },
         "isPrimary": n => { apiOwnConnection.isPrimary = n.getBooleanValue(); },
@@ -7127,28 +6575,6 @@ export function deserializeIntoApiOwnConnection(apiOwnConnection: Partial<ApiOwn
         "showOnProfile": n => { apiOwnConnection.showOnProfile = n.getBooleanValue(); },
         "url": n => { apiOwnConnection.url = n.getStringValue(); },
         "username": n => { apiOwnConnection.username = n.getStringValue(); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiOwnConnection_connectedAt The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiOwnConnection_connectedAt(apiOwnConnection_connectedAt: Partial<Parsable | ApiOwnConnection_connectedAtMember1 | string> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { apiOwnConnection_connectedAt = n.getStringValue()},
-        ...deserializeIntoApiOwnConnection_connectedAtMember1(apiOwnConnection_connectedAt as ApiOwnConnection_connectedAtMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiOwnConnection_connectedAtMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiOwnConnection_connectedAtMember1(apiOwnConnection_connectedAtMember1: Partial<ApiOwnConnection_connectedAtMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -7166,29 +6592,7 @@ export function deserializeIntoApiPrimaryStream(apiPrimaryStream: Partial<ApiPri
         "streamUrl": n => { apiPrimaryStream.streamUrl = n.getStringValue(); },
         "thumbnailUrl": n => { apiPrimaryStream.thumbnailUrl = n.getStringValue(); },
         "title": n => { apiPrimaryStream.title = n.getStringValue(); },
-        "viewerCount": n => { apiPrimaryStream.viewerCount = n.getObjectValue<ApiPrimaryStream_viewerCountMember1>(createApiPrimaryStream_viewerCountMember1FromDiscriminatorValue) ?? n.getNumberValue(); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiPrimaryStream_viewerCount The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiPrimaryStream_viewerCount(apiPrimaryStream_viewerCount: Partial<Parsable | ApiPrimaryStream_viewerCountMember1 | number> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { apiPrimaryStream_viewerCount = n.getNumberValue()},
-        ...deserializeIntoApiPrimaryStream_viewerCountMember1(apiPrimaryStream_viewerCount as ApiPrimaryStream_viewerCountMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiPrimaryStream_viewerCountMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiPrimaryStream_viewerCountMember1(apiPrimaryStream_viewerCountMember1: Partial<ApiPrimaryStream_viewerCountMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
+        "viewerCount": n => { apiPrimaryStream.viewerCount = n.getNumberValue(); },
     }
 }
 /**
@@ -7199,7 +6603,7 @@ export function deserializeIntoApiPrimaryStream_viewerCountMember1(apiPrimaryStr
 // @ts-ignore
 export function deserializeIntoApiStrategy(apiStrategy: Partial<ApiStrategy> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "createdAt": n => { apiStrategy.createdAt = n.getObjectValue<ApiStrategy_createdAtMember1>(createApiStrategy_createdAtMember1FromDiscriminatorValue) ?? n.getStringValue(); },
+        "createdAt": n => { apiStrategy.createdAt = n.getStringValue(); },
         "description": n => { apiStrategy.description = n.getStringValue(); },
         "game": n => { apiStrategy.game = n.getStringValue(); },
         "id": n => { apiStrategy.id = n.getStringValue(); },
@@ -7212,52 +6616,8 @@ export function deserializeIntoApiStrategy(apiStrategy: Partial<ApiStrategy> | u
         "shareSlug": n => { apiStrategy.shareSlug = n.getStringValue(); },
         "stageCount": n => { apiStrategy.stageCount = n.getNumberValue(); },
         "stages": n => { apiStrategy.stages = n.getCollectionOfObjectValues<ApiStrategyStage>(createApiStrategyStageFromDiscriminatorValue); },
-        "updatedAt": n => { apiStrategy.updatedAt = n.getObjectValue<ApiStrategy_updatedAtMember1>(createApiStrategy_updatedAtMember1FromDiscriminatorValue) ?? n.getStringValue(); },
+        "updatedAt": n => { apiStrategy.updatedAt = n.getStringValue(); },
         "visibility": n => { apiStrategy.visibility = n.getEnumValue<StrategyVisibility>(StrategyVisibilityObject); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiStrategy_createdAt The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiStrategy_createdAt(apiStrategy_createdAt: Partial<Parsable | ApiStrategy_createdAtMember1 | string> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { apiStrategy_createdAt = n.getStringValue()},
-        ...deserializeIntoApiStrategy_createdAtMember1(apiStrategy_createdAt as ApiStrategy_createdAtMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiStrategy_createdAtMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiStrategy_createdAtMember1(apiStrategy_createdAtMember1: Partial<ApiStrategy_createdAtMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiStrategy_updatedAt The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiStrategy_updatedAt(apiStrategy_updatedAt: Partial<Parsable | ApiStrategy_updatedAtMember1 | string> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { apiStrategy_updatedAt = n.getStringValue()},
-        ...deserializeIntoApiStrategy_updatedAtMember1(apiStrategy_updatedAt as ApiStrategy_updatedAtMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiStrategy_updatedAtMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiStrategy_updatedAtMember1(apiStrategy_updatedAtMember1: Partial<ApiStrategy_updatedAtMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -7286,30 +6646,8 @@ export function deserializeIntoApiStrategyShape(apiStrategyShape: Partial<ApiStr
         "shapeId": n => { apiStrategyShape.shapeId = n.getStringValue(); },
         "stageId": n => { apiStrategyShape.stageId = n.getStringValue(); },
         "type": n => { apiStrategyShape.type = n.getEnumValue<ApiStrategyShape_type>(ApiStrategyShape_typeObject); },
-        "updatedAt": n => { apiStrategyShape.updatedAt = n.getObjectValue<ApiStrategyShape_updatedAtMember1>(createApiStrategyShape_updatedAtMember1FromDiscriminatorValue) ?? n.getStringValue(); },
+        "updatedAt": n => { apiStrategyShape.updatedAt = n.getStringValue(); },
         "zIndex": n => { apiStrategyShape.zIndex = n.getNumberValue(); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiStrategyShape_updatedAt The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiStrategyShape_updatedAt(apiStrategyShape_updatedAt: Partial<Parsable | ApiStrategyShape_updatedAtMember1 | string> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { apiStrategyShape_updatedAt = n.getStringValue()},
-        ...deserializeIntoApiStrategyShape_updatedAtMember1(apiStrategyShape_updatedAt as ApiStrategyShape_updatedAtMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiStrategyShape_updatedAtMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiStrategyShape_updatedAtMember1(apiStrategyShape_updatedAtMember1: Partial<ApiStrategyShape_updatedAtMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -7375,7 +6713,7 @@ export function deserializeIntoApiTeamProfile(apiTeamProfile: Partial<ApiTeamPro
     return {
         "avatarUrl": n => { apiTeamProfile.avatarUrl = n.getStringValue(); },
         "bannerUrl": n => { apiTeamProfile.bannerUrl = n.getStringValue(); },
-        "createdAt": n => { apiTeamProfile.createdAt = n.getObjectValue<ApiTeamProfile_createdAtMember1>(createApiTeamProfile_createdAtMember1FromDiscriminatorValue) ?? n.getStringValue(); },
+        "createdAt": n => { apiTeamProfile.createdAt = n.getStringValue(); },
         "description": n => { apiTeamProfile.description = n.getStringValue(); },
         "draws": n => { apiTeamProfile.draws = n.getNumberValue(); },
         "experience": n => { apiTeamProfile.experience = n.getNumberValue(); },
@@ -7391,28 +6729,6 @@ export function deserializeIntoApiTeamProfile(apiTeamProfile: Partial<ApiTeamPro
         "tag": n => { apiTeamProfile.tag = n.getStringValue(); },
         "visibility": n => { apiTeamProfile.visibility = n.getEnumValue<ProfileVisibility>(ProfileVisibilityObject); },
         "wins": n => { apiTeamProfile.wins = n.getNumberValue(); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiTeamProfile_createdAt The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiTeamProfile_createdAt(apiTeamProfile_createdAt: Partial<Parsable | ApiTeamProfile_createdAtMember1 | string> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { apiTeamProfile_createdAt = n.getStringValue()},
-        ...deserializeIntoApiTeamProfile_createdAtMember1(apiTeamProfile_createdAt as ApiTeamProfile_createdAtMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiTeamProfile_createdAtMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiTeamProfile_createdAtMember1(apiTeamProfile_createdAtMember1: Partial<ApiTeamProfile_createdAtMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -7439,35 +6755,13 @@ export function deserializeIntoApiTeamSummary(apiTeamSummary: Partial<ApiTeamSum
 // @ts-ignore
 export function deserializeIntoApiUserConnection(apiUserConnection: Partial<ApiUserConnection> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "connectedAt": n => { apiUserConnection.connectedAt = n.getObjectValue<ApiUserConnection_connectedAtMember1>(createApiUserConnection_connectedAtMember1FromDiscriminatorValue) ?? n.getStringValue(); },
+        "connectedAt": n => { apiUserConnection.connectedAt = n.getStringValue(); },
         "id": n => { apiUserConnection.id = n.getStringValue(); },
         "isPrimary": n => { apiUserConnection.isPrimary = n.getBooleanValue(); },
         "isVerified": n => { apiUserConnection.isVerified = n.getBooleanValue(); },
         "platform": n => { apiUserConnection.platform = n.getStringValue(); },
         "url": n => { apiUserConnection.url = n.getStringValue(); },
         "username": n => { apiUserConnection.username = n.getStringValue(); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiUserConnection_connectedAt The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiUserConnection_connectedAt(apiUserConnection_connectedAt: Partial<Parsable | ApiUserConnection_connectedAtMember1 | string> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { apiUserConnection_connectedAt = n.getStringValue()},
-        ...deserializeIntoApiUserConnection_connectedAtMember1(apiUserConnection_connectedAt as ApiUserConnection_connectedAtMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiUserConnection_connectedAtMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiUserConnection_connectedAtMember1(apiUserConnection_connectedAtMember1: Partial<ApiUserConnection_connectedAtMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -7480,34 +6774,12 @@ export function deserializeIntoApiUserOrganizationMembership(apiUserOrganization
     return {
         "avatarUrl": n => { apiUserOrganizationMembership.avatarUrl = n.getStringValue(); },
         "id": n => { apiUserOrganizationMembership.id = n.getStringValue(); },
-        "joinedAt": n => { apiUserOrganizationMembership.joinedAt = n.getObjectValue<ApiUserOrganizationMembership_joinedAtMember1>(createApiUserOrganizationMembership_joinedAtMember1FromDiscriminatorValue) ?? n.getStringValue(); },
+        "joinedAt": n => { apiUserOrganizationMembership.joinedAt = n.getStringValue(); },
         "name": n => { apiUserOrganizationMembership.name = n.getStringValue(); },
         "role": n => { apiUserOrganizationMembership.role = n.getStringValue(); },
         "slug": n => { apiUserOrganizationMembership.slug = n.getStringValue(); },
         "tag": n => { apiUserOrganizationMembership.tag = n.getStringValue(); },
         "visibility": n => { apiUserOrganizationMembership.visibility = n.getEnumValue<ProfileVisibility>(ProfileVisibilityObject); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiUserOrganizationMembership_joinedAt The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiUserOrganizationMembership_joinedAt(apiUserOrganizationMembership_joinedAt: Partial<Parsable | ApiUserOrganizationMembership_joinedAtMember1 | string> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { apiUserOrganizationMembership_joinedAt = n.getStringValue()},
-        ...deserializeIntoApiUserOrganizationMembership_joinedAtMember1(apiUserOrganizationMembership_joinedAt as ApiUserOrganizationMembership_joinedAtMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiUserOrganizationMembership_joinedAtMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiUserOrganizationMembership_joinedAtMember1(apiUserOrganizationMembership_joinedAtMember1: Partial<ApiUserOrganizationMembership_joinedAtMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -7521,34 +6793,12 @@ export function deserializeIntoApiUserProfile(apiUserProfile: Partial<ApiUserPro
         "avatarUrl": n => { apiUserProfile.avatarUrl = n.getStringValue(); },
         "bannerUrl": n => { apiUserProfile.bannerUrl = n.getStringValue(); },
         "bio": n => { apiUserProfile.bio = n.getStringValue(); },
-        "createdAt": n => { apiUserProfile.createdAt = n.getObjectValue<ApiUserProfile_createdAtMember1>(createApiUserProfile_createdAtMember1FromDiscriminatorValue) ?? n.getStringValue(); },
+        "createdAt": n => { apiUserProfile.createdAt = n.getStringValue(); },
         "id": n => { apiUserProfile.id = n.getStringValue(); },
         "isVerified": n => { apiUserProfile.isVerified = n.getBooleanValue(); },
         "name": n => { apiUserProfile.name = n.getStringValue(); },
         "username": n => { apiUserProfile.username = n.getStringValue(); },
         "visibility": n => { apiUserProfile.visibility = n.getEnumValue<ProfileVisibility>(ProfileVisibilityObject); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiUserProfile_createdAt The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiUserProfile_createdAt(apiUserProfile_createdAt: Partial<Parsable | ApiUserProfile_createdAtMember1 | string> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { apiUserProfile_createdAt = n.getStringValue()},
-        ...deserializeIntoApiUserProfile_createdAtMember1(apiUserProfile_createdAt as ApiUserProfile_createdAtMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiUserProfile_createdAtMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiUserProfile_createdAtMember1(apiUserProfile_createdAtMember1: Partial<ApiUserProfile_createdAtMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -7565,9 +6815,20 @@ export function deserializeIntoApiUserStats(apiUserStats: Partial<ApiUserStats> 
         "experience": n => { apiUserStats.experience = n.getNumberValue(); },
         "losses": n => { apiUserStats.losses = n.getNumberValue(); },
         "matchesPlayed": n => { apiUserStats.matchesPlayed = n.getNumberValue(); },
+        "objectiveCounts": n => { apiUserStats.objectiveCounts = n.getObjectValue<ApiUserStats_objectiveCounts>(createApiUserStats_objectiveCountsFromDiscriminatorValue); },
         "userId": n => { apiUserStats.userId = n.getStringValue(); },
         "winRate": n => { apiUserStats.winRate = n.getNumberValue(); },
         "wins": n => { apiUserStats.wins = n.getNumberValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param ApiUserStats_objectiveCounts The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoApiUserStats_objectiveCounts(apiUserStats_objectiveCounts: Partial<ApiUserStats_objectiveCounts> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
     }
 }
 /**
@@ -7580,7 +6841,7 @@ export function deserializeIntoApiUserTeamMembership(apiUserTeamMembership: Part
     return {
         "avatarUrl": n => { apiUserTeamMembership.avatarUrl = n.getStringValue(); },
         "id": n => { apiUserTeamMembership.id = n.getStringValue(); },
-        "joinedAt": n => { apiUserTeamMembership.joinedAt = n.getObjectValue<ApiUserTeamMembership_joinedAtMember1>(createApiUserTeamMembership_joinedAtMember1FromDiscriminatorValue) ?? n.getStringValue(); },
+        "joinedAt": n => { apiUserTeamMembership.joinedAt = n.getStringValue(); },
         "name": n => { apiUserTeamMembership.name = n.getStringValue(); },
         "organization": n => { apiUserTeamMembership.organization = n.getObjectValue<ApiOrganizationSummary>(createApiOrganizationSummaryFromDiscriminatorValue); },
         "role": n => { apiUserTeamMembership.role = n.getStringValue(); },
@@ -7591,63 +6852,19 @@ export function deserializeIntoApiUserTeamMembership(apiUserTeamMembership: Part
 }
 /**
  * The deserialization information for the current model
- * @param ApiUserTeamMembership_joinedAt The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiUserTeamMembership_joinedAt(apiUserTeamMembership_joinedAt: Partial<Parsable | ApiUserTeamMembership_joinedAtMember1 | string> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { apiUserTeamMembership_joinedAt = n.getStringValue()},
-        ...deserializeIntoApiUserTeamMembership_joinedAtMember1(apiUserTeamMembership_joinedAt as ApiUserTeamMembership_joinedAtMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiUserTeamMembership_joinedAtMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiUserTeamMembership_joinedAtMember1(apiUserTeamMembership_joinedAtMember1: Partial<ApiUserTeamMembership_joinedAtMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-    }
-}
-/**
- * The deserialization information for the current model
  * @param ApiUserTrophy The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
 // @ts-ignore
 export function deserializeIntoApiUserTrophy(apiUserTrophy: Partial<ApiUserTrophy> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "awardedAt": n => { apiUserTrophy.awardedAt = n.getObjectValue<ApiUserTrophy_awardedAtMember1>(createApiUserTrophy_awardedAtMember1FromDiscriminatorValue) ?? n.getStringValue(); },
+        "awardedAt": n => { apiUserTrophy.awardedAt = n.getStringValue(); },
         "description": n => { apiUserTrophy.description = n.getStringValue(); },
         "iconUrl": n => { apiUserTrophy.iconUrl = n.getStringValue(); },
         "id": n => { apiUserTrophy.id = n.getStringValue(); },
         "rarity": n => { apiUserTrophy.rarity = n.getStringValue(); },
         "title": n => { apiUserTrophy.title = n.getStringValue(); },
         "trophyId": n => { apiUserTrophy.trophyId = n.getStringValue(); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiUserTrophy_awardedAt The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiUserTrophy_awardedAt(apiUserTrophy_awardedAt: Partial<Parsable | ApiUserTrophy_awardedAtMember1 | string> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { apiUserTrophy_awardedAt = n.getStringValue()},
-        ...deserializeIntoApiUserTrophy_awardedAtMember1(apiUserTrophy_awardedAt as ApiUserTrophy_awardedAtMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param ApiUserTrophy_awardedAtMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoApiUserTrophy_awardedAtMember1(apiUserTrophy_awardedAtMember1: Partial<ApiUserTrophy_awardedAtMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -7670,6 +6887,7 @@ export function deserializeIntoApplyRuleTemplateRequestBody(applyRuleTemplateReq
 // @ts-ignore
 export function deserializeIntoApplyRuleTemplateResponse(applyRuleTemplateResponse: Partial<ApplyRuleTemplateResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
+        "rosterChangeWindowFrom": n => { applyRuleTemplateResponse.rosterChangeWindowFrom = n.getStringValue(); },
         "rulesId": n => { applyRuleTemplateResponse.rulesId = n.getStringValue(); },
         "success": n => { applyRuleTemplateResponse.success = n.getBooleanValue(); },
         "timestamp": n => { applyRuleTemplateResponse.timestamp = n.getStringValue(); },
@@ -7774,6 +6992,7 @@ export function deserializeIntoBillingPayment(billingPayment: Partial<BillingPay
 export function deserializeIntoBillingPayment_items(billingPayment_items: Partial<BillingPayment_items> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "amount": n => { billingPayment_items.amount = n.getStringValue(); },
+        "name": n => { billingPayment_items.name = n.getStringValue(); },
         "quantity": n => { billingPayment_items.quantity = n.getNumberValue(); },
         "sku": n => { billingPayment_items.sku = n.getStringValue(); },
     }
@@ -7898,6 +7117,8 @@ export function deserializeIntoCompleteLeagueSeasonResponse(completeLeagueSeason
 export function deserializeIntoConfirmScoreBody(confirmScoreBody: Partial<ConfirmScoreBody> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "mapIndex": n => { confirmScoreBody.mapIndex = n.getNumberValue(); },
+        "reachedObjectives": n => { confirmScoreBody.reachedObjectives = n.getObjectValue<ReachedObjectivesInput>(createReachedObjectivesInputFromDiscriminatorValue); },
+        "version": n => { confirmScoreBody.version = n.getStringValue(); },
     }
 }
 /**
@@ -8186,6 +7407,8 @@ export function deserializeIntoCreateWebhookBody(createWebhookBody: Partial<Crea
         "events": n => { createWebhookBody.events = n.getCollectionOfPrimitiveValues<string>(); },
         "label": n => { createWebhookBody.label = n.getStringValue(); },
         "leagueId": n => { createWebhookBody.leagueId = n.getStringValue(); },
+        "organizationId": n => { createWebhookBody.organizationId = n.getStringValue(); },
+        "teamId": n => { createWebhookBody.teamId = n.getStringValue(); },
         "url": n => { createWebhookBody.url = n.getStringValue(); },
     }
 }
@@ -8519,6 +7742,7 @@ export function deserializeIntoGameMapScoreInput(gameMapScoreInput: Partial<Game
         "mapIndex": n => { gameMapScoreInput.mapIndex = n.getNumberValue(); },
         "opponentTeamScore": n => { gameMapScoreInput.opponentTeamScore = n.getNumberValue(); },
         "playerStats": n => { gameMapScoreInput.playerStats = n.getObjectValue<GameMapScoreInput_playerStats>(createGameMapScoreInput_playerStatsFromDiscriminatorValue); },
+        "reachedObjectives": n => { gameMapScoreInput.reachedObjectives = n.getObjectValue<ReachedObjectivesInput>(createReachedObjectivesInputFromDiscriminatorValue); },
         "screenshotStorageIds": n => { gameMapScoreInput.screenshotStorageIds = n.getCollectionOfPrimitiveValues<string>(); },
         "screenshotUrls": n => { gameMapScoreInput.screenshotUrls = n.getCollectionOfPrimitiveValues<string>(); },
     }
@@ -8542,61 +7766,17 @@ export function deserializeIntoGameMapScoreInput_playerStats(gameMapScoreInput_p
 export function deserializeIntoGameMatch(gameMatch: Partial<GameMatch> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "acceptedTeam": n => { gameMatch.acceptedTeam = n.getObjectValue<Team>(createTeamFromDiscriminatorValue); },
-        "acceptedTeamScore": n => { gameMatch.acceptedTeamScore = n.getObjectValue<GameMatch_acceptedTeamScoreMember1>(createGameMatch_acceptedTeamScoreMember1FromDiscriminatorValue) ?? n.getNumberValue(); },
+        "acceptedTeamScore": n => { gameMatch.acceptedTeamScore = n.getNumberValue(); },
         "bestOf": n => { gameMatch.bestOf = n.getNumberValue(); },
         "completedAt": n => { gameMatch.completedAt = n.getStringValue(); },
         "createdAt": n => { gameMatch.createdAt = n.getStringValue(); },
         "creatorTeam": n => { gameMatch.creatorTeam = n.getObjectValue<Team>(createTeamFromDiscriminatorValue); },
-        "creatorTeamScore": n => { gameMatch.creatorTeamScore = n.getObjectValue<GameMatch_creatorTeamScoreMember1>(createGameMatch_creatorTeamScoreMember1FromDiscriminatorValue) ?? n.getNumberValue(); },
+        "creatorTeamScore": n => { gameMatch.creatorTeamScore = n.getNumberValue(); },
         "gameMode": n => { gameMatch.gameMode = n.getStringValue(); },
         "id": n => { gameMatch.id = n.getStringValue(); },
         "scheduledAt": n => { gameMatch.scheduledAt = n.getStringValue(); },
         "startedAt": n => { gameMatch.startedAt = n.getStringValue(); },
         "status": n => { gameMatch.status = n.getEnumValue<MatchStatus>(MatchStatusObject); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param GameMatch_acceptedTeamScore The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoGameMatch_acceptedTeamScore(gameMatch_acceptedTeamScore: Partial<Parsable | GameMatch_acceptedTeamScoreMember1 | number> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { gameMatch_acceptedTeamScore = n.getNumberValue()},
-        ...deserializeIntoGameMatch_acceptedTeamScoreMember1(gameMatch_acceptedTeamScore as GameMatch_acceptedTeamScoreMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param GameMatch_acceptedTeamScoreMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoGameMatch_acceptedTeamScoreMember1(gameMatch_acceptedTeamScoreMember1: Partial<GameMatch_acceptedTeamScoreMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-    }
-}
-/**
- * The deserialization information for the current model
- * @param GameMatch_creatorTeamScore The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoGameMatch_creatorTeamScore(gameMatch_creatorTeamScore: Partial<Parsable | GameMatch_creatorTeamScoreMember1 | number> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { gameMatch_creatorTeamScore = n.getNumberValue()},
-        ...deserializeIntoGameMatch_creatorTeamScoreMember1(gameMatch_creatorTeamScore as GameMatch_creatorTeamScoreMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param GameMatch_creatorTeamScoreMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoGameMatch_creatorTeamScoreMember1(gameMatch_creatorTeamScoreMember1: Partial<GameMatch_creatorTeamScoreMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -8608,66 +7788,23 @@ export function deserializeIntoGameMatch_creatorTeamScoreMember1(gameMatch_creat
 export function deserializeIntoGameMatchDetail(gameMatchDetail: Partial<GameMatchDetail> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "acceptedTeam": n => { gameMatchDetail.acceptedTeam = n.getObjectValue<GameDetailTeam>(createGameDetailTeamFromDiscriminatorValue); },
-        "acceptedTeamScore": n => { gameMatchDetail.acceptedTeamScore = n.getObjectValue<GameMatchDetail_acceptedTeamScoreMember1>(createGameMatchDetail_acceptedTeamScoreMember1FromDiscriminatorValue) ?? n.getNumberValue(); },
+        "acceptedTeamScore": n => { gameMatchDetail.acceptedTeamScore = n.getNumberValue(); },
         "bestOf": n => { gameMatchDetail.bestOf = n.getNumberValue(); },
         "completedAt": n => { gameMatchDetail.completedAt = n.getStringValue(); },
         "createdAt": n => { gameMatchDetail.createdAt = n.getStringValue(); },
         "creatorTeam": n => { gameMatchDetail.creatorTeam = n.getObjectValue<GameDetailTeam>(createGameDetailTeamFromDiscriminatorValue); },
-        "creatorTeamScore": n => { gameMatchDetail.creatorTeamScore = n.getObjectValue<GameMatchDetail_creatorTeamScoreMember1>(createGameMatchDetail_creatorTeamScoreMember1FromDiscriminatorValue) ?? n.getNumberValue(); },
+        "creatorTeamScore": n => { gameMatchDetail.creatorTeamScore = n.getNumberValue(); },
         "gameId": n => { gameMatchDetail.gameId = n.getStringValue(); },
         "gameMode": n => { gameMatchDetail.gameMode = n.getStringValue(); },
         "id": n => { gameMatchDetail.id = n.getStringValue(); },
         "leagueId": n => { gameMatchDetail.leagueId = n.getStringValue(); },
         "leagueSeasonId": n => { gameMatchDetail.leagueSeasonId = n.getStringValue(); },
         "loserTeamId": n => { gameMatchDetail.loserTeamId = n.getStringValue(); },
+        "reachedObjectives": n => { gameMatchDetail.reachedObjectives = n.getObjectValue<ReachedObjectivesOutput>(createReachedObjectivesOutputFromDiscriminatorValue); },
         "scheduledAt": n => { gameMatchDetail.scheduledAt = n.getStringValue(); },
         "startedAt": n => { gameMatchDetail.startedAt = n.getStringValue(); },
         "status": n => { gameMatchDetail.status = n.getEnumValue<MatchStatus>(MatchStatusObject); },
         "winnerTeamId": n => { gameMatchDetail.winnerTeamId = n.getStringValue(); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param GameMatchDetail_acceptedTeamScore The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoGameMatchDetail_acceptedTeamScore(gameMatchDetail_acceptedTeamScore: Partial<Parsable | GameMatchDetail_acceptedTeamScoreMember1 | number> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { gameMatchDetail_acceptedTeamScore = n.getNumberValue()},
-        ...deserializeIntoGameMatchDetail_acceptedTeamScoreMember1(gameMatchDetail_acceptedTeamScore as GameMatchDetail_acceptedTeamScoreMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param GameMatchDetail_acceptedTeamScoreMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoGameMatchDetail_acceptedTeamScoreMember1(gameMatchDetail_acceptedTeamScoreMember1: Partial<GameMatchDetail_acceptedTeamScoreMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-    }
-}
-/**
- * The deserialization information for the current model
- * @param GameMatchDetail_creatorTeamScore The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoGameMatchDetail_creatorTeamScore(gameMatchDetail_creatorTeamScore: Partial<Parsable | GameMatchDetail_creatorTeamScoreMember1 | number> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { gameMatchDetail_creatorTeamScore = n.getNumberValue()},
-        ...deserializeIntoGameMatchDetail_creatorTeamScoreMember1(gameMatchDetail_creatorTeamScore as GameMatchDetail_creatorTeamScoreMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param GameMatchDetail_creatorTeamScoreMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoGameMatchDetail_creatorTeamScoreMember1(gameMatchDetail_creatorTeamScoreMember1: Partial<GameMatchDetail_creatorTeamScoreMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -8711,6 +7848,7 @@ export function deserializeIntoGameMultiMatchScoreItem(gameMultiMatchScoreItem: 
         "matchId": n => { gameMultiMatchScoreItem.matchId = n.getStringValue(); },
         "opponentTeamScore": n => { gameMultiMatchScoreItem.opponentTeamScore = n.getNumberValue(); },
         "playerStats": n => { gameMultiMatchScoreItem.playerStats = n.getObjectValue<GameMultiMatchScoreItem_playerStats>(createGameMultiMatchScoreItem_playerStatsFromDiscriminatorValue); },
+        "reachedObjectives": n => { gameMultiMatchScoreItem.reachedObjectives = n.getObjectValue<ReachedObjectivesInput>(createReachedObjectivesInputFromDiscriminatorValue); },
         "screenshotStorageIds": n => { gameMultiMatchScoreItem.screenshotStorageIds = n.getCollectionOfPrimitiveValues<string>(); },
         "screenshotUrls": n => { gameMultiMatchScoreItem.screenshotUrls = n.getCollectionOfPrimitiveValues<string>(); },
     }
@@ -8883,6 +8021,7 @@ export function deserializeIntoGameSingleMapScoreBody(gameSingleMapScoreBody: Pa
         "mapId": n => { gameSingleMapScoreBody.mapId = n.getStringValue(); },
         "opponentTeamScore": n => { gameSingleMapScoreBody.opponentTeamScore = n.getNumberValue(); },
         "playerStats": n => { gameSingleMapScoreBody.playerStats = n.getObjectValue<GameSingleMapScoreBody_playerStats>(createGameSingleMapScoreBody_playerStatsFromDiscriminatorValue); },
+        "reachedObjectives": n => { gameSingleMapScoreBody.reachedObjectives = n.getObjectValue<ReachedObjectivesInput>(createReachedObjectivesInputFromDiscriminatorValue); },
         "screenshotStorageIds": n => { gameSingleMapScoreBody.screenshotStorageIds = n.getCollectionOfPrimitiveValues<string>(); },
         "screenshotUrls": n => { gameSingleMapScoreBody.screenshotUrls = n.getCollectionOfPrimitiveValues<string>(); },
     }
@@ -8945,6 +8084,30 @@ export function deserializeIntoGameStatusUpdateResponse(gameStatusUpdateResponse
 export function deserializeIntoImageUploadUrlResponse(imageUploadUrlResponse: Partial<ImageUploadUrlResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "uploadUrl": n => { imageUploadUrlResponse.uploadUrl = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param InviteOrgMemberBody The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoInviteOrgMemberBody(inviteOrgMemberBody: Partial<InviteOrgMemberBody> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "targetUserId": n => { inviteOrgMemberBody.targetUserId = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param InviteOrgMemberResponse The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoInviteOrgMemberResponse(inviteOrgMemberResponse: Partial<InviteOrgMemberResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "invite": n => { inviteOrgMemberResponse.invite = n.getObjectValue<OrgInvite>(createOrgInviteFromDiscriminatorValue); },
+        "success": n => { inviteOrgMemberResponse.success = n.getBooleanValue(); },
+        "timestamp": n => { inviteOrgMemberResponse.timestamp = n.getStringValue(); },
     }
 }
 /**
@@ -9072,31 +8235,9 @@ export function deserializeIntoLeaderboardRankResponse(leaderboardRankResponse: 
     return {
         "gameSlug": n => { leaderboardRankResponse.gameSlug = n.getStringValue(); },
         "id": n => { leaderboardRankResponse.id = n.getStringValue(); },
-        "rank": n => { leaderboardRankResponse.rank = n.getNumberValue() ?? n.getObjectValue<LeaderboardRankResponse_rankMember1>(createLeaderboardRankResponse_rankMember1FromDiscriminatorValue); },
+        "rank": n => { leaderboardRankResponse.rank = n.getNumberValue(); },
         "sortBy": n => { leaderboardRankResponse.sortBy = n.getEnumValue<LeaderboardSortBy>(LeaderboardSortByObject); },
         "timestamp": n => { leaderboardRankResponse.timestamp = n.getStringValue(); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param LeaderboardRankResponse_rank The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoLeaderboardRankResponse_rank(leaderboardRankResponse_rank: Partial<Parsable | number | LeaderboardRankResponse_rankMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { leaderboardRankResponse_rank = n.getNumberValue()},
-        ...deserializeIntoLeaderboardRankResponse_rankMember1(leaderboardRankResponse_rank as LeaderboardRankResponse_rankMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param LeaderboardRankResponse_rankMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoLeaderboardRankResponse_rankMember1(leaderboardRankResponse_rankMember1: Partial<LeaderboardRankResponse_rankMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -9297,6 +8438,18 @@ export function deserializeIntoLeagueDisplayRulesRequestBody(leagueDisplayRulesR
 }
 /**
  * The deserialization information for the current model
+ * @param LeagueGameRules The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoLeagueGameRules(leagueGameRules: Partial<LeagueGameRules> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "rosterChangeWindowBefore": n => { leagueGameRules.rosterChangeWindowBefore = n.getObjectValue<RosterChangeWindow>(createRosterChangeWindowFromDiscriminatorValue); },
+        "rosterChangeWindowFrom": n => { leagueGameRules.rosterChangeWindowFrom = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
  * @param LeagueGames The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
@@ -9453,7 +8606,7 @@ export function deserializeIntoLeagueProfileResponse(leagueProfileResponse: Part
 export function deserializeIntoLeagueRules(leagueRules: Partial<LeagueRules> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "pointsConfig": n => { leagueRules.pointsConfig = n.getObjectValue<UntypedNode>(createUntypedNodeFromDiscriminatorValue); },
-        "rules": n => { leagueRules.rules = n.getObjectValue<UntypedNode>(createUntypedNodeFromDiscriminatorValue); },
+        "rules": n => { leagueRules.rules = n.getObjectValue<LeagueGameRules>(createLeagueGameRulesFromDiscriminatorValue); },
         "timestamp": n => { leagueRules.timestamp = n.getStringValue(); },
     }
 }
@@ -9691,6 +8844,7 @@ export function deserializeIntoMapScoreItem(mapScoreItem: Partial<MapScoreItem> 
         "scoreStatus": n => { mapScoreItem.scoreStatus = n.getStringValue(); },
         "screenshotUrls": n => { mapScoreItem.screenshotUrls = n.getCollectionOfPrimitiveValues<string>(); },
         "submittedBy": n => { mapScoreItem.submittedBy = n.getObjectValue<ScoreSubmitter>(createScoreSubmitterFromDiscriminatorValue); },
+        "version": n => { mapScoreItem.version = n.getStringValue(); },
     }
 }
 /**
@@ -9701,6 +8855,7 @@ export function deserializeIntoMapScoreItem(mapScoreItem: Partial<MapScoreItem> 
 // @ts-ignore
 export function deserializeIntoMapScores(mapScores: Partial<MapScores> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
+        "reportedObjectives": n => { mapScores.reportedObjectives = n.getObjectValue<ReportedObjectives>(createReportedObjectivesFromDiscriminatorValue); },
         "scores": n => { mapScores.scores = n.getCollectionOfObjectValues<MapScoreItem>(createMapScoreItemFromDiscriminatorValue); },
         "seriesScore": n => { mapScores.seriesScore = n.getObjectValue<MapScores_seriesScore>(createMapScores_seriesScoreFromDiscriminatorValue); },
         "timestamp": n => { mapScores.timestamp = n.getStringValue(); },
@@ -10020,6 +9175,20 @@ export function deserializeIntoOrganizationLeaderboardResponse(organizationLeade
 }
 /**
  * The deserialization information for the current model
+ * @param OrgInvite The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoOrgInvite(orgInvite: Partial<OrgInvite> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "createdAt": n => { orgInvite.createdAt = n.getStringValue(); },
+        "id": n => { orgInvite.id = n.getStringValue(); },
+        "status": n => { orgInvite.status = n.getEnumValue<OrgInvite_status>(OrgInvite_statusObject); },
+        "userId": n => { orgInvite.userId = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
  * @param PenaltiesRequestBody The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
@@ -10069,6 +9238,30 @@ export function deserializeIntoPublishMatchResponse(publishMatchResponse: Partia
     return {
         "success": n => { publishMatchResponse.success = n.getBooleanValue(); },
         "timestamp": n => { publishMatchResponse.timestamp = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param ReachedObjectivesInput The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoReachedObjectivesInput(reachedObjectivesInput: Partial<ReachedObjectivesInput> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "acceptedTeam": n => { reachedObjectivesInput.acceptedTeam = n.getCollectionOfPrimitiveValues<string>(); },
+        "creatorTeam": n => { reachedObjectivesInput.creatorTeam = n.getCollectionOfPrimitiveValues<string>(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param ReachedObjectivesOutput The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoReachedObjectivesOutput(reachedObjectivesOutput: Partial<ReachedObjectivesOutput> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "acceptedTeam": n => { reachedObjectivesOutput.acceptedTeam = n.getCollectionOfPrimitiveValues<string>(); },
+        "creatorTeam": n => { reachedObjectivesOutput.creatorTeam = n.getCollectionOfPrimitiveValues<string>(); },
     }
 }
 /**
@@ -10264,6 +9457,20 @@ export function deserializeIntoReportChatMessageResponse(reportChatMessageRespon
 }
 /**
  * The deserialization information for the current model
+ * @param ReportedObjectives The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoReportedObjectives(reportedObjectives: Partial<ReportedObjectives> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "acceptedTeam": n => { reportedObjectives.acceptedTeam = n.getCollectionOfPrimitiveValues<string>(); },
+        "creatorTeam": n => { reportedObjectives.creatorTeam = n.getCollectionOfPrimitiveValues<string>(); },
+        "isConfirmed": n => { reportedObjectives.isConfirmed = n.getBooleanValue(); },
+        "reportedByTeamId": n => { reportedObjectives.reportedByTeamId = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
  * @param RequestLeagueShutdownResponse The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
@@ -10299,6 +9506,31 @@ export function deserializeIntoRevokeBanResponse(revokeBanResponse: Partial<Revo
 }
 /**
  * The deserialization information for the current model
+ * @param RosterChangeWindow The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoRosterChangeWindow(rosterChangeWindow: Partial<RosterChangeWindow> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "days": n => { rosterChangeWindow.days = n.getCollectionOfPrimitiveValues<string>(); },
+        "time": n => { rosterChangeWindow.time = n.getObjectValue<RosterChangeWindow_time>(createRosterChangeWindow_timeFromDiscriminatorValue); },
+        "timezone": n => { rosterChangeWindow.timezone = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param RosterChangeWindow_time The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoRosterChangeWindow_time(rosterChangeWindow_time: Partial<RosterChangeWindow_time> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "end": n => { rosterChangeWindow_time.end = n.getStringValue(); },
+        "start": n => { rosterChangeWindow_time.start = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
  * @param RulesRequestBody The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
@@ -10316,6 +9548,7 @@ export function deserializeIntoRulesRequestBody(rulesRequestBody: Partial<RulesR
 // @ts-ignore
 export function deserializeIntoRuleWriteResponse(ruleWriteResponse: Partial<RuleWriteResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
+        "rosterChangeWindowFrom": n => { ruleWriteResponse.rosterChangeWindowFrom = n.getStringValue(); },
         "rulesId": n => { ruleWriteResponse.rulesId = n.getStringValue(); },
         "success": n => { ruleWriteResponse.success = n.getBooleanValue(); },
         "timestamp": n => { ruleWriteResponse.timestamp = n.getStringValue(); },
@@ -10537,6 +9770,7 @@ export function deserializeIntoSubmitScoreBody(submitScoreBody: Partial<SubmitSc
         "mapId": n => { submitScoreBody.mapId = n.getStringValue(); },
         "mapIndex": n => { submitScoreBody.mapIndex = n.getNumberValue(); },
         "opponentTeamScore": n => { submitScoreBody.opponentTeamScore = n.getNumberValue(); },
+        "reachedObjectives": n => { submitScoreBody.reachedObjectives = n.getObjectValue<ReachedObjectivesInput>(createReachedObjectivesInputFromDiscriminatorValue); },
         "screenshotStorageIds": n => { submitScoreBody.screenshotStorageIds = n.getCollectionOfPrimitiveValues<string>(); },
         "screenshotUrls": n => { submitScoreBody.screenshotUrls = n.getCollectionOfPrimitiveValues<string>(); },
     }
@@ -10714,6 +9948,8 @@ export function deserializeIntoTournamentActivityFeedResponse(tournamentActivity
     return {
         "activities": n => { tournamentActivityFeedResponse.activities = n.getCollectionOfObjectValues<TournamentActivityEntry>(createTournamentActivityEntryFromDiscriminatorValue); },
         "count": n => { tournamentActivityFeedResponse.count = n.getNumberValue(); },
+        "hasMore": n => { tournamentActivityFeedResponse.hasMore = n.getBooleanValue(); },
+        "nextCursor": n => { tournamentActivityFeedResponse.nextCursor = n.getStringValue(); },
         "timestamp": n => { tournamentActivityFeedResponse.timestamp = n.getStringValue(); },
     }
 }
@@ -11110,29 +10346,7 @@ export function deserializeIntoTournamentFreeAgent(tournamentFreeAgent: Partial<
         "note": n => { tournamentFreeAgent.note = n.getStringValue(); },
         "userId": n => { tournamentFreeAgent.userId = n.getStringValue(); },
         "username": n => { tournamentFreeAgent.username = n.getStringValue(); },
-        "viewerOfferStatus": n => { tournamentFreeAgent.viewerOfferStatus = n.getStringValue() ?? n.getObjectValue<TournamentFreeAgent_viewerOfferStatusMember1>(createTournamentFreeAgent_viewerOfferStatusMember1FromDiscriminatorValue); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param TournamentFreeAgent_viewerOfferStatus The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoTournamentFreeAgent_viewerOfferStatus(tournamentFreeAgent_viewerOfferStatus: Partial<Parsable | string | TournamentFreeAgent_viewerOfferStatusMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { tournamentFreeAgent_viewerOfferStatus = n.getStringValue()},
-        ...deserializeIntoTournamentFreeAgent_viewerOfferStatusMember1(tournamentFreeAgent_viewerOfferStatus as TournamentFreeAgent_viewerOfferStatusMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param TournamentFreeAgent_viewerOfferStatusMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoTournamentFreeAgent_viewerOfferStatusMember1(tournamentFreeAgent_viewerOfferStatusMember1: Partial<TournamentFreeAgent_viewerOfferStatusMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
+        "viewerOfferStatus": n => { tournamentFreeAgent.viewerOfferStatus = n.getStringValue(); },
     }
 }
 /**
@@ -11171,6 +10385,7 @@ export function deserializeIntoTournamentInvite(tournamentInvite: Partial<Tourna
         "createdAt": n => { tournamentInvite.createdAt = n.getNumberValue(); },
         "id": n => { tournamentInvite.id = n.getStringValue(); },
         "invitedByUserId": n => { tournamentInvite.invitedByUserId = n.getStringValue(); },
+        "isWaiting": n => { tournamentInvite.isWaiting = n.getBooleanValue(); },
         "respondedAt": n => { tournamentInvite.respondedAt = n.getNumberValue(); },
         "status": n => { tournamentInvite.status = n.getEnumValue<TournamentInviteStatus>(TournamentInviteStatusObject); },
         "teamAvatarUrl": n => { tournamentInvite.teamAvatarUrl = n.getStringValue(); },
@@ -11200,6 +10415,7 @@ export function deserializeIntoTournamentInviteRespondResponse(tournamentInviteR
     return {
         "accepted": n => { tournamentInviteRespondResponse.accepted = n.getBooleanValue(); },
         "participantId": n => { tournamentInviteRespondResponse.participantId = n.getStringValue(); },
+        "skippedUserIds": n => { tournamentInviteRespondResponse.skippedUserIds = n.getCollectionOfPrimitiveValues<string>(); },
         "timestamp": n => { tournamentInviteRespondResponse.timestamp = n.getStringValue(); },
     }
 }
@@ -11261,31 +10477,9 @@ export function deserializeIntoTournamentLeaguePointsRequestBody(tournamentLeagu
 export function deserializeIntoTournamentLeaguePointsResponse(tournamentLeaguePointsResponse: Partial<TournamentLeaguePointsResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "leaguePointsEnabled": n => { tournamentLeaguePointsResponse.leaguePointsEnabled = n.getBooleanValue(); },
-        "placementCount": n => { tournamentLeaguePointsResponse.placementCount = n.getNumberValue() ?? n.getObjectValue<TournamentLeaguePointsResponse_placementCountMember1>(createTournamentLeaguePointsResponse_placementCountMember1FromDiscriminatorValue); },
+        "placementCount": n => { tournamentLeaguePointsResponse.placementCount = n.getNumberValue(); },
         "success": n => { tournamentLeaguePointsResponse.success = n.getBooleanValue(); },
         "timestamp": n => { tournamentLeaguePointsResponse.timestamp = n.getStringValue(); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param TournamentLeaguePointsResponse_placementCount The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoTournamentLeaguePointsResponse_placementCount(tournamentLeaguePointsResponse_placementCount: Partial<Parsable | number | TournamentLeaguePointsResponse_placementCountMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { tournamentLeaguePointsResponse_placementCount = n.getNumberValue()},
-        ...deserializeIntoTournamentLeaguePointsResponse_placementCountMember1(tournamentLeaguePointsResponse_placementCount as TournamentLeaguePointsResponse_placementCountMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param TournamentLeaguePointsResponse_placementCountMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoTournamentLeaguePointsResponse_placementCountMember1(tournamentLeaguePointsResponse_placementCountMember1: Partial<TournamentLeaguePointsResponse_placementCountMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -11509,6 +10703,7 @@ export function deserializeIntoTournamentRosterMember(tournamentRosterMember: Pa
         "avatarUrl": n => { tournamentRosterMember.avatarUrl = n.getStringValue(); },
         "id": n => { tournamentRosterMember.id = n.getStringValue(); },
         "name": n => { tournamentRosterMember.name = n.getStringValue(); },
+        "rosterEntryId": n => { tournamentRosterMember.rosterEntryId = n.getStringValue(); },
         "source": n => { tournamentRosterMember.source = n.getStringValue(); },
         "username": n => { tournamentRosterMember.username = n.getStringValue(); },
     }
@@ -11521,29 +10716,7 @@ export function deserializeIntoTournamentRosterMember(tournamentRosterMember: Pa
 // @ts-ignore
 export function deserializeIntoTournamentRoundScheduleRequestBody(tournamentRoundScheduleRequestBody: Partial<TournamentRoundScheduleRequestBody> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "startsAt": n => { tournamentRoundScheduleRequestBody.startsAt = n.getNumberValue() ?? n.getObjectValue<TournamentRoundScheduleRequestBody_startsAtMember1>(createTournamentRoundScheduleRequestBody_startsAtMember1FromDiscriminatorValue); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param TournamentRoundScheduleRequestBody_startsAt The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoTournamentRoundScheduleRequestBody_startsAt(tournamentRoundScheduleRequestBody_startsAt: Partial<Parsable | number | TournamentRoundScheduleRequestBody_startsAtMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { tournamentRoundScheduleRequestBody_startsAt = n.getNumberValue()},
-        ...deserializeIntoTournamentRoundScheduleRequestBody_startsAtMember1(tournamentRoundScheduleRequestBody_startsAt as TournamentRoundScheduleRequestBody_startsAtMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param TournamentRoundScheduleRequestBody_startsAtMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoTournamentRoundScheduleRequestBody_startsAtMember1(tournamentRoundScheduleRequestBody_startsAtMember1: Partial<TournamentRoundScheduleRequestBody_startsAtMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
+        "startsAt": n => { tournamentRoundScheduleRequestBody.startsAt = n.getNumberValue(); },
     }
 }
 /**
@@ -11555,31 +10728,9 @@ export function deserializeIntoTournamentRoundScheduleRequestBody_startsAtMember
 export function deserializeIntoTournamentRoundScheduleResponse(tournamentRoundScheduleResponse: Partial<TournamentRoundScheduleResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "roundId": n => { tournamentRoundScheduleResponse.roundId = n.getStringValue(); },
-        "startsAt": n => { tournamentRoundScheduleResponse.startsAt = n.getNumberValue() ?? n.getObjectValue<TournamentRoundScheduleResponse_startsAtMember1>(createTournamentRoundScheduleResponse_startsAtMember1FromDiscriminatorValue); },
+        "startsAt": n => { tournamentRoundScheduleResponse.startsAt = n.getNumberValue(); },
         "success": n => { tournamentRoundScheduleResponse.success = n.getBooleanValue(); },
         "timestamp": n => { tournamentRoundScheduleResponse.timestamp = n.getStringValue(); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param TournamentRoundScheduleResponse_startsAt The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoTournamentRoundScheduleResponse_startsAt(tournamentRoundScheduleResponse_startsAt: Partial<Parsable | number | TournamentRoundScheduleResponse_startsAtMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { tournamentRoundScheduleResponse_startsAt = n.getNumberValue()},
-        ...deserializeIntoTournamentRoundScheduleResponse_startsAtMember1(tournamentRoundScheduleResponse_startsAt as TournamentRoundScheduleResponse_startsAtMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param TournamentRoundScheduleResponse_startsAtMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoTournamentRoundScheduleResponse_startsAtMember1(tournamentRoundScheduleResponse_startsAtMember1: Partial<TournamentRoundScheduleResponse_startsAtMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -11741,6 +10892,7 @@ export function deserializeIntoTournamentTeamEntryBody(tournamentTeamEntryBody: 
 export function deserializeIntoTournamentTeamEntryResponse(tournamentTeamEntryResponse: Partial<TournamentTeamEntryResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "participantId": n => { tournamentTeamEntryResponse.participantId = n.getStringValue(); },
+        "skippedUserIds": n => { tournamentTeamEntryResponse.skippedUserIds = n.getCollectionOfPrimitiveValues<string>(); },
         "timestamp": n => { tournamentTeamEntryResponse.timestamp = n.getStringValue(); },
     }
 }
@@ -11766,6 +10918,7 @@ export function deserializeIntoTournamentUpdateRequestBody(tournamentUpdateReque
         "bannerStorageId": n => { tournamentUpdateRequestBody.bannerStorageId = n.getStringValue(); },
         "checkInOpensMinutesBefore": n => { tournamentUpdateRequestBody.checkInOpensMinutesBefore = n.getNumberValue(); },
         "checkInRequired": n => { tournamentUpdateRequestBody.checkInRequired = n.getBooleanValue(); },
+        "clear": n => { tournamentUpdateRequestBody.clear = n.getCollectionOfEnumValues<TournamentClearableField>(TournamentClearableFieldObject); },
         "description": n => { tournamentUpdateRequestBody.description = n.getStringValue(); },
         "endsAt": n => { tournamentUpdateRequestBody.endsAt = n.getNumberValue(); },
         "format": n => { tournamentUpdateRequestBody.format = n.getEnumValue<TournamentUpdateRequestBody_format>(TournamentUpdateRequestBody_formatObject); },
@@ -11955,34 +11108,12 @@ export function deserializeIntoTwitchRecordedStream(twitchRecordedStream: Partia
         "game": n => { twitchRecordedStream.game = n.getStringValue(); },
         "host": n => { twitchRecordedStream.host = n.getStringValue(); },
         "login": n => { twitchRecordedStream.login = n.getStringValue(); },
-        "path_timestamp": n => { twitchRecordedStream.pathTimestamp = n.getNumberValue() ?? n.getObjectValue<TwitchRecordedStream_path_timestampMember1>(createTwitchRecordedStream_path_timestampMember1FromDiscriminatorValue); },
+        "path_timestamp": n => { twitchRecordedStream.pathTimestamp = n.getNumberValue(); },
         "recording": n => { twitchRecordedStream.recording = n.getEnumValue<TwitchRecordedStream_recording>(TwitchRecordedStream_recordingObject); },
         "removed_at": n => { twitchRecordedStream.removedAt = n.getStringValue(); },
         "started_at": n => { twitchRecordedStream.startedAt = n.getStringValue(); },
         "stream_id": n => { twitchRecordedStream.streamId = n.getStringValue(); },
         "title": n => { twitchRecordedStream.title = n.getStringValue(); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param TwitchRecordedStream_path_timestamp The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoTwitchRecordedStream_path_timestamp(twitchRecordedStream_path_timestamp: Partial<Parsable | number | TwitchRecordedStream_path_timestampMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { twitchRecordedStream_path_timestamp = n.getNumberValue()},
-        ...deserializeIntoTwitchRecordedStream_path_timestampMember1(twitchRecordedStream_path_timestamp as TwitchRecordedStream_path_timestampMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param TwitchRecordedStream_path_timestampMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoTwitchRecordedStream_path_timestampMember1(twitchRecordedStream_path_timestampMember1: Partial<TwitchRecordedStream_path_timestampMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -12046,6 +11177,7 @@ export function deserializeIntoUpdateAttendanceRequestBody(updateAttendanceReque
 // @ts-ignore
 export function deserializeIntoUpdateAttendanceResponse(updateAttendanceResponse: Partial<UpdateAttendanceResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
+        "lineUpStays": n => { updateAttendanceResponse.lineUpStays = n.getBooleanValue(); },
         "message": n => { updateAttendanceResponse.message = n.getStringValue(); },
         "reclaimedSpot": n => { updateAttendanceResponse.reclaimedSpot = n.getBooleanValue(); },
         "replacedBy": n => { updateAttendanceResponse.replacedBy = n.getStringValue(); },
@@ -12210,31 +11342,9 @@ export function deserializeIntoUpdateLeagueMemberRoleResponse(updateLeagueMember
 // @ts-ignore
 export function deserializeIntoUpdateLeagueTicketRequestBody(updateLeagueTicketRequestBody: Partial<UpdateLeagueTicketRequestBody> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "assignedTo": n => { updateLeagueTicketRequestBody.assignedTo = n.getStringValue() ?? n.getObjectValue<UpdateLeagueTicketRequestBody_assignedToMember1>(createUpdateLeagueTicketRequestBody_assignedToMember1FromDiscriminatorValue); },
+        "assignedTo": n => { updateLeagueTicketRequestBody.assignedTo = n.getStringValue(); },
         "priority": n => { updateLeagueTicketRequestBody.priority = n.getEnumValue<UpdateLeagueTicketRequestBody_priority>(UpdateLeagueTicketRequestBody_priorityObject); },
         "status": n => { updateLeagueTicketRequestBody.status = n.getEnumValue<UpdateLeagueTicketRequestBody_status>(UpdateLeagueTicketRequestBody_statusObject); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param UpdateLeagueTicketRequestBody_assignedTo The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoUpdateLeagueTicketRequestBody_assignedTo(updateLeagueTicketRequestBody_assignedTo: Partial<Parsable | string | UpdateLeagueTicketRequestBody_assignedToMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { updateLeagueTicketRequestBody_assignedTo = n.getStringValue()},
-        ...deserializeIntoUpdateLeagueTicketRequestBody_assignedToMember1(updateLeagueTicketRequestBody_assignedTo as UpdateLeagueTicketRequestBody_assignedToMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param UpdateLeagueTicketRequestBody_assignedToMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoUpdateLeagueTicketRequestBody_assignedToMember1(updateLeagueTicketRequestBody_assignedToMember1: Partial<UpdateLeagueTicketRequestBody_assignedToMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -12497,30 +11607,8 @@ export function deserializeIntoWebhookDelivery(webhookDelivery: Partial<WebhookD
         "isTest": n => { webhookDelivery.isTest = n.getBooleanValue(); },
         "nextAttemptAt": n => { webhookDelivery.nextAttemptAt = n.getNumberValue(); },
         "status": n => { webhookDelivery.status = n.getEnumValue<WebhookDelivery_status>(WebhookDelivery_statusObject); },
-        "statusCode": n => { webhookDelivery.statusCode = n.getNumberValue() ?? n.getObjectValue<WebhookDelivery_statusCodeMember1>(createWebhookDelivery_statusCodeMember1FromDiscriminatorValue); },
+        "statusCode": n => { webhookDelivery.statusCode = n.getNumberValue(); },
         "updatedAt": n => { webhookDelivery.updatedAt = n.getNumberValue(); },
-    }
-}
-/**
- * The deserialization information for the current model
- * @param WebhookDelivery_statusCode The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoWebhookDelivery_statusCode(webhookDelivery_statusCode: Partial<Parsable | number | WebhookDelivery_statusCodeMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
-        "" : n => { webhookDelivery_statusCode = n.getNumberValue()},
-        ...deserializeIntoWebhookDelivery_statusCodeMember1(webhookDelivery_statusCode as WebhookDelivery_statusCodeMember1),
-    }
-}
-/**
- * The deserialization information for the current model
- * @param WebhookDelivery_statusCodeMember1 The instance to deserialize into.
- * @returns {Record<string, (node: ParseNode) => void>}
- */
-// @ts-ignore
-export function deserializeIntoWebhookDelivery_statusCodeMember1(webhookDelivery_statusCodeMember1: Partial<WebhookDelivery_statusCodeMember1> | undefined = {}) : Record<string, (node: ParseNode) => void> {
-    return {
     }
 }
 /**
@@ -12949,7 +12037,11 @@ export interface GameMapScoreInput extends AdditionalDataHolder, Parsable {
      */
     playerStats?: GameMapScoreInput_playerStats | null;
     /**
-     * Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side.
+     * Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+     */
+    reachedObjectives?: ReachedObjectivesInput | null;
+    /**
+     * Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side. Send an ID within an hour after the upload.
      */
     screenshotStorageIds?: string[] | null;
     /**
@@ -12973,9 +12065,9 @@ export interface GameMatch extends Parsable {
     /**
      * The acceptedTeamScore property
      */
-    acceptedTeamScore?: GameMatch_acceptedTeamScoreMember1 | number | null;
+    acceptedTeamScore?: number | null;
     /**
-     * Number of maps in the series (1, 3, 5, or 7).
+     * Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
      */
     bestOf?: number | null;
     /**
@@ -12993,7 +12085,7 @@ export interface GameMatch extends Parsable {
     /**
      * The creatorTeamScore property
      */
-    creatorTeamScore?: GameMatch_creatorTeamScoreMember1 | number | null;
+    creatorTeamScore?: number | null;
     /**
      * Game mode identifier (from the match's gameModeId).
      */
@@ -13015,12 +12107,6 @@ export interface GameMatch extends Parsable {
      */
     status?: MatchStatus | null;
 }
-export type GameMatch_acceptedTeamScore = GameMatch_acceptedTeamScoreMember1 | number;
-export interface GameMatch_acceptedTeamScoreMember1 extends AdditionalDataHolder, Parsable {
-}
-export type GameMatch_creatorTeamScore = GameMatch_creatorTeamScoreMember1 | number;
-export interface GameMatch_creatorTeamScoreMember1 extends AdditionalDataHolder, Parsable {
-}
 /**
  * Detailed match payload returned inside the game-developer match-detail response.
  */
@@ -13032,9 +12118,9 @@ export interface GameMatchDetail extends Parsable {
     /**
      * The acceptedTeamScore property
      */
-    acceptedTeamScore?: GameMatchDetail_acceptedTeamScoreMember1 | number | null;
+    acceptedTeamScore?: number | null;
     /**
-     * Number of maps in the series (1, 3, 5, or 7).
+     * Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
      */
     bestOf?: number | null;
     /**
@@ -13052,7 +12138,7 @@ export interface GameMatchDetail extends Parsable {
     /**
      * The creatorTeamScore property
      */
-    creatorTeamScore?: GameMatchDetail_creatorTeamScoreMember1 | number | null;
+    creatorTeamScore?: number | null;
     /**
      * Game ID the match belongs to.
      */
@@ -13078,6 +12164,10 @@ export interface GameMatchDetail extends Parsable {
      */
     loserTeamId?: string | null;
     /**
+     * The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+     */
+    reachedObjectives?: ReachedObjectivesOutput | null;
+    /**
      * Scheduled start time (ISO 8601).
      */
     scheduledAt?: string | null;
@@ -13093,12 +12183,6 @@ export interface GameMatchDetail extends Parsable {
      * Winning team ID once the match completes.
      */
     winnerTeamId?: string | null;
-}
-export type GameMatchDetail_acceptedTeamScore = GameMatchDetail_acceptedTeamScoreMember1 | number;
-export interface GameMatchDetail_acceptedTeamScoreMember1 extends AdditionalDataHolder, Parsable {
-}
-export type GameMatchDetail_creatorTeamScore = GameMatchDetail_creatorTeamScoreMember1 | number;
-export interface GameMatchDetail_creatorTeamScoreMember1 extends AdditionalDataHolder, Parsable {
 }
 /**
  * Envelope for GET /game/matches/{matchId}: the match plus a response timestamp.
@@ -13167,7 +12251,11 @@ export interface GameMultiMatchScoreItem extends AdditionalDataHolder, Parsable 
      */
     playerStats?: GameMultiMatchScoreItem_playerStats | null;
     /**
-     * Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side.
+     * Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+     */
+    reachedObjectives?: ReachedObjectivesInput | null;
+    /**
+     * Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side. Send an ID within an hour after the upload.
      */
     screenshotStorageIds?: string[] | null;
     /**
@@ -13250,7 +12338,7 @@ export interface GameRankListResponse extends Parsable {
  */
 export interface GameRankUpsertBody extends AdditionalDataHolder, Parsable {
     /**
-     * Game definition ID to set the rank for (a playable game).
+     * The game to set the rank for: the `id` of a playable game from GET /games.
      */
     gameId?: GameRankUpsertBody_gameId | null;
     /**
@@ -13258,7 +12346,7 @@ export interface GameRankUpsertBody extends AdditionalDataHolder, Parsable {
      */
     isTop250?: boolean | null;
     /**
-     * Game mode / playlist the rank applies to (a valid playlist ID).
+     * The `id` of the playlist the rank is for, from GET /games/{id}/playlists.
      */
     mode?: string | null;
     /**
@@ -13401,7 +12489,11 @@ export interface GameSingleMapScoreBody extends AdditionalDataHolder, Parsable {
      */
     playerStats?: GameSingleMapScoreBody_playerStats | null;
     /**
-     * Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side.
+     * Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+     */
+    reachedObjectives?: ReachedObjectivesInput | null;
+    /**
+     * Optional storage IDs for screenshots uploaded via POST /uploads/image-url. Preferred over screenshotUrls: each is validated (size, content-type, ownership) and resolved to a URL server-side. Send an ID within an hour after the upload.
      */
     screenshotStorageIds?: string[] | null;
     /**
@@ -13436,7 +12528,7 @@ export interface GameSingleMapScoreResponse extends Parsable {
  */
 export interface GameStatusUpdateBody extends AdditionalDataHolder, Parsable {
     /**
-     * Target status. Allowed transitions: READY -> IN_PROGRESS, IN_PROGRESS -> COMPLETED|CANCELLED, ACCEPTED -> CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
+     * Target status. Allowed transitions: ACCEPTED -> CANCELLED, READY -> IN_PROGRESS|CANCELLED, IN_PROGRESS -> COMPLETED|CANCELLED. COMPLETED is not accepted directly (matches complete automatically once scores are confirmed).
      */
     status?: string | null;
 }
@@ -13473,6 +12565,29 @@ export interface ImageUploadUrlResponse extends Parsable {
      * Short-lived, single-use URL to POST the image bytes to.
      */
     uploadUrl?: string | null;
+}
+/**
+ * Invite a player to the organization.
+ */
+export interface InviteOrgMemberBody extends AdditionalDataHolder, Parsable {
+    /**
+     * User ID of the player to invite.
+     */
+    targetUserId?: string | null;
+}
+export interface InviteOrgMemberResponse extends Parsable {
+    /**
+     * A personal invite to an organization.
+     */
+    invite?: OrgInvite | null;
+    /**
+     * The success property
+     */
+    success?: boolean | null;
+    /**
+     * Response generation time (ISO 8601).
+     */
+    timestamp?: string | null;
 }
 /**
  * Issues or updates a manual league member cooldown.
@@ -13662,7 +12777,7 @@ export interface LeaderboardRankResponse extends Parsable {
     /**
      * The rank property
      */
-    rank?: number | LeaderboardRankResponse_rankMember1 | null;
+    rank?: number | null;
     /**
      * Supported leaderboard sort field.
      */
@@ -13671,9 +12786,6 @@ export interface LeaderboardRankResponse extends Parsable {
      * The timestamp property
      */
     timestamp?: string | null;
-}
-export type LeaderboardRankResponse_rank = number | LeaderboardRankResponse_rankMember1;
-export interface LeaderboardRankResponse_rankMember1 extends AdditionalDataHolder, Parsable {
 }
 export type LeaderboardSortBy = (typeof LeaderboardSortByObject)[keyof typeof LeaderboardSortByObject];
 /**
@@ -13719,7 +12831,7 @@ export interface LeagueActivityFeedRequestBody extends AdditionalDataHolder, Par
  */
 export interface LeagueActivityFeedResponse extends Parsable {
     /**
-     * Activity entries, newest first. Each carries id, action, actorId, targetType, targetId, metadata and createdAt. Normal actions include actorName; actions taken by TeamBattles Platform Staff under audited elevation suppress actorName and set isPlatformStaff: true, keeping only actorId.
+     * Activity entries, newest first. Each carries id, action, actorId, targetType, targetId, metadata and createdAt. Normal actions include actorName; actions that TeamBattles staff took as Platform Staff leave out actorName and set isPlatformStaff: true, keeping only actorId.
      */
     activities?: UntypedNode | null;
     /**
@@ -13787,7 +12899,7 @@ export interface LeagueApplyEligibilityRequestBody extends AdditionalDataHolder,
  */
 export interface LeagueBans extends Parsable {
     /**
-     * Enriched team ban records with computed status.
+     * Enriched team ban records with computed status. When TeamBattles staff banned the team or lifted the ban as Platform Staff, bannedBy or revokedBy is null and bannedAsStaff or revokedAsStaff is true.
      */
     bans?: LeagueBans_bans[] | null;
     /**
@@ -13882,6 +12994,16 @@ export interface LeagueDisplayRulesRequestBody extends AdditionalDataHolder, Par
      */
     gameId?: string | null;
 }
+export interface LeagueGameRules extends AdditionalDataHolder, Parsable {
+    /**
+     * The roster change window that still holds until `rosterChangeWindowFrom`, or null if the saved one counts already. No days mean every day, no hours the whole day, and no time zone UTC.
+     */
+    rosterChangeWindowBefore?: RosterChangeWindow | null;
+    /**
+     * When the saved roster change window starts to count (ISO 8601). Null if it counts already. Without the Premium plan of the league's owner, other days or hours count only after the ones before have come around once more.
+     */
+    rosterChangeWindowFrom?: string | null;
+}
 /**
  * Games configured for a league.
  */
@@ -13935,7 +13057,7 @@ export interface LeagueMembers_members extends AdditionalDataHolder, Parsable {
  */
 export interface LeaguePenalties extends Parsable {
     /**
-     * Enriched member cooldown records (empty when type is penalties).
+     * Enriched member cooldown records (empty when type is penalties). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the cooldown as Platform Staff.
      */
     cooldowns?: LeaguePenalties_cooldowns[] | null;
     /**
@@ -13943,7 +13065,7 @@ export interface LeaguePenalties extends Parsable {
      */
     count?: number | null;
     /**
-     * Enriched penalty records (empty when type is cooldowns).
+     * Enriched penalty records (empty when type is cooldowns). issuedBy is null and issuedAsStaff is true when TeamBattles staff gave the penalty as Platform Staff.
      */
     penalties?: LeaguePenalties_penalties[] | null;
     /**
@@ -14048,7 +13170,7 @@ export interface LeagueRules extends Parsable {
     /**
      * Game rules document for the league + game, or null if unset.
      */
-    rules?: UntypedNode | null;
+    rules?: LeagueGameRules | null;
     /**
      * Response generation time (ISO 8601).
      */
@@ -14059,7 +13181,7 @@ export interface LeagueRules extends Parsable {
  */
 export interface LeagueSeason extends Parsable {
     /**
-     * The requested league season.
+     * The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
      */
     season?: LeagueSeason_season | null;
     /**
@@ -14068,7 +13190,7 @@ export interface LeagueSeason extends Parsable {
     timestamp?: string | null;
 }
 /**
- * The requested league season.
+ * The requested league season. createdBy is null and createdAsStaff is true when TeamBattles staff created it as Platform Staff.
  */
 export interface LeagueSeason_season extends AdditionalDataHolder, Parsable {
 }
@@ -14109,7 +13231,7 @@ export interface LeagueSeasons extends Parsable {
      */
     count?: number | null;
     /**
-     * Season documents for the league.
+     * Season documents for the league. createdBy is null and createdAsStaff is true when TeamBattles staff created the season as Platform Staff.
      */
     seasons?: LeagueSeasons_seasons[] | null;
     /**
@@ -14315,11 +13437,19 @@ export interface MapScoreItem extends Parsable {
      * The submittedBy property
      */
     submittedBy?: ScoreSubmitter | null;
+    /**
+     * Names this submission of the score. It changes each time a team sends the score again. Send it along when you confirm the score, so that you confirm no other one.
+     */
+    version?: string | null;
 }
 /**
  * All map scores for a match with a series summary.
  */
 export interface MapScores extends Parsable {
+    /**
+     * What was reported about the match objectives with the last score. Null without a report and once the match is over: the match itself then has the confirmed ones in reachedObjectives.
+     */
+    reportedObjectives?: ReportedObjectives | null;
     /**
      * The scores property
      */
@@ -14507,7 +13637,7 @@ export interface MyTournamentActableTeam extends Parsable {
  */
 export interface MyTournamentEntry extends Parsable {
     /**
-     * Every team of the tournament's game that the caller may act for - captain, co-captain, or owner of the team's organization. Includes teams NOT yet entered, which is what makes it the enter/apply candidate list.
+     * Every team of the tournament's game that the caller may act for - captain, co-captain, or owner of the team's organization. Includes teams NOT yet entered, which is what makes it the enter/apply candidate list. Leaves out disabled and disbanded teams, which cannot enter.
      */
     actableTeams?: MyTournamentActableTeam[] | null;
     /**
@@ -14515,7 +13645,7 @@ export interface MyTournamentEntry extends Parsable {
      */
     freeAgent?: MyTournamentFreeAgent | null;
     /**
-     * Every invite addressed to an actable team, in all four states.
+     * Every invite addressed to a team the caller may act for, in all four states. Includes the invites of a team that was disabled or disbanded since.
      */
     invites?: MyTournamentInvite[] | null;
     /**
@@ -14523,15 +13653,15 @@ export interface MyTournamentEntry extends Parsable {
      */
     offers?: MyTournamentOffer[] | null;
     /**
-     * Every entry belonging to one of the caller's teams, in ALL states including terminal ones. An array, never collapsed to a single row: a caller running several teams in one tournament has several entries and needs every participantId.
+     * Every entry belonging to one of the caller's teams, in ALL states including terminal ones. A team that was disabled since stays entered. An array, never collapsed to a single row: a caller running several teams in one tournament has several entries and needs every participantId.
      */
     participants?: MyTournamentParticipant[] | null;
     /**
-     * True when the game requires a linked external account the caller has not connected. Surfaced so a client can explain a pre-emptive failure instead of discovering it when the free-agency join is rejected.
+     * True when the game requires a linked external account the caller has not connected. Without it they can neither join the free-agent pool nor be on the roster of a team that enters. Surfaced so a client can say so before a request is refused.
      */
     requiredConnectionMissing?: boolean | null;
     /**
-     * Every tournament roster the caller is personally on. More than one is normal - a player can be rostered for several of their own teams.
+     * The roster of this tournament that the caller is personally on, or an empty list. A player is on one roster at most. It can still be that of a team that was denied, was removed or has withdrawn.
      */
     rosterEntries?: MyTournamentRosterEntry[] | null;
     /**
@@ -14684,7 +13814,7 @@ export interface MyTournamentParticipant extends Parsable {
      */
     seed?: number | null;
     /**
-     * State of a team's entry. PENDING is an unreviewed application; REMOVED and DISQUALIFIED are organizer actions, WITHDRAWN is the team's own.
+     * State of a team's entry. PENDING is an unreviewed application. REMOVED is an organizer's action and WITHDRAWN the team's own. DISQUALIFIED is a team that an organizer disqualified. It is also what becomes of a team in the bracket that is removed, withdraws or is closed. Older tournaments can have REMOVED and WITHDRAWN teams in the bracket.
      */
     status?: TournamentParticipantStatus | null;
     /**
@@ -14713,7 +13843,7 @@ export interface MyTournamentRosterEntry extends Parsable {
      */
     participantId?: string | null;
     /**
-     * Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from the participants endpoint instead.
+     * Roster entry ID. Required by the roster-removal endpoints. This is the caller's OWN roster row - a captain removing a different player reads that id from GET /tournaments/{identifier}/participants instead, once the team is approved.
      */
     rosterEntryId?: string | null;
     /**
@@ -14877,6 +14007,28 @@ export interface OrganizationLeaderboardResponse extends Parsable {
     timestamp?: string | null;
 }
 /**
+ * A personal invite to an organization.
+ */
+export interface OrgInvite extends Parsable {
+    /**
+     * Invite time (ISO 8601).
+     */
+    createdAt?: string | null;
+    /**
+     * Invite ID.
+     */
+    id?: string | null;
+    /**
+     * PENDING: the player has not answered the new invite yet.
+     */
+    status?: OrgInvite_status | null;
+    /**
+     * User ID of the invited player.
+     */
+    userId?: string | null;
+}
+export type OrgInvite_status = (typeof OrgInvite_statusObject)[keyof typeof OrgInvite_statusObject];
+/**
  * Type, team, game, and limit filters for league penalties and cooldowns.
  */
 export interface PenaltiesRequestBody extends AdditionalDataHolder, Parsable {
@@ -14948,11 +14100,37 @@ export interface PublishMatchResponse extends Parsable {
     timestamp?: string | null;
 }
 /**
+ * Optional. The reported objectives your team agrees to, see reportedObjectives in GET /matches/{matchId}/scores. What you leave out is refused, and what was not reported is ignored. What both teams have already agreed on stays confirmed, whether you send it again or not. Without this field nothing new is confirmed.
+ */
+export interface ReachedObjectivesInput extends AdditionalDataHolder, Parsable {
+    /**
+     * Objective IDs of this team. Each must be in the match's selectedObjectives.
+     */
+    acceptedTeam?: string[] | null;
+    /**
+     * Objective IDs of this team. Each must be in the match's selectedObjectives.
+     */
+    creatorTeam?: string[] | null;
+}
+/**
+ * The match objectives each team reached, as confirmed when the match was completed. Both lists are empty before that and when nothing was confirmed.
+ */
+export interface ReachedObjectivesOutput extends Parsable {
+    /**
+     * Objective IDs of this team.
+     */
+    acceptedTeam?: string[] | null;
+    /**
+     * Objective IDs of this team.
+     */
+    creatorTeam?: string[] | null;
+}
+/**
  * Refuses a pending challenge as the API key owner.
  */
 export interface RefuseChallengeRequestBody extends AdditionalDataHolder, Parsable {
     /**
-     * Optional reason shown to the challenging team.
+     * Optional reason shown to the challenging team (up to 500 characters).
      */
     reason?: string | null;
 }
@@ -15118,6 +14296,27 @@ export interface ReportChatMessageResponse extends Parsable {
      */
     timestamp?: string | null;
 }
+/**
+ * The objectives that were reported with the last score of a match.
+ */
+export interface ReportedObjectives extends Parsable {
+    /**
+     * Objective IDs of this team.
+     */
+    acceptedTeam?: string[] | null;
+    /**
+     * Objective IDs of this team.
+     */
+    creatorTeam?: string[] | null;
+    /**
+     * Whether the other team has agreed to it.
+     */
+    isConfirmed?: boolean | null;
+    /**
+     * The team that sent the report, or null if a game server or the league did.
+     */
+    reportedByTeamId?: string | null;
+}
 export interface RequestLeagueShutdownResponse extends Parsable {
     /**
      * The success property
@@ -15147,6 +14346,30 @@ export interface RevokeBanResponse extends Parsable {
      */
     timestamp?: string | null;
 }
+export interface RosterChangeWindow extends Parsable {
+    /**
+     * The days property
+     */
+    days?: string[] | null;
+    /**
+     * The time property
+     */
+    time?: RosterChangeWindow_time | null;
+    /**
+     * The timezone property
+     */
+    timezone?: string | null;
+}
+export interface RosterChangeWindow_time extends Parsable {
+    /**
+     * The end property
+     */
+    end?: string | null;
+    /**
+     * The start property
+     */
+    start?: string | null;
+}
 /**
  * Game selector for league rules and points config.
  */
@@ -15157,6 +14380,10 @@ export interface RulesRequestBody extends AdditionalDataHolder, Parsable {
     gameId?: string | null;
 }
 export interface RuleWriteResponse extends Parsable {
+    /**
+     * When the saved roster change window starts to count (ISO 8601). Null if it counts already. Without the Premium plan of the league's owner, other days or hours count only after the ones before have come around once more.
+     */
+    rosterChangeWindowFrom?: string | null;
     /**
      * The rulesId property
      */
@@ -15406,31 +14633,6 @@ export function serializeAddLeagueMemberResponse(writer: SerializationWriter, ad
 }
 /**
  * Serializes information the current object
- * @param AddOrgMemberBody The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeAddOrgMemberBody(writer: SerializationWriter, addOrgMemberBody: Partial<AddOrgMemberBody> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!addOrgMemberBody || isSerializingDerivedType) { return; }
-    writer.writeEnumValue<AddOrgMemberBody_role>("role", addOrgMemberBody.role);
-    writer.writeStringValue("targetUserId", addOrgMemberBody.targetUserId);
-    writer.writeAdditionalData(addOrgMemberBody.additionalData);
-}
-/**
- * Serializes information the current object
- * @param AddOrgMemberResponse The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeAddOrgMemberResponse(writer: SerializationWriter, addOrgMemberResponse: Partial<AddOrgMemberResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!addOrgMemberResponse || isSerializingDerivedType) { return; }
-    writer.writeBooleanValue("success", addOrgMemberResponse.success);
-    writer.writeStringValue("timestamp", addOrgMemberResponse.timestamp);
-}
-/**
- * Serializes information the current object
  * @param AddTicketMessageRequestBody The instance to serialize from.
  * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
@@ -15531,10 +14733,10 @@ export function serializeApiGameCatalogEntry(writer: SerializationWriter, apiGam
     if (!apiGameCatalogEntry || isSerializingDerivedType) { return; }
     writer.writeStringValue("bannerImage", apiGameCatalogEntry.bannerImage);
     writer.writeStringValue("category", apiGameCatalogEntry.category);
-    writer.writeStringValue("convexId", apiGameCatalogEntry.convexId);
     writer.writeStringValue("coverImage", apiGameCatalogEntry.coverImage);
     writer.writeNumberValue("defaultTeamSize", apiGameCatalogEntry.defaultTeamSize);
     writer.writeStringValue("descriptionKey", apiGameCatalogEntry.descriptionKey);
+    writer.writeStringValue("gameId", apiGameCatalogEntry.gameId);
     writer.writeBooleanValue("hasCompetitiveMode", apiGameCatalogEntry.hasCompetitiveMode);
     writer.writeStringValue("id", apiGameCatalogEntry.id);
     writer.writeBooleanValue("isAvailableForMatchApi", apiGameCatalogEntry.isAvailableForMatchApi);
@@ -15619,6 +14821,7 @@ export function serializeApiGamePlaylist(writer: SerializationWriter, apiGamePla
     writer.writeStringValue("id", apiGamePlaylist.id);
     writer.writeStringValue("image", apiGamePlaylist.image);
     writer.writeStringValue("nameKey", apiGamePlaylist.nameKey);
+    writer.writeStringValue("playlistId", apiGamePlaylist.playlistId);
 }
 /**
  * Serializes information the current object
@@ -15649,35 +14852,9 @@ export function serializeApiGameRank(writer: SerializationWriter, apiGameRank: P
     writer.writeStringValue("mode", apiGameRank.mode);
     writer.writeEnumValue<ApiGameRank_source>("source", apiGameRank.source);
     writer.writeNumberValue("sr", apiGameRank.sr);
-    if ( typeof apiGameRank.top250Rank === "number") {
-        writer.writeNumberValue("top250Rank", apiGameRank.top250Rank as number);
-    }
-    else {
-        writer.writeObjectValue<ApiGameRank_top250RankMember1>("top250Rank", apiGameRank.top250Rank as ApiGameRank_top250RankMember1 | undefined | null, serializeApiGameRank_top250Rank);
-    }
+    writer.writeNumberValue("top250Rank", apiGameRank.top250Rank);
     writer.writeStringValue("updatedAt", apiGameRank.updatedAt);
     writer.writeNumberValue("winstreak", apiGameRank.winstreak);
-}
-/**
- * Serializes information the current object
- * @param ApiGameRank_top250Rank The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiGameRank_top250Rank(writer: SerializationWriter, apiGameRank_top250Rank: Partial<Parsable | ApiGameRank_top250RankMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeApiGameRank_top250RankMember1(writer, apiGameRank_top250Rank as ApiGameRank_top250RankMember1);
-}
-/**
- * Serializes information the current object
- * @param ApiGameRank_top250RankMember1 The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiGameRank_top250RankMember1(writer: SerializationWriter, apiGameRank_top250RankMember1: Partial<ApiGameRank_top250RankMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!apiGameRank_top250RankMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(apiGameRank_top250RankMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -15702,6 +14879,7 @@ export function serializeApiMatchDetail(writer: SerializationWriter, apiMatchDet
     writer.writeStringValue("matchType", apiMatchDetail.matchType);
     writer.writeStringValue("platform", apiMatchDetail.platform);
     writer.writeStringValue("publishStatus", apiMatchDetail.publishStatus);
+    writer.writeObjectValue<ReachedObjectivesOutput>("reachedObjectives", apiMatchDetail.reachedObjectives, serializeReachedObjectivesOutput);
     writer.writeStringValue("region", apiMatchDetail.region);
     writer.writeStringValue("scheduledAt", apiMatchDetail.scheduledAt);
     writer.writeCollectionOfPrimitiveValues<string>("selectedMaps", apiMatchDetail.selectedMaps);
@@ -15768,34 +14946,8 @@ export function serializeApiMatchTeam(writer: SerializationWriter, apiMatchTeam:
     writer.writeStringValue("avatarUrl", apiMatchTeam.avatarUrl);
     writer.writeStringValue("id", apiMatchTeam.id);
     writer.writeStringValue("name", apiMatchTeam.name);
-    if ( typeof apiMatchTeam.score === "number") {
-        writer.writeNumberValue("score", apiMatchTeam.score as number);
-    }
-    else {
-        writer.writeObjectValue<ApiMatchTeam_scoreMember1>("score", apiMatchTeam.score as ApiMatchTeam_scoreMember1 | undefined | null, serializeApiMatchTeam_score);
-    }
+    writer.writeNumberValue("score", apiMatchTeam.score);
     writer.writeStringValue("tag", apiMatchTeam.tag);
-}
-/**
- * Serializes information the current object
- * @param ApiMatchTeam_score The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiMatchTeam_score(writer: SerializationWriter, apiMatchTeam_score: Partial<Parsable | ApiMatchTeam_scoreMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeApiMatchTeam_scoreMember1(writer, apiMatchTeam_score as ApiMatchTeam_scoreMember1);
-}
-/**
- * Serializes information the current object
- * @param ApiMatchTeam_scoreMember1 The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiMatchTeam_scoreMember1(writer: SerializationWriter, apiMatchTeam_scoreMember1: Partial<ApiMatchTeam_scoreMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!apiMatchTeam_scoreMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(apiMatchTeam_scoreMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -15807,35 +14959,9 @@ export function serializeApiMatchTeam_scoreMember1(writer: SerializationWriter, 
 export function serializeApiMember(writer: SerializationWriter, apiMember: Partial<ApiMember> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!apiMember || isSerializingDerivedType) { return; }
     writer.writeStringValue("id", apiMember.id);
-    if ( typeof apiMember.joinedAt === "string") {
-        writer.writeStringValue("joinedAt", apiMember.joinedAt as string);
-    }
-    else {
-        writer.writeObjectValue<ApiMember_joinedAtMember1>("joinedAt", apiMember.joinedAt as ApiMember_joinedAtMember1 | undefined | null, serializeApiMember_joinedAt);
-    }
+    writer.writeStringValue("joinedAt", apiMember.joinedAt);
     writer.writeStringValue("role", apiMember.role);
     writer.writeObjectValue<ApiUserProfile>("user", apiMember.user, serializeApiUserProfile);
-}
-/**
- * Serializes information the current object
- * @param ApiMember_joinedAt The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiMember_joinedAt(writer: SerializationWriter, apiMember_joinedAt: Partial<Parsable | ApiMember_joinedAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeApiMember_joinedAtMember1(writer, apiMember_joinedAt as ApiMember_joinedAtMember1);
-}
-/**
- * Serializes information the current object
- * @param ApiMember_joinedAtMember1 The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiMember_joinedAtMember1(writer: SerializationWriter, apiMember_joinedAtMember1: Partial<ApiMember_joinedAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!apiMember_joinedAtMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(apiMember_joinedAtMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -15864,12 +14990,7 @@ export function serializeApiOrganizationProfile(writer: SerializationWriter, api
     if (!apiOrganizationProfile || isSerializingDerivedType) { return; }
     writer.writeStringValue("avatarUrl", apiOrganizationProfile.avatarUrl);
     writer.writeStringValue("bannerUrl", apiOrganizationProfile.bannerUrl);
-    if ( typeof apiOrganizationProfile.createdAt === "string") {
-        writer.writeStringValue("createdAt", apiOrganizationProfile.createdAt as string);
-    }
-    else {
-        writer.writeObjectValue<ApiOrganizationProfile_createdAtMember1>("createdAt", apiOrganizationProfile.createdAt as ApiOrganizationProfile_createdAtMember1 | undefined | null, serializeApiOrganizationProfile_createdAt);
-    }
+    writer.writeStringValue("createdAt", apiOrganizationProfile.createdAt);
     writer.writeStringValue("description", apiOrganizationProfile.description);
     writer.writeNumberValue("draws", apiOrganizationProfile.draws);
     writer.writeStringValue("id", apiOrganizationProfile.id);
@@ -15884,27 +15005,6 @@ export function serializeApiOrganizationProfile(writer: SerializationWriter, api
     writer.writeNumberValue("teamCount", apiOrganizationProfile.teamCount);
     writer.writeEnumValue<ProfileVisibility>("visibility", apiOrganizationProfile.visibility);
     writer.writeNumberValue("wins", apiOrganizationProfile.wins);
-}
-/**
- * Serializes information the current object
- * @param ApiOrganizationProfile_createdAt The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiOrganizationProfile_createdAt(writer: SerializationWriter, apiOrganizationProfile_createdAt: Partial<Parsable | ApiOrganizationProfile_createdAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeApiOrganizationProfile_createdAtMember1(writer, apiOrganizationProfile_createdAt as ApiOrganizationProfile_createdAtMember1);
-}
-/**
- * Serializes information the current object
- * @param ApiOrganizationProfile_createdAtMember1 The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiOrganizationProfile_createdAtMember1(writer: SerializationWriter, apiOrganizationProfile_createdAtMember1: Partial<ApiOrganizationProfile_createdAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!apiOrganizationProfile_createdAtMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(apiOrganizationProfile_createdAtMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -15948,12 +15048,7 @@ export function serializeApiOrganizationSummary(writer: SerializationWriter, api
 // @ts-ignore
 export function serializeApiOwnConnection(writer: SerializationWriter, apiOwnConnection: Partial<ApiOwnConnection> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!apiOwnConnection || isSerializingDerivedType) { return; }
-    if ( typeof apiOwnConnection.connectedAt === "string") {
-        writer.writeStringValue("connectedAt", apiOwnConnection.connectedAt as string);
-    }
-    else {
-        writer.writeObjectValue<ApiOwnConnection_connectedAtMember1>("connectedAt", apiOwnConnection.connectedAt as ApiOwnConnection_connectedAtMember1 | undefined | null, serializeApiOwnConnection_connectedAt);
-    }
+    writer.writeStringValue("connectedAt", apiOwnConnection.connectedAt);
     writer.writeStringValue("gamingPlatform", apiOwnConnection.gamingPlatform);
     writer.writeStringValue("id", apiOwnConnection.id);
     writer.writeBooleanValue("isPrimary", apiOwnConnection.isPrimary);
@@ -15964,27 +15059,6 @@ export function serializeApiOwnConnection(writer: SerializationWriter, apiOwnCon
     writer.writeBooleanValue("showOnProfile", apiOwnConnection.showOnProfile);
     writer.writeStringValue("url", apiOwnConnection.url);
     writer.writeStringValue("username", apiOwnConnection.username);
-}
-/**
- * Serializes information the current object
- * @param ApiOwnConnection_connectedAt The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiOwnConnection_connectedAt(writer: SerializationWriter, apiOwnConnection_connectedAt: Partial<Parsable | ApiOwnConnection_connectedAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeApiOwnConnection_connectedAtMember1(writer, apiOwnConnection_connectedAt as ApiOwnConnection_connectedAtMember1);
-}
-/**
- * Serializes information the current object
- * @param ApiOwnConnection_connectedAtMember1 The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiOwnConnection_connectedAtMember1(writer: SerializationWriter, apiOwnConnection_connectedAtMember1: Partial<ApiOwnConnection_connectedAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!apiOwnConnection_connectedAtMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(apiOwnConnection_connectedAtMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -16002,33 +15076,7 @@ export function serializeApiPrimaryStream(writer: SerializationWriter, apiPrimar
     writer.writeStringValue("streamUrl", apiPrimaryStream.streamUrl);
     writer.writeStringValue("thumbnailUrl", apiPrimaryStream.thumbnailUrl);
     writer.writeStringValue("title", apiPrimaryStream.title);
-    if ( typeof apiPrimaryStream.viewerCount === "number") {
-        writer.writeNumberValue("viewerCount", apiPrimaryStream.viewerCount as number);
-    }
-    else {
-        writer.writeObjectValue<ApiPrimaryStream_viewerCountMember1>("viewerCount", apiPrimaryStream.viewerCount as ApiPrimaryStream_viewerCountMember1 | undefined | null, serializeApiPrimaryStream_viewerCount);
-    }
-}
-/**
- * Serializes information the current object
- * @param ApiPrimaryStream_viewerCount The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiPrimaryStream_viewerCount(writer: SerializationWriter, apiPrimaryStream_viewerCount: Partial<Parsable | ApiPrimaryStream_viewerCountMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeApiPrimaryStream_viewerCountMember1(writer, apiPrimaryStream_viewerCount as ApiPrimaryStream_viewerCountMember1);
-}
-/**
- * Serializes information the current object
- * @param ApiPrimaryStream_viewerCountMember1 The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiPrimaryStream_viewerCountMember1(writer: SerializationWriter, apiPrimaryStream_viewerCountMember1: Partial<ApiPrimaryStream_viewerCountMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!apiPrimaryStream_viewerCountMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(apiPrimaryStream_viewerCountMember1.additionalData);
+    writer.writeNumberValue("viewerCount", apiPrimaryStream.viewerCount);
 }
 /**
  * Serializes information the current object
@@ -16039,12 +15087,7 @@ export function serializeApiPrimaryStream_viewerCountMember1(writer: Serializati
 // @ts-ignore
 export function serializeApiStrategy(writer: SerializationWriter, apiStrategy: Partial<ApiStrategy> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!apiStrategy || isSerializingDerivedType) { return; }
-    if ( typeof apiStrategy.createdAt === "string") {
-        writer.writeStringValue("createdAt", apiStrategy.createdAt as string);
-    }
-    else {
-        writer.writeObjectValue<ApiStrategy_createdAtMember1>("createdAt", apiStrategy.createdAt as ApiStrategy_createdAtMember1 | undefined | null, serializeApiStrategy_createdAt);
-    }
+    writer.writeStringValue("createdAt", apiStrategy.createdAt);
     writer.writeStringValue("description", apiStrategy.description);
     writer.writeStringValue("game", apiStrategy.game);
     writer.writeStringValue("id", apiStrategy.id);
@@ -16057,55 +15100,8 @@ export function serializeApiStrategy(writer: SerializationWriter, apiStrategy: P
     writer.writeStringValue("shareSlug", apiStrategy.shareSlug);
     writer.writeNumberValue("stageCount", apiStrategy.stageCount);
     writer.writeCollectionOfObjectValues<ApiStrategyStage>("stages", apiStrategy.stages, serializeApiStrategyStage);
-    if ( typeof apiStrategy.updatedAt === "string") {
-        writer.writeStringValue("updatedAt", apiStrategy.updatedAt as string);
-    }
-    else {
-        writer.writeObjectValue<ApiStrategy_updatedAtMember1>("updatedAt", apiStrategy.updatedAt as ApiStrategy_updatedAtMember1 | undefined | null, serializeApiStrategy_updatedAt);
-    }
+    writer.writeStringValue("updatedAt", apiStrategy.updatedAt);
     writer.writeEnumValue<StrategyVisibility>("visibility", apiStrategy.visibility);
-}
-/**
- * Serializes information the current object
- * @param ApiStrategy_createdAt The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiStrategy_createdAt(writer: SerializationWriter, apiStrategy_createdAt: Partial<Parsable | ApiStrategy_createdAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeApiStrategy_createdAtMember1(writer, apiStrategy_createdAt as ApiStrategy_createdAtMember1);
-}
-/**
- * Serializes information the current object
- * @param ApiStrategy_createdAtMember1 The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiStrategy_createdAtMember1(writer: SerializationWriter, apiStrategy_createdAtMember1: Partial<ApiStrategy_createdAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!apiStrategy_createdAtMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(apiStrategy_createdAtMember1.additionalData);
-}
-/**
- * Serializes information the current object
- * @param ApiStrategy_updatedAt The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiStrategy_updatedAt(writer: SerializationWriter, apiStrategy_updatedAt: Partial<Parsable | ApiStrategy_updatedAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeApiStrategy_updatedAtMember1(writer, apiStrategy_updatedAt as ApiStrategy_updatedAtMember1);
-}
-/**
- * Serializes information the current object
- * @param ApiStrategy_updatedAtMember1 The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiStrategy_updatedAtMember1(writer: SerializationWriter, apiStrategy_updatedAtMember1: Partial<ApiStrategy_updatedAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!apiStrategy_updatedAtMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(apiStrategy_updatedAtMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -16134,34 +15130,8 @@ export function serializeApiStrategyShape(writer: SerializationWriter, apiStrate
     writer.writeStringValue("shapeId", apiStrategyShape.shapeId);
     writer.writeStringValue("stageId", apiStrategyShape.stageId);
     writer.writeEnumValue<ApiStrategyShape_type>("type", apiStrategyShape.type);
-    if ( typeof apiStrategyShape.updatedAt === "string") {
-        writer.writeStringValue("updatedAt", apiStrategyShape.updatedAt as string);
-    }
-    else {
-        writer.writeObjectValue<ApiStrategyShape_updatedAtMember1>("updatedAt", apiStrategyShape.updatedAt as ApiStrategyShape_updatedAtMember1 | undefined | null, serializeApiStrategyShape_updatedAt);
-    }
+    writer.writeStringValue("updatedAt", apiStrategyShape.updatedAt);
     writer.writeNumberValue("zIndex", apiStrategyShape.zIndex);
-}
-/**
- * Serializes information the current object
- * @param ApiStrategyShape_updatedAt The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiStrategyShape_updatedAt(writer: SerializationWriter, apiStrategyShape_updatedAt: Partial<Parsable | ApiStrategyShape_updatedAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeApiStrategyShape_updatedAtMember1(writer, apiStrategyShape_updatedAt as ApiStrategyShape_updatedAtMember1);
-}
-/**
- * Serializes information the current object
- * @param ApiStrategyShape_updatedAtMember1 The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiStrategyShape_updatedAtMember1(writer: SerializationWriter, apiStrategyShape_updatedAtMember1: Partial<ApiStrategyShape_updatedAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!apiStrategyShape_updatedAtMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(apiStrategyShape_updatedAtMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -16228,12 +15198,7 @@ export function serializeApiTeamProfile(writer: SerializationWriter, apiTeamProf
     if (!apiTeamProfile || isSerializingDerivedType) { return; }
     writer.writeStringValue("avatarUrl", apiTeamProfile.avatarUrl);
     writer.writeStringValue("bannerUrl", apiTeamProfile.bannerUrl);
-    if ( typeof apiTeamProfile.createdAt === "string") {
-        writer.writeStringValue("createdAt", apiTeamProfile.createdAt as string);
-    }
-    else {
-        writer.writeObjectValue<ApiTeamProfile_createdAtMember1>("createdAt", apiTeamProfile.createdAt as ApiTeamProfile_createdAtMember1 | undefined | null, serializeApiTeamProfile_createdAt);
-    }
+    writer.writeStringValue("createdAt", apiTeamProfile.createdAt);
     writer.writeStringValue("description", apiTeamProfile.description);
     writer.writeNumberValue("draws", apiTeamProfile.draws);
     writer.writeNumberValue("experience", apiTeamProfile.experience);
@@ -16249,27 +15214,6 @@ export function serializeApiTeamProfile(writer: SerializationWriter, apiTeamProf
     writer.writeStringValue("tag", apiTeamProfile.tag);
     writer.writeEnumValue<ProfileVisibility>("visibility", apiTeamProfile.visibility);
     writer.writeNumberValue("wins", apiTeamProfile.wins);
-}
-/**
- * Serializes information the current object
- * @param ApiTeamProfile_createdAt The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiTeamProfile_createdAt(writer: SerializationWriter, apiTeamProfile_createdAt: Partial<Parsable | ApiTeamProfile_createdAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeApiTeamProfile_createdAtMember1(writer, apiTeamProfile_createdAt as ApiTeamProfile_createdAtMember1);
-}
-/**
- * Serializes information the current object
- * @param ApiTeamProfile_createdAtMember1 The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiTeamProfile_createdAtMember1(writer: SerializationWriter, apiTeamProfile_createdAtMember1: Partial<ApiTeamProfile_createdAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!apiTeamProfile_createdAtMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(apiTeamProfile_createdAtMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -16296,39 +15240,13 @@ export function serializeApiTeamSummary(writer: SerializationWriter, apiTeamSumm
 // @ts-ignore
 export function serializeApiUserConnection(writer: SerializationWriter, apiUserConnection: Partial<ApiUserConnection> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!apiUserConnection || isSerializingDerivedType) { return; }
-    if ( typeof apiUserConnection.connectedAt === "string") {
-        writer.writeStringValue("connectedAt", apiUserConnection.connectedAt as string);
-    }
-    else {
-        writer.writeObjectValue<ApiUserConnection_connectedAtMember1>("connectedAt", apiUserConnection.connectedAt as ApiUserConnection_connectedAtMember1 | undefined | null, serializeApiUserConnection_connectedAt);
-    }
+    writer.writeStringValue("connectedAt", apiUserConnection.connectedAt);
     writer.writeStringValue("id", apiUserConnection.id);
     writer.writeBooleanValue("isPrimary", apiUserConnection.isPrimary);
     writer.writeBooleanValue("isVerified", apiUserConnection.isVerified);
     writer.writeStringValue("platform", apiUserConnection.platform);
     writer.writeStringValue("url", apiUserConnection.url);
     writer.writeStringValue("username", apiUserConnection.username);
-}
-/**
- * Serializes information the current object
- * @param ApiUserConnection_connectedAt The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiUserConnection_connectedAt(writer: SerializationWriter, apiUserConnection_connectedAt: Partial<Parsable | ApiUserConnection_connectedAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeApiUserConnection_connectedAtMember1(writer, apiUserConnection_connectedAt as ApiUserConnection_connectedAtMember1);
-}
-/**
- * Serializes information the current object
- * @param ApiUserConnection_connectedAtMember1 The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiUserConnection_connectedAtMember1(writer: SerializationWriter, apiUserConnection_connectedAtMember1: Partial<ApiUserConnection_connectedAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!apiUserConnection_connectedAtMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(apiUserConnection_connectedAtMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -16341,38 +15259,12 @@ export function serializeApiUserOrganizationMembership(writer: SerializationWrit
     if (!apiUserOrganizationMembership || isSerializingDerivedType) { return; }
     writer.writeStringValue("avatarUrl", apiUserOrganizationMembership.avatarUrl);
     writer.writeStringValue("id", apiUserOrganizationMembership.id);
-    if ( typeof apiUserOrganizationMembership.joinedAt === "string") {
-        writer.writeStringValue("joinedAt", apiUserOrganizationMembership.joinedAt as string);
-    }
-    else {
-        writer.writeObjectValue<ApiUserOrganizationMembership_joinedAtMember1>("joinedAt", apiUserOrganizationMembership.joinedAt as ApiUserOrganizationMembership_joinedAtMember1 | undefined | null, serializeApiUserOrganizationMembership_joinedAt);
-    }
+    writer.writeStringValue("joinedAt", apiUserOrganizationMembership.joinedAt);
     writer.writeStringValue("name", apiUserOrganizationMembership.name);
     writer.writeStringValue("role", apiUserOrganizationMembership.role);
     writer.writeStringValue("slug", apiUserOrganizationMembership.slug);
     writer.writeStringValue("tag", apiUserOrganizationMembership.tag);
     writer.writeEnumValue<ProfileVisibility>("visibility", apiUserOrganizationMembership.visibility);
-}
-/**
- * Serializes information the current object
- * @param ApiUserOrganizationMembership_joinedAt The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiUserOrganizationMembership_joinedAt(writer: SerializationWriter, apiUserOrganizationMembership_joinedAt: Partial<Parsable | ApiUserOrganizationMembership_joinedAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeApiUserOrganizationMembership_joinedAtMember1(writer, apiUserOrganizationMembership_joinedAt as ApiUserOrganizationMembership_joinedAtMember1);
-}
-/**
- * Serializes information the current object
- * @param ApiUserOrganizationMembership_joinedAtMember1 The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiUserOrganizationMembership_joinedAtMember1(writer: SerializationWriter, apiUserOrganizationMembership_joinedAtMember1: Partial<ApiUserOrganizationMembership_joinedAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!apiUserOrganizationMembership_joinedAtMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(apiUserOrganizationMembership_joinedAtMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -16386,38 +15278,12 @@ export function serializeApiUserProfile(writer: SerializationWriter, apiUserProf
     writer.writeStringValue("avatarUrl", apiUserProfile.avatarUrl);
     writer.writeStringValue("bannerUrl", apiUserProfile.bannerUrl);
     writer.writeStringValue("bio", apiUserProfile.bio);
-    if ( typeof apiUserProfile.createdAt === "string") {
-        writer.writeStringValue("createdAt", apiUserProfile.createdAt as string);
-    }
-    else {
-        writer.writeObjectValue<ApiUserProfile_createdAtMember1>("createdAt", apiUserProfile.createdAt as ApiUserProfile_createdAtMember1 | undefined | null, serializeApiUserProfile_createdAt);
-    }
+    writer.writeStringValue("createdAt", apiUserProfile.createdAt);
     writer.writeStringValue("id", apiUserProfile.id);
     writer.writeBooleanValue("isVerified", apiUserProfile.isVerified);
     writer.writeStringValue("name", apiUserProfile.name);
     writer.writeStringValue("username", apiUserProfile.username);
     writer.writeEnumValue<ProfileVisibility>("visibility", apiUserProfile.visibility);
-}
-/**
- * Serializes information the current object
- * @param ApiUserProfile_createdAt The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiUserProfile_createdAt(writer: SerializationWriter, apiUserProfile_createdAt: Partial<Parsable | ApiUserProfile_createdAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeApiUserProfile_createdAtMember1(writer, apiUserProfile_createdAt as ApiUserProfile_createdAtMember1);
-}
-/**
- * Serializes information the current object
- * @param ApiUserProfile_createdAtMember1 The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiUserProfile_createdAtMember1(writer: SerializationWriter, apiUserProfile_createdAtMember1: Partial<ApiUserProfile_createdAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!apiUserProfile_createdAtMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(apiUserProfile_createdAtMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -16434,9 +15300,21 @@ export function serializeApiUserStats(writer: SerializationWriter, apiUserStats:
     writer.writeNumberValue("experience", apiUserStats.experience);
     writer.writeNumberValue("losses", apiUserStats.losses);
     writer.writeNumberValue("matchesPlayed", apiUserStats.matchesPlayed);
+    writer.writeObjectValue<ApiUserStats_objectiveCounts>("objectiveCounts", apiUserStats.objectiveCounts, serializeApiUserStats_objectiveCounts);
     writer.writeStringValue("userId", apiUserStats.userId);
     writer.writeNumberValue("winRate", apiUserStats.winRate);
     writer.writeNumberValue("wins", apiUserStats.wins);
+}
+/**
+ * Serializes information the current object
+ * @param ApiUserStats_objectiveCounts The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeApiUserStats_objectiveCounts(writer: SerializationWriter, apiUserStats_objectiveCounts: Partial<ApiUserStats_objectiveCounts> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!apiUserStats_objectiveCounts || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(apiUserStats_objectiveCounts.additionalData);
 }
 /**
  * Serializes information the current object
@@ -16449,39 +15327,13 @@ export function serializeApiUserTeamMembership(writer: SerializationWriter, apiU
     if (!apiUserTeamMembership || isSerializingDerivedType) { return; }
     writer.writeStringValue("avatarUrl", apiUserTeamMembership.avatarUrl);
     writer.writeStringValue("id", apiUserTeamMembership.id);
-    if ( typeof apiUserTeamMembership.joinedAt === "string") {
-        writer.writeStringValue("joinedAt", apiUserTeamMembership.joinedAt as string);
-    }
-    else {
-        writer.writeObjectValue<ApiUserTeamMembership_joinedAtMember1>("joinedAt", apiUserTeamMembership.joinedAt as ApiUserTeamMembership_joinedAtMember1 | undefined | null, serializeApiUserTeamMembership_joinedAt);
-    }
+    writer.writeStringValue("joinedAt", apiUserTeamMembership.joinedAt);
     writer.writeStringValue("name", apiUserTeamMembership.name);
     writer.writeObjectValue<ApiOrganizationSummary>("organization", apiUserTeamMembership.organization, serializeApiOrganizationSummary);
     writer.writeStringValue("role", apiUserTeamMembership.role);
     writer.writeStringValue("slug", apiUserTeamMembership.slug);
     writer.writeStringValue("tag", apiUserTeamMembership.tag);
     writer.writeEnumValue<ProfileVisibility>("visibility", apiUserTeamMembership.visibility);
-}
-/**
- * Serializes information the current object
- * @param ApiUserTeamMembership_joinedAt The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiUserTeamMembership_joinedAt(writer: SerializationWriter, apiUserTeamMembership_joinedAt: Partial<Parsable | ApiUserTeamMembership_joinedAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeApiUserTeamMembership_joinedAtMember1(writer, apiUserTeamMembership_joinedAt as ApiUserTeamMembership_joinedAtMember1);
-}
-/**
- * Serializes information the current object
- * @param ApiUserTeamMembership_joinedAtMember1 The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiUserTeamMembership_joinedAtMember1(writer: SerializationWriter, apiUserTeamMembership_joinedAtMember1: Partial<ApiUserTeamMembership_joinedAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!apiUserTeamMembership_joinedAtMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(apiUserTeamMembership_joinedAtMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -16492,39 +15344,13 @@ export function serializeApiUserTeamMembership_joinedAtMember1(writer: Serializa
 // @ts-ignore
 export function serializeApiUserTrophy(writer: SerializationWriter, apiUserTrophy: Partial<ApiUserTrophy> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!apiUserTrophy || isSerializingDerivedType) { return; }
-    if ( typeof apiUserTrophy.awardedAt === "string") {
-        writer.writeStringValue("awardedAt", apiUserTrophy.awardedAt as string);
-    }
-    else {
-        writer.writeObjectValue<ApiUserTrophy_awardedAtMember1>("awardedAt", apiUserTrophy.awardedAt as ApiUserTrophy_awardedAtMember1 | undefined | null, serializeApiUserTrophy_awardedAt);
-    }
+    writer.writeStringValue("awardedAt", apiUserTrophy.awardedAt);
     writer.writeStringValue("description", apiUserTrophy.description);
     writer.writeStringValue("iconUrl", apiUserTrophy.iconUrl);
     writer.writeStringValue("id", apiUserTrophy.id);
     writer.writeStringValue("rarity", apiUserTrophy.rarity);
     writer.writeStringValue("title", apiUserTrophy.title);
     writer.writeStringValue("trophyId", apiUserTrophy.trophyId);
-}
-/**
- * Serializes information the current object
- * @param ApiUserTrophy_awardedAt The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiUserTrophy_awardedAt(writer: SerializationWriter, apiUserTrophy_awardedAt: Partial<Parsable | ApiUserTrophy_awardedAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeApiUserTrophy_awardedAtMember1(writer, apiUserTrophy_awardedAt as ApiUserTrophy_awardedAtMember1);
-}
-/**
- * Serializes information the current object
- * @param ApiUserTrophy_awardedAtMember1 The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeApiUserTrophy_awardedAtMember1(writer: SerializationWriter, apiUserTrophy_awardedAtMember1: Partial<ApiUserTrophy_awardedAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!apiUserTrophy_awardedAtMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(apiUserTrophy_awardedAtMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -16548,6 +15374,7 @@ export function serializeApplyRuleTemplateRequestBody(writer: SerializationWrite
 // @ts-ignore
 export function serializeApplyRuleTemplateResponse(writer: SerializationWriter, applyRuleTemplateResponse: Partial<ApplyRuleTemplateResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!applyRuleTemplateResponse || isSerializingDerivedType) { return; }
+    writer.writeStringValue("rosterChangeWindowFrom", applyRuleTemplateResponse.rosterChangeWindowFrom);
     writer.writeStringValue("rulesId", applyRuleTemplateResponse.rulesId);
     writer.writeBooleanValue("success", applyRuleTemplateResponse.success);
     writer.writeStringValue("timestamp", applyRuleTemplateResponse.timestamp);
@@ -16654,6 +15481,7 @@ export function serializeBillingPayment(writer: SerializationWriter, billingPaym
 export function serializeBillingPayment_items(writer: SerializationWriter, billingPayment_items: Partial<BillingPayment_items> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!billingPayment_items || isSerializingDerivedType) { return; }
     writer.writeStringValue("amount", billingPayment_items.amount);
+    writer.writeStringValue("name", billingPayment_items.name);
     writer.writeNumberValue("quantity", billingPayment_items.quantity);
     writer.writeStringValue("sku", billingPayment_items.sku);
 }
@@ -16779,6 +15607,8 @@ export function serializeCompleteLeagueSeasonResponse(writer: SerializationWrite
 export function serializeConfirmScoreBody(writer: SerializationWriter, confirmScoreBody: Partial<ConfirmScoreBody> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!confirmScoreBody || isSerializingDerivedType) { return; }
     writer.writeNumberValue("mapIndex", confirmScoreBody.mapIndex);
+    writer.writeObjectValue<ReachedObjectivesInput>("reachedObjectives", confirmScoreBody.reachedObjectives, serializeReachedObjectivesInput);
+    writer.writeStringValue("version", confirmScoreBody.version);
     writer.writeAdditionalData(confirmScoreBody.additionalData);
 }
 /**
@@ -17079,6 +15909,8 @@ export function serializeCreateWebhookBody(writer: SerializationWriter, createWe
     writer.writeCollectionOfPrimitiveValues<string>("events", createWebhookBody.events);
     writer.writeStringValue("label", createWebhookBody.label);
     writer.writeStringValue("leagueId", createWebhookBody.leagueId);
+    writer.writeStringValue("organizationId", createWebhookBody.organizationId);
+    writer.writeStringValue("teamId", createWebhookBody.teamId);
     writer.writeStringValue("url", createWebhookBody.url);
     writer.writeAdditionalData(createWebhookBody.additionalData);
 }
@@ -17422,6 +16254,7 @@ export function serializeGameMapScoreInput(writer: SerializationWriter, gameMapS
     writer.writeNumberValue("mapIndex", gameMapScoreInput.mapIndex);
     writer.writeNumberValue("opponentTeamScore", gameMapScoreInput.opponentTeamScore);
     writer.writeObjectValue<GameMapScoreInput_playerStats>("playerStats", gameMapScoreInput.playerStats, serializeGameMapScoreInput_playerStats);
+    writer.writeObjectValue<ReachedObjectivesInput>("reachedObjectives", gameMapScoreInput.reachedObjectives, serializeReachedObjectivesInput);
     writer.writeCollectionOfPrimitiveValues<string>("screenshotStorageIds", gameMapScoreInput.screenshotStorageIds);
     writer.writeCollectionOfPrimitiveValues<string>("screenshotUrls", gameMapScoreInput.screenshotUrls);
     writer.writeAdditionalData(gameMapScoreInput.additionalData);
@@ -17447,69 +16280,17 @@ export function serializeGameMapScoreInput_playerStats(writer: SerializationWrit
 export function serializeGameMatch(writer: SerializationWriter, gameMatch: Partial<GameMatch> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!gameMatch || isSerializingDerivedType) { return; }
     writer.writeObjectValue<Team>("acceptedTeam", gameMatch.acceptedTeam, serializeTeam);
-    if ( typeof gameMatch.acceptedTeamScore === "number") {
-        writer.writeNumberValue("acceptedTeamScore", gameMatch.acceptedTeamScore as number);
-    }
-    else {
-        writer.writeObjectValue<GameMatch_acceptedTeamScoreMember1>("acceptedTeamScore", gameMatch.acceptedTeamScore as GameMatch_acceptedTeamScoreMember1 | undefined | null, serializeGameMatch_acceptedTeamScore);
-    }
+    writer.writeNumberValue("acceptedTeamScore", gameMatch.acceptedTeamScore);
     writer.writeNumberValue("bestOf", gameMatch.bestOf);
     writer.writeStringValue("completedAt", gameMatch.completedAt);
     writer.writeStringValue("createdAt", gameMatch.createdAt);
     writer.writeObjectValue<Team>("creatorTeam", gameMatch.creatorTeam, serializeTeam);
-    if ( typeof gameMatch.creatorTeamScore === "number") {
-        writer.writeNumberValue("creatorTeamScore", gameMatch.creatorTeamScore as number);
-    }
-    else {
-        writer.writeObjectValue<GameMatch_creatorTeamScoreMember1>("creatorTeamScore", gameMatch.creatorTeamScore as GameMatch_creatorTeamScoreMember1 | undefined | null, serializeGameMatch_creatorTeamScore);
-    }
+    writer.writeNumberValue("creatorTeamScore", gameMatch.creatorTeamScore);
     writer.writeStringValue("gameMode", gameMatch.gameMode);
     writer.writeStringValue("id", gameMatch.id);
     writer.writeStringValue("scheduledAt", gameMatch.scheduledAt);
     writer.writeStringValue("startedAt", gameMatch.startedAt);
     writer.writeEnumValue<MatchStatus>("status", gameMatch.status);
-}
-/**
- * Serializes information the current object
- * @param GameMatch_acceptedTeamScore The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeGameMatch_acceptedTeamScore(writer: SerializationWriter, gameMatch_acceptedTeamScore: Partial<Parsable | GameMatch_acceptedTeamScoreMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeGameMatch_acceptedTeamScoreMember1(writer, gameMatch_acceptedTeamScore as GameMatch_acceptedTeamScoreMember1);
-}
-/**
- * Serializes information the current object
- * @param GameMatch_acceptedTeamScoreMember1 The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeGameMatch_acceptedTeamScoreMember1(writer: SerializationWriter, gameMatch_acceptedTeamScoreMember1: Partial<GameMatch_acceptedTeamScoreMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!gameMatch_acceptedTeamScoreMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(gameMatch_acceptedTeamScoreMember1.additionalData);
-}
-/**
- * Serializes information the current object
- * @param GameMatch_creatorTeamScore The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeGameMatch_creatorTeamScore(writer: SerializationWriter, gameMatch_creatorTeamScore: Partial<Parsable | GameMatch_creatorTeamScoreMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeGameMatch_creatorTeamScoreMember1(writer, gameMatch_creatorTeamScore as GameMatch_creatorTeamScoreMember1);
-}
-/**
- * Serializes information the current object
- * @param GameMatch_creatorTeamScoreMember1 The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeGameMatch_creatorTeamScoreMember1(writer: SerializationWriter, gameMatch_creatorTeamScoreMember1: Partial<GameMatch_creatorTeamScoreMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!gameMatch_creatorTeamScoreMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(gameMatch_creatorTeamScoreMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -17521,74 +16302,23 @@ export function serializeGameMatch_creatorTeamScoreMember1(writer: Serialization
 export function serializeGameMatchDetail(writer: SerializationWriter, gameMatchDetail: Partial<GameMatchDetail> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!gameMatchDetail || isSerializingDerivedType) { return; }
     writer.writeObjectValue<GameDetailTeam>("acceptedTeam", gameMatchDetail.acceptedTeam, serializeGameDetailTeam);
-    if ( typeof gameMatchDetail.acceptedTeamScore === "number") {
-        writer.writeNumberValue("acceptedTeamScore", gameMatchDetail.acceptedTeamScore as number);
-    }
-    else {
-        writer.writeObjectValue<GameMatchDetail_acceptedTeamScoreMember1>("acceptedTeamScore", gameMatchDetail.acceptedTeamScore as GameMatchDetail_acceptedTeamScoreMember1 | undefined | null, serializeGameMatchDetail_acceptedTeamScore);
-    }
+    writer.writeNumberValue("acceptedTeamScore", gameMatchDetail.acceptedTeamScore);
     writer.writeNumberValue("bestOf", gameMatchDetail.bestOf);
     writer.writeStringValue("completedAt", gameMatchDetail.completedAt);
     writer.writeStringValue("createdAt", gameMatchDetail.createdAt);
     writer.writeObjectValue<GameDetailTeam>("creatorTeam", gameMatchDetail.creatorTeam, serializeGameDetailTeam);
-    if ( typeof gameMatchDetail.creatorTeamScore === "number") {
-        writer.writeNumberValue("creatorTeamScore", gameMatchDetail.creatorTeamScore as number);
-    }
-    else {
-        writer.writeObjectValue<GameMatchDetail_creatorTeamScoreMember1>("creatorTeamScore", gameMatchDetail.creatorTeamScore as GameMatchDetail_creatorTeamScoreMember1 | undefined | null, serializeGameMatchDetail_creatorTeamScore);
-    }
+    writer.writeNumberValue("creatorTeamScore", gameMatchDetail.creatorTeamScore);
     writer.writeStringValue("gameId", gameMatchDetail.gameId);
     writer.writeStringValue("gameMode", gameMatchDetail.gameMode);
     writer.writeStringValue("id", gameMatchDetail.id);
     writer.writeStringValue("leagueId", gameMatchDetail.leagueId);
     writer.writeStringValue("leagueSeasonId", gameMatchDetail.leagueSeasonId);
     writer.writeStringValue("loserTeamId", gameMatchDetail.loserTeamId);
+    writer.writeObjectValue<ReachedObjectivesOutput>("reachedObjectives", gameMatchDetail.reachedObjectives, serializeReachedObjectivesOutput);
     writer.writeStringValue("scheduledAt", gameMatchDetail.scheduledAt);
     writer.writeStringValue("startedAt", gameMatchDetail.startedAt);
     writer.writeEnumValue<MatchStatus>("status", gameMatchDetail.status);
     writer.writeStringValue("winnerTeamId", gameMatchDetail.winnerTeamId);
-}
-/**
- * Serializes information the current object
- * @param GameMatchDetail_acceptedTeamScore The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeGameMatchDetail_acceptedTeamScore(writer: SerializationWriter, gameMatchDetail_acceptedTeamScore: Partial<Parsable | GameMatchDetail_acceptedTeamScoreMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeGameMatchDetail_acceptedTeamScoreMember1(writer, gameMatchDetail_acceptedTeamScore as GameMatchDetail_acceptedTeamScoreMember1);
-}
-/**
- * Serializes information the current object
- * @param GameMatchDetail_acceptedTeamScoreMember1 The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeGameMatchDetail_acceptedTeamScoreMember1(writer: SerializationWriter, gameMatchDetail_acceptedTeamScoreMember1: Partial<GameMatchDetail_acceptedTeamScoreMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!gameMatchDetail_acceptedTeamScoreMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(gameMatchDetail_acceptedTeamScoreMember1.additionalData);
-}
-/**
- * Serializes information the current object
- * @param GameMatchDetail_creatorTeamScore The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeGameMatchDetail_creatorTeamScore(writer: SerializationWriter, gameMatchDetail_creatorTeamScore: Partial<Parsable | GameMatchDetail_creatorTeamScoreMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeGameMatchDetail_creatorTeamScoreMember1(writer, gameMatchDetail_creatorTeamScore as GameMatchDetail_creatorTeamScoreMember1);
-}
-/**
- * Serializes information the current object
- * @param GameMatchDetail_creatorTeamScoreMember1 The instance to serialize from.
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeGameMatchDetail_creatorTeamScoreMember1(writer: SerializationWriter, gameMatchDetail_creatorTeamScoreMember1: Partial<GameMatchDetail_creatorTeamScoreMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!gameMatchDetail_creatorTeamScoreMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(gameMatchDetail_creatorTeamScoreMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -17632,6 +16362,7 @@ export function serializeGameMultiMatchScoreItem(writer: SerializationWriter, ga
     writer.writeStringValue("matchId", gameMultiMatchScoreItem.matchId);
     writer.writeNumberValue("opponentTeamScore", gameMultiMatchScoreItem.opponentTeamScore);
     writer.writeObjectValue<GameMultiMatchScoreItem_playerStats>("playerStats", gameMultiMatchScoreItem.playerStats, serializeGameMultiMatchScoreItem_playerStats);
+    writer.writeObjectValue<ReachedObjectivesInput>("reachedObjectives", gameMultiMatchScoreItem.reachedObjectives, serializeReachedObjectivesInput);
     writer.writeCollectionOfPrimitiveValues<string>("screenshotStorageIds", gameMultiMatchScoreItem.screenshotStorageIds);
     writer.writeCollectionOfPrimitiveValues<string>("screenshotUrls", gameMultiMatchScoreItem.screenshotUrls);
     writer.writeAdditionalData(gameMultiMatchScoreItem.additionalData);
@@ -17809,6 +16540,7 @@ export function serializeGameSingleMapScoreBody(writer: SerializationWriter, gam
     writer.writeStringValue("mapId", gameSingleMapScoreBody.mapId);
     writer.writeNumberValue("opponentTeamScore", gameSingleMapScoreBody.opponentTeamScore);
     writer.writeObjectValue<GameSingleMapScoreBody_playerStats>("playerStats", gameSingleMapScoreBody.playerStats, serializeGameSingleMapScoreBody_playerStats);
+    writer.writeObjectValue<ReachedObjectivesInput>("reachedObjectives", gameSingleMapScoreBody.reachedObjectives, serializeReachedObjectivesInput);
     writer.writeCollectionOfPrimitiveValues<string>("screenshotStorageIds", gameSingleMapScoreBody.screenshotStorageIds);
     writer.writeCollectionOfPrimitiveValues<string>("screenshotUrls", gameSingleMapScoreBody.screenshotUrls);
     writer.writeAdditionalData(gameSingleMapScoreBody.additionalData);
@@ -17874,6 +16606,31 @@ export function serializeGameStatusUpdateResponse(writer: SerializationWriter, g
 export function serializeImageUploadUrlResponse(writer: SerializationWriter, imageUploadUrlResponse: Partial<ImageUploadUrlResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!imageUploadUrlResponse || isSerializingDerivedType) { return; }
     writer.writeStringValue("uploadUrl", imageUploadUrlResponse.uploadUrl);
+}
+/**
+ * Serializes information the current object
+ * @param InviteOrgMemberBody The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeInviteOrgMemberBody(writer: SerializationWriter, inviteOrgMemberBody: Partial<InviteOrgMemberBody> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!inviteOrgMemberBody || isSerializingDerivedType) { return; }
+    writer.writeStringValue("targetUserId", inviteOrgMemberBody.targetUserId);
+    writer.writeAdditionalData(inviteOrgMemberBody.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param InviteOrgMemberResponse The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeInviteOrgMemberResponse(writer: SerializationWriter, inviteOrgMemberResponse: Partial<InviteOrgMemberResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!inviteOrgMemberResponse || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<OrgInvite>("invite", inviteOrgMemberResponse.invite, serializeOrgInvite);
+    writer.writeBooleanValue("success", inviteOrgMemberResponse.success);
+    writer.writeStringValue("timestamp", inviteOrgMemberResponse.timestamp);
 }
 /**
  * Serializes information the current object
@@ -18004,35 +16761,9 @@ export function serializeLeaderboardRankResponse(writer: SerializationWriter, le
     if (!leaderboardRankResponse || isSerializingDerivedType) { return; }
     writer.writeStringValue("gameSlug", leaderboardRankResponse.gameSlug);
     writer.writeStringValue("id", leaderboardRankResponse.id);
-    if ( typeof leaderboardRankResponse.rank === "number") {
-        writer.writeNumberValue("rank", leaderboardRankResponse.rank as number);
-    }
-    else {
-        writer.writeObjectValue<LeaderboardRankResponse_rankMember1>("rank", leaderboardRankResponse.rank as LeaderboardRankResponse_rankMember1 | undefined | null, serializeLeaderboardRankResponse_rank);
-    }
+    writer.writeNumberValue("rank", leaderboardRankResponse.rank);
     writer.writeEnumValue<LeaderboardSortBy>("sortBy", leaderboardRankResponse.sortBy);
     writer.writeStringValue("timestamp", leaderboardRankResponse.timestamp);
-}
-/**
- * Serializes information the current object
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param LeaderboardRankResponse_rank The instance to serialize from.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeLeaderboardRankResponse_rank(writer: SerializationWriter, leaderboardRankResponse_rank: Partial<Parsable | LeaderboardRankResponse_rankMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeLeaderboardRankResponse_rankMember1(writer, leaderboardRankResponse_rank as LeaderboardRankResponse_rankMember1);
-}
-/**
- * Serializes information the current object
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param LeaderboardRankResponse_rankMember1 The instance to serialize from.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeLeaderboardRankResponse_rankMember1(writer: SerializationWriter, leaderboardRankResponse_rankMember1: Partial<LeaderboardRankResponse_rankMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!leaderboardRankResponse_rankMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(leaderboardRankResponse_rankMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -18241,6 +16972,19 @@ export function serializeLeagueDisplayRulesRequestBody(writer: SerializationWrit
 /**
  * Serializes information the current object
  * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param LeagueGameRules The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeLeagueGameRules(writer: SerializationWriter, leagueGameRules: Partial<LeagueGameRules> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!leagueGameRules || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<RosterChangeWindow>("rosterChangeWindowBefore", leagueGameRules.rosterChangeWindowBefore, serializeRosterChangeWindow);
+    writer.writeStringValue("rosterChangeWindowFrom", leagueGameRules.rosterChangeWindowFrom);
+    writer.writeAdditionalData(leagueGameRules.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param LeagueGames The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
@@ -18403,7 +17147,7 @@ export function serializeLeagueProfileResponse(writer: SerializationWriter, leag
 export function serializeLeagueRules(writer: SerializationWriter, leagueRules: Partial<LeagueRules> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!leagueRules || isSerializingDerivedType) { return; }
     writer.writeObjectValue("pointsConfig", leagueRules.pointsConfig);
-    writer.writeObjectValue("rules", leagueRules.rules);
+    writer.writeObjectValue<LeagueGameRules>("rules", leagueRules.rules, serializeLeagueGameRules);
     writer.writeStringValue("timestamp", leagueRules.timestamp);
 }
 /**
@@ -18652,6 +17396,7 @@ export function serializeMapScoreItem(writer: SerializationWriter, mapScoreItem:
     writer.writeStringValue("scoreStatus", mapScoreItem.scoreStatus);
     writer.writeCollectionOfPrimitiveValues<string>("screenshotUrls", mapScoreItem.screenshotUrls);
     writer.writeObjectValue<ScoreSubmitter>("submittedBy", mapScoreItem.submittedBy, serializeScoreSubmitter);
+    writer.writeStringValue("version", mapScoreItem.version);
 }
 /**
  * Serializes information the current object
@@ -18662,6 +17407,7 @@ export function serializeMapScoreItem(writer: SerializationWriter, mapScoreItem:
 // @ts-ignore
 export function serializeMapScores(writer: SerializationWriter, mapScores: Partial<MapScores> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!mapScores || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<ReportedObjectives>("reportedObjectives", mapScores.reportedObjectives, serializeReportedObjectives);
     writer.writeCollectionOfObjectValues<MapScoreItem>("scores", mapScores.scores, serializeMapScoreItem);
     writer.writeObjectValue<MapScores_seriesScore>("seriesScore", mapScores.seriesScore, serializeMapScores_seriesScore);
     writer.writeStringValue("timestamp", mapScores.timestamp);
@@ -18984,6 +17730,20 @@ export function serializeOrganizationLeaderboardResponse(writer: SerializationWr
 /**
  * Serializes information the current object
  * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param OrgInvite The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeOrgInvite(writer: SerializationWriter, orgInvite: Partial<OrgInvite> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!orgInvite || isSerializingDerivedType) { return; }
+    writer.writeStringValue("createdAt", orgInvite.createdAt);
+    writer.writeStringValue("id", orgInvite.id);
+    writer.writeEnumValue<OrgInvite_status>("status", orgInvite.status);
+    writer.writeStringValue("userId", orgInvite.userId);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param PenaltiesRequestBody The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
@@ -19034,6 +17794,31 @@ export function serializePublishMatchResponse(writer: SerializationWriter, publi
     if (!publishMatchResponse || isSerializingDerivedType) { return; }
     writer.writeBooleanValue("success", publishMatchResponse.success);
     writer.writeStringValue("timestamp", publishMatchResponse.timestamp);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ReachedObjectivesInput The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeReachedObjectivesInput(writer: SerializationWriter, reachedObjectivesInput: Partial<ReachedObjectivesInput> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!reachedObjectivesInput || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfPrimitiveValues<string>("acceptedTeam", reachedObjectivesInput.acceptedTeam);
+    writer.writeCollectionOfPrimitiveValues<string>("creatorTeam", reachedObjectivesInput.creatorTeam);
+    writer.writeAdditionalData(reachedObjectivesInput.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ReachedObjectivesOutput The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeReachedObjectivesOutput(writer: SerializationWriter, reachedObjectivesOutput: Partial<ReachedObjectivesOutput> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!reachedObjectivesOutput || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfPrimitiveValues<string>("acceptedTeam", reachedObjectivesOutput.acceptedTeam);
+    writer.writeCollectionOfPrimitiveValues<string>("creatorTeam", reachedObjectivesOutput.creatorTeam);
 }
 /**
  * Serializes information the current object
@@ -19235,6 +18020,20 @@ export function serializeReportChatMessageResponse(writer: SerializationWriter, 
 /**
  * Serializes information the current object
  * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param ReportedObjectives The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeReportedObjectives(writer: SerializationWriter, reportedObjectives: Partial<ReportedObjectives> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!reportedObjectives || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfPrimitiveValues<string>("acceptedTeam", reportedObjectives.acceptedTeam);
+    writer.writeCollectionOfPrimitiveValues<string>("creatorTeam", reportedObjectives.creatorTeam);
+    writer.writeBooleanValue("isConfirmed", reportedObjectives.isConfirmed);
+    writer.writeStringValue("reportedByTeamId", reportedObjectives.reportedByTeamId);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param RequestLeagueShutdownResponse The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
@@ -19271,6 +18070,31 @@ export function serializeRevokeBanResponse(writer: SerializationWriter, revokeBa
 /**
  * Serializes information the current object
  * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param RosterChangeWindow The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeRosterChangeWindow(writer: SerializationWriter, rosterChangeWindow: Partial<RosterChangeWindow> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!rosterChangeWindow || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfPrimitiveValues<string>("days", rosterChangeWindow.days);
+    writer.writeObjectValue<RosterChangeWindow_time>("time", rosterChangeWindow.time, serializeRosterChangeWindow_time);
+    writer.writeStringValue("timezone", rosterChangeWindow.timezone);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param RosterChangeWindow_time The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeRosterChangeWindow_time(writer: SerializationWriter, rosterChangeWindow_time: Partial<RosterChangeWindow_time> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!rosterChangeWindow_time || isSerializingDerivedType) { return; }
+    writer.writeStringValue("end", rosterChangeWindow_time.end);
+    writer.writeStringValue("start", rosterChangeWindow_time.start);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param RulesRequestBody The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
@@ -19289,6 +18113,7 @@ export function serializeRulesRequestBody(writer: SerializationWriter, rulesRequ
 // @ts-ignore
 export function serializeRuleWriteResponse(writer: SerializationWriter, ruleWriteResponse: Partial<RuleWriteResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!ruleWriteResponse || isSerializingDerivedType) { return; }
+    writer.writeStringValue("rosterChangeWindowFrom", ruleWriteResponse.rosterChangeWindowFrom);
     writer.writeStringValue("rulesId", ruleWriteResponse.rulesId);
     writer.writeBooleanValue("success", ruleWriteResponse.success);
     writer.writeStringValue("timestamp", ruleWriteResponse.timestamp);
@@ -19519,6 +18344,7 @@ export function serializeSubmitScoreBody(writer: SerializationWriter, submitScor
     writer.writeStringValue("mapId", submitScoreBody.mapId);
     writer.writeNumberValue("mapIndex", submitScoreBody.mapIndex);
     writer.writeNumberValue("opponentTeamScore", submitScoreBody.opponentTeamScore);
+    writer.writeObjectValue<ReachedObjectivesInput>("reachedObjectives", submitScoreBody.reachedObjectives, serializeReachedObjectivesInput);
     writer.writeCollectionOfPrimitiveValues<string>("screenshotStorageIds", submitScoreBody.screenshotStorageIds);
     writer.writeCollectionOfPrimitiveValues<string>("screenshotUrls", submitScoreBody.screenshotUrls);
     writer.writeAdditionalData(submitScoreBody.additionalData);
@@ -19699,6 +18525,8 @@ export function serializeTournamentActivityFeedResponse(writer: SerializationWri
     if (!tournamentActivityFeedResponse || isSerializingDerivedType) { return; }
     writer.writeCollectionOfObjectValues<TournamentActivityEntry>("activities", tournamentActivityFeedResponse.activities, serializeTournamentActivityEntry);
     writer.writeNumberValue("count", tournamentActivityFeedResponse.count);
+    writer.writeBooleanValue("hasMore", tournamentActivityFeedResponse.hasMore);
+    writer.writeStringValue("nextCursor", tournamentActivityFeedResponse.nextCursor);
     writer.writeStringValue("timestamp", tournamentActivityFeedResponse.timestamp);
 }
 /**
@@ -20128,33 +18956,7 @@ export function serializeTournamentFreeAgent(writer: SerializationWriter, tourna
     writer.writeStringValue("note", tournamentFreeAgent.note);
     writer.writeStringValue("userId", tournamentFreeAgent.userId);
     writer.writeStringValue("username", tournamentFreeAgent.username);
-    if ( typeof tournamentFreeAgent.viewerOfferStatus === "string") {
-        writer.writeStringValue("viewerOfferStatus", tournamentFreeAgent.viewerOfferStatus as string);
-    }
-    else {
-        writer.writeObjectValue<TournamentFreeAgent_viewerOfferStatusMember1>("viewerOfferStatus", tournamentFreeAgent.viewerOfferStatus as TournamentFreeAgent_viewerOfferStatusMember1 | undefined | null, serializeTournamentFreeAgent_viewerOfferStatus);
-    }
-}
-/**
- * Serializes information the current object
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param TournamentFreeAgent_viewerOfferStatus The instance to serialize from.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeTournamentFreeAgent_viewerOfferStatus(writer: SerializationWriter, tournamentFreeAgent_viewerOfferStatus: Partial<Parsable | TournamentFreeAgent_viewerOfferStatusMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeTournamentFreeAgent_viewerOfferStatusMember1(writer, tournamentFreeAgent_viewerOfferStatus as TournamentFreeAgent_viewerOfferStatusMember1);
-}
-/**
- * Serializes information the current object
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param TournamentFreeAgent_viewerOfferStatusMember1 The instance to serialize from.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeTournamentFreeAgent_viewerOfferStatusMember1(writer: SerializationWriter, tournamentFreeAgent_viewerOfferStatusMember1: Partial<TournamentFreeAgent_viewerOfferStatusMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!tournamentFreeAgent_viewerOfferStatusMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(tournamentFreeAgent_viewerOfferStatusMember1.additionalData);
+    writer.writeStringValue("viewerOfferStatus", tournamentFreeAgent.viewerOfferStatus);
 }
 /**
  * Serializes information the current object
@@ -20193,6 +18995,7 @@ export function serializeTournamentInvite(writer: SerializationWriter, tournamen
     writer.writeNumberValue("createdAt", tournamentInvite.createdAt);
     writer.writeStringValue("id", tournamentInvite.id);
     writer.writeStringValue("invitedByUserId", tournamentInvite.invitedByUserId);
+    writer.writeBooleanValue("isWaiting", tournamentInvite.isWaiting);
     writer.writeNumberValue("respondedAt", tournamentInvite.respondedAt);
     writer.writeEnumValue<TournamentInviteStatus>("status", tournamentInvite.status);
     writer.writeStringValue("teamAvatarUrl", tournamentInvite.teamAvatarUrl);
@@ -20223,6 +19026,7 @@ export function serializeTournamentInviteRespondResponse(writer: SerializationWr
     if (!tournamentInviteRespondResponse || isSerializingDerivedType) { return; }
     writer.writeBooleanValue("accepted", tournamentInviteRespondResponse.accepted);
     writer.writeStringValue("participantId", tournamentInviteRespondResponse.participantId);
+    writer.writeCollectionOfPrimitiveValues<string>("skippedUserIds", tournamentInviteRespondResponse.skippedUserIds);
     writer.writeStringValue("timestamp", tournamentInviteRespondResponse.timestamp);
 }
 /**
@@ -20286,35 +19090,9 @@ export function serializeTournamentLeaguePointsRequestBody(writer: Serialization
 export function serializeTournamentLeaguePointsResponse(writer: SerializationWriter, tournamentLeaguePointsResponse: Partial<TournamentLeaguePointsResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!tournamentLeaguePointsResponse || isSerializingDerivedType) { return; }
     writer.writeBooleanValue("leaguePointsEnabled", tournamentLeaguePointsResponse.leaguePointsEnabled);
-    if ( typeof tournamentLeaguePointsResponse.placementCount === "number") {
-        writer.writeNumberValue("placementCount", tournamentLeaguePointsResponse.placementCount as number);
-    }
-    else {
-        writer.writeObjectValue<TournamentLeaguePointsResponse_placementCountMember1>("placementCount", tournamentLeaguePointsResponse.placementCount as TournamentLeaguePointsResponse_placementCountMember1 | undefined | null, serializeTournamentLeaguePointsResponse_placementCount);
-    }
+    writer.writeNumberValue("placementCount", tournamentLeaguePointsResponse.placementCount);
     writer.writeBooleanValue("success", tournamentLeaguePointsResponse.success);
     writer.writeStringValue("timestamp", tournamentLeaguePointsResponse.timestamp);
-}
-/**
- * Serializes information the current object
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param TournamentLeaguePointsResponse_placementCount The instance to serialize from.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeTournamentLeaguePointsResponse_placementCount(writer: SerializationWriter, tournamentLeaguePointsResponse_placementCount: Partial<Parsable | TournamentLeaguePointsResponse_placementCountMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeTournamentLeaguePointsResponse_placementCountMember1(writer, tournamentLeaguePointsResponse_placementCount as TournamentLeaguePointsResponse_placementCountMember1);
-}
-/**
- * Serializes information the current object
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param TournamentLeaguePointsResponse_placementCountMember1 The instance to serialize from.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeTournamentLeaguePointsResponse_placementCountMember1(writer: SerializationWriter, tournamentLeaguePointsResponse_placementCountMember1: Partial<TournamentLeaguePointsResponse_placementCountMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!tournamentLeaguePointsResponse_placementCountMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(tournamentLeaguePointsResponse_placementCountMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -20548,6 +19326,7 @@ export function serializeTournamentRosterMember(writer: SerializationWriter, tou
     writer.writeStringValue("avatarUrl", tournamentRosterMember.avatarUrl);
     writer.writeStringValue("id", tournamentRosterMember.id);
     writer.writeStringValue("name", tournamentRosterMember.name);
+    writer.writeStringValue("rosterEntryId", tournamentRosterMember.rosterEntryId);
     writer.writeStringValue("source", tournamentRosterMember.source);
     writer.writeStringValue("username", tournamentRosterMember.username);
 }
@@ -20560,34 +19339,8 @@ export function serializeTournamentRosterMember(writer: SerializationWriter, tou
 // @ts-ignore
 export function serializeTournamentRoundScheduleRequestBody(writer: SerializationWriter, tournamentRoundScheduleRequestBody: Partial<TournamentRoundScheduleRequestBody> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!tournamentRoundScheduleRequestBody || isSerializingDerivedType) { return; }
-    if ( typeof tournamentRoundScheduleRequestBody.startsAt === "number") {
-        writer.writeNumberValue("startsAt", tournamentRoundScheduleRequestBody.startsAt as number);
-    }
-    else {
-        writer.writeObjectValue<TournamentRoundScheduleRequestBody_startsAtMember1>("startsAt", tournamentRoundScheduleRequestBody.startsAt as TournamentRoundScheduleRequestBody_startsAtMember1 | undefined | null, serializeTournamentRoundScheduleRequestBody_startsAt);
-    }
+    writer.writeNumberValue("startsAt", tournamentRoundScheduleRequestBody.startsAt);
     writer.writeAdditionalData(tournamentRoundScheduleRequestBody.additionalData);
-}
-/**
- * Serializes information the current object
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param TournamentRoundScheduleRequestBody_startsAt The instance to serialize from.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeTournamentRoundScheduleRequestBody_startsAt(writer: SerializationWriter, tournamentRoundScheduleRequestBody_startsAt: Partial<Parsable | TournamentRoundScheduleRequestBody_startsAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeTournamentRoundScheduleRequestBody_startsAtMember1(writer, tournamentRoundScheduleRequestBody_startsAt as TournamentRoundScheduleRequestBody_startsAtMember1);
-}
-/**
- * Serializes information the current object
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param TournamentRoundScheduleRequestBody_startsAtMember1 The instance to serialize from.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeTournamentRoundScheduleRequestBody_startsAtMember1(writer: SerializationWriter, tournamentRoundScheduleRequestBody_startsAtMember1: Partial<TournamentRoundScheduleRequestBody_startsAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!tournamentRoundScheduleRequestBody_startsAtMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(tournamentRoundScheduleRequestBody_startsAtMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -20599,35 +19352,9 @@ export function serializeTournamentRoundScheduleRequestBody_startsAtMember1(writ
 export function serializeTournamentRoundScheduleResponse(writer: SerializationWriter, tournamentRoundScheduleResponse: Partial<TournamentRoundScheduleResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!tournamentRoundScheduleResponse || isSerializingDerivedType) { return; }
     writer.writeStringValue("roundId", tournamentRoundScheduleResponse.roundId);
-    if ( typeof tournamentRoundScheduleResponse.startsAt === "number") {
-        writer.writeNumberValue("startsAt", tournamentRoundScheduleResponse.startsAt as number);
-    }
-    else {
-        writer.writeObjectValue<TournamentRoundScheduleResponse_startsAtMember1>("startsAt", tournamentRoundScheduleResponse.startsAt as TournamentRoundScheduleResponse_startsAtMember1 | undefined | null, serializeTournamentRoundScheduleResponse_startsAt);
-    }
+    writer.writeNumberValue("startsAt", tournamentRoundScheduleResponse.startsAt);
     writer.writeBooleanValue("success", tournamentRoundScheduleResponse.success);
     writer.writeStringValue("timestamp", tournamentRoundScheduleResponse.timestamp);
-}
-/**
- * Serializes information the current object
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param TournamentRoundScheduleResponse_startsAt The instance to serialize from.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeTournamentRoundScheduleResponse_startsAt(writer: SerializationWriter, tournamentRoundScheduleResponse_startsAt: Partial<Parsable | TournamentRoundScheduleResponse_startsAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeTournamentRoundScheduleResponse_startsAtMember1(writer, tournamentRoundScheduleResponse_startsAt as TournamentRoundScheduleResponse_startsAtMember1);
-}
-/**
- * Serializes information the current object
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param TournamentRoundScheduleResponse_startsAtMember1 The instance to serialize from.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeTournamentRoundScheduleResponse_startsAtMember1(writer: SerializationWriter, tournamentRoundScheduleResponse_startsAtMember1: Partial<TournamentRoundScheduleResponse_startsAtMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!tournamentRoundScheduleResponse_startsAtMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(tournamentRoundScheduleResponse_startsAtMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -20794,6 +19521,7 @@ export function serializeTournamentTeamEntryBody(writer: SerializationWriter, to
 export function serializeTournamentTeamEntryResponse(writer: SerializationWriter, tournamentTeamEntryResponse: Partial<TournamentTeamEntryResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!tournamentTeamEntryResponse || isSerializingDerivedType) { return; }
     writer.writeStringValue("participantId", tournamentTeamEntryResponse.participantId);
+    writer.writeCollectionOfPrimitiveValues<string>("skippedUserIds", tournamentTeamEntryResponse.skippedUserIds);
     writer.writeStringValue("timestamp", tournamentTeamEntryResponse.timestamp);
 }
 /**
@@ -20820,6 +19548,8 @@ export function serializeTournamentUpdateRequestBody(writer: SerializationWriter
     writer.writeStringValue("bannerStorageId", tournamentUpdateRequestBody.bannerStorageId);
     writer.writeNumberValue("checkInOpensMinutesBefore", tournamentUpdateRequestBody.checkInOpensMinutesBefore);
     writer.writeBooleanValue("checkInRequired", tournamentUpdateRequestBody.checkInRequired);
+    if(tournamentUpdateRequestBody.clear)
+    writer.writeCollectionOfEnumValues<TournamentClearableField>("clear", tournamentUpdateRequestBody.clear);
     writer.writeStringValue("description", tournamentUpdateRequestBody.description);
     writer.writeNumberValue("endsAt", tournamentUpdateRequestBody.endsAt);
     writer.writeEnumValue<TournamentUpdateRequestBody_format>("format", tournamentUpdateRequestBody.format);
@@ -21014,38 +19744,12 @@ export function serializeTwitchRecordedStream(writer: SerializationWriter, twitc
     writer.writeStringValue("game", twitchRecordedStream.game);
     writer.writeStringValue("host", twitchRecordedStream.host);
     writer.writeStringValue("login", twitchRecordedStream.login);
-    if ( typeof twitchRecordedStream.pathTimestamp === "number") {
-        writer.writeNumberValue("path_timestamp", twitchRecordedStream.pathTimestamp as number);
-    }
-    else {
-        writer.writeObjectValue<TwitchRecordedStream_path_timestampMember1>("path_timestamp", twitchRecordedStream.pathTimestamp as TwitchRecordedStream_path_timestampMember1 | undefined | null, serializeTwitchRecordedStream_path_timestamp);
-    }
+    writer.writeNumberValue("path_timestamp", twitchRecordedStream.pathTimestamp);
     writer.writeEnumValue<TwitchRecordedStream_recording>("recording", twitchRecordedStream.recording);
     writer.writeStringValue("removed_at", twitchRecordedStream.removedAt);
     writer.writeStringValue("started_at", twitchRecordedStream.startedAt);
     writer.writeStringValue("stream_id", twitchRecordedStream.streamId);
     writer.writeStringValue("title", twitchRecordedStream.title);
-}
-/**
- * Serializes information the current object
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param TwitchRecordedStream_path_timestamp The instance to serialize from.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeTwitchRecordedStream_path_timestamp(writer: SerializationWriter, twitchRecordedStream_path_timestamp: Partial<Parsable | TwitchRecordedStream_path_timestampMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeTwitchRecordedStream_path_timestampMember1(writer, twitchRecordedStream_path_timestamp as TwitchRecordedStream_path_timestampMember1);
-}
-/**
- * Serializes information the current object
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param TwitchRecordedStream_path_timestampMember1 The instance to serialize from.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeTwitchRecordedStream_path_timestampMember1(writer: SerializationWriter, twitchRecordedStream_path_timestampMember1: Partial<TwitchRecordedStream_path_timestampMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!twitchRecordedStream_path_timestampMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(twitchRecordedStream_path_timestampMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -21110,6 +19814,7 @@ export function serializeUpdateAttendanceRequestBody(writer: SerializationWriter
 // @ts-ignore
 export function serializeUpdateAttendanceResponse(writer: SerializationWriter, updateAttendanceResponse: Partial<UpdateAttendanceResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!updateAttendanceResponse || isSerializingDerivedType) { return; }
+    writer.writeBooleanValue("lineUpStays", updateAttendanceResponse.lineUpStays);
     writer.writeStringValue("message", updateAttendanceResponse.message);
     writer.writeBooleanValue("reclaimedSpot", updateAttendanceResponse.reclaimedSpot);
     writer.writeStringValue("replacedBy", updateAttendanceResponse.replacedBy);
@@ -21281,36 +19986,10 @@ export function serializeUpdateLeagueMemberRoleResponse(writer: SerializationWri
 // @ts-ignore
 export function serializeUpdateLeagueTicketRequestBody(writer: SerializationWriter, updateLeagueTicketRequestBody: Partial<UpdateLeagueTicketRequestBody> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!updateLeagueTicketRequestBody || isSerializingDerivedType) { return; }
-    if ( typeof updateLeagueTicketRequestBody.assignedTo === "string") {
-        writer.writeStringValue("assignedTo", updateLeagueTicketRequestBody.assignedTo as string);
-    }
-    else {
-        writer.writeObjectValue<UpdateLeagueTicketRequestBody_assignedToMember1>("assignedTo", updateLeagueTicketRequestBody.assignedTo as UpdateLeagueTicketRequestBody_assignedToMember1 | undefined | null, serializeUpdateLeagueTicketRequestBody_assignedTo);
-    }
+    writer.writeStringValue("assignedTo", updateLeagueTicketRequestBody.assignedTo);
     writer.writeEnumValue<UpdateLeagueTicketRequestBody_priority>("priority", updateLeagueTicketRequestBody.priority);
     writer.writeEnumValue<UpdateLeagueTicketRequestBody_status>("status", updateLeagueTicketRequestBody.status);
     writer.writeAdditionalData(updateLeagueTicketRequestBody.additionalData);
-}
-/**
- * Serializes information the current object
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param UpdateLeagueTicketRequestBody_assignedTo The instance to serialize from.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeUpdateLeagueTicketRequestBody_assignedTo(writer: SerializationWriter, updateLeagueTicketRequestBody_assignedTo: Partial<Parsable | UpdateLeagueTicketRequestBody_assignedToMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeUpdateLeagueTicketRequestBody_assignedToMember1(writer, updateLeagueTicketRequestBody_assignedTo as UpdateLeagueTicketRequestBody_assignedToMember1);
-}
-/**
- * Serializes information the current object
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param UpdateLeagueTicketRequestBody_assignedToMember1 The instance to serialize from.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeUpdateLeagueTicketRequestBody_assignedToMember1(writer: SerializationWriter, updateLeagueTicketRequestBody_assignedToMember1: Partial<UpdateLeagueTicketRequestBody_assignedToMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!updateLeagueTicketRequestBody_assignedToMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(updateLeagueTicketRequestBody_assignedToMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -21583,34 +20262,8 @@ export function serializeWebhookDelivery(writer: SerializationWriter, webhookDel
     writer.writeBooleanValue("isTest", webhookDelivery.isTest);
     writer.writeNumberValue("nextAttemptAt", webhookDelivery.nextAttemptAt);
     writer.writeEnumValue<WebhookDelivery_status>("status", webhookDelivery.status);
-    if ( typeof webhookDelivery.statusCode === "number") {
-        writer.writeNumberValue("statusCode", webhookDelivery.statusCode as number);
-    }
-    else {
-        writer.writeObjectValue<WebhookDelivery_statusCodeMember1>("statusCode", webhookDelivery.statusCode as WebhookDelivery_statusCodeMember1 | undefined | null, serializeWebhookDelivery_statusCode);
-    }
+    writer.writeNumberValue("statusCode", webhookDelivery.statusCode);
     writer.writeNumberValue("updatedAt", webhookDelivery.updatedAt);
-}
-/**
- * Serializes information the current object
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param WebhookDelivery_statusCode The instance to serialize from.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeWebhookDelivery_statusCode(writer: SerializationWriter, webhookDelivery_statusCode: Partial<Parsable | WebhookDelivery_statusCodeMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    serializeWebhookDelivery_statusCodeMember1(writer, webhookDelivery_statusCode as WebhookDelivery_statusCodeMember1);
-}
-/**
- * Serializes information the current object
- * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
- * @param WebhookDelivery_statusCodeMember1 The instance to serialize from.
- * @param writer Serialization writer to use to serialize this model
- */
-// @ts-ignore
-export function serializeWebhookDelivery_statusCodeMember1(writer: SerializationWriter, webhookDelivery_statusCodeMember1: Partial<WebhookDelivery_statusCodeMember1> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
-    if (!webhookDelivery_statusCodeMember1 || isSerializingDerivedType) { return; }
-    writer.writeAdditionalData(webhookDelivery_statusCodeMember1.additionalData);
 }
 /**
  * Serializes information the current object
@@ -21832,7 +20485,11 @@ export interface SubmitScoreBody extends AdditionalDataHolder, Parsable {
      */
     opponentTeamScore?: number | null;
     /**
-     * Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+     * Optional. The match objectives each team reached. Counts only with the score that can decide the match, and replaces an earlier report. The other team has to confirm it with the score. What both teams have already agreed on stays confirmed, whether you send it again or not, and objectives of the other team's report that you send back count as agreed. Without this field an earlier report stays. But if this score replaces the last one of the other team that still waited for you, an unconfirmed report of that team is dropped, except for what both teams have already agreed on.
+     */
+    reachedObjectives?: ReachedObjectivesInput | null;
+    /**
+     * Optional storage IDs from POST /api/v1/uploads/image-url (validated for size, content-type and ownership, max 10; preferred over screenshotUrls). Send an ID within an hour after the upload.
      */
     screenshotStorageIds?: string[] | null;
     /**
@@ -22049,7 +20706,7 @@ export interface TournamentActivityActor extends Parsable {
      */
     id?: string | null;
     /**
-     * Present and true when a TeamBattles Platform Staff member took the action under audited elevation. username and name are suppressed in that case - only id is retained.
+     * Present and true when TeamBattles staff took the action as Platform Staff. Every review of the tournament counts (approved, rejected, changes_approved, changes_rejected). username and name are then left out and only id is kept.
      */
     isPlatformStaff?: boolean | null;
     /**
@@ -22104,13 +20761,21 @@ export interface TournamentActivityEntry_metadata extends AdditionalDataHolder, 
  */
 export interface TournamentActivityFeedResponse extends Parsable {
     /**
-     * Activity entries newest first. Not cursor-paginated: this is a single `limit`-capped window over the most recent rows, so there is no way to page past the newest 100.
+     * Activity entries of this page, newest first.
      */
     activities?: TournamentActivityEntry[] | null;
     /**
-     * Number of entries returned.
+     * Number of entries on this page.
      */
     count?: number | null;
+    /**
+     * Whether there are older entries.
+     */
+    hasMore?: boolean | null;
+    /**
+     * Send it back as `cursor` for the next page. Null on the last one.
+     */
+    nextCursor?: string | null;
     /**
      * Response generation time (ISO 8601).
      */
@@ -22163,7 +20828,7 @@ export interface TournamentApplication extends Parsable {
  */
 export interface TournamentApplicationsResponse extends Parsable {
     /**
-     * Participant rows in PENDING status only. Approved, denied, withdrawn, and disqualified entries are not applications and appear on the participants endpoint instead.
+     * Participant rows in PENDING status only. All other entries are not open applications and appear on the participants endpoint instead.
      */
     applications?: TournamentApplication[] | null;
     /**
@@ -22184,7 +20849,7 @@ export interface TournamentBracket extends Parsable {
      */
     display?: TournamentBracket_display | null;
     /**
-     * Participant IDs currently disqualified.
+     * Participant IDs of the disqualified teams in the bracket. Each is in `display`.
      */
     disqualified?: string[] | null;
     /**
@@ -22304,6 +20969,7 @@ export interface TournamentCancelResponse extends Parsable {
     timestamp?: string | null;
 }
 export type TournamentCancelResponse_approvalStatus = (typeof TournamentCancelResponse_approvalStatusObject)[keyof typeof TournamentCancelResponse_approvalStatusObject];
+export type TournamentClearableField = (typeof TournamentClearableFieldObject)[keyof typeof TournamentClearableFieldObject];
 /**
  * Result of closing tournament registration.
  */
@@ -22322,7 +20988,7 @@ export interface TournamentCloseRegistrationResponse extends Parsable {
     timestamp?: string | null;
 }
 /**
- * A new tournament. Fields this schema does not list are IGNORED rather than rejected, so a misspelled key silently does nothing - this matters most inside `defaultMatchConfig`, where a dropped key would produce a tournament whose matches cannot be generated.
+ * A new tournament. Fields this schema does not list are IGNORED rather than rejected, so a misspelled optional key silently does nothing.
  */
 export interface TournamentCreateRequestBody extends AdditionalDataHolder, Parsable {
     /**
@@ -22362,7 +21028,7 @@ export interface TournamentCreateRequestBody extends AdditionalDataHolder, Parsa
      */
     freeAgentsEnabled?: boolean | null;
     /**
-     * Game ID.
+     * Game ID. A game that does not exist or is not active answers 404 error_game_not_found.
      */
     gameId?: string | null;
     /**
@@ -22390,7 +21056,7 @@ export interface TournamentCreateRequestBody extends AdditionalDataHolder, Parsa
      */
     maxParticipants?: number | null;
     /**
-     * The minParticipants property
+     * The tournament cannot start with fewer teams. Not above `maxParticipants`, or the request answers 400 error_invalid_input.
      */
     minParticipants?: number | null;
     /**
@@ -22398,7 +21064,7 @@ export interface TournamentCreateRequestBody extends AdditionalDataHolder, Parsa
      */
     name?: string | null;
     /**
-     * Game playlist ID.
+     * The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
      */
     playlistId?: string | null;
     /**
@@ -22450,7 +21116,7 @@ export interface TournamentCreateRequestBody extends AdditionalDataHolder, Parsa
      */
     startsAt?: number | null;
     /**
-     * Players per side.
+     * Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
      */
     teamSize?: number | null;
     /**
@@ -22496,11 +21162,11 @@ export interface TournamentCreateResponse extends Parsable {
  */
 export interface TournamentDefaultMatchConfig extends AdditionalDataHolder, Parsable {
     /**
-     * Game mode every generated match is played in. Validated against the game's allowed modes when a match is generated, NOT here - a mode id that does not belong to `gameId` is accepted at create time and surfaces at start time as a match_generation_failed activity entry.
+     * Game mode every generated match is played in. A mode that the game does not have answers 400 error_invalid_game_mode.
      */
     gameModeId?: string | null;
     /**
-     * The gameSpecificOptions property
+     * Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
      */
     gameSpecificOptions?: TournamentDefaultMatchConfig_gameSpecificOptions | null;
     /**
@@ -22516,7 +21182,7 @@ export interface TournamentDefaultMatchConfig extends AdditionalDataHolder, Pars
      */
     mapPreferenceMode?: TournamentDefaultMatchConfig_mapPreferenceMode | null;
     /**
-     * The mapSelectionType property
+     * The maps to play: COMPETITIVE for those of the game mode, FLEX for all released ones. A game without map selection takes only FLEX. A type that the game does not have answers 400 error_invalid_map_selection_type.
      */
     mapSelectionType?: TournamentDefaultMatchConfig_mapSelectionType | null;
     /**
@@ -22528,7 +21194,7 @@ export interface TournamentDefaultMatchConfig extends AdditionalDataHolder, Pars
      */
     region?: TournamentDefaultMatchConfig_region | null;
     /**
-     * Map pool for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it.
+     * The maps that `mapPreferenceMode` is about, for every generated match. A per-round `mapPoolOverride` REPLACES this array for that round rather than merging into it. Every map must be one that can be played with this game, mode and map selection type, or the request answers 400 error_map_not_released or error_invalid_map_selection. Leave it empty for a game without map selection (400 error_map_selection_not_supported otherwise).
      */
     selectedMaps?: string[] | null;
     /**
@@ -22536,6 +21202,9 @@ export interface TournamentDefaultMatchConfig extends AdditionalDataHolder, Pars
      */
     selectedObjectives?: string[] | null;
 }
+/**
+ * Options of the game mode. One that the mode does not have answers 400 error_invalid_game_specific_option.
+ */
 export interface TournamentDefaultMatchConfig_gameSpecificOptions extends AdditionalDataHolder, Parsable {
 }
 export type TournamentDefaultMatchConfig_inputDevice = (typeof TournamentDefaultMatchConfig_inputDeviceObject)[keyof typeof TournamentDefaultMatchConfig_inputDeviceObject];
@@ -22651,16 +21320,16 @@ export interface TournamentFormatConfig extends AdditionalDataHolder, Parsable {
  */
 export interface TournamentFormatConfig_bestOfLadder extends AdditionalDataHolder, Parsable {
     /**
-     * Default best-of for every round.
+     * Default best-of for every round. This and every override must be 1, 3, 5 or 7, or the request answers 400 error_invalid_best_of.
      */
     defaultEscaped?: number | null;
     /**
-     * Per-round best-of overrides, keyed by round key (e.g. `GF`, `R1`).
+     * Per-round best-of overrides, keyed by round key: `R1`, `R2` and so on, or `W1` and `L1` and so on in a double elimination. `GF` is the final of both elimination formats, however many entrants come. In a single elimination it wins over the number of that round, which depends on the entrant count. `GF2` is the second final of a BRACKET_RESET. A key of a round that the bracket does not get is ignored.
      */
     overrides?: TournamentFormatConfig_bestOfLadder_overrides | null;
 }
 /**
- * Per-round best-of overrides, keyed by round key (e.g. `GF`, `R1`).
+ * Per-round best-of overrides, keyed by round key: `R1`, `R2` and so on, or `W1` and `L1` and so on in a double elimination. `GF` is the final of both elimination formats, however many entrants come. In a single elimination it wins over the number of that round, which depends on the entrant count. `GF2` is the second final of a BRACKET_RESET. A key of a round that the bracket does not get is ignored.
  */
 export interface TournamentFormatConfig_bestOfLadder_overrides extends AdditionalDataHolder, Parsable {
 }
@@ -22670,7 +21339,7 @@ export interface TournamentFormatConfig_grandFinalAdvantage extends AdditionalDa
      */
     type?: TournamentFormatConfig_grandFinalAdvantage_type | null;
     /**
-     * Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only.
+     * Maps the upper-bracket finalist starts ahead by. WIN_HEADSTART only. At least one win has to be played for, so a double elimination takes at most 1 for a best of 3 grand final, 2 for a best of 5, 3 for a best of 7, and 0 for a best of 1. More answers 400 error_invalid_input, except on an update that leaves the stored head start and the length of the final as they are.
      */
     winHeadstart?: number | null;
 }
@@ -22720,10 +21389,7 @@ export interface TournamentFreeAgent extends Parsable {
     /**
      * PENDING when `viewerParticipantId` was supplied AND authorized AND that participant has an open offer to this agent; null otherwise. An unauthorized or stale `viewerParticipantId` fails soft to null rather than erroring.
      */
-    viewerOfferStatus?: string | TournamentFreeAgent_viewerOfferStatusMember1 | null;
-}
-export type TournamentFreeAgent_viewerOfferStatus = string | TournamentFreeAgent_viewerOfferStatusMember1;
-export interface TournamentFreeAgent_viewerOfferStatusMember1 extends AdditionalDataHolder, Parsable {
+    viewerOfferStatus?: string | null;
 }
 export type TournamentFreeAgentOfferStatus = (typeof TournamentFreeAgentOfferStatusObject)[keyof typeof TournamentFreeAgentOfferStatusObject];
 /**
@@ -22753,7 +21419,7 @@ export interface TournamentGrandFinalAdvantage extends Parsable {
      */
     type?: TournamentGrandFinalAdvantage_type | null;
     /**
-     * Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing.
+     * Map/game wins pre-credited to grand-final slot 1. Only meaningful when `type` is WIN_HEADSTART; a WIN_HEADSTART carrying no value pre-credits nothing. A tournament from before there was a limit can carry as many wins as the grand final needs, or more. One fewer than it needs is credited then.
      */
     winHeadstart?: number | null;
 }
@@ -22774,6 +21440,10 @@ export interface TournamentInvite extends Parsable {
      * Organizer who sent the invite.
      */
     invitedByUserId?: string | null;
+    /**
+     * True while the team's captains have not been told of a PENDING invite, because only the hosts can open the tournament's page yet. They are told when registration opens.
+     */
+    isWaiting?: boolean | null;
     /**
      * Response time (epoch milliseconds). Absent while PENDING.
      */
@@ -22804,7 +21474,7 @@ export interface TournamentInviteRespondBody extends AdditionalDataHolder, Parsa
      */
     accept?: boolean | null;
     /**
-     * User IDs to register as the team's tournament roster. REQUIRED when accept is true and ignored when it is false. Every entry must be an ACTIVE member of the invited team, and the array must hold at least the tournament's teamSize members - a shorter roster answers 400 error_roster_too_small.
+     * User IDs to register as the team's tournament roster. REQUIRED when accept is true and ignored when it is false. Every entry must be an ACTIVE member of the invited team, and the array must hold at least the tournament's teamSize members - a shorter roster answers 400 error_roster_too_small. Users already on another roster in this tournament are left out and named in skippedUserIds. If fewer than teamSize remain without them, the request answers 409 error_roster_players_taken and its details list their IDs. Everybody else must have linked the account the game asks for, or the request answers 403 error_roster_connection_required and its details list who has not.
      */
     roster?: string[] | null;
 }
@@ -22820,6 +21490,10 @@ export interface TournamentInviteRespondResponse extends Parsable {
      * The participant row the acceptance created or reused. Present only when accepted is true; store it, because check-in and withdraw are keyed by it.
      */
     participantId?: string | null;
+    /**
+     * Users of the roster who were left out because they are already on another roster in this tournament. Empty when everybody was entered.
+     */
+    skippedUserIds?: string[] | null;
     /**
      * Response generation time (ISO 8601).
      */
@@ -22893,7 +21567,7 @@ export interface TournamentLeaguePointsResponse extends Parsable {
     /**
      * Number of rows in the stored curve, or null when no explicit curve is stored and the platform default applies.
      */
-    placementCount?: number | TournamentLeaguePointsResponse_placementCountMember1 | null;
+    placementCount?: number | null;
     /**
      * The success property
      */
@@ -22902,9 +21576,6 @@ export interface TournamentLeaguePointsResponse extends Parsable {
      * The timestamp property
      */
     timestamp?: string | null;
-}
-export type TournamentLeaguePointsResponse_placementCount = number | TournamentLeaguePointsResponse_placementCountMember1;
-export interface TournamentLeaguePointsResponse_placementCountMember1 extends AdditionalDataHolder, Parsable {
 }
 export type TournamentMaterialField = (typeof TournamentMaterialFieldObject)[keyof typeof TournamentMaterialFieldObject];
 /**
@@ -22993,7 +21664,7 @@ export interface TournamentParticipant extends Parsable {
      */
     seed?: number | null;
     /**
-     * PENDING, APPROVED, DENIED, WITHDRAWN, or DISQUALIFIED.
+     * APPROVED or DISQUALIFIED. The hosts and the staff of the tournament also get PENDING, DENIED, WITHDRAWN and REMOVED entries.
      */
     status?: string | null;
     /**
@@ -23018,7 +21689,7 @@ export interface TournamentParticipantsResponse extends Parsable {
      */
     count?: number | null;
     /**
-     * Every participant row for the tournament, in creation order.
+     * The entries you may see, in the order they were created.
      */
     participants?: TournamentParticipant[] | null;
     /**
@@ -23163,7 +21834,7 @@ export interface TournamentRegenerateMatchesRequestBody extends AdditionalDataHo
  */
 export interface TournamentRegenerateMatchesResponse extends Parsable {
     /**
-     * An UPPER BOUND on the nodes this call will re-attempt, NOT a live count of outstanding work. It counts every node that is currently eligible for initial generation at the moment of the call, including nodes a previous sweep already gave up on. Actual generation happens asynchronously afterwards and some of those attempts may fail again, so do not treat `queued` as a number of matches that will exist. `0` means there was nothing eligible to re-attempt and nothing was scheduled.
+     * An UPPER BOUND on the nodes this call will re-attempt, NOT a live count of outstanding work. It counts every node that is currently eligible for initial generation at the moment of the call, including nodes a previous sweep already gave up on, plus every finished match whose result never reached the bracket and every node that waits for an opponent that cannot come. Actual generation happens asynchronously afterwards and some of those attempts may fail again, so do not treat `queued` as a number of matches that will exist. `0` means there was nothing eligible to re-attempt and nothing was scheduled.
      */
     queued?: number | null;
     /**
@@ -23176,7 +21847,7 @@ export interface TournamentRegenerateMatchesResponse extends Parsable {
  */
 export interface TournamentRemoveParticipantBody extends AdditionalDataHolder, Parsable {
     /**
-     * Optional reason recorded on the activity log entry.
+     * Optional reason recorded on the activity log entry. If the tournament has started, it is also quoted to the team's captain.
      */
     reason?: string | null;
 }
@@ -23206,6 +21877,10 @@ export interface TournamentRosterMember extends Parsable {
      */
     name?: string | null;
     /**
+     * Roster entry ID. The endpoints that take a player off a roster ask for it.
+     */
+    rosterEntryId?: string | null;
+    /**
      * How the member joined the tournament roster.
      */
     source?: string | null;
@@ -23222,10 +21897,7 @@ export interface TournamentRoundScheduleRequestBody extends AdditionalDataHolder
     /**
      * Unix ms the round is scheduled to start, or null to clear the round's scheduled time. REQUIRED - there is no 'leave unchanged' value, because omitting it in the underlying mutation clears the field, and a silent clear is not something an integrator should be able to trigger by forgetting a key.
      */
-    startsAt?: number | TournamentRoundScheduleRequestBody_startsAtMember1 | null;
-}
-export type TournamentRoundScheduleRequestBody_startsAt = number | TournamentRoundScheduleRequestBody_startsAtMember1;
-export interface TournamentRoundScheduleRequestBody_startsAtMember1 extends AdditionalDataHolder, Parsable {
+    startsAt?: number | null;
 }
 /**
  * Result of scheduling a tournament round.
@@ -23238,7 +21910,7 @@ export interface TournamentRoundScheduleResponse extends Parsable {
     /**
      * The value now stored on the round.
      */
-    startsAt?: number | TournamentRoundScheduleResponse_startsAtMember1 | null;
+    startsAt?: number | null;
     /**
      * The success property
      */
@@ -23247,9 +21919,6 @@ export interface TournamentRoundScheduleResponse extends Parsable {
      * The timestamp property
      */
     timestamp?: string | null;
-}
-export type TournamentRoundScheduleResponse_startsAt = number | TournamentRoundScheduleResponse_startsAtMember1;
-export interface TournamentRoundScheduleResponse_startsAtMember1 extends AdditionalDataHolder, Parsable {
 }
 /**
  * Free-agent pickup offer payload.
@@ -23502,7 +22171,7 @@ export interface TournamentSummary extends Parsable {
  */
 export interface TournamentTeamEntryBody extends AdditionalDataHolder, Parsable {
     /**
-     * User IDs to register as the team's tournament roster. Every entry must be an ACTIVE member of the team named in the path, and the array must hold at least the tournament's teamSize members - a shorter roster answers 400 error_roster_too_small. Users already rostered in this tournament are skipped rather than rejected.
+     * User IDs to register as the team's tournament roster. Every entry must be an ACTIVE member of the team named in the path, and the array must hold at least the tournament's teamSize members - a shorter roster answers 400 error_roster_too_small. A user listed twice counts once. Users already on another roster in this tournament are left out and named in skippedUserIds. If fewer than teamSize remain without them, the request answers 409 error_roster_players_taken and its details list their IDs. Everybody else must have linked the account the game asks for, or the request answers 403 error_roster_connection_required and its details list who has not.
      */
     roster?: string[] | null;
 }
@@ -23514,6 +22183,10 @@ export interface TournamentTeamEntryResponse extends Parsable {
      * The team's participant ID. This is the handle the check-in and withdraw endpoints are keyed by, so store it - it is otherwise only rediscoverable through GET /tournaments/{identifier}/me.
      */
     participantId?: string | null;
+    /**
+     * Users of the roster who were left out because they are already on another roster in this tournament. Empty when everybody was entered.
+     */
+    skippedUserIds?: string[] | null;
     /**
      * Response generation time (ISO 8601).
      */
@@ -23545,6 +22218,10 @@ export interface TournamentUpdateRequestBody extends AdditionalDataHolder, Parsa
      */
     checkInRequired?: boolean | null;
     /**
+     * Fields to empty. A field that you leave out keeps its value, so name it here to remove it. Do not send a value for the same field, or the request answers 400 error_invalid_input. `startsAt` cannot be emptied while `checkInRequired` is true or once the tournament has started. To empty `prizeBreakdown`, `sponsorTags` or `socialLinks`, send an empty array or object instead.
+     */
+    clear?: TournamentClearableField[] | null;
+    /**
      * The description property
      */
     description?: string | null;
@@ -23561,7 +22238,7 @@ export interface TournamentUpdateRequestBody extends AdditionalDataHolder, Parsa
      */
     formatConfig?: TournamentFormatConfig | null;
     /**
-     * Game ID.
+     * Game ID. The match settings of the tournament cannot be changed, so another game must have its team size, game mode, map selection type, maps and options. If not, the request answers 400 with the same codes as creating a tournament, or 404 error_game_not_found if that game does not exist or is not active. A playlist belongs to one game, so the tournament loses the one it has, unless you send `playlistId` with one of the new game.
      */
     gameId?: string | null;
     /**
@@ -23573,7 +22250,7 @@ export interface TournamentUpdateRequestBody extends AdditionalDataHolder, Parsa
      */
     maxParticipants?: number | null;
     /**
-     * The minParticipants property
+     * Not above `maxParticipants`. Checked when either of the two changes, together with changes that still wait for review. Otherwise the request answers 400 error_invalid_input.
      */
     minParticipants?: number | null;
     /**
@@ -23581,7 +22258,7 @@ export interface TournamentUpdateRequestBody extends AdditionalDataHolder, Parsa
      */
     name?: string | null;
     /**
-     * Game playlist ID.
+     * The `playlistId` of a playlist in GET /games or GET /games/{id}/playlists. A playlist of another game answers 400 error_invalid_input.
      */
     playlistId?: string | null;
     /**
@@ -23629,7 +22306,7 @@ export interface TournamentUpdateRequestBody extends AdditionalDataHolder, Parsa
      */
     startsAt?: number | null;
     /**
-     * The teamSize property
+     * Players per side. A size that the game does not allow answers 400 error_invalid_team_size, and `details` names the range.
      */
     teamSize?: number | null;
     /**
@@ -23645,11 +22322,11 @@ export type TournamentUpdateRequestBody_visibility = (typeof TournamentUpdateReq
  */
 export interface TournamentUpdateResponse extends Parsable {
     /**
-     * `direct` - the tournament has never been approved, so the edit is live immediately. `pending` - the tournament has been approved before, so the edit was staged in `pendingChanges` and the approval status flipped to AWAITING_APPROVAL; it is NOT live and the tournament is off the public listing until staff re-approve. `noop` - the tournament has been approved before and every supplied value already matched the stored one, so nothing was staged and the approval status was left alone.
+     * `direct` - what you sent is live: the tournament has never been approved, or the edit takes back the last change that waited for review, in which case nothing waits any more and the approval status is APPROVED again. `pending` - the tournament has been approved before, so the edit was staged in `pendingChanges` and the approval status flipped to AWAITING_APPROVAL; it is NOT live. The tournament carries on with its approved settings until staff decide, and stays on the public listing if it was there. `noop` - the tournament has been approved before and every supplied value already matched the stored one, so nothing was staged and the approval status was left alone.
      */
     applied?: TournamentUpdateResponse_applied | null;
     /**
-     * Present only when `applied` is `pending`, where it is always AWAITING_APPROVAL. Omitted otherwise, because the `direct` and `noop` arms leave the approval status untouched and echoing a pre-request snapshot would be a guess.
+     * Present only when `applied` is `pending`, where it is always AWAITING_APPROVAL. Omitted otherwise. A `noop` leaves the approval status untouched. So does a `direct`, unless it takes back the last change that waited for review, which makes it APPROVED again.
      */
     approvalStatus?: TournamentUpdateResponse_approvalStatus | null;
     /**
@@ -23844,7 +22521,7 @@ export interface TwitchRecordedStream extends Parsable {
     /**
      * Unix second used in the recording path; null unless recording is available.
      */
-    pathTimestamp?: number | TwitchRecordedStream_path_timestampMember1 | null;
+    pathTimestamp?: number | null;
     /**
      * available: found on Twitch's video CDN. unverified: not checked yet, or not found. removed: Twitch deleted it (only sent when the index keeps removed recordings).
      */
@@ -23865,9 +22542,6 @@ export interface TwitchRecordedStream extends Parsable {
      * Stream title, when Twitch reported one.
      */
     title?: string | null;
-}
-export type TwitchRecordedStream_path_timestamp = number | TwitchRecordedStream_path_timestampMember1;
-export interface TwitchRecordedStream_path_timestampMember1 extends AdditionalDataHolder, Parsable {
 }
 export type TwitchRecordedStream_recording = (typeof TwitchRecordedStream_recordingObject)[keyof typeof TwitchRecordedStream_recordingObject];
 /**
@@ -23942,6 +22616,10 @@ export interface UpdateAttendanceRequestBody extends AdditionalDataHolder, Parsa
 export type UpdateAttendanceRequestBody_status = (typeof UpdateAttendanceRequestBody_statusObject)[keyof typeof UpdateAttendanceRequestBody_statusObject];
 export interface UpdateAttendanceResponse extends Parsable {
     /**
+     * True when the answer was saved and the captain told, but nobody was swapped because the match may have begun.
+     */
+    lineUpStays?: boolean | null;
+    /**
      * The message property
      */
     message?: string | null;
@@ -23995,7 +22673,7 @@ export interface UpdateGameRulesRequestBody extends AdditionalDataHolder, Parsab
      */
     challengesEnabled?: boolean | null;
     /**
-     * The forceCompetitive property
+     * Allow only the COMPETITIVE map selection. Has no effect in a game that does not have it, such as League of Legends, and is then left out of the rules you read.
      */
     forceCompetitive?: boolean | null;
     /**
@@ -24199,7 +22877,7 @@ export interface UpdateLeagueTicketRequestBody extends AdditionalDataHolder, Par
     /**
      * User ID to assign, or null to clear assignment.
      */
-    assignedTo?: string | UpdateLeagueTicketRequestBody_assignedToMember1 | null;
+    assignedTo?: string | null;
     /**
      * The priority property
      */
@@ -24208,9 +22886,6 @@ export interface UpdateLeagueTicketRequestBody extends AdditionalDataHolder, Par
      * The status property
      */
     status?: UpdateLeagueTicketRequestBody_status | null;
-}
-export type UpdateLeagueTicketRequestBody_assignedTo = string | UpdateLeagueTicketRequestBody_assignedToMember1;
-export interface UpdateLeagueTicketRequestBody_assignedToMember1 extends AdditionalDataHolder, Parsable {
 }
 export type UpdateLeagueTicketRequestBody_priority = (typeof UpdateLeagueTicketRequestBody_priorityObject)[keyof typeof UpdateLeagueTicketRequestBody_priorityObject];
 export type UpdateLeagueTicketRequestBody_status = (typeof UpdateLeagueTicketRequestBody_statusObject)[keyof typeof UpdateLeagueTicketRequestBody_statusObject];
@@ -24525,7 +23200,7 @@ export interface UserMatch extends Parsable {
      */
     acceptedTeam?: Team | null;
     /**
-     * Number of maps in the series (1, 3, 5, or 7).
+     * Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
      */
     bestOf?: number | null;
     /**
@@ -24608,16 +23283,13 @@ export interface WebhookDelivery extends Parsable {
     /**
      * Last HTTP response status, or null.
      */
-    statusCode?: number | WebhookDelivery_statusCodeMember1 | null;
+    statusCode?: number | null;
     /**
      * Last update epoch ms.
      */
     updatedAt?: number | null;
 }
 export type WebhookDelivery_status = (typeof WebhookDelivery_statusObject)[keyof typeof WebhookDelivery_statusObject];
-export type WebhookDelivery_statusCode = number | WebhookDelivery_statusCodeMember1;
-export interface WebhookDelivery_statusCodeMember1 extends AdditionalDataHolder, Parsable {
-}
 /**
  * A webhook endpoint (no secret material).
  */
@@ -24639,7 +23311,7 @@ export interface WebhookEndpoint extends Parsable {
      */
     id?: string | null;
     /**
-     * Whether the endpoint receives deliveries.
+     * Whether the endpoint is turned on. All endpoints but those for a league also read false while they can't get events: from a week after your developer plan ended, after you lost the role in the team or organization, or after that was deleted. An endpoint for a league reads false once the league is shut down.
      */
     isActive?: boolean | null;
     /**
@@ -24655,7 +23327,7 @@ export interface WebhookEndpoint extends Parsable {
      */
     lastFailedAt?: number | null;
     /**
-     * Stringified bound scope id.
+     * What it is for: the id of the user, league, team or organization, or the slug of the game.
      */
     scopeId?: string | null;
     /**
@@ -24750,13 +23422,6 @@ export const AcceptMatchRequestBody_mapPreferenceModeObject = {
 export const AddLeagueMemberRequestBody_roleObject = {
     ADMIN: "ADMIN",
     MANAGER: "MANAGER",
-    MEMBER: "MEMBER",
-} as const;
-/**
- * The role to assign to the new member. Ownership is set on creation.
- */
-export const AddOrgMemberBody_roleObject = {
-    ADMIN: "ADMIN",
     MEMBER: "MEMBER",
 } as const;
 /**
@@ -24976,7 +23641,7 @@ export const GameCreateMatchBody_regionObject = {
     AFRICA: "AFRICA",
 } as const;
 /**
- * Game definition ID to set the rank for (a playable game).
+ * The game to set the rank for: the `id` of a playable game from GET /games.
  */
 export const GameRankUpsertBody_gameIdObject = {
     Call_of_duty_black_ops_7: "call_of_duty_black_ops_7",
@@ -25050,6 +23715,12 @@ export const MatchStatusObject = {
     CANCELLED: "CANCELLED",
     DISPUTED: "DISPUTED",
     FORFEITED: "FORFEITED",
+} as const;
+/**
+ * PENDING: the player has not answered the new invite yet.
+ */
+export const OrgInvite_statusObject = {
+    PENDING: "PENDING",
 } as const;
 /**
  * Which record kinds to return. Defaults to all.
@@ -25157,6 +23828,19 @@ export const TournamentCancelResponse_approvalStatusObject = {
     APPROVED: "APPROVED",
     REJECTED: "REJECTED",
 } as const;
+export const TournamentClearableFieldObject = {
+    Description: "description",
+    Rules: "rules",
+    RegistrationStartsAt: "registrationStartsAt",
+    RegistrationEndsAt: "registrationEndsAt",
+    StartsAt: "startsAt",
+    EndsAt: "endsAt",
+    PrizePool: "prizePool",
+    PrizeCurrency: "prizeCurrency",
+    PrizeDescription: "prizeDescription",
+    BannerStorageId: "bannerStorageId",
+    LogoStorageId: "logoStorageId",
+} as const;
 /**
  * Who hosts the tournament. This choice, together with `hostId`, decides which plan is billed for every later organizer request on the tournament - see the endpoint description.
  */
@@ -25195,6 +23879,9 @@ export const TournamentDefaultMatchConfig_mapPreferenceModeObject = {
     VETO: "VETO",
     MANUAL: "MANUAL",
 } as const;
+/**
+ * The maps to play: COMPETITIVE for those of the game mode, FLEX for all released ones. A game without map selection takes only FLEX. A type that the game does not have answers 400 error_invalid_map_selection_type.
+ */
 export const TournamentDefaultMatchConfig_mapSelectionTypeObject = {
     COMPETITIVE: "COMPETITIVE",
     FLEX: "FLEX",
@@ -25300,7 +23987,7 @@ export const TournamentMaterialFieldObject = {
     Visibility: "visibility",
 } as const;
 /**
- * State of a team's entry. PENDING is an unreviewed application; REMOVED and DISQUALIFIED are organizer actions, WITHDRAWN is the team's own.
+ * State of a team's entry. PENDING is an unreviewed application. REMOVED is an organizer's action and WITHDRAWN the team's own. DISQUALIFIED is a team that an organizer disqualified. It is also what becomes of a team in the bracket that is removed, withdraws or is closed. Older tournaments can have REMOVED and WITHDRAWN teams in the bracket.
  */
 export const TournamentParticipantStatusObject = {
     PENDING: "PENDING",
@@ -25384,7 +24071,7 @@ export const TournamentUpdateRequestBody_visibilityObject = {
     UNLISTED: "UNLISTED",
 } as const;
 /**
- * `direct` - the tournament has never been approved, so the edit is live immediately. `pending` - the tournament has been approved before, so the edit was staged in `pendingChanges` and the approval status flipped to AWAITING_APPROVAL; it is NOT live and the tournament is off the public listing until staff re-approve. `noop` - the tournament has been approved before and every supplied value already matched the stored one, so nothing was staged and the approval status was left alone.
+ * `direct` - what you sent is live: the tournament has never been approved, or the edit takes back the last change that waited for review, in which case nothing waits any more and the approval status is APPROVED again. `pending` - the tournament has been approved before, so the edit was staged in `pendingChanges` and the approval status flipped to AWAITING_APPROVAL; it is NOT live. The tournament carries on with its approved settings until staff decide, and stays on the public listing if it was there. `noop` - the tournament has been approved before and every supplied value already matched the stored one, so nothing was staged and the approval status was left alone.
  */
 export const TournamentUpdateResponse_appliedObject = {
     Direct: "direct",
@@ -25392,7 +24079,7 @@ export const TournamentUpdateResponse_appliedObject = {
     Noop: "noop",
 } as const;
 /**
- * Present only when `applied` is `pending`, where it is always AWAITING_APPROVAL. Omitted otherwise, because the `direct` and `noop` arms leave the approval status untouched and echoing a pre-request snapshot would be a guess.
+ * Present only when `applied` is `pending`, where it is always AWAITING_APPROVAL. Omitted otherwise. A `noop` leaves the approval status untouched. So does a `direct`, unless it takes back the last change that waited for review, which makes it APPROVED again.
  */
 export const TournamentUpdateResponse_approvalStatusObject = {
     NOT_SUBMITTED: "NOT_SUBMITTED",

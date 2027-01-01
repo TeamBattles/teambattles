@@ -19,7 +19,9 @@ type SubmitScoreBody struct {
     mapIndex *int32
     // Accepted/opponent team score (integer, 0-1000).
     opponentTeamScore *int32
-    // Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+    // Optional. The match objectives each team reached. Counts only with the score that can decide the match, and replaces an earlier report. The other team has to confirm it with the score. What both teams have already agreed on stays confirmed, whether you send it again or not, and objectives of the other team's report that you send back count as agreed. Without this field an earlier report stays. But if this score replaces the last one of the other team that still waited for you, an unconfirmed report of that team is dropped, except for what both teams have already agreed on.
+    reachedObjectives ReachedObjectivesInputable
+    // Optional storage IDs from POST /api/v1/uploads/image-url (validated for size, content-type and ownership, max 10; preferred over screenshotUrls). Send an ID within an hour after the upload.
     screenshotStorageIds []string
     // Optional external screenshot URLs (validated as public https server-side, max 10). Prefer screenshotStorageIds for validated blobs.
     screenshotUrls []string
@@ -90,6 +92,16 @@ func (m *SubmitScoreBody) GetFieldDeserializers()(map[string]func(i878a80d2330e8
         }
         return nil
     }
+    res["reachedObjectives"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetObjectValue(CreateReachedObjectivesInputFromDiscriminatorValue)
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetReachedObjectives(val.(ReachedObjectivesInputable))
+        }
+        return nil
+    }
     res["screenshotStorageIds"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetCollectionOfPrimitiveValues("string")
         if err != nil {
@@ -139,7 +151,12 @@ func (m *SubmitScoreBody) GetMapIndex()(*int32) {
 func (m *SubmitScoreBody) GetOpponentTeamScore()(*int32) {
     return m.opponentTeamScore
 }
-// GetScreenshotStorageIds gets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+// GetReachedObjectives gets the reachedObjectives property value. Optional. The match objectives each team reached. Counts only with the score that can decide the match, and replaces an earlier report. The other team has to confirm it with the score. What both teams have already agreed on stays confirmed, whether you send it again or not, and objectives of the other team's report that you send back count as agreed. Without this field an earlier report stays. But if this score replaces the last one of the other team that still waited for you, an unconfirmed report of that team is dropped, except for what both teams have already agreed on.
+// returns a ReachedObjectivesInputable when successful
+func (m *SubmitScoreBody) GetReachedObjectives()(ReachedObjectivesInputable) {
+    return m.reachedObjectives
+}
+// GetScreenshotStorageIds gets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size, content-type and ownership, max 10; preferred over screenshotUrls). Send an ID within an hour after the upload.
 // returns a []string when successful
 func (m *SubmitScoreBody) GetScreenshotStorageIds()([]string) {
     return m.screenshotStorageIds
@@ -171,6 +188,12 @@ func (m *SubmitScoreBody) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0
     }
     {
         err := writer.WriteInt32Value("opponentTeamScore", m.GetOpponentTeamScore())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteObjectValue("reachedObjectives", m.GetReachedObjectives())
         if err != nil {
             return err
         }
@@ -215,7 +238,11 @@ func (m *SubmitScoreBody) SetMapIndex(value *int32)() {
 func (m *SubmitScoreBody) SetOpponentTeamScore(value *int32)() {
     m.opponentTeamScore = value
 }
-// SetScreenshotStorageIds sets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size + content-type, max 10; preferred over screenshotUrls).
+// SetReachedObjectives sets the reachedObjectives property value. Optional. The match objectives each team reached. Counts only with the score that can decide the match, and replaces an earlier report. The other team has to confirm it with the score. What both teams have already agreed on stays confirmed, whether you send it again or not, and objectives of the other team's report that you send back count as agreed. Without this field an earlier report stays. But if this score replaces the last one of the other team that still waited for you, an unconfirmed report of that team is dropped, except for what both teams have already agreed on.
+func (m *SubmitScoreBody) SetReachedObjectives(value ReachedObjectivesInputable)() {
+    m.reachedObjectives = value
+}
+// SetScreenshotStorageIds sets the screenshotStorageIds property value. Optional storage IDs from POST /api/v1/uploads/image-url (validated for size, content-type and ownership, max 10; preferred over screenshotUrls). Send an ID within an hour after the upload.
 func (m *SubmitScoreBody) SetScreenshotStorageIds(value []string)() {
     m.screenshotStorageIds = value
 }
@@ -230,12 +257,14 @@ type SubmitScoreBodyable interface {
     GetMapId()(*string)
     GetMapIndex()(*int32)
     GetOpponentTeamScore()(*int32)
+    GetReachedObjectives()(ReachedObjectivesInputable)
     GetScreenshotStorageIds()([]string)
     GetScreenshotUrls()([]string)
     SetCreatorTeamScore(value *int32)()
     SetMapId(value *string)()
     SetMapIndex(value *int32)()
     SetOpponentTeamScore(value *int32)()
+    SetReachedObjectives(value ReachedObjectivesInputable)()
     SetScreenshotStorageIds(value []string)()
     SetScreenshotUrls(value []string)()
 }

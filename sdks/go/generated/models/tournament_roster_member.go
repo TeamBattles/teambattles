@@ -15,6 +15,8 @@ type TournamentRosterMember struct {
     id *string
     // Display name.
     name *string
+    // Roster entry ID. The endpoints that take a player off a roster ask for it.
+    rosterEntryId *string
     // How the member joined the tournament roster.
     source *string
     // Username.
@@ -70,6 +72,16 @@ func (m *TournamentRosterMember) GetFieldDeserializers()(map[string]func(i878a80
         }
         return nil
     }
+    res["rosterEntryId"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetRosterEntryId(val)
+        }
+        return nil
+    }
     res["source"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetStringValue()
         if err != nil {
@@ -102,6 +114,11 @@ func (m *TournamentRosterMember) GetId()(*string) {
 func (m *TournamentRosterMember) GetName()(*string) {
     return m.name
 }
+// GetRosterEntryId gets the rosterEntryId property value. Roster entry ID. The endpoints that take a player off a roster ask for it.
+// returns a *string when successful
+func (m *TournamentRosterMember) GetRosterEntryId()(*string) {
+    return m.rosterEntryId
+}
 // GetSource gets the source property value. How the member joined the tournament roster.
 // returns a *string when successful
 func (m *TournamentRosterMember) GetSource()(*string) {
@@ -133,6 +150,12 @@ func (m *TournamentRosterMember) Serialize(writer i878a80d2330e89d26896388a3f487
         }
     }
     {
+        err := writer.WriteStringValue("rosterEntryId", m.GetRosterEntryId())
+        if err != nil {
+            return err
+        }
+    }
+    {
         err := writer.WriteStringValue("source", m.GetSource())
         if err != nil {
             return err
@@ -158,6 +181,10 @@ func (m *TournamentRosterMember) SetId(value *string)() {
 func (m *TournamentRosterMember) SetName(value *string)() {
     m.name = value
 }
+// SetRosterEntryId sets the rosterEntryId property value. Roster entry ID. The endpoints that take a player off a roster ask for it.
+func (m *TournamentRosterMember) SetRosterEntryId(value *string)() {
+    m.rosterEntryId = value
+}
 // SetSource sets the source property value. How the member joined the tournament roster.
 func (m *TournamentRosterMember) SetSource(value *string)() {
     m.source = value
@@ -171,11 +198,13 @@ type TournamentRosterMemberable interface {
     GetAvatarUrl()(*string)
     GetId()(*string)
     GetName()(*string)
+    GetRosterEntryId()(*string)
     GetSource()(*string)
     GetUsername()(*string)
     SetAvatarUrl(value *string)()
     SetId(value *string)()
     SetName(value *string)()
+    SetRosterEntryId(value *string)()
     SetSource(value *string)()
     SetUsername(value *string)()
 }

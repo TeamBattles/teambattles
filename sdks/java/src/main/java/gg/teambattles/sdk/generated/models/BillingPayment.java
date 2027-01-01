@@ -12,7 +12,7 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class BillingPayment implements Parsable {
     /**
-     * Total amount as a decimal string.
+     * Total amount in the smallest unit of the currency, as a string: &quot;1999&quot; is 19.99 USD.
      */
     private String amount;
     /**
@@ -54,7 +54,7 @@ public class BillingPayment implements Parsable {
         return new BillingPayment();
     }
     /**
-     * Gets the amount property value. Total amount as a decimal string.
+     * Gets the amount property value. Total amount in the smallest unit of the currency, as a string: &quot;1999&quot; is 19.99 USD.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -150,7 +150,7 @@ public class BillingPayment implements Parsable {
         writer.writeEnumValue("status", this.getStatus());
     }
     /**
-     * Sets the amount property value. Total amount as a decimal string.
+     * Sets the amount property value. Total amount in the smallest unit of the currency, as a string: &quot;1999&quot; is 19.99 USD.
      * @param value Value to set for the amount property.
      */
     public void setAmount(@jakarta.annotation.Nullable final String value) {

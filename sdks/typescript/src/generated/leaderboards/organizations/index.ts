@@ -19,7 +19,7 @@ export interface OrganizationsRequestBuilder extends BaseRequestBuilder<Organiza
      */
      byIdentifier(identifier: string) : WithIdentifierItemRequestBuilder;
     /**
-     * Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+     * Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<OrganizationLeaderboardResponse>}
      * @throws {ErrorEscaped} error when the service returns a 400 status code
@@ -31,14 +31,14 @@ export interface OrganizationsRequestBuilder extends BaseRequestBuilder<Organiza
      */
      get(requestConfiguration?: RequestConfiguration<OrganizationsRequestBuilderGetQueryParameters> | undefined) : Promise<OrganizationLeaderboardResponse | undefined>;
     /**
-     * Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+     * Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<OrganizationsRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Returns active, public, non-disabled organizations ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
+ * Returns active, non-disabled, non-private organizations that are listed in Discover, ranked from active, enabled, non-private team stats. Requires orgs.profile:read.
  */
 export interface OrganizationsRequestBuilderGetQueryParameters {
     gameSlug?: string;

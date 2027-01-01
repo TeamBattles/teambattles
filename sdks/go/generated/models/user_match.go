@@ -11,7 +11,7 @@ import (
 type UserMatch struct {
     // The acceptedTeam property
     acceptedTeam Teamable
-    // Number of maps in the series (1, 3, 5, or 7).
+    // Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
     bestOf *int32
     // Completion time (ISO 8601).
     completedAt *string
@@ -46,7 +46,7 @@ func CreateUserMatchFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f
 func (m *UserMatch) GetAcceptedTeam()(Teamable) {
     return m.acceptedTeam
 }
-// GetBestOf gets the bestOf property value. Number of maps in the series (1, 3, 5, or 7).
+// GetBestOf gets the bestOf property value. Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
 // returns a *int32 when successful
 func (m *UserMatch) GetBestOf()(*int32) {
     return m.bestOf
@@ -266,7 +266,7 @@ func (m *UserMatch) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c0
 func (m *UserMatch) SetAcceptedTeam(value Teamable)() {
     m.acceptedTeam = value
 }
-// SetBestOf sets the bestOf property value. Number of maps in the series (1, 3, 5, or 7).
+// SetBestOf sets the bestOf property value. Number of maps in the series (1, 3, 5, or 7, or 9 in a league that requires it).
 func (m *UserMatch) SetBestOf(value *int32)() {
     m.bestOf = value
 }

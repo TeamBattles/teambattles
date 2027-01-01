@@ -13,7 +13,7 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class AcceptMatchRequestBody implements AdditionalDataHolder, Parsable {
     /**
-     * Active roster user IDs for the acceptance request.
+     * Active roster user IDs for the acceptance request. Nobody from the other team&apos;s line-up. Players beyond the match&apos;s `teamSize` are put at the end of the bench, and somebody listed twice counts once.
      */
     private java.util.List<String> activeRoster;
     /**
@@ -21,7 +21,7 @@ public class AcceptMatchRequestBody implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * Optional bench roster users.
+     * Optional bench roster users. Nobody from the other team&apos;s line-up.
      */
     private java.util.List<AcceptMatchRequestBodyBenchRoster> benchRoster;
     /**
@@ -61,7 +61,7 @@ public class AcceptMatchRequestBody implements AdditionalDataHolder, Parsable {
         return new AcceptMatchRequestBody();
     }
     /**
-     * Gets the activeRoster property value. Active roster user IDs for the acceptance request.
+     * Gets the activeRoster property value. Active roster user IDs for the acceptance request. Nobody from the other team&apos;s line-up. Players beyond the match&apos;s `teamSize` are put at the end of the bench, and somebody listed twice counts once.
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -77,7 +77,7 @@ public class AcceptMatchRequestBody implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the benchRoster property value. Optional bench roster users.
+     * Gets the benchRoster property value. Optional bench roster users. Nobody from the other team&apos;s line-up.
      * @return a {@link java.util.List<AcceptMatchRequestBodyBenchRoster>}
      */
     @jakarta.annotation.Nullable
@@ -156,7 +156,7 @@ public class AcceptMatchRequestBody implements AdditionalDataHolder, Parsable {
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
-     * Sets the activeRoster property value. Active roster user IDs for the acceptance request.
+     * Sets the activeRoster property value. Active roster user IDs for the acceptance request. Nobody from the other team&apos;s line-up. Players beyond the match&apos;s `teamSize` are put at the end of the bench, and somebody listed twice counts once.
      * @param value Value to set for the activeRoster property.
      */
     public void setActiveRoster(@jakarta.annotation.Nullable final java.util.List<String> value) {
@@ -170,7 +170,7 @@ public class AcceptMatchRequestBody implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the benchRoster property value. Optional bench roster users.
+     * Sets the benchRoster property value. Optional bench roster users. Nobody from the other team&apos;s line-up.
      * @param value Value to set for the benchRoster property.
      */
     public void setBenchRoster(@jakarta.annotation.Nullable final java.util.List<AcceptMatchRequestBodyBenchRoster> value) {

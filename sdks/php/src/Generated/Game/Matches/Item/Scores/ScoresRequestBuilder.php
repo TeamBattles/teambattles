@@ -61,7 +61,7 @@ class ScoresRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Submits scores for one or more maps; game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+     * Submits scores for one or more maps; game-developer scores are auto-confirmed. A map needs a winner: one with equal scores fails with error_score_is_level. Requires the game.scores:write permission.
      * @param GameBatchScoresBody $body Request body for submitting one or more map scores in a single call.
      * @param ScoresRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<GameBatchScoresResponse|null>
@@ -97,7 +97,7 @@ class ScoresRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Submits scores for one or more maps; game-developer scores are auto-confirmed. Requires the game.scores:write permission.
+     * Submits scores for one or more maps; game-developer scores are auto-confirmed. A map needs a winner: one with equal scores fails with error_score_is_level. Requires the game.scores:write permission.
      * @param GameBatchScoresBody $body Request body for submitting one or more map scores in a single call.
      * @param ScoresRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

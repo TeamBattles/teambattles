@@ -4,7 +4,7 @@ description: "Turn a league game on or off."
 openapi: "POST /leagues/{identifier}/games/{leagueGameId}/toggle"
 ---
 
-Turning a game off cancels its pending, accepted, and ready matches in the league. Turning it back on does not bring them back. Get the `leagueGameId` from [Get League Games](/api-reference/leagues/games).
+Turning a game off cancels its pending, accepted, and ready matches in the league. Turning it back on does not bring them back. If the game has a roster lock, the lock keeps its days and hours for 4 more weeks. It ends right away if the league owner has the Premium plan. Get the `leagueGameId` from [Get League Games](/api-reference/leagues/games).
 
 ## Access
 

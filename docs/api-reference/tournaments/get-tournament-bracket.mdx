@@ -13,7 +13,7 @@ openapi: "GET /tournaments/{identifier}/bracket"
 - The bracket is empty until the tournament starts. That is not an error.
 - After [Start A Tournament](/api-reference/tournaments/start-tournament), call this until every node you expect has a `matchId`. If some never get one, call [Regenerate Tournament Matches](/api-reference/tournaments/regenerate-tournament-matches).
 - `display` gives you the name, picture, and seed for each participant ID in `nodes`.
-- With a `grandFinalAdvantage` of type `WIN_HEADSTART`, the first team in the grand final starts with `winHeadstart` wins. Count them if you work out the series score yourself.
+- With a `grandFinalAdvantage` of type `WIN_HEADSTART`, the first team in the grand final starts with `winHeadstart` wins, but never with all the wins it needs. Count them if you work out the series score yourself.
 
 ## Example
 

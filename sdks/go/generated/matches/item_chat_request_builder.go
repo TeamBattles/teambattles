@@ -13,7 +13,7 @@ import (
 type ItemChatRequestBuilder struct {
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
-// ItemChatRequestBuilderGetQueryParameters returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams); a non-participant receives 404. Requires the chat.read scope.
+// ItemChatRequestBuilderGetQueryParameters returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
 type ItemChatRequestBuilderGetQueryParameters struct {
     // Opaque continuation cursor from a prior page's nextCursor.
     Cursor *string "uriparametername:\"cursor\""
@@ -49,7 +49,7 @@ func NewItemChatRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee26337
     urlParams["request-raw-url"] = rawUrl
     return NewItemChatRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Get returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams); a non-participant receives 404. Requires the chat.read scope.
+// Get returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
 // Deprecated: This method is obsolete. Use GetAsChatGetResponse instead.
 // returns a ItemChatResponseable when successful
 // returns a ErrorEscaped error when the service returns a 400 status code
@@ -80,7 +80,7 @@ func (m *ItemChatRequestBuilder) Get(ctx context.Context, requestConfiguration *
     }
     return res.(ItemChatResponseable), nil
 }
-// GetAsChatGetResponse returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams); a non-participant receives 404. Requires the chat.read scope.
+// GetAsChatGetResponse returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
 // returns a ItemChatGetResponseable when successful
 // returns a ErrorEscaped error when the service returns a 400 status code
 // returns a ErrorEscaped error when the service returns a 401 status code
@@ -142,7 +142,7 @@ func (m *ItemChatRequestBuilder) Post(ctx context.Context, body i2d9c680fd9772d4
     }
     return res.(i2d9c680fd9772d4e188b4eef5833f06d8e3e2a73281435f45003417856275121.SendChatMessageResponseable), nil
 }
-// ToGetRequestInformation returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams); a non-participant receives 404. Requires the chat.read scope.
+// ToGetRequestInformation returns the messages of a match's chat room, newest first, with cursor pagination. The API key owner must be a participant of the match (a member of one of the match's teams, or a free agent one of them has drafted for the tournament); a non-participant receives 404. Requires the chat.read scope.
 // returns a *RequestInformation when successful
 func (m *ItemChatRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ItemChatRequestBuilderGetRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
