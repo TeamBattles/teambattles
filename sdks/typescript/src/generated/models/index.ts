@@ -14100,7 +14100,7 @@ export interface PublishMatchResponse extends Parsable {
     timestamp?: string | null;
 }
 /**
- * Optional. The reported objectives your team agrees to, see reportedObjectives in GET /matches/{matchId}/scores. What you leave out is refused, and what was not reported is ignored. What both teams have already agreed on stays confirmed, whether you send it again or not. Without this field nothing new is confirmed.
+ * The match objectives each team reached in the whole match.
  */
 export interface ReachedObjectivesInput extends AdditionalDataHolder, Parsable {
     /**
@@ -21411,7 +21411,7 @@ export interface TournamentFreeAgentsResponse extends Parsable {
 }
 export type TournamentFreeAgentStatus = (typeof TournamentFreeAgentStatusObject)[keyof typeof TournamentFreeAgentStatusObject];
 /**
- * Grand-final advantage rule, copied verbatim from the tournament's `formatConfig`. Absent only when the tournament carries no `formatConfig` at all. NOT display data: WIN_HEADSTART pre-credits grand-final slot 1 at generation time, so any client re-deriving a walkover score pair must apply this rule or it zeroes the credit out.
+ * Grand-final advantage rule granted to the winners-bracket champion.
  */
 export interface TournamentGrandFinalAdvantage extends Parsable {
     /**
@@ -23998,7 +23998,7 @@ export const TournamentParticipantStatusObject = {
     DISQUALIFIED: "DISQUALIFIED",
 } as const;
 /**
- * Present only when the placement table itself was rejected. Absent for the other 400 causes on this endpoint (a non-league host, or a finalized tournament).
+ * Why a placement -> points table was rejected. EMPTY: no rows (omit the field for the default curve, or disable league points). ALL_ZERO: well formed, but no row awards more than 0, so it could never score anything. TOO_MANY_ROWS: more than 32 rows. BAD_PLACEMENT: a placement that is not an integer >= 1. BAD_POINTS: points outside 0-1000. DUPLICATE: the same placement twice. NOT_ASCENDING: placements out of ascending order.
  */
 export const TournamentPlacementPointsErrorObject = {
     EMPTY: "EMPTY",

@@ -8,7 +8,7 @@ using System;
 namespace TeamBattles.Sdk.Models
 {
     /// <summary>
-    /// Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+    /// The match objectives each team reached in the whole match.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ReachedObjectivesInput : IAdditionalDataHolder, IParsable

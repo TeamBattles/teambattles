@@ -6,7 +6,7 @@ module TeamBattlesSdk
     module Generated
         module Models
             ## 
-            # Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+            # The match objectives each team reached in the whole match.
             class ReachedObjectivesInput
                 include MicrosoftKiotaAbstractions::AdditionalDataHolder, MicrosoftKiotaAbstractions::Parsable
                 ## 

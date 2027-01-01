@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace TeamBattles.Sdk.Models
 {
-    /// <summary>Present only when the placement table itself was rejected. Absent for the other 400 causes on this endpoint (a non-league host, or a finalized tournament).</summary>
+    /// <summary>Why a placement -&gt; points table was rejected. EMPTY: no rows (omit the field for the default curve, or disable league points). ALL_ZERO: well formed, but no row awards more than 0, so it could never score anything. TOO_MANY_ROWS: more than 32 rows. BAD_PLACEMENT: a placement that is not an integer &gt;= 1. BAD_POINTS: points outside 0-1000. DUPLICATE: the same placement twice. NOT_ASCENDING: placements out of ascending order.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum TournamentPlacementPointsError
     {

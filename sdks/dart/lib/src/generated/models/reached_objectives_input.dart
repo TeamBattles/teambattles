@@ -2,7 +2,7 @@
 import 'package:microsoft_kiota_abstractions/microsoft_kiota_abstractions.dart';
 
 /// auto generated
-/// Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+/// The match objectives each team reached in the whole match.
 class ReachedObjectivesInput implements AdditionalDataHolder, Parsable {
     ///  Objective IDs of this team. Each must be in the match's selectedObjectives.
     Iterable<String>? acceptedTeam;

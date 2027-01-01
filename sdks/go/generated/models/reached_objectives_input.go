@@ -7,7 +7,7 @@ import (
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-// ReachedObjectivesInput optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+// ReachedObjectivesInput the match objectives each team reached in the whole match.
 type ReachedObjectivesInput struct {
     // Objective IDs of this team. Each must be in the match's selectedObjectives.
     acceptedTeam []string

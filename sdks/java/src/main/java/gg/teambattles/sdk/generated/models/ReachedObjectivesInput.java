@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Optional. The match objectives each team reached. They count as confirmed, and only the score that decides the match takes them: send them with the last map.
+ * The match objectives each team reached in the whole match.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ReachedObjectivesInput implements AdditionalDataHolder, Parsable {

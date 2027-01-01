@@ -4,7 +4,7 @@ description: "List the teams banned from a league."
 openapi: "POST /leagues/{identifier}/bans"
 ---
 
-You get all bans, also expired and revoked ones, unless you send `status`. The `_id` of an entry is the `banId` for [Revoke A League Team Ban](/api-reference/leagues/revoke-league-ban).
+You get all bans, also expired and revoked ones, unless you send `status`. A ban is deleted 12 months after it ended. The `_id` of an entry is the `banId` for [Revoke A League Team Ban](/api-reference/leagues/revoke-league-ban).
 
 ## Access
 

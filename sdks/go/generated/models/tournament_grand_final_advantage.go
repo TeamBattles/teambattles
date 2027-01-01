@@ -7,7 +7,7 @@ import (
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-// TournamentGrandFinalAdvantage grand-final advantage rule, copied verbatim from the tournament's `formatConfig`. Absent only when the tournament carries no `formatConfig` at all. NOT display data: WIN_HEADSTART pre-credits grand-final slot 1 at generation time, so any client re-deriving a walkover score pair must apply this rule or it zeroes the credit out.
+// TournamentGrandFinalAdvantage grand-final advantage rule granted to the winners-bracket champion.
 type TournamentGrandFinalAdvantage struct {
     // Which advantage the winners-bracket champion carries into the grand final.
     typeEscaped *TournamentGrandFinalAdvantage_type
